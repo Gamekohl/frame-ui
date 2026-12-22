@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -30,6 +30,7 @@ import { FrCalendar } from '@frame-ui-ng/components/calendar';
     FrSelectValue,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button [frSelect]="menu" [(value)]="value">
       <frame-select-icon position="leading">#</frame-select-icon>
@@ -71,6 +72,7 @@ class TestHostComponent {
     FrSelectValue,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button [frSelect]="menu" [formControl]="control">
       <frame-select-value placeholder="Select a fruit"></frame-select-value>
@@ -100,6 +102,7 @@ class ReactiveFormsHostComponent {
 @Component({
   imports: [FrCalendar, FrSelect, FrSelectContent, FrSelectPanel, FrSelectValue],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button [frSelect]="menu">
       <frame-select-value placeholder="Pick a date"></frame-select-value>
@@ -126,7 +129,8 @@ describe('FrSelect', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const value = fixture.debugElement.query(By.directive(FrSelectValue)).nativeElement as HTMLElement;
+    const value = fixture.debugElement.query(By.directive(FrSelectValue))
+      .nativeElement as HTMLElement;
 
     expect(value.textContent?.trim()).toBe('Select a fruit');
     expect(value.getAttribute('data-placeholder')).toBe('');
@@ -137,7 +141,9 @@ describe('FrSelect', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const icons = Array.from(fixture.nativeElement.querySelectorAll('frame-select-icon')) as HTMLElement[];
+    const icons = Array.from(
+      fixture.nativeElement.querySelectorAll('frame-select-icon'),
+    ) as HTMLElement[];
 
     expect(icons[0].getAttribute('data-position')).toBe('leading');
     expect(icons[1].getAttribute('data-position')).toBe('trailing');
@@ -152,12 +158,15 @@ describe('FrSelect', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const item = Array.from(document.body.querySelectorAll('button[frselectitem]'))[1] as HTMLElement;
+    const item = Array.from(
+      document.body.querySelectorAll('button[frselectitem]'),
+    )[1] as HTMLElement;
     item.click();
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const value = fixture.debugElement.query(By.directive(FrSelectValue)).nativeElement as HTMLElement;
+    const value = fixture.debugElement.query(By.directive(FrSelectValue))
+      .nativeElement as HTMLElement;
 
     expect(fixture.componentInstance.value()).toBe('banana');
     expect(value.textContent?.trim()).toBe('Banana');
@@ -168,8 +177,10 @@ describe('FrSelect', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const trigger = fixture.debugElement.query(By.directive(FrSelect)).nativeElement as HTMLButtonElement;
-    const value = fixture.debugElement.query(By.directive(FrSelectValue)).nativeElement as HTMLElement;
+    const trigger = fixture.debugElement.query(By.directive(FrSelect))
+      .nativeElement as HTMLButtonElement;
+    const value = fixture.debugElement.query(By.directive(FrSelectValue))
+      .nativeElement as HTMLElement;
 
     expect(fixture.componentInstance.control.value).toBe('apple');
     expect(value.textContent?.trim()).toBe('Apple');
@@ -179,7 +190,9 @@ describe('FrSelect', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const item = Array.from(document.body.querySelectorAll('button[frselectitem]'))[1] as HTMLElement;
+    const item = Array.from(
+      document.body.querySelectorAll('button[frselectitem]'),
+    )[1] as HTMLElement;
     item.click();
     fixture.detectChanges();
     await fixture.whenStable();

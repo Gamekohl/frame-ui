@@ -144,7 +144,7 @@ export const COMBOBOX_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add combobox',
+      code: 'npx @frame-ui-ng/cli info combobox',
     },
     manual: {
       steps: [

@@ -186,7 +186,7 @@ export const SELECT_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add select',
+      code: 'npx @frame-ui-ng/cli info select',
     },
     manual: {
       steps: [

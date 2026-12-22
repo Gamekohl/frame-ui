@@ -171,8 +171,8 @@ frame-table[data-density='lg'],
   --frame-table-cell-font-size: 0.9375rem;
 }
 
-[frTableNumeric],
-.frame-table__numeric {
+/* Doubled to win over the alignment of header cells. */
+.frame-table__numeric.frame-table__numeric {
   text-align: end;
   font-variant-numeric: tabular-nums;
 }

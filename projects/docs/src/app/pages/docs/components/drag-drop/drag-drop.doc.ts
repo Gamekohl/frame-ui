@@ -156,7 +156,7 @@ export const DRAG_DROP_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add drag-drop',
+      code: 'npx @frame-ui-ng/cli info drag-drop',
     },
     manual: {
       steps: [

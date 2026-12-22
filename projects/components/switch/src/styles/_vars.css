@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-switch-field-gap: var(--frame-density-gap-lg);
   --frame-switch-field-color: var(--frame-foreground);
   --frame-switch-field-disabled-color: var(--frame-muted-foreground);

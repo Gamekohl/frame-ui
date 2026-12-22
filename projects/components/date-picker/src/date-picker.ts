@@ -4,14 +4,17 @@ import {
   ConnectedOverlayPositionChange,
   ConnectedPosition,
 } from '@angular/cdk/overlay';
-import { NgTemplateOutlet } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   TemplateRef,
   booleanAttribute,
   computed,
+  inject,
   input,
+  model,
   output,
   signal,
   viewChild,
@@ -86,8 +89,13 @@ const POSITIONS: ConnectedPosition[] = [
             }
           </span>
           <input
+            #trigger
             class="frame-date-picker__input"
             type="text"
+            [attr.id]="inputId()"
+            [attr.aria-describedby]="ariaDescribedby()"
+            [attr.aria-label]="ariaLabel()"
+            [attr.aria-labelledby]="ariaLabelledby()"
             [disabled]="disabled()"
             [readOnly]="readonlyInput()"
             [placeholder]="placeholder()"
@@ -95,7 +103,6 @@ const POSITIONS: ConnectedPosition[] = [
             [attr.aria-expanded]="isOpen()"
             [attr.aria-invalid]="invalid() ? 'true' : null"
             aria-haspopup="dialog"
-            (focus)="open()"
             (click)="open()"
             (input)="handleInput($any($event.target).value)"
             (change)="commitInput($any($event.target).value)"
@@ -105,8 +112,13 @@ const POSITIONS: ConnectedPosition[] = [
         </span>
       } @else {
         <button
+          #trigger
           class="frame-date-picker__trigger"
           type="button"
+          [attr.id]="inputId()"
+          [attr.aria-describedby]="ariaDescribedby()"
+          [attr.aria-label]="ariaLabel() ? ariaLabel() + ', ' + (displayValue() || placeholder()) : null"
+          [attr.aria-labelledby]="ariaLabelledby()"
           [disabled]="disabled()"
           [attr.aria-expanded]="isOpen()"
           [attr.aria-invalid]="invalid() ? 'true' : null"
@@ -142,8 +154,8 @@ const POSITIONS: ConnectedPosition[] = [
       [cdkConnectedOverlayPush]="true"
       [cdkConnectedOverlayViewportMargin]="12"
       (overlayOutsideClick)="close()"
-      (attach)="focusCalendar()"
-      (detach)="close()"
+      (attach)="handleAttach()"
+      (detach)="handleDetach()"
       (positionChange)="handlePositionChange($event)"
     >
       <div class="frame-date-picker__content frame-corner-handles" role="dialog" [attr.aria-label]="dialogLabel()">
@@ -241,26 +253,34 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
   readonly formatter = input<FrDatePickerFormatter>(defaultFormatter);
   readonly parser = input<FrDatePickerParser>(defaultParser);
   readonly timeLabel = input('Time');
+  /** Id for the inner button or input, so a `<label for>` can point at it. */
+  readonly inputId = input<string | null>(null);
+  readonly ariaLabel = input<string | null>(null, { alias: 'aria-label' });
+  readonly ariaLabelledby = input<string | null>(null, { alias: 'aria-labelledby' });
+  readonly ariaDescribedby = input<string | null>(null, { alias: 'aria-describedby' });
 
-  readonly valueChange = output<FrDatePickerValue>();
   readonly openChange = output<boolean>();
   readonly monthChange = output<Date>();
 
   readonly calendar = viewChild(FrCalendar);
+  private readonly document = inject(DOCUMENT);
+  private readonly overlay = viewChild(CdkConnectedOverlay);
+  private readonly trigger = viewChild<ElementRef<HTMLElement>>('trigger');
+  private focusCalendarOnAttach = false;
   readonly positions = POSITIONS;
   readonly isOpen = signal(false);
   readonly overlaySide = signal<'bottom' | 'top'>('bottom');
-  readonly value = signal<FrDatePickerValue>(null);
+  readonly value = model<FrDatePickerValue>(null);
   readonly inputDraft = signal<string | null>(null);
 
   readonly disabled = computed(() => this.disabledInput() || this.formDisabled());
-  readonly invalid = computed(() => this.invalidInput() || this.formInvalid());
-  readonly hasValue = computed(() => hasValue(this.value(), this.mode()));
-  readonly displayValue = computed(() => this.formatter()(this.value(), this.locale()));
+  readonly invalid = computed(() => this.showInvalid(this.invalidInput()));
+  readonly hasValue = computed(() => hasValue(this.calendarValue(), this.mode()));
+  readonly displayValue = computed(() => this.formatter()(this.calendarValue(), this.locale()));
   readonly inputValue = computed(() => this.inputDraft() ?? this.displayValue());
   readonly calendarValue = computed(() => normalizeValue(this.value(), this.mode()));
   readonly singleDate = computed(() => {
-    const value = this.value();
+    const value = this.calendarValue();
     return value instanceof Date ? value : null;
   });
   readonly timeValue = computed(() => {
@@ -282,7 +302,7 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
   }
 
   open(): void {
-    if (this.disabled()) {
+    if (this.disabled() || this.isOpen()) {
       return;
     }
 
@@ -291,14 +311,22 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
   }
 
   close(): void {
-    if (this.debugVisible()) {
+    if (this.debugVisible() || !this.isOpen()) {
       return;
     }
+
+    const focusInside = this.overlay()?.overlayRef?.overlayElement?.contains(
+      this.document.activeElement,
+    );
 
     this.isOpen.set(false);
     this.openChange.emit(false);
     this.inputDraft.set(null);
     this.markAsTouched();
+
+    if (focusInside) {
+      this.trigger()?.nativeElement.focus();
+    }
   }
 
   clear(): void {
@@ -309,7 +337,7 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
     const next = typeof preset.value === 'function' ? preset.value() : preset.value;
     this.commitValue(normalizeValue(next, this.mode()));
 
-    if (this.closeOnSelect() && isCompleteValue(this.value(), this.mode())) {
+    if (this.closeOnSelect() && isCompleteValue(this.calendarValue(), this.mode())) {
       this.close();
     }
   }
@@ -321,7 +349,7 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
 
     this.commitValue(normalizeValue(next, this.mode()));
 
-    if (this.closeOnSelect() && isCompleteValue(this.value(), this.mode())) {
+    if (this.closeOnSelect() && isCompleteValue(this.calendarValue(), this.mode())) {
       this.close();
     }
   }
@@ -358,19 +386,69 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
   }
 
   handleTriggerKeydown(event: KeyboardEvent): void {
+    if (this.editable()) {
+      // Space types and Enter commits the text through the native change event.
+      if (event.key === ' ' || event.key === 'Enter') {
+        return;
+      }
+
+      if (event.key === 'Tab' && this.isOpen()) {
+        const draft = this.inputDraft();
+
+        if (draft !== null) {
+          this.commitInput(draft);
+        }
+
+        this.close();
+        return;
+      }
+
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+
+        if (this.isOpen()) {
+          this.focusCalendar();
+        } else {
+          this.focusCalendarOnAttach = true;
+          this.open();
+        }
+
+        return;
+      }
+    }
+
     if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       this.open();
     }
 
-    if (event.key === 'Escape') {
+    if (event.key === 'Escape' && this.isOpen()) {
       event.preventDefault();
+      // The Escape is used up here; a surrounding modal must stay open.
+      event.stopPropagation();
       this.close();
     }
   }
 
   handlePositionChange(event: ConnectedOverlayPositionChange): void {
     this.overlaySide.set(event.connectionPair.overlayY === 'bottom' ? 'top' : 'bottom');
+  }
+
+  protected handleAttach(): void {
+    // Moving focus would interrupt typing in the editable input.
+    if (!this.editable() || this.focusCalendarOnAttach) {
+      this.focusCalendar();
+    }
+
+    this.focusCalendarOnAttach = false;
+  }
+
+  protected handleDetach(): void {
+    // Still open means the overlay closed itself on Escape, so the focused day is already gone.
+    if (this.isOpen() && !this.debugVisible()) {
+      this.close();
+      this.trigger()?.nativeElement.focus();
+    }
   }
 
   focusCalendar(): void {
@@ -382,7 +460,7 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
   }
 
   protected setViewValue(value: FrDatePickerValue): void {
-    this.value.set(normalizeValue(value, this.mode()));
+    this.value.set(value);
     this.inputDraft.set(null);
   }
 
@@ -390,7 +468,6 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
     this.value.set(value);
     this.inputDraft.set(null);
     this.notifyValueChange(value);
-    this.valueChange.emit(value);
     this.markAsTouched();
   }
 }

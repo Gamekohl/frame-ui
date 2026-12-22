@@ -324,7 +324,7 @@ export class FrCalendar implements ControlValueAccessor {
   private readonly host = inject(ElementRef<HTMLElement>);
 
   readonly currentMonth = computed(() =>
-    startOfMonth(this.navigatedMonth() ?? this.month() ?? new Date()),
+    startOfMonth(this.navigatedMonth() ?? this.month() ?? this.selectedDate() ?? new Date()),
   );
   readonly currentMonthValue = computed(() => String(this.currentMonth().getMonth()));
   readonly currentYearValue = computed(() => String(this.currentMonth().getFullYear()));

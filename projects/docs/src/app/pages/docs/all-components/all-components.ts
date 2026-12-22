@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { FrBadge, FrCornerHandles } from '@frame-ui-ng/components';
@@ -10,6 +10,7 @@ import { ComponentsCatalogService } from '../shared/services/components-catalog.
   selector: 'app-all-components',
   imports: [FrBadge, RouterLink, DocsTocComponent, FrCornerHandles],
   templateUrl: './all-components.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './all-components.scss',
 })
 export class AllComponents {

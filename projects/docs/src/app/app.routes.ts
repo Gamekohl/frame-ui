@@ -86,7 +86,11 @@ export const routes: Routes = [
     ],
   },
   {
+    path: '404',
+    loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
+  },
+  {
     path: '**',
-    redirectTo: 'docs',
+    loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
   },
 ];

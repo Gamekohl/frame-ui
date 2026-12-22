@@ -1,7 +1,16 @@
-import { DialogRef } from '@angular/cdk/dialog';
-import { Component, Directive, booleanAttribute, inject, input } from '@angular/core';
+import { CdkDialogContainer, DialogRef } from '@angular/cdk/dialog';
+import {
+  Component,
+  Directive,
+  booleanAttribute,
+  inject,
+  input,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 
 import { FR_MODAL_PANEL_LAYOUT } from './modal.tokens';
+
+let nextTitleId = 0;
 
 /** Close control for modal. */
 @Directive({
@@ -38,19 +47,23 @@ export class FrModalClose {
   template: `
     <ng-content />
     @if (showCloseButton()) {
-      <button
-        class="frame-modal__close"
-        frModalClose
-        type="button"
-        aria-label="Close dialog"
-      >
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button class="frame-modal__close" frModalClose type="button" aria-label="Close dialog">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <path d="M18 6 6 18"></path>
           <path d="m6 6 12 12"></path>
         </svg>
       </button>
     }
   `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FrModalClose],
 })
 export class FrModalPanel {
@@ -94,9 +107,21 @@ export class FrModalFooter {}
   selector: '[frModalTitle], frame-modal-title',
   host: {
     class: 'frame-modal__title',
+    '[id]': 'id()',
   },
 })
-export class FrModalTitle {}
+export class FrModalTitle {
+  readonly id = input(`frame-modal-title-${nextTitleId++}`);
+
+  constructor() {
+    const container = inject(DialogRef, { optional: true })?.containerInstance as
+      | Partial<CdkDialogContainer>
+      | undefined;
+
+    // Gives the dialog its accessible name; deferred because the container is already being rendered.
+    queueMicrotask(() => container?._addAriaLabelledBy?.(this.id()));
+  }
+}
 
 /** Description slot for modal. */
 @Directive({

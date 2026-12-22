@@ -9,3 +9,5 @@ import { FrChartModule } from '@frame-ui-ng/charts';
 ```css
 @import '@frame-ui-ng/charts/styles.css';
 ```
+
+Documentation: https://frame-ui.com/charts

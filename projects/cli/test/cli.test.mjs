@@ -1,0 +1,213 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { after, test } from 'node:test';
+
+import ts from 'typescript';
+
+const CLI = path.join(import.meta.dirname, '../dist/index.js');
+const folders = [];
+after(() => folders.forEach((folder) => fs.rmSync(folder, { recursive: true, force: true })));
+
+const CONFIG = `import { ApplicationConfig } from '@angular/core';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRouter([]),
+  ],
+};
+`;
+const TYPES = `import * as i0 from "@angular/core";
+/** Button control. */
+export declare class FrButton {
+  readonly size: import("@angular/core").InputSignal<"sm" | "md">;
+  static ɵdir: i0.ɵɵDirectiveDeclaration<FrButton, "button[frButton], a[frButton]", ["frButton"], { "size": { "alias": "size"; "required": false; "isSignal": true; }; }, { "pressed": "pressed"; }, never, never, true, never>;
+}
+export declare class FrButtonModule {
+  static ɵmod: i0.ɵɵNgModuleDeclaration<FrButtonModule, never, [typeof FrButton], [typeof FrButton]>;
+}`;
+
+function workspace({ files = {}, angular = '^22.0.0', installed = true, styles = 'src/styles.css' } = {}) {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'frame-cli-'));
+  folders.push(cwd);
+  const library = 'node_modules/@frame-ui-ng/components';
+  const write = {
+    'angular.json': `{
+  // comments are allowed here
+  "projects": { "shop": { "projectType": "application", "prefix": "shop", "sourceRoot": "src",
+    "architect": { "build": { "options": { "styles": ["${styles}"] } } } } }
+}`,
+    'package.json': JSON.stringify({
+      dependencies: { '@angular/core': angular, ...(installed ? { '@frame-ui-ng/components': '2.0.0' } : {}) },
+    }),
+    'src/app/app.config.ts': CONFIG,
+    [styles]: "@import 'tailwindcss';\n",
+    ...(installed
+      ? {
+          [`${library}/package.json`]: '{ "name": "@frame-ui-ng/components", "version": "2.0.0" }',
+          [`${library}/types/frame-ui-ng-components-button.d.ts`]: TYPES,
+        }
+      : {}),
+    ...files,
+  };
+
+  for (const [file, content] of Object.entries(write)) {
+    fs.mkdirSync(path.dirname(path.join(cwd, file)), { recursive: true });
+    fs.writeFileSync(path.join(cwd, file), content);
+  }
+
+  return {
+    read: (file) => fs.readFileSync(path.join(cwd, file), 'utf8'),
+    exists: (file) => fs.existsSync(path.join(cwd, file)),
+    run: (...args) => {
+      const result = spawnSync(process.execPath, [CLI, ...args, '--cwd', cwd, '--skip-install'], { encoding: 'utf8' });
+      return { code: result.status, output: result.stdout + result.stderr };
+    },
+  };
+}
+
+function assertParses(code) {
+  const { diagnostics } = ts.transpileModule(code, { reportDiagnostics: true });
+  assert.deepEqual(diagnostics.map((item) => item.messageText), []);
+}
+
+test('init connects provider, styles, and Tailwind once', () => {
+  const app = workspace();
+  assert.equal(app.run('init', '--yes').code, 0);
+
+  const config = app.read('src/app/app.config.ts');
+  assertParses(config);
+  assert.match(config, /import \{ provideFrameUI \} from '@frame-ui-ng\/foundation';/);
+  assert.match(config, /provideRouter\(\[\]\),\n    provideFrameUI\(\{ theme: \{ using: 'class' \} \}\),/);
+
+  const css = app.read('src/styles.css');
+  assert.match(css, /^@import 'tailwindcss';\n@import '@frame-ui-ng\/components\/styles.css' layer\(components\);/);
+  assert.match(css, /--color-primary: var\(--frame-primary\);/);
+
+  assert.match(app.run('init', '--yes').output, /Nothing to change/);
+  assert.equal(app.read('src/styles.css'), css);
+});
+
+test('init keeps colors the app already defines and Windows line endings', () => {
+  const app = workspace({
+    files: { 'src/styles.css': '@import "tailwindcss";\r\n@theme {\r\n  --color-primary: red;\r\n}\r\nbody { background: white; }\r\n' },
+  });
+  app.run('init', '--yes');
+
+  const css = app.read('src/styles.css');
+  assert.match(css, /--frame-primary: var\(--color-primary\);/);
+  assert.doesNotMatch(css, /--color-primary: var/);
+  assert.equal(css.match(/body/g).length, 1);
+  assert.doesNotMatch(css, /[^\r]\n/);
+});
+
+test('init handles NgModule apps and Sass', () => {
+  const app = workspace({
+    styles: 'src/styles.scss',
+    files: {
+      'src/styles.scss': "@use 'theme';\n",
+      'src/app/app.config.ts': '',
+      'src/app/app.module.ts': 'import { NgModule } from "@angular/core";\n\n@NgModule({\n  declarations: [App],\n})\nexport class AppModule {}\n',
+    },
+  });
+  app.run('init', '--yes');
+
+  const module = app.read('src/app/app.module.ts');
+  assertParses(module);
+  assert.match(module, /from "@frame-ui-ng\/foundation"/);
+  assert.match(module, /declarations: \[App\],\n  providers: \[provideFrameUI\(\)\]/);
+  assert.equal(app.read('src/styles.scss'), "@use 'theme';\n");
+  assert.deepEqual(JSON.parse(app.read('angular.json')).projects.shop.architect.build.options.styles, [
+    '@frame-ui-ng/components/styles.css',
+    'src/styles.scss',
+  ]);
+});
+
+test('init refuses other Angular versions and writes nothing on a dry run', () => {
+  assert.match(workspace({ angular: '^21.0.0' }).run('init', '--yes').output, /needs Angular 22.*ng update/);
+
+  const app = workspace();
+  assert.match(app.run('init', '--dry-run').output, /update {2}src/);
+  assert.equal(app.read('src/app/app.config.ts'), CONFIG);
+});
+
+test('add writes a block with the app prefix and never overwrites silently', () => {
+  const app = workspace();
+  const result = app.run('add', 'login');
+  assert.equal(result.code, 0, result.output);
+
+  const code = app.read('src/app/login/login.ts');
+  assertParses(code);
+  assert.match(code, /selector: 'shop-login'/);
+  assert.match(app.run('add', 'login').output, /already exists/);
+  assert.match(app.run('add', 'nope').output, /Unknown block "nope"/);
+  assert.match(workspace({ installed: false }).run('add', 'login').output, /cli init/);
+});
+
+test('generate writes valid forms, tables, and modals for every field type', () => {
+  const app = workspace();
+  const fields =
+    'firstName,email:email,secret:password,web:url,phone:tel,age:number,notes:textarea:optional,plan:select:free/pro,terms:checkbox,active:switch,born:date:optional';
+
+  for (const kind of ['form', 'table', 'modal']) {
+    const result = app.run('generate', kind, 'crm/customer', '--fields', fields);
+    assert.equal(result.code, 0, result.output);
+    const code = app.read(`src/app/crm/customer-${kind}/customer-${kind}.ts`);
+    assertParses(code);
+    assert.match(code, new RegExp(`selector: 'shop-customer-${kind}'`));
+    assert.match(code, /plan: 'free' \| 'pro';/);
+    assert.match(code, /born: Date \| null;/);
+    assert.match(code, />First name</);
+  }
+});
+
+test('generate explains wrong input', () => {
+  const app = workspace();
+  const error = (...args) => app.run('generate', ...args).output;
+
+  assert.match(error('form', 'a'), /Pass the fields/);
+  assert.match(error('form', 'a', '-f', 'x:nope'), /Unknown type "nope"/);
+  assert.match(error('form', 'a', '-f', 'x:select'), /needs plain options/);
+  assert.match(error('form', 'a', '-f', "x:select:it's"), /needs plain options/);
+  assert.match(error('form', 'a', '-f', 'x,x'), /listed twice/);
+  assert.match(error('constructor', 'a', '-f', 'x'), /form\|table\|modal/);
+});
+
+test('info reads the installed types', () => {
+  const { output } = workspace().run('info', 'FrButton');
+  assert.match(output, /import \{ FrButtonModule \} from '@frame-ui-ng\/components\/button';/);
+  assert.match(output, /\[size\] {2}"sm" \| "md"/);
+  assert.match(output, /\(pressed\)/);
+  assert.match(workspace().run('info', 'buttons').output, /Did you mean button\?/);
+});
+
+test('doctor finds and fixes missing imports', () => {
+  const component = (template, rest = '') =>
+    `import { Component } from '@angular/core';\n\n@Component({\n  selector: 'shop-x',${rest}\n  ${template},\n})\nexport class X {}\n`;
+  const app = workspace({
+    files: {
+      'src/app/inline.ts': component('template: `\n    <!-- <a frButton></a> -->\n    <button frButton [size]="a > b">x</button>`'),
+      'src/app/external.ts': component("templateUrl: './external.html'", '\n  imports: [],'),
+      'src/app/external.html': '<p>text</p>\n<a frButton>x</a>\n',
+      'src/app/shared.ts': component("template: '<a frButton>x</a>'", '\n  imports: [SHARED],'),
+      'src/app/plain.ts': component("template: '<p title=\"frButton\">frButton</p>'"),
+    },
+  });
+  app.run('init', '--yes');
+
+  const { code, output } = app.run('doctor');
+  assert.equal(code, 1);
+  assert.match(output, /inline\.ts:7 uses frButton without importing FrButtonModule/);
+  assert.match(output, /external\.html:2 uses frButton/);
+  assert.doesNotMatch(output, /shared\.ts|plain\.ts/);
+
+  app.run('doctor', '--fix');
+  for (const file of ['inline', 'external']) {
+    const text = app.read(`src/app/${file}.ts`);
+    assertParses(text);
+    assert.match(text, /imports: \[FrButtonModule\]/);
+  }
+  assert.doesNotMatch(app.run('doctor').output, /without importing/);
+});

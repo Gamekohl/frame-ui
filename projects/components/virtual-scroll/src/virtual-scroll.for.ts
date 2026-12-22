@@ -34,8 +34,10 @@ export class FrVirtualFor<T> implements DoCheck {
   private readonly views: EmbeddedViewRef<FrVirtualForContext<T>>[] = [];
 
   readonly frVirtualForOf = input.required<readonly T[]>();
+  /** Without it rows are recycled by position, which is faster but moves local row state along. */
   readonly frVirtualForTrackBy = input<FrVirtualTrackBy<T> | null>(null);
-  private lastRenderKey = '';
+  private identities: readonly unknown[] = [];
+  private lastRenderKey: readonly unknown[] = [];
 
   private readonly slice = computed(() => {
     const items = this.frVirtualForOf();
@@ -57,11 +59,11 @@ export class FrVirtualFor<T> implements DoCheck {
       this.viewport.startIndex(),
       this.viewport.endIndex(),
       this.frVirtualForTrackBy(),
-    ].map(String).join('|');
+    ];
 
     this.viewport.setTotalCount(items.length);
 
-    if (renderKey === this.lastRenderKey) {
+    if (renderKey.every((value, index) => value === this.lastRenderKey[index])) {
       return;
     }
 
@@ -80,6 +82,10 @@ export class FrVirtualFor<T> implements DoCheck {
     const { items, start, visible } = this.slice();
     const trackBy = this.frVirtualForTrackBy();
 
+    if (trackBy) {
+      this.matchViews(visible.map((item, offset) => trackBy(start + offset, item)));
+    }
+
     while (this.views.length > visible.length) {
       this.viewContainerRef.remove(this.views.length - 1);
       this.views.pop();
@@ -90,12 +96,6 @@ export class FrVirtualFor<T> implements DoCheck {
       const index = start + offset;
       const view = this.views[offset] ?? this.createView(offset, item, index, items.length);
       const context = view.context;
-      const identity = trackBy?.(index, item) ?? item;
-
-      if ((view as EmbeddedViewRef<FrVirtualForContext<T>> & { __frameVirtualIdentity?: unknown }).__frameVirtualIdentity !== identity) {
-        (view as EmbeddedViewRef<FrVirtualForContext<T>> & { __frameVirtualIdentity?: unknown }).__frameVirtualIdentity =
-          identity;
-      }
 
       context.$implicit = item;
       context.count = items.length;
@@ -106,6 +106,36 @@ export class FrVirtualFor<T> implements DoCheck {
       context.odd = !context.even;
       view.detectChanges();
     }
+  }
+
+  /** Keeps each row's view with its record, so focus and local state do not move to another row. */
+  private matchViews(identities: readonly unknown[]): void {
+    const previous = new Map(this.identities.map((identity, index) => [identity, this.views[index]]));
+    const kept = new Set(identities);
+
+    for (const [identity, view] of previous) {
+      if (view && !kept.has(identity)) {
+        this.viewContainerRef.remove(this.viewContainerRef.indexOf(view));
+      }
+    }
+
+    const next = identities.map((identity, offset) => {
+      const view = previous.get(identity);
+      previous.delete(identity);
+
+      if (!view) {
+        return this.viewContainerRef.createEmbeddedView(this.templateRef, undefined, offset);
+      }
+
+      if (this.viewContainerRef.indexOf(view) !== offset) {
+        this.viewContainerRef.move(view, offset);
+      }
+
+      return view;
+    });
+
+    this.views.splice(0, this.views.length, ...next);
+    this.identities = identities;
   }
 
   private createView(

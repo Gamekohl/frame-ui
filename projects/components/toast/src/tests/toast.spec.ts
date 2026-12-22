@@ -1,17 +1,19 @@
 import { TestBed } from '@angular/core/testing';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { vi } from 'vitest';
 
 import { FrToastService, FrToastViewport } from '../toast-public';
 
 @Component({
   imports: [FrToastViewport],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<frame-toast-viewport strategy="inline" />`,
 })
 class ToastHostComponent {}
 
 @Component({
   imports: [FrToastViewport],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ng-template #closeIcon>
       <span class="custom-close">Close</span>

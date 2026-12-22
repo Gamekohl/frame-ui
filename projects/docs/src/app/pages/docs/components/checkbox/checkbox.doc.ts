@@ -91,7 +91,7 @@ export const CHECKBOX_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add checkbox',
+      code: 'npx @frame-ui-ng/cli info checkbox',
     },
     manual: {
       steps: [

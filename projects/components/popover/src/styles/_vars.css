@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-popover-content-width: 20rem;
   --frame-popover-content-padding: var(--frame-density-panel-padding-md);
   --frame-popover-content-radius: var(--frame-radius-md);

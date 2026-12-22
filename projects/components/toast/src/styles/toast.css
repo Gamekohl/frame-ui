@@ -9,6 +9,15 @@
 .frame-toast-viewport[data-strategy='fixed'] {
   position: fixed;
   inset: 0;
+  /* Undo the browser's popover box. */
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  color: inherit;
 }
 
 .frame-toast-viewport[data-strategy='inline'] {

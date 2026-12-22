@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
@@ -7,6 +7,7 @@ import { FrCheckbox, FrCheckboxField, FrCheckboxLabel } from '../checkbox';
 @Component({
   imports: [FrCheckbox, FrCheckboxField, FrCheckboxLabel],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <label frCheckboxField>
       <input
@@ -29,6 +30,7 @@ class TestHostComponent {
 @Component({
   imports: [ReactiveFormsModule, FrCheckbox, FrCheckboxField, FrCheckboxLabel],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <label frCheckboxField>
       <input frCheckbox [formControl]="control" type="checkbox" />

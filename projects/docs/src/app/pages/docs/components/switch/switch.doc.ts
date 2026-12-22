@@ -146,7 +146,7 @@ export const SWITCH_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add switch',
+      code: 'npx @frame-ui-ng/cli info switch',
     },
     manual: {
       steps: [

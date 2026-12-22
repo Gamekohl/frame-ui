@@ -23,9 +23,7 @@ const aiComposerMcpServerUrl =
   normalizeMcpServerUrl(process.env['AI_COMPOSER_MCP_SERVER_URL'] ?? 'http://localhost:7331/mcp');
 const systemPromptPath = join(process.cwd(), 'scripts', 'ai-composer', 'system-prompt.md');
 
-app.use(express.json({ limit: '10mb' }));
-
-/*app.post('/api/ai-compose', async (req, res) => {
+/*app.post('/api/ai-compose', express.json({ limit: '10kb' }), async (req, res) => {
   const body = req.body as Partial<{ prompt: string }>;
   const prompt = typeof body.prompt === 'string' ? body.prompt.trim() : '';
 
@@ -166,7 +164,7 @@ async function loadAiComposerContext(prompt: string): Promise<unknown | null> {
 
   if (!response.ok) {
     throw new Error(
-      `AI Composer MCP context request failed with HTTP ${response.status}. Start it with "npm run ai:mcp".`,
+      `AI Composer MCP context request failed with HTTP ${response.status}. Start it with "node scripts/ai-composer/mcp-server.mjs".`,
     );
   }
 
@@ -251,9 +249,14 @@ function normalizeMcpServerUrl(value: string): string {
  */
 app.use(
   express.static(browserDistFolder, {
-    maxAge: '1y',
     index: false,
     redirect: false,
+    setHeaders: (res, path) => {
+      // Only hashed build output is immutable; public assets such as /content/*.json keep their name.
+      if (/-[\w-]{8}\.(js|css)$/.test(path)) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      }
+    },
   }),
 );
 

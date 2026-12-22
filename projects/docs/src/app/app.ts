@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Component, inject, PLATFORM_ID } from '@angular/core';
+import { Component, inject, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { DocsHeaderComponent } from './shared/docs-header/docs-header.component';
 import { SeoService } from './shared/seo/seo.service';
@@ -8,6 +8,7 @@ import { SeoService } from './shared/seo/seo.service';
   selector: 'app-root',
   imports: [RouterOutlet, DocsHeaderComponent],
   templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './app.scss',
 })
 export class App {
@@ -17,8 +18,7 @@ export class App {
   constructor() {
     this.seo.init();
 
-    if (!isPlatformBrowser(this.platform))
-      return;
+    if (!isPlatformBrowser(this.platform)) return;
 
     const theme = localStorage.getItem('theme');
 

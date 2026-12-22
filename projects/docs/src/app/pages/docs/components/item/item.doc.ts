@@ -166,7 +166,7 @@ export const ITEM_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add item',
+      code: 'npx @frame-ui-ng/cli info item',
     },
     manual: {
       steps: [

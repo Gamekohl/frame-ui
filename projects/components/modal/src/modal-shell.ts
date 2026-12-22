@@ -1,5 +1,5 @@
 import { NgComponentOutlet } from '@angular/common';
-import { Component, Injector, Type, inject } from '@angular/core';
+import { Component, Injector, Type, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 
 import { FrButton, FrButtonAppearance, FrButtonLabel } from '@frame-ui-ng/components/button';
@@ -49,6 +49,8 @@ export type FrModalShellOptions = {
     FrModalTitle,
     NgComponentOutlet,
   ],
+  // Hosts consumer components, which may rely on being checked without signals.
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div
       frModalPanel
@@ -116,5 +118,3 @@ export class FrModalShell {
     }
   }
 }
-
-

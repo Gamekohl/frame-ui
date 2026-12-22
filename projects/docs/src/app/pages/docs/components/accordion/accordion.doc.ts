@@ -178,7 +178,7 @@ export const ACCORDION_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add accordion',
+      code: 'npx @frame-ui-ng/cli info accordion',
     },
     manual: {
       steps: [

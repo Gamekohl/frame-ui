@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import {
@@ -28,6 +28,7 @@ import { FrDropdownMenuSide } from '../dropdown-menu.types';
     FrDropdownMenuTrigger,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frDropdownMenu [triggerMode]="triggerMode()" [closeDelay]="closeDelay()">
       <button [frDropdownMenuTrigger]="menu" type="button">Open</button>
@@ -36,11 +37,7 @@ import { FrDropdownMenuSide } from '../dropdown-menu.types';
         <div frDropdownMenuPanel>
           <button frDropdownMenuItem type="button">Plain item</button>
 
-          <button
-            frDropdownMenuCheckboxItem
-            [checked]="checked()"
-            type="button"
-          >
+          <button frDropdownMenuCheckboxItem [checked]="checked()" type="button">
             <span frDropdownMenuItemIndicator>+</span>
             <span>Bookmarks</span>
           </button>

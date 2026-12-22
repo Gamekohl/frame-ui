@@ -6,6 +6,11 @@ export default [
     loadComponent: () => import('./docs').then((m) => m.DocsComponent),
     children: [
       {
+        path: '',
+        pathMatch: 'full',
+        redirectTo: 'overview',
+      },
+      {
         path: 'overview',
         loadComponent: () => import('./overview/overview').then((m) => m.Overview),
       },
@@ -292,15 +297,6 @@ export default [
             (m) => m.VirtualScrollPageComponent,
           ),
       },
-      {
-        path: '**',
-        pathMatch: 'full',
-        redirectTo: 'overview',
-      }
     ],
-  },
-  {
-    path: '**',
-    redirectTo: 'overview',
   },
 ] satisfies Routes;

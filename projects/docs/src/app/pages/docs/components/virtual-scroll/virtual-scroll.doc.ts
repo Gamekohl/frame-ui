@@ -133,7 +133,7 @@ export const VIRTUAL_SCROLL_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add virtual-scroll',
+      code: 'npx @frame-ui-ng/cli info virtual-scroll',
     },
     manual: {
       steps: [

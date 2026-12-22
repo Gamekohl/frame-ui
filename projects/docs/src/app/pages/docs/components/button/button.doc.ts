@@ -121,7 +121,7 @@ export const BUTTON_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add button',
+      code: 'npx @frame-ui-ng/cli info button',
     },
     manual: {
       steps: [

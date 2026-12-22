@@ -1,5 +1,6 @@
 import { Directive, booleanAttribute, computed, contentChild, input } from '@angular/core';
 import { FrSpinner } from '@frame-ui-ng/components/spinner';
+import { blockUnavailableLink } from '@frame-ui-ng/components/utils';
 
 export const FR_BUTTON_APPEARANCES = [
   'ghost',
@@ -44,6 +45,10 @@ export class FrButton {
     () => !!this.loadingIndicator() || !!this.spinnerIndicator(),
   );
   protected readonly isUnavailable = computed(() => this.disabled() || this.loading());
+
+  constructor() {
+    blockUnavailableLink(this.isUnavailable);
+  }
 }
 
 /** Icon-only button host with square sizing. */
@@ -58,12 +63,9 @@ export class FrButton {
   host: {
     class: 'frame-icon-button',
     '[attr.data-icon-button]': '""',
-    '[attr.aria-label]': 'ariaLabel()',
   },
 })
-export class FrIconButton {
-  readonly ariaLabel = input<string | null>(null, { alias: 'aria-label' });
-}
+export class FrIconButton {}
 
 /** Icon slot for button. */
 @Directive({

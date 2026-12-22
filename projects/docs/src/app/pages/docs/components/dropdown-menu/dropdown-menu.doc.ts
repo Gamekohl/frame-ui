@@ -126,7 +126,7 @@ export const DROPDOWN_MENU_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add dropdown-menu',
+      code: 'npx @frame-ui-ng/cli info dropdown-menu',
     },
     manual: {
       steps: [

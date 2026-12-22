@@ -65,14 +65,20 @@ export class FrVirtualViewport {
   }
 
   setTotalCount(count: number): void {
-    this.totalCount.set(Math.max(Math.trunc(count), 0));
-    this.measure();
+    const totalCount = Math.max(Math.trunc(count), 0);
+
+    // Called on every change detection, so only read layout when the list actually changed.
+    if (totalCount !== this.totalCount()) {
+      this.totalCount.set(totalCount);
+      this.measure();
+    }
   }
 
   measure(): void {
     const element = this.elementRef.nativeElement;
-    this.viewportSize.set(element.clientHeight);
-    this.scrollTop.set(element.scrollTop);
+    // Undefined on the server, where the overscan rows are still worth rendering.
+    this.viewportSize.set(element.clientHeight || 0);
+    this.scrollTop.set(element.scrollTop || 0);
   }
 
   scrollToIndex(index: number, alignment: FrVirtualScrollAlignment = 'auto'): void {

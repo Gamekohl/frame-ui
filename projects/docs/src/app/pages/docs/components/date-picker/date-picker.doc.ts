@@ -146,7 +146,7 @@ export const DATE_PICKER_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add date-picker',
+      code: 'npx @frame-ui-ng/cli info date-picker',
     },
     manual: {
       steps: [

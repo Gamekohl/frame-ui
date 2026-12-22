@@ -176,7 +176,7 @@ export const TABS_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add tabs',
+      code: 'npx @frame-ui-ng/cli info tabs',
     },
     manual: {
       steps: [

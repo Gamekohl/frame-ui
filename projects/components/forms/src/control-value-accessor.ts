@@ -7,9 +7,9 @@ import {
   computed,
   forwardRef,
   inject,
+  input,
   signal,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, NgControl } from '@angular/forms';
 
 export function provideDsValueAccessor(type: Type<ControlValueAccessor>) {
@@ -28,8 +28,12 @@ export abstract class FrControlValueAccessor<T> implements ControlValueAccessor,
   private readonly disabledFromForms = signal(false);
   private readonly controlStateVersion = signal(0);
   protected ngControl: NgControl | null = null;
+  private controlEvents: { unsubscribe(): void } | null = null;
   private onChange: (value: T) => void = () => {};
   private onTouched: () => void = () => {};
+
+  /** Filled by signal forms (`[formField]`); keeps pristine controls from showing as invalid. */
+  readonly touched = input<boolean | undefined>(undefined);
 
   protected readonly formDisabled = computed(() => this.disabledFromForms());
   protected readonly formInvalid = computed(() => {
@@ -39,20 +43,18 @@ export abstract class FrControlValueAccessor<T> implements ControlValueAccessor,
       return false;
     }
 
-    return this.ngControl.invalid && (this.ngControl.touched || this.ngControl.dirty);
+    return !!(this.ngControl.invalid && (this.ngControl.touched || this.ngControl.dirty));
   });
 
+  constructor() {
+    this.FrControlDestroyRef.onDestroy(() => this.controlEvents?.unsubscribe());
+  }
+
   ngOnInit(): void {
-    this.ngControl = this.injector.get(NgControl, null);
+    this.ngControl ??= this.injector.get(NgControl, null);
 
     if (this.ngControl) {
       this.ngControl.valueAccessor = this;
-      this.ngControl.statusChanges?.pipe(takeUntilDestroyed(this.FrControlDestroyRef)).subscribe(() => {
-        this.refreshControlState();
-      });
-      this.ngControl.valueChanges?.pipe(takeUntilDestroyed(this.FrControlDestroyRef)).subscribe(() => {
-        this.refreshControlState();
-      });
       this.refreshControlState();
     }
   }
@@ -63,6 +65,12 @@ export abstract class FrControlValueAccessor<T> implements ControlValueAccessor,
 
   registerOnChange(fn: (value: T) => void): void {
     this.onChange = fn;
+    this.ngControl ??= this.injector.get(NgControl, null);
+    // Angular calls this whenever a control is attached, so swapped controls are followed too.
+    this.controlEvents?.unsubscribe();
+    this.controlEvents =
+      this.ngControl?.control?.events?.subscribe(() => this.refreshControlState()) ?? null;
+    this.refreshControlState();
   }
 
   registerOnTouched(fn: () => void): void {
@@ -75,6 +83,11 @@ export abstract class FrControlValueAccessor<T> implements ControlValueAccessor,
 
   protected notifyValueChange(value: T): void {
     this.onChange(value);
+  }
+
+  /** `[invalid]` set by hand always shows; signal forms report it before the user has touched the field. */
+  protected showInvalid(invalid: boolean): boolean {
+    return (invalid && this.touched() !== false) || this.formInvalid();
   }
 
   protected markAsTouched(): void {

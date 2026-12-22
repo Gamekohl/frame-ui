@@ -1,4 +1,11 @@
-import { Component, TemplateRef, inject, input, viewChild } from '@angular/core';
+import {
+  Component,
+  TemplateRef,
+  inject,
+  input,
+  viewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
@@ -28,6 +35,7 @@ import {
     FrSheetTitle,
     FrSheetTrigger,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button [frSheetTrigger]="sheet">Open</button>
 
@@ -51,6 +59,7 @@ class TriggerHostComponent {}
 
 @Component({
   imports: [FrSheetContent, FrSheetPanel, FrSheetTrigger],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button [frSheetTrigger]="sheet">Open</button>
 
@@ -63,6 +72,7 @@ class NoCloseHostComponent {}
 
 @Component({
   imports: [FrSheetContent, FrSheetPanel, FrSheetTrigger],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button [frSheetTrigger]="sheet">Open</button>
 
@@ -75,6 +85,7 @@ class BottomSideHostComponent {}
 
 @Component({
   imports: [FrSheetPanel],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<div frSheetPanel>{{ data.message }}</div>`,
 })
 class ProgrammaticContentComponent {
@@ -82,6 +93,7 @@ class ProgrammaticContentComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<p class="programmatic-sheet-body">{{ message() }} {{ data.suffix }}</p>`,
 })
 class ProgrammaticShellBodyComponent {
@@ -91,6 +103,7 @@ class ProgrammaticShellBodyComponent {
 
 @Component({
   template: `<ng-template #content><div frSheetPanel>Template sheet</div></ng-template>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [FrSheetPanel],
 })
 class ProgrammaticTemplateHostComponent {
@@ -115,7 +128,8 @@ describe('FrSheet', () => {
     const fixture = TestBed.createComponent(TriggerHostComponent);
     fixture.detectChanges();
 
-    const trigger = fixture.debugElement.query(By.directive(FrSheetTrigger)).nativeElement as HTMLButtonElement;
+    const trigger = fixture.debugElement.query(By.directive(FrSheetTrigger))
+      .nativeElement as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable();
@@ -142,7 +156,8 @@ describe('FrSheet', () => {
     const fixture = TestBed.createComponent(TriggerHostComponent);
     fixture.detectChanges();
 
-    const trigger = fixture.debugElement.query(By.directive(FrSheetTrigger)).nativeElement as HTMLButtonElement;
+    const trigger = fixture.debugElement.query(By.directive(FrSheetTrigger))
+      .nativeElement as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable();
@@ -166,7 +181,8 @@ describe('FrSheet', () => {
     const fixture = TestBed.createComponent(TriggerHostComponent);
     fixture.detectChanges();
 
-    const trigger = fixture.debugElement.query(By.directive(FrSheetTrigger)).nativeElement as HTMLButtonElement;
+    const trigger = fixture.debugElement.query(By.directive(FrSheetTrigger))
+      .nativeElement as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable();
@@ -188,7 +204,8 @@ describe('FrSheet', () => {
     const fixture = TestBed.createComponent(NoCloseHostComponent);
     fixture.detectChanges();
 
-    const trigger = fixture.debugElement.query(By.directive(FrSheetTrigger)).nativeElement as HTMLButtonElement;
+    const trigger = fixture.debugElement.query(By.directive(FrSheetTrigger))
+      .nativeElement as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable();
@@ -200,7 +217,8 @@ describe('FrSheet', () => {
     const fixture = TestBed.createComponent(BottomSideHostComponent);
     fixture.detectChanges();
 
-    const trigger = fixture.debugElement.query(By.directive(FrSheetTrigger)).nativeElement as HTMLButtonElement;
+    const trigger = fixture.debugElement.query(By.directive(FrSheetTrigger))
+      .nativeElement as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable();
@@ -262,7 +280,9 @@ describe('FrSheet', () => {
     expect(panel.textContent).toContain('Shell description');
     expect(body.textContent?.trim()).toBe('Rendered from data');
 
-    const actions = Array.from(document.body.querySelectorAll('button.frame-button')) as HTMLButtonElement[];
+    const actions = Array.from(
+      document.body.querySelectorAll('button.frame-button'),
+    ) as HTMLButtonElement[];
     actions.at(-1)?.click();
     await waitForSheetLeaveAnimation();
 

@@ -1,4 +1,5 @@
 import {
+  DestroyRef,
   Directive,
   ElementRef,
   InjectionToken,
@@ -12,7 +13,7 @@ import {
   signal,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { clampNumber } from '@frame-ui-ng/components/utils';
+import { blockUnavailableLink, clampNumber } from '@frame-ui-ng/components/utils';
 
 export const FR_SIDEBAR_SIDES = ['left', 'right'] as const;
 export const FR_SIDEBAR_VARIANTS = ['sidebar', 'floating', 'inset'] as const;
@@ -76,6 +77,7 @@ function coerceOptionalNumber(value: unknown): number | null {
     '[attr.data-mobile]': 'isMobile() ? "" : null',
     '[attr.data-resizing]': 'resizing() ? "" : null',
     '[style.--frame-sidebar-state]': 'state()',
+    '(click)': 'handleBackdropClick($event)',
     '(document:keydown)': 'handleKeydown($event)',
   },
 })
@@ -108,6 +110,9 @@ export class FrSidebarProvider {
     const updateMobile = () => this.isMobile.set(mediaQuery.matches);
     updateMobile();
     mediaQuery.addEventListener?.('change', updateMobile);
+    inject(DestroyRef).onDestroy(() =>
+      mediaQuery.removeEventListener?.('change', updateMobile),
+    );
   }
 
   setOpen(open: boolean): void {
@@ -140,13 +145,32 @@ export class FrSidebarProvider {
     this.setOpen(!this.open());
   }
 
+  closeMobile(): void {
+    if (this.isMobile() && this.openMobile()) {
+      this.setOpenMobile(false);
+    }
+  }
+
+  /** The backdrop is a pseudo element, so its clicks arrive on the host itself. */
+  protected handleBackdropClick(event: Event): void {
+    if (event.target === this.elementRef.nativeElement) {
+      this.closeMobile();
+    }
+  }
+
   handleKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Escape' && !event.defaultPrevented) {
+      this.closeMobile();
+      return;
+    }
+
     if (!this.keyboardShortcut()) {
       return;
     }
 
     const key = this.shortcut().toLowerCase();
-    if (event.key.toLowerCase() !== key || (!event.metaKey && !event.ctrlKey)) {
+    // Browser autofill dispatches keydown events without a key.
+    if (event.key?.toLowerCase() !== key || (!event.metaKey && !event.ctrlKey)) {
       return;
     }
 
@@ -187,7 +211,7 @@ export class FrSidebar {
   host: {
     class: 'frame-sidebar__trigger',
     type: 'button',
-    '[attr.aria-expanded]': 'provider?.open() ?? true',
+    '[attr.aria-expanded]': 'expanded()',
     '[attr.aria-label]': 'ariaLabel()',
     '(click)': 'toggle()',
   },
@@ -195,6 +219,9 @@ export class FrSidebar {
 export class FrSidebarTrigger {
   readonly provider = inject(FR_SIDEBAR_PROVIDER, { optional: true });
   readonly ariaLabel = input('Toggle sidebar', { alias: 'aria-label' });
+  protected readonly expanded = computed(() =>
+    this.provider ? (this.provider.isMobile() ? this.provider.openMobile() : this.provider.open()) : true,
+  );
 
   toggle(): void {
     this.provider?.toggleSidebar();
@@ -218,6 +245,7 @@ export class FrSidebarTrigger {
 })
 export class FrSidebarRail {
   private readonly document = inject(DOCUMENT);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly sidebar = inject(FrSidebar, { optional: true });
   private startX = 0;
   private startWidth = 0;
@@ -235,7 +263,7 @@ export class FrSidebarRail {
       return;
     }
 
-    if (this.sidebar?.collapsible() === 'icon') {
+    if (this.sidebar?.collapsible() === 'icon' && !this.provider?.isMobile()) {
       return;
     }
 
@@ -256,9 +284,16 @@ export class FrSidebarRail {
     event.preventDefault();
 
     const move = (moveEvent: PointerEvent) => this.resize(moveEvent);
-    const up = () => {
+    const stopListening = () => {
       this.document.removeEventListener('pointermove', move);
       this.document.removeEventListener('pointerup', up);
+      this.document.removeEventListener('pointercancel', up);
+    };
+    const unregisterDestroy = this.destroyRef.onDestroy(stopListening);
+
+    const up = () => {
+      stopListening();
+      unregisterDestroy();
       if (this.dragging) {
         this.flushResize();
       }
@@ -274,7 +309,8 @@ export class FrSidebarRail {
     };
 
     this.document.addEventListener('pointermove', move);
-    this.document.addEventListener('pointerup', up, { once: true });
+    this.document.addEventListener('pointerup', up);
+    this.document.addEventListener('pointercancel', up);
   }
 
   private resize(event: PointerEvent): void {
@@ -472,10 +508,22 @@ export class FrSidebarMenuButton {
   });
   readonly tooltip = input<string | null>(null);
 
+  private readonly provider = inject(FR_SIDEBAR_PROVIDER, { optional: true });
+
+  constructor() {
+    blockUnavailableLink(this.disabled);
+  }
+
   handleClick(event: Event): void {
     if (this.disabled()) {
       event.preventDefault();
       event.stopPropagation();
+      return;
+    }
+
+    // Following a link on a phone leaves the drawer covering the new page otherwise.
+    if ((event.currentTarget as Element).tagName === 'A') {
+      this.provider?.closeMobile();
     }
   }
 }
@@ -537,10 +585,22 @@ export class FrSidebarMenuSubButton {
   readonly active = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
 
+  private readonly provider = inject(FR_SIDEBAR_PROVIDER, { optional: true });
+
+  constructor() {
+    blockUnavailableLink(this.disabled);
+  }
+
   handleClick(event: Event): void {
     if (this.disabled()) {
       event.preventDefault();
       event.stopPropagation();
+      return;
+    }
+
+    // Following a link on a phone leaves the drawer covering the new page otherwise.
+    if ((event.currentTarget as Element).tagName === 'A') {
+      this.provider?.closeMobile();
     }
   }
 }

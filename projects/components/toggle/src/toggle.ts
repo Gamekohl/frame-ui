@@ -86,6 +86,7 @@ export class FrToggle extends FrControlValueAccessor<boolean> implements DoCheck
   }
 
   protected setViewValue(value: boolean | null): void {
+    this.controlledByInput = true;
     this.internalPressed.set(!!value);
   }
 

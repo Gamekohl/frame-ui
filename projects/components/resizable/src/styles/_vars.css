@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-resizable-border: var(--frame-border);
   --frame-resizable-radius: var(--frame-radius-lg);
   --frame-resizable-bg: var(--frame-surface);

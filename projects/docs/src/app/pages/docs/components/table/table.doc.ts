@@ -351,7 +351,7 @@ export const TABLE_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add table',
+      code: 'npx @frame-ui-ng/cli info table',
     },
     manual: {
       steps: [

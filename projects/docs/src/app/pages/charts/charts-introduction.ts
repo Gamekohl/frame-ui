@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FrCornerHandles } from '@frame-ui-ng/components';
 import { DocsCodeBlockComponent } from '../docs/shared/components/docs-code-block/docs-code-block';
 
 @Component({
   selector: 'docs-chart-introduction',
   imports: [DocsCodeBlockComponent, FrCornerHandles],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <article class="docs-article min-w-0 space-y-12">
       <header animate.enter="slide-in-enter" style="--docs-enter-delay: 90ms" class="min-w-0">

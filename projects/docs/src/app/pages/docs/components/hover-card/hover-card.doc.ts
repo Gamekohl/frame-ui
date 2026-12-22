@@ -141,7 +141,7 @@ export const HOVER_CARD_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add hover-card',
+      code: 'npx @frame-ui-ng/cli info hover-card',
     },
     manual: {
       steps: [

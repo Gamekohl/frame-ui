@@ -17,6 +17,7 @@ import {
 import {
   FR_DROPDOWN_MENU_PARENT,
   FrDropdownMenuTree,
+  keepEscapeInMenu,
 } from '@frame-ui-ng/components/dropdown-menu';
 import {
   FrDropdownMenuAlignment,
@@ -82,6 +83,10 @@ export class FrContextMenuPanel {
   protected readonly side = inject(FR_CONTEXT_MENU_CONTENT).side;
   private readonly tree = inject(FrDropdownMenuTree);
   private readonly parent = inject(FR_DROPDOWN_MENU_PARENT);
+
+  constructor() {
+    keepEscapeInMenu();
+  }
 
   protected handleMouseEnter(): void {
     this.tree.enterInteractiveArea();

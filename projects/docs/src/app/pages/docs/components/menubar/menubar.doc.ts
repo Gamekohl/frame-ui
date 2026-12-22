@@ -178,7 +178,7 @@ export const MENUBAR_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add menubar',
+      code: 'npx @frame-ui-ng/cli info menubar',
     },
     manual: {
       steps: [

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { FrTableModule } from '../../table.module';
@@ -19,10 +19,13 @@ const INVOICES: Invoice[] = [
 @Component({
   imports: [FrTableModule],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frTableContainer>
       <table frTable variant="card" density="sm" striped [dataSource]="invoices">
-        <caption frTableCaption>Recent invoices</caption>
+        <caption frTableCaption>
+          Recent invoices
+        </caption>
 
         <ng-container frColumnDef="id">
           <th frHeaderCell *frHeaderCellDef>Invoice</th>
@@ -48,6 +51,7 @@ class StaticTableHostComponent {
 @Component({
   imports: [FrTableModule],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <table frTable [dataSource]="invoices" fixedLayout>
       <ng-container frColumnDef="id">
@@ -83,6 +87,7 @@ class CdkTableHostComponent {
 @Component({
   imports: [FrTableModule],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frTableContainer>
       <table frTable [dataSource]="invoices" fixedLayout>
@@ -115,6 +120,7 @@ class StickyTableHostComponent {
 @Component({
   imports: [FrTableModule, FrVirtualScrollModule],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frTableVirtual style="--frame-table-virtual-columns: 8rem 1fr 6rem;">
       <div frTableVirtualHeader>
@@ -123,7 +129,13 @@ class StickyTableHostComponent {
         <div frTableVirtualCell frTableNumeric>Amount</div>
       </div>
 
-      <div frVirtualViewport [height]="'96px'" [itemSize]="32" [overscan]="1" #viewport="frVirtualViewport">
+      <div
+        frVirtualViewport
+        [height]="'96px'"
+        [itemSize]="32"
+        [overscan]="1"
+        #viewport="frVirtualViewport"
+      >
         <div frVirtualContent>
           <div frTableVirtualRow class="virtual-row" *frVirtualFor="let invoice of invoices">
             <div frTableVirtualCell>{{ invoice.id }}</div>
@@ -166,7 +178,9 @@ describe('FrTable', () => {
     const fixture = TestBed.createComponent(CdkTableHostComponent);
     fixture.detectChanges();
 
-    const rows = Array.from(fixture.nativeElement.querySelectorAll('tbody tr')) as HTMLTableRowElement[];
+    const rows = Array.from(
+      fixture.nativeElement.querySelectorAll('tbody tr'),
+    ) as HTMLTableRowElement[];
     const footer = fixture.nativeElement.querySelector('tfoot') as HTMLElement;
 
     expect(rows.length).toBe(2);
@@ -180,11 +194,21 @@ describe('FrTable', () => {
     fixture.detectChanges();
     fixture.detectChanges();
 
-    const firstHeaderCell = fixture.nativeElement.querySelector('thead th:first-child') as HTMLTableCellElement;
-    const middleHeaderCell = fixture.nativeElement.querySelector('thead th:nth-child(2)') as HTMLTableCellElement;
-    const lastHeaderCell = fixture.nativeElement.querySelector('thead th:last-child') as HTMLTableCellElement;
-    const firstBodyCell = fixture.nativeElement.querySelector('tbody td:first-child') as HTMLTableCellElement;
-    const lastBodyCell = fixture.nativeElement.querySelector('tbody td:last-child') as HTMLTableCellElement;
+    const firstHeaderCell = fixture.nativeElement.querySelector(
+      'thead th:first-child',
+    ) as HTMLTableCellElement;
+    const middleHeaderCell = fixture.nativeElement.querySelector(
+      'thead th:nth-child(2)',
+    ) as HTMLTableCellElement;
+    const lastHeaderCell = fixture.nativeElement.querySelector(
+      'thead th:last-child',
+    ) as HTMLTableCellElement;
+    const firstBodyCell = fixture.nativeElement.querySelector(
+      'tbody td:first-child',
+    ) as HTMLTableCellElement;
+    const lastBodyCell = fixture.nativeElement.querySelector(
+      'tbody td:last-child',
+    ) as HTMLTableCellElement;
 
     expect(firstHeaderCell.classList.contains('cdk-table-sticky')).toBe(true);
     expect(middleHeaderCell.classList.contains('cdk-table-sticky')).toBe(true);
@@ -201,7 +225,9 @@ describe('FrTable', () => {
 
   it('composes table styling with FrVirtualScroll', () => {
     const fixture = TestBed.createComponent(VirtualTableHostComponent);
-    const viewportElement = fixture.nativeElement.querySelector('[frvirtualviewport]') as HTMLElement;
+    const viewportElement = fixture.nativeElement.querySelector(
+      '[frvirtualviewport]',
+    ) as HTMLElement;
 
     Object.defineProperty(viewportElement, 'clientHeight', {
       configurable: true,
@@ -211,7 +237,9 @@ describe('FrTable', () => {
     fixture.detectChanges();
 
     const table = fixture.nativeElement.querySelector('[frtablevirtual]') as HTMLElement;
-    const rows = Array.from(fixture.nativeElement.querySelectorAll('.virtual-row')) as HTMLElement[];
+    const rows = Array.from(
+      fixture.nativeElement.querySelectorAll('.virtual-row'),
+    ) as HTMLElement[];
 
     expect(table.classList.contains('frame-table-virtual')).toBe(true);
     expect(rows.length).toBeGreaterThan(0);

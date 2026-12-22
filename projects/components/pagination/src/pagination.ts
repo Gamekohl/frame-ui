@@ -1,4 +1,13 @@
-import { Component, Directive, booleanAttribute, computed, inject, input, model } from '@angular/core';
+import {
+  Component,
+  Directive,
+  booleanAttribute,
+  computed,
+  inject,
+  input,
+  model,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { clampNumber } from '@frame-ui-ng/components/utils';
 
 export type FrPaginationPage = number | 'ellipsis';
@@ -165,10 +174,18 @@ export class FrPaginationIcon {}
     '[attr.tabindex]': 'isDisabled() ? "-1" : null',
     '(click)': 'handleClick($event)',
   },
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="frame-pagination__control-icon" aria-hidden="true">
       <ng-content select="[frPaginationIcon]">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <path d="m15 18-6-6 6-6"></path>
         </svg>
       </ng-content>
@@ -185,7 +202,9 @@ export class FrPaginationPrevious {
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly iconOnly = input(false, { transform: booleanAttribute });
   readonly text = input('Previous');
-  protected readonly isDisabled = computed(() => this.disabled() || this.pagination?.canPrevious() === false);
+  protected readonly isDisabled = computed(
+    () => this.disabled() || this.pagination?.canPrevious() === false,
+  );
 
   protected handleClick(event: Event): void {
     if (this.isDisabled()) {
@@ -215,13 +234,21 @@ export class FrPaginationPrevious {
     '[attr.tabindex]': 'isDisabled() ? "-1" : null',
     '(click)': 'handleClick($event)',
   },
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (!iconOnly()) {
       <span class="frame-pagination__control-text">{{ text() }}</span>
     }
     <span class="frame-pagination__control-icon" aria-hidden="true">
       <ng-content select="[frPaginationIcon]">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <path d="m9 18 6-6-6-6"></path>
         </svg>
       </ng-content>
@@ -235,7 +262,9 @@ export class FrPaginationNext {
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly iconOnly = input(false, { transform: booleanAttribute });
   readonly text = input('Next');
-  protected readonly isDisabled = computed(() => this.disabled() || this.pagination?.canNext() === false);
+  protected readonly isDisabled = computed(
+    () => this.disabled() || this.pagination?.canNext() === false,
+  );
 
   protected handleClick(event: Event): void {
     if (this.isDisabled()) {
@@ -259,6 +288,7 @@ export class FrPaginationNext {
     class: 'frame-pagination__ellipsis',
     role: 'presentation',
   },
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span aria-hidden="true">...</span>
     <span class="frame-pagination__sr-only">{{ label() }}</span>
@@ -267,4 +297,3 @@ export class FrPaginationNext {
 export class FrPaginationEllipsis {
   readonly label = input('More pages');
 }
-

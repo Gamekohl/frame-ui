@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-collapsible-trigger-gap: var(--frame-density-gap-md);
   --frame-collapsible-trigger-color: var(--frame-foreground);
   --frame-collapsible-trigger-open-color: var(--frame-foreground);

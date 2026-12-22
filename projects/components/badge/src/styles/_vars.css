@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-badge-root-gap: var(--frame-density-gap-sm);
   --frame-badge-root-min-height: var(--frame-density-inline-height);
   --frame-badge-root-radius: var(--frame-radius-sm);

@@ -11,6 +11,19 @@
       </div>
     </header>
 
+    <section frCornerHandles id="cli" class="scroll-mt-24 space-y-5">
+      <div class="space-y-3">
+        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Set up with the CLI</h2>
+        <p class="text-base leading-8 text-foreground">
+          The CLI installs the packages, registers the provider, loads the styles, and connects your
+          Tailwind colors. It shows every change before it writes. To do it by hand, follow the next
+          sections instead.
+        </p>
+      </div>
+
+      <docs-code-block [code]="cliCode" language="bash" title="Terminal" rounded />
+    </section>
+
     <section frCornerHandles animate.enter="slide-in-enter" style="--docs-enter-delay: 150ms" id="packages" class="scroll-mt-24 space-y-5">
       <div class="space-y-3">
         <h2 class="text-2xl font-semibold tracking-tight text-foreground">Install packages</h2>
@@ -33,6 +46,13 @@
       </div>
 
       <docs-code-block [code]="stylesCode" language="css" title="styles.css" rounded />
+
+      <p class="text-base leading-8 text-foreground">
+        With Tailwind CSS 4, load them into the components layer after Tailwind. Utility classes such
+        as <code>w-full</code> then override component styles.
+      </p>
+
+      <docs-code-block [code]="tailwindCode" language="css" title="styles.css with Tailwind" rounded />
     </section>
 
     <section frCornerHandles animate.enter="slide-in-enter" style="--docs-enter-delay: 290ms" id="imports" class="scroll-mt-24 space-y-5">
@@ -46,6 +66,18 @@
 
       <docs-code-block [code]="codeImportSnippet" language="ts" title="Module Import" rounded />
       <docs-code-block [code]="codePrimitiveImportSnippet" language="ts" title="Primitive Import" rounded />
+    </section>
+
+    <section frCornerHandles id="generate" class="scroll-mt-24 space-y-5">
+      <div class="space-y-3">
+        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Blocks and generators</h2>
+        <p class="text-base leading-8 text-foreground">
+          Copy finished screens into your app, or generate validated forms, searchable tables, and
+          form modals. The code belongs to your project and is yours to change.
+        </p>
+      </div>
+
+      <docs-code-block [code]="generateCode" language="bash" title="Terminal" rounded />
     </section>
 
     <section frCornerHandles id="what-next" class="scroll-mt-24 space-y-4">

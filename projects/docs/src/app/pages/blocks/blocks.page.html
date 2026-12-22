@@ -137,6 +137,11 @@
                 @if (selectedId() === block.id && viewMode() === 'code') {
                   <div class="grid gap-0 bg-muted/30">
                     <docs-code-block
+                      title="Terminal"
+                      language="bash"
+                      [code]="'npx @frame-ui-ng/cli add ' + block.id"
+                    />
+                    <docs-code-block
                       [title]="block.componentName + '.ts'"
                       language="ts"
                       [code]="block.componentCode"

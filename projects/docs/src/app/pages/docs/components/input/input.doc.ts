@@ -167,7 +167,7 @@ export const INPUT_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add input',
+      code: 'npx @frame-ui-ng/cli info input',
     },
     manual: {
       steps: [

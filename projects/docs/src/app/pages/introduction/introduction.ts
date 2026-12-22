@@ -1,17 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  FrButton,
-  FrButtonIcon,
-  FrButtonLabel,
-  FrCornerHandles,
-} from '@frame-ui-ng/components';
+import { FrButton, FrButtonIcon, FrButtonLabel, FrCornerHandles } from '@frame-ui-ng/components';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import {
-  tablerArrowRight,
-  tablerChartAreaLine,
-  tablerInfoCircle,
-} from '@ng-icons/tabler-icons';
+import { tablerArrowRight, tablerChartAreaLine, tablerInfoCircle } from '@ng-icons/tabler-icons';
 
 @Component({
   host: {
@@ -21,6 +12,7 @@ import {
   imports: [FrButton, FrButtonIcon, FrButtonLabel, NgIcon, RouterLink, FrCornerHandles],
   templateUrl: './introduction.html',
   styleUrl: './introduction.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   viewProviders: [
     provideIcons({
       tablerArrowRight,

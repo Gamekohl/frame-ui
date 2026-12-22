@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-date-picker-trigger-height: var(--frame-density-control-height-lg);
   --frame-date-picker-trigger-width: 17.5rem;
   --frame-date-picker-trigger-padding: 0 0.75rem;

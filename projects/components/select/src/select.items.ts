@@ -40,9 +40,11 @@ export class FrSelectSeparator {}
 /** Item slot for select. */
 @Directive({
   selector: 'button[frSelectItem]',
-  hostDirectives: [FrDropdownMenuItem],
+  hostDirectives: [{ directive: FrDropdownMenuItem, inputs: ['disabled'] }],
   host: {
     class: 'frame-select__item',
+    '[attr.aria-selected]': 'isSelected()',
+    '[attr.role]': '"option"',
     '[attr.data-has-custom-indicator]': 'customIndicator() ? "" : null',
     '[attr.data-indicator-position]': 'indicatorPosition()',
     '[attr.data-state]': 'isSelected() ? "checked" : "unchecked"',
@@ -55,7 +57,7 @@ export class FrSelectItem {
   protected readonly customIndicator = contentChild(FrSelectItemIndicator);
 
   readonly itemLabel = input<string | null>(null, { alias: 'label' });
-  readonly value = input.required<string | null>();
+  readonly value = input.required<unknown>();
 
   protected indicatorPosition() {
     return this.content.select?.indicatorPosition() ?? 'start';
@@ -87,7 +89,7 @@ export class FrSelectItem {
       return parts.join(' ');
     }
 
-    return this.elementRef.nativeElement.textContent?.trim() ?? this.value();
+    return this.elementRef.nativeElement.textContent?.trim() ?? String(this.value());
   }
 }
 

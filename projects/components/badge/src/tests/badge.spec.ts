@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import {
@@ -13,6 +13,7 @@ import {
 @Component({
   imports: [FrBadge, FrBadgeIcon, FrBadgeLabel, FrBadgeSpinner],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <a frBadge href="/docs" [variant]="variant()">
       <span frBadgeIcon [position]="iconPosition()">+</span>

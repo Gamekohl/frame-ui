@@ -1,4 +1,4 @@
-import { Directive, booleanAttribute, input } from '@angular/core';
+import { Directive, ElementRef, booleanAttribute, effect, inject, input } from '@angular/core';
 
 export const FR_RADIO_GROUP_ORIENTATIONS = ['vertical', 'horizontal'] as const;
 export const FR_RADIO_GROUP_VARIANTS = ['default', 'cards'] as const;
@@ -15,6 +15,7 @@ export type FrRadioGroupVariant = (typeof FR_RADIO_GROUP_VARIANTS)[number];
     role: 'radiogroup',
     '[attr.data-orientation]': 'orientation()',
     '[attr.data-variant]': 'variant()',
+    '[attr.aria-disabled]': 'disabled() ? "true" : null',
     '[attr.data-disabled]': 'disabled() ? "" : null',
   },
 })
@@ -31,7 +32,23 @@ export class FrRadioGroup {
     class: 'frame-radio-group__item',
   },
 })
-export class FrRadioGroupItem {}
+export class FrRadioGroupItem {
+  constructor() {
+    const element = inject<ElementRef<HTMLInputElement>>(ElementRef).nativeElement;
+    const group = inject(FrRadioGroup, { optional: true });
+
+    effect((onCleanup) => {
+      if (!group?.disabled()) {
+        return;
+      }
+
+      // Restores the item's own state afterwards, so a disabled FormControl stays disabled.
+      const ownDisabled = element.disabled;
+      element.disabled = true;
+      onCleanup(() => (element.disabled = ownDisabled));
+    });
+  }
+}
 
 /** Field slot for radio group. */
 @Directive({

@@ -1,4 +1,4 @@
-import { Component, signal, viewChild } from '@angular/core';
+import { Component, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import {
@@ -23,6 +23,7 @@ import {
     FrPaginationNext,
     FrPaginationPrevious,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <nav frPagination aria-label="results pagination">
       <ul frPaginationContent>
@@ -59,6 +60,7 @@ class TestHostComponent {}
     FrPaginationNext,
     FrPaginationPrevious,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <nav frPagination #pagination="frPagination" [(page)]="page" [totalPages]="12">
       <ul frPaginationContent>
@@ -92,7 +94,9 @@ describe('FrPagination', () => {
     fixture.detectChanges();
 
     const root = fixture.nativeElement.querySelector('.frame-pagination') as HTMLElement | null;
-    const active = fixture.nativeElement.querySelector('[frPaginationLink][data-active]') as HTMLElement | null;
+    const active = fixture.nativeElement.querySelector(
+      '[frPaginationLink][data-active]',
+    ) as HTMLElement | null;
 
     expect(root?.getAttribute('aria-label')).toBe('results pagination');
     expect(fixture.nativeElement.querySelector('.frame-pagination__content')).not.toBeNull();
@@ -104,9 +108,15 @@ describe('FrPagination', () => {
     const fixture = TestBed.createComponent(TestHostComponent);
     fixture.detectChanges();
 
-    const previous = fixture.nativeElement.querySelector('.frame-pagination__previous') as HTMLElement | null;
-    const next = fixture.nativeElement.querySelector('.frame-pagination__next') as HTMLElement | null;
-    const ellipsis = fixture.nativeElement.querySelector('.frame-pagination__ellipsis') as HTMLElement | null;
+    const previous = fixture.nativeElement.querySelector(
+      '.frame-pagination__previous',
+    ) as HTMLElement | null;
+    const next = fixture.nativeElement.querySelector(
+      '.frame-pagination__next',
+    ) as HTMLElement | null;
+    const ellipsis = fixture.nativeElement.querySelector(
+      '.frame-pagination__ellipsis',
+    ) as HTMLElement | null;
 
     expect(previous?.textContent).toContain('Back');
     expect(next?.getAttribute('aria-label')).toBe('Go to next page');
@@ -120,9 +130,19 @@ describe('FrPagination', () => {
     const fixture = TestBed.createComponent(StatefulTestHostComponent);
     fixture.detectChanges();
 
-    expect(fixture.componentInstance.pagination().pages()).toEqual([1, 'ellipsis', 5, 6, 7, 'ellipsis', 12]);
+    expect(fixture.componentInstance.pagination().pages()).toEqual([
+      1,
+      'ellipsis',
+      5,
+      6,
+      7,
+      'ellipsis',
+      12,
+    ]);
 
-    const next = fixture.nativeElement.querySelector('.frame-pagination__next') as HTMLButtonElement;
+    const next = fixture.nativeElement.querySelector(
+      '.frame-pagination__next',
+    ) as HTMLButtonElement;
     next.click();
     fixture.detectChanges();
 
@@ -135,6 +155,10 @@ describe('FrPagination', () => {
     fixture.detectChanges();
 
     expect(fixture.componentInstance.page()).toBe(1);
-    expect(fixture.nativeElement.querySelector('.frame-pagination__previous')?.getAttribute('data-disabled')).toBe('');
+    expect(
+      fixture.nativeElement
+        .querySelector('.frame-pagination__previous')
+        ?.getAttribute('data-disabled'),
+    ).toBe('');
   });
 });

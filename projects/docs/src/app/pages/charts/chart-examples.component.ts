@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { FrButton, FrButtonIcon, FrButtonLabel } from '@frame-ui-ng/components/button';
 import { FrChart } from '@frame-ui-ng/charts';
 import {
@@ -43,10 +44,21 @@ import type { ChartCategoryId } from './chart-examples.data';
     FrSheetTitle,
     FrSheetTrigger,
     NgIcon,
+    RouterLink,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="flex flex-col gap-16">
+      <header>
+        <p class="docs-blueprint-meta mb-3">Angular Charts</p>
+        <h1 class="text-4xl font-semibold tracking-tight text-foreground uppercase">
+          {{ category().label }}
+        </h1>
+        <p class="mt-3 max-w-3xl text-base leading-8 text-muted-foreground">
+          {{ category().intro }}
+        </p>
+      </header>
+
       @if (featuredExample(); as featured) {
         <article class="flex flex-col gap-3">
           <div class="flex items-center justify-between gap-4">
@@ -159,6 +171,23 @@ import type { ChartCategoryId } from './chart-examples.data';
           </article>
         }
       </div>
+
+      @if (featuredExample(); as featured) {
+        <section class="flex flex-col gap-4" aria-labelledby="chart-usage-title">
+          <h2 id="chart-usage-title" class="docs-blueprint-title">Usage</h2>
+          <p class="max-w-3xl text-base leading-8 text-muted-foreground">
+            Install <code class="font-mono text-foreground">&#64;frame-ui-ng/charts</code> as
+            described in the
+            <a class="underline" routerLink="/charts/introduction">chart introduction</a>, import
+            <code class="font-mono text-foreground">FrChartModule</code>, and pass your data and
+            series. Colors, grid, and tooltip follow the
+            <a class="underline" routerLink="/docs/theme-tokens">design tokens</a> of your theme.
+          </p>
+          @for (block of featured.code; track block.code) {
+            <docs-code-block [code]="block.code" [language]="block.language" rounded />
+          }
+        </section>
+      }
     </section>
 
     <ng-template
@@ -334,14 +363,17 @@ import type { ChartCategoryId } from './chart-examples.data';
   viewProviders: [provideIcons({ tablerChartAreaLine, tablerCode })],
 })
 export class ChartExamplesComponent {
-  readonly category = input.required<ChartCategoryId>();
+  readonly categoryId = input.required<ChartCategoryId>({ alias: 'category' });
+  protected readonly category = computed(
+    () => chartCategories.find((category) => category.id === this.categoryId())!,
+  );
 
   protected readonly chartComponent = FrChart;
   protected readonly chartInspectorTargets = chartInspectorTargets;
   protected readonly chartTokens = chartTokens;
   protected readonly selectedExample = signal<ChartExample | null>(null);
   protected readonly visibleExamples = computed(() =>
-    chartExamples.filter((example) => example.category === this.category()),
+    chartExamples.filter((example) => example.category === this.categoryId()),
   );
   protected readonly featuredExample = computed(
     () =>
@@ -377,11 +409,7 @@ export class ChartExamplesComponent {
   });
 
   protected categoryLabel(): string {
-    return (
-      chartCategories
-        .find((category) => category.id === this.category())
-        ?.label.replace(/s$/, '') ?? 'Chart'
-    );
+    return this.category().label.replace(/s$/, '');
   }
 
   protected isSparklinePair(example: ChartExample): boolean {

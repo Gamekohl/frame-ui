@@ -103,7 +103,7 @@ export const BUTTON_GROUP_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add button-group',
+      code: 'npx @frame-ui-ng/cli info button-group',
     },
     manual: {
       steps: [

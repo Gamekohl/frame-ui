@@ -1,10 +1,17 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 
-import { FrHoverCard, FrHoverCardContent, FrHoverCardPanel, FrHoverCardTrigger } from '../hover-card';
+import {
+  FrHoverCard,
+  FrHoverCardContent,
+  FrHoverCardPanel,
+  FrHoverCardTrigger,
+} from '../hover-card';
 
 @Component({
   imports: [FrHoverCard, FrHoverCardContent, FrHoverCardPanel, FrHoverCardTrigger],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-hover-card [openDelay]="openDelay()" [closeDelay]="closeDelay()">
       <button [frHoverCardTrigger]="card" type="button">Hover</button>
@@ -72,6 +79,21 @@ describe('FrHoverCard', () => {
     fixture.detectChanges();
 
     expect(document.querySelector('.frame-hover-card__content')).not.toBeNull();
+  });
+
+  it('does not open after being destroyed during the open delay', async () => {
+    fixture.componentInstance.openDelay.set(10);
+    fixture.detectChanges();
+
+    const card = fixture.debugElement.query(By.directive(FrHoverCard)).componentInstance;
+    const trigger = fixture.nativeElement.querySelector('button') as HTMLElement;
+    const open = vi.spyOn(card, 'open');
+
+    trigger.dispatchEvent(new MouseEvent('mouseenter'));
+    fixture.destroy();
+    await wait(30);
+
+    expect(open).not.toHaveBeenCalled();
   });
 });
 

@@ -1,3 +1,4 @@
+import { CdkMenuTrigger } from '@angular/cdk/menu';
 import {
   AfterViewChecked,
   DoCheck,
@@ -10,8 +11,10 @@ import {
   inject,
   input,
   model,
+  output,
   signal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { FrDropdownMenu } from '@frame-ui-ng/components/dropdown-menu';
 import { FrDropdownMenuTrigger } from '@frame-ui-ng/components/dropdown-menu';
@@ -42,31 +45,39 @@ export type FrSelectIndicatorPosition = (typeof FR_SELECT_INDICATOR_POSITIONS)[n
     '[attr.data-invalid]': 'invalid() ? "" : null',
     '[attr.disabled]': 'disabled() ? "" : null',
     'aria-autocomplete': 'none',
-    'aria-haspopup': 'listbox',
+    // Bound because CdkMenuTrigger writes its own role and popup type to the host.
+    '[attr.aria-haspopup]': 'menuTrigger.menuTemplateRef ? "listbox" : null',
+    '[attr.role]': '"combobox"',
     type: 'button',
-    role: 'combobox',
+    '(blur)': 'handleBlur()',
   },
 })
-export class FrSelect extends FrControlValueAccessor<string | null> implements AfterViewChecked, DoCheck {
+export class FrSelect<T = string>
+  extends FrControlValueAccessor<T | null>
+  implements AfterViewChecked, DoCheck
+{
+  protected readonly menuTrigger = inject(CdkMenuTrigger, { self: true });
   private readonly destroyRef = inject(DestroyRef);
   private readonly dropdownTrigger = inject(FrDropdownMenuTrigger);
   private readonly elementRef = inject<ElementRef<HTMLButtonElement>>(ElementRef);
   private readonly selectedLabel = signal<string | null>(null);
-  private readonly labels = new Map<string | null, string>();
+  private readonly labels = new Map<T | null, string>();
   private lastContent: FrSelectContent | null = null;
   private lastContentDebugVisible = false;
   private lastDebugVisible = false;
   private lastTriggerWidth = 0;
   private resizeObserver: ResizeObserver | null = null;
 
-  readonly value = model<string | null>(null);
+  readonly value = model<T | null>(null);
   readonly menuContent = input<FrSelectContent | null>(null, { alias: 'frSelect' });
   readonly debugVisible = input(false, { transform: booleanAttribute });
   readonly disabledInput = input(false, { alias: 'disabled', transform: booleanAttribute });
   readonly indicatorPosition = input<FrSelectIndicatorPosition>('start');
   readonly invalidInput = input(false, { alias: 'invalid', transform: booleanAttribute });
+  readonly openChange = output<boolean>();
+
   readonly disabled = computed(() => this.disabledInput() || this.formDisabled());
-  readonly invalid = computed(() => this.invalidInput() || this.formInvalid());
+  readonly invalid = computed(() => this.showInvalid(this.invalidInput()));
 
   readonly displayValue = computed(() => {
     const value = this.value();
@@ -75,11 +86,17 @@ export class FrSelect extends FrControlValueAccessor<string | null> implements A
       return null;
     }
 
-    return this.selectedLabel() ?? this.labels.get(value) ?? value;
+    return this.selectedLabel() ?? this.labels.get(value) ?? String(value);
   });
 
   constructor() {
     super();
+
+    this.menuTrigger.opened.pipe(takeUntilDestroyed()).subscribe(() => this.openChange.emit(true));
+    this.menuTrigger.closed.pipe(takeUntilDestroyed()).subscribe(() => {
+      this.openChange.emit(false);
+      this.markAsTouched();
+    });
 
     afterNextRender(() => this.syncContent());
 
@@ -101,7 +118,7 @@ export class FrSelect extends FrControlValueAccessor<string | null> implements A
     this.syncContent();
   }
 
-  registerItem(value: string | null, label: string): void {
+  registerItem(value: T | null, label: string): void {
     this.labels.set(value, label);
 
     if (this.value() === value) {
@@ -109,7 +126,7 @@ export class FrSelect extends FrControlValueAccessor<string | null> implements A
     }
   }
 
-  selectValue(value: string | null, label: string): void {
+  selectValue(value: T | null, label: string): void {
     this.labels.set(value, label);
     this.selectedLabel.set(label);
     this.value.set(value);
@@ -117,7 +134,7 @@ export class FrSelect extends FrControlValueAccessor<string | null> implements A
     this.markAsTouched();
   }
 
-  protected setViewValue(value: string | null): void {
+  protected setViewValue(value: T | null): void {
     this.value.set(value);
 
     if (value === null) {
@@ -126,6 +143,13 @@ export class FrSelect extends FrControlValueAccessor<string | null> implements A
     }
 
     this.selectedLabel.set(this.labels.get(value) ?? null);
+  }
+
+  protected handleBlur(): void {
+    // Opening the menu moves focus into it, which is not leaving the control.
+    if (!this.menuTrigger.isOpen()) {
+      this.markAsTouched();
+    }
   }
 
   private attachResizeObserver(): void {
@@ -164,7 +188,7 @@ export class FrSelect extends FrControlValueAccessor<string | null> implements A
       return;
     }
 
-    content.select = this;
+    content.select = this as FrSelect<unknown>;
     content.setDebugVisibleOverride(debugVisible ? true : null);
     content.setTriggerWidth(triggerWidth);
     content.ensureItemsRegistered();

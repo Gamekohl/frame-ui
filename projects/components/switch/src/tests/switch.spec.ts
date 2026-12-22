@@ -1,12 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
-import { FrSwitch, FrSwitchContent, FrSwitchDescription, FrSwitchField, FrSwitchLabel } from '../switch';
+import {
+  FrSwitch,
+  FrSwitchContent,
+  FrSwitchDescription,
+  FrSwitchField,
+  FrSwitchLabel,
+} from '../switch';
 
 @Component({
   imports: [FrSwitch, FrSwitchField, FrSwitchContent, FrSwitchDescription, FrSwitchLabel],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <label frSwitchField>
       <input frSwitch type="checkbox" size="sm" />
@@ -22,6 +29,7 @@ class SwitchHostComponent {}
 @Component({
   imports: [ReactiveFormsModule, FrSwitch],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<input frSwitch type="checkbox" [formControl]="control" />`,
 })
 class ReactiveFormsSwitchHostComponent {

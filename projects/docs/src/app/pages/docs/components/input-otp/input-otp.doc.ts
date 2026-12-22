@@ -94,7 +94,7 @@ readonly pattern = FR_INPUT_OTP_PATTERN_DIGITS_AND_CHARS;`;
 const alphanumericHtml = `<frame-input-otp
   [formControl]="inviteCode"
   [maxLength]="6"
-  [pattern]="pattern"
+  [charPattern]="pattern"
 >
   <div frInputOtpGroup>
     <div frInputOtpSlot [index]="0"></div>
@@ -136,7 +136,7 @@ const formHtml = `<form (submit)="$event.preventDefault()">
 
 const rtlHtml = `<div dir="rtl">
   <label>رمز التحقق</label>
-  <frame-input-otp [formControl]="code" [maxLength]="6" [pattern]="anyCharacterPattern">
+  <frame-input-otp [formControl]="code" [maxLength]="6" [charPattern]="anyCharacterPattern">
     <div frInputOtpGroup>
       <div frInputOtpSlot [index]="0"></div>
       <div frInputOtpSlot [index]="1"></div>
@@ -169,7 +169,7 @@ export const INPUT_OTP_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add input-otp',
+      code: 'npx @frame-ui-ng/cli info input-otp',
     },
     manual: {
       steps: [

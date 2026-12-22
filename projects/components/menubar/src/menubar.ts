@@ -106,7 +106,7 @@ export class FrMenuBarPanel {}
   hostDirectives: [
     {
       directive: FrDropdownMenuItem,
-      inputs: ['inset', 'variant'],
+      inputs: ['disabled', 'inset', 'variant'],
     },
   ],
   host: {
@@ -121,7 +121,7 @@ export class FrMenuBarItem {}
   hostDirectives: [
     {
       directive: FrDropdownMenuCheckboxItem,
-      inputs: ['checked', 'inset', 'variant'],
+      inputs: ['checked', 'closeOnSelect', 'disabled', 'inset', 'variant'],
     },
   ],
   host: {
@@ -146,7 +146,7 @@ export class FrMenuBarRadioGroup {}
   hostDirectives: [
     {
       directive: FrDropdownMenuRadioItem,
-      inputs: ['checked', 'inset', 'variant'],
+      inputs: ['checked', 'disabled', 'inset', 'variant'],
     },
   ],
   host: {
@@ -221,7 +221,7 @@ export class FrMenuBarSub {}
   hostDirectives: [
     {
       directive: FrDropdownMenuSubTrigger,
-      inputs: ['frDropdownMenuSubTrigger: frMenuBarSubTrigger', 'inset', 'triggerMode', 'variant'],
+      inputs: ['frDropdownMenuSubTrigger: frMenuBarSubTrigger', 'disabled', 'inset', 'triggerMode', 'variant'],
     },
   ],
   host: {

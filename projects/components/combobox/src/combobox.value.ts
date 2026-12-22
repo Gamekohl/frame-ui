@@ -139,6 +139,7 @@ export class FrComboboxChipRemove {
     '[value]': 'root.query()',
     autocomplete: 'off',
     type: 'text',
+    '(blur)': 'root.touch()',
     '(focus)': 'root.open()',
     '(input)': 'handleInput($event)',
     '(keydown)': 'handleKeydown($event)',
@@ -177,6 +178,8 @@ export class FrComboboxChipsInput {
       event.preventDefault();
       this.root.selectHighlighted();
     }
+
+    this.root.handleLeaveKeys(event);
   }
 }
 

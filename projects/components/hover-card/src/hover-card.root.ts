@@ -8,6 +8,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   Injector,
   afterNextRender,
   booleanAttribute,
@@ -16,7 +17,9 @@ import {
   input,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
+import { mirrorCustomProperties } from '@frame-ui-ng/components/utils';
 
 import { FrHoverCardContent } from './hover-card.content';
 import { buildHoverCardPositions } from './hover-card.position';
@@ -88,11 +91,17 @@ export class FrHoverCardRoot {
   private openTimer: ReturnType<typeof setTimeout> | null = null;
   private closeTimer: ReturnType<typeof setTimeout> | null = null;
   private pointerInsideCount = 0;
+  private readonly overlay = viewChild(CdkConnectedOverlay);
   private triggerElement: HTMLElement | null = null;
 
   readonly positions = computed(() => this.content()?.getPositions() ?? DEFAULT_POSITIONS);
 
   constructor() {
+    inject(DestroyRef).onDestroy(() => {
+      this.cancelOpen();
+      this.cancelClose();
+    });
+
     afterNextRender(() => {
       if (this.defaultOpen() || this.debugVisible()) {
         this.open();
@@ -222,26 +231,10 @@ export class FrHoverCardRoot {
   }
 
   private syncCustomPropertiesToOverlay(): void {
-    const triggerElement = this.triggerElement;
-    const overlayPane = document.querySelector<HTMLElement>('.cdk-overlay-pane.frame-hover-card-overlay');
-    const panel = overlayPane?.querySelector<HTMLElement>('.frame-hover-card__content');
+    const pane = this.overlay()?.overlayRef?.overlayElement;
 
-    if (!triggerElement || !overlayPane || !panel) {
-      return;
-    }
-
-    const sourceStyles = getComputedStyle(triggerElement);
-
-    for (let index = 0; index < sourceStyles.length; index += 1) {
-      const propertyName = sourceStyles.item(index);
-
-      if (!propertyName.startsWith('--frame-hover-card-')) {
-        continue;
-      }
-
-      const propertyValue = sourceStyles.getPropertyValue(propertyName);
-      overlayPane.style.setProperty(propertyName, propertyValue);
-      panel.style.setProperty(propertyName, propertyValue);
+    if (this.triggerElement && pane) {
+      mirrorCustomProperties(this.triggerElement, pane, ['--frame-hover-card-']);
     }
   }
 }

@@ -71,7 +71,7 @@ export const CONFIRM_MODAL_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add confirm-modal',
+      code: 'npx @frame-ui-ng/cli info confirm-modal',
     },
     manual: {
       steps: [

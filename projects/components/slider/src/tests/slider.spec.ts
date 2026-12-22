@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
@@ -6,6 +6,7 @@ import { FrSlider, FrSliderValue } from '../slider';
 
 @Component({
   imports: [FrSlider],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-slider
       [defaultValue]="defaultValue()"
@@ -25,6 +26,7 @@ class SliderHost {
 
 @Component({
   imports: [FrSlider, ReactiveFormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ` <frame-slider [formControl]="control" [min]="0" [max]="10" /> `,
 })
 class SliderFormHost {
@@ -69,7 +71,9 @@ describe('FrSlider', () => {
     const formFixture = TestBed.createComponent(SliderFormHost);
     formFixture.detectChanges();
 
-    const input = formFixture.nativeElement.querySelector('input[type="range"]') as HTMLInputElement;
+    const input = formFixture.nativeElement.querySelector(
+      'input[type="range"]',
+    ) as HTMLInputElement;
     input.value = '8';
     input.dispatchEvent(new Event('input', { bubbles: true }));
     formFixture.detectChanges();
@@ -81,7 +85,9 @@ describe('FrSlider', () => {
     fixture.componentInstance.defaultValue.set([20, 80]);
     fixture.detectChanges();
 
-    const inputs = fixture.nativeElement.querySelectorAll('input[type="range"]') as NodeListOf<HTMLInputElement>;
+    const inputs = fixture.nativeElement.querySelectorAll(
+      'input[type="range"]',
+    ) as NodeListOf<HTMLInputElement>;
 
     expect(inputs.length).toBe(2);
     expect(inputs[0].value).toBe('20');
@@ -105,8 +111,12 @@ describe('FrSlider', () => {
       y: 0,
     });
 
-    slider.dispatchEvent(new PointerEvent('pointerdown', { button: 0, clientX: 25, clientY: 10, bubbles: true }));
-    document.dispatchEvent(new PointerEvent('pointermove', { clientX: 35, clientY: 10, bubbles: true }));
+    slider.dispatchEvent(
+      new PointerEvent('pointerdown', { button: 0, clientX: 25, clientY: 10, bubbles: true }),
+    );
+    document.dispatchEvent(
+      new PointerEvent('pointermove', { clientX: 35, clientY: 10, bubbles: true }),
+    );
     document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
     fixture.detectChanges();
 
@@ -131,11 +141,34 @@ describe('FrSlider', () => {
       y: 0,
     });
 
-    slider.dispatchEvent(new PointerEvent('pointerdown', { button: 0, clientX: 10, clientY: 20, bubbles: true }));
-    document.dispatchEvent(new PointerEvent('pointermove', { clientX: 10, clientY: 80, bubbles: true }));
+    slider.dispatchEvent(
+      new PointerEvent('pointerdown', { button: 0, clientX: 10, clientY: 20, bubbles: true }),
+    );
+    document.dispatchEvent(
+      new PointerEvent('pointermove', { clientX: 10, clientY: 80, bubbles: true }),
+    );
     document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
     fixture.detectChanges();
 
     expect(fixture.componentInstance.valueChange()).toBe(20);
+  });
+
+  it.each(['pointercancel', 'destroy'])('ends the drag on %s', (end) => {
+    const slider = fixture.nativeElement.querySelector('frame-slider') as HTMLElement;
+    vi.spyOn(slider, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 100, 20));
+
+    slider.dispatchEvent(new PointerEvent('pointerdown', { button: 0, clientX: 50 }));
+
+    if (end === 'destroy') {
+      fixture.destroy();
+    } else {
+      document.dispatchEvent(new PointerEvent('pointercancel'));
+    }
+
+    const move = new PointerEvent('pointermove', { clientX: 80, cancelable: true });
+    document.dispatchEvent(move);
+
+    expect(move.defaultPrevented).toBe(false);
+    expect(fixture.componentInstance.valueChange()).toBe(50);
   });
 });

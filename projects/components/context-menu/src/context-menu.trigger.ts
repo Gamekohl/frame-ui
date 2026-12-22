@@ -12,6 +12,7 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { mirrorCustomProperties } from '@frame-ui-ng/components/utils';
 
 import { FrContextMenuContent } from './context-menu.content';
 import { defaultPositions } from '@frame-ui-ng/components/dropdown-menu';
@@ -36,8 +37,6 @@ type ContextMenuCoordinates = {
   },
 })
 export class FrContextMenuTrigger implements DoCheck {
-  private static readonly CUSTOM_PROPERTY_PREFIX = '--frame-dropdown-menu-';
-
   private readonly cdkContextMenuTrigger = inject(CdkContextMenuTrigger);
   private readonly destroyRef = inject(DestroyRef);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -53,6 +52,7 @@ export class FrContextMenuTrigger implements DoCheck {
   readonly isOpen = signal(false);
 
   constructor() {
+    this.destroyRef.onDestroy(() => this.clearLongPress());
     queueMicrotask(() => this.syncCdkTrigger());
 
     this.cdkContextMenuTrigger.opened.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
@@ -146,31 +146,14 @@ export class FrContextMenuTrigger implements DoCheck {
   }
 
   private syncCustomPropertiesToOverlay(): void {
-    const overlayRef = (this.cdkContextMenuTrigger as unknown as {
+    const { overlayRef } = this.cdkContextMenuTrigger as unknown as {
       overlayRef?: { overlayElement?: HTMLElement | null };
-    }).overlayRef;
-    const overlayElement = overlayRef?.overlayElement ?? null;
+    };
 
-    if (!overlayElement) {
-      return;
-    }
-
-    const menuPanel =
-      overlayElement.querySelector<HTMLElement>('.frame-dropdown-menu__content') ?? overlayElement;
-    const sourceStyles = getComputedStyle(this.elementRef.nativeElement);
-
-    // CDK portals the menu, so trigger-scoped CSS variables must be mirrored manually.
-    for (let index = 0; index < sourceStyles.length; index += 1) {
-      const propertyName = sourceStyles.item(index);
-
-      if (!propertyName.startsWith(FrContextMenuTrigger.CUSTOM_PROPERTY_PREFIX)) {
-        continue;
-      }
-
-      const propertyValue = sourceStyles.getPropertyValue(propertyName);
-
-      overlayElement.style.setProperty(propertyName, propertyValue);
-      menuPanel.style.setProperty(propertyName, propertyValue);
+    if (overlayRef?.overlayElement) {
+      mirrorCustomProperties(this.elementRef.nativeElement, overlayRef.overlayElement, [
+        '--frame-dropdown-menu-',
+      ]);
     }
   }
 }

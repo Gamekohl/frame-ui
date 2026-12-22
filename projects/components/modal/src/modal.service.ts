@@ -56,7 +56,7 @@ export class FrModalService {
   open<Result = unknown, Data = unknown, Component = unknown>(
     content: ComponentType<Component>,
     data: Data,
-    config?: Omit<FrModalConfig<Data, Result, Component>, 'data'>,
+    config: Omit<FrModalConfig<Data, Result, Component>, 'data'>,
   ): FrModalRef<Component, Result>;
   open<Result = unknown, Data = unknown, Context = unknown>(
     content: TemplateRef<Context>,
@@ -221,7 +221,7 @@ function resolveOpenConfig<Data, Result, ComponentOrContext>(
     return (dataOrConfig ?? {}) as FrModalConfig<Data, Result, ComponentOrContext>;
   }
 
-  // Component opens support the shorthand `open(Component, data, config)` shape.
+  // Data is only positional together with a config; guessing from its keys mistook `{ title }` data for config.
   if (config) {
     return {
       ...config,
@@ -229,62 +229,7 @@ function resolveOpenConfig<Data, Result, ComponentOrContext>(
     } as FrModalConfig<Data, Result, ComponentOrContext>;
   }
 
-  if (dataOrConfig === undefined) {
-    return {} as FrModalConfig<Data, Result, ComponentOrContext>;
-  }
-
-  // Without a third argument, distinguish raw data from a full modal config by known keys.
-  if (isModalConfig(dataOrConfig)) {
-    return dataOrConfig as FrModalConfig<Data, Result, ComponentOrContext>;
-  }
-
-  return {
-    data: dataOrConfig as Data,
-  } as FrModalConfig<Data, Result, ComponentOrContext>;
-}
-
-const CONFIG_KEYS = new Set([
-  'ariaDescribedBy',
-  'ariaLabel',
-  'ariaLabelledBy',
-  'ariaModal',
-  'autoFocus',
-  'backdropClass',
-  'bodyData',
-  'bodyInputs',
-  'closeOnDestroy',
-  'closeOnNavigation',
-  'data',
-  'description',
-  'direction',
-  'disableClose',
-  'footerActions',
-  'height',
-  'inputs',
-  'maxHeight',
-  'maxWidth',
-  'minHeight',
-  'minWidth',
-  'panelClass',
-  'positionStrategy',
-  'providers',
-  'restoreFocus',
-  'role',
-  'scrollable',
-  'showCloseButton',
-  'size',
-  'stickyFooter',
-  'title',
-  'viewContainerRef',
-  'width',
-]);
-
-function isModalConfig(value: unknown): value is FrModalConfig {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) {
-    return false;
-  }
-
-  return Object.keys(value).some((key) => CONFIG_KEYS.has(key));
+  return (dataOrConfig ?? {}) as FrModalConfig<Data, Result, ComponentOrContext>;
 }
 
 function mergeClassList(

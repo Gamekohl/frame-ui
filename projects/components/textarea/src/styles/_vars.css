@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-textarea-root-min-height: calc(var(--frame-density-control-height-lg) + var(--frame-density-control-height-lg));
   --frame-textarea-root-radius: var(--frame-radius-md);
   --frame-textarea-root-bg: var(--frame-surface);

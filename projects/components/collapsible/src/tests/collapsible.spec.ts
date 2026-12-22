@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { FrCollapsible, FrCollapsibleContent, FrCollapsibleTrigger } from '../collapsible';
@@ -6,6 +6,7 @@ import { FrCollapsible, FrCollapsibleContent, FrCollapsibleTrigger } from '../co
 @Component({
   imports: [FrCollapsible, FrCollapsibleTrigger, FrCollapsibleContent],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <section
       frCollapsible
@@ -46,7 +47,9 @@ describe('FrCollapsible', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    const trigger = fixture.nativeElement.querySelector('[frCollapsibleTrigger]') as HTMLButtonElement;
+    const trigger = fixture.nativeElement.querySelector(
+      '[frCollapsibleTrigger]',
+    ) as HTMLButtonElement;
     const content = fixture.nativeElement.querySelector('[frCollapsibleContent]') as HTMLElement;
 
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
@@ -58,7 +61,9 @@ describe('FrCollapsible', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    const trigger = fixture.nativeElement.querySelector('[frCollapsibleTrigger]') as HTMLButtonElement;
+    const trigger = fixture.nativeElement.querySelector(
+      '[frCollapsibleTrigger]',
+    ) as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
 
@@ -74,7 +79,9 @@ describe('FrCollapsible', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    const trigger = fixture.nativeElement.querySelector('[frCollapsibleTrigger]') as HTMLButtonElement;
+    const trigger = fixture.nativeElement.querySelector(
+      '[frCollapsibleTrigger]',
+    ) as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
 
@@ -90,7 +97,9 @@ describe('FrCollapsible', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    const trigger = fixture.nativeElement.querySelector('[frCollapsibleTrigger]') as HTMLButtonElement;
+    const trigger = fixture.nativeElement.querySelector(
+      '[frCollapsibleTrigger]',
+    ) as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
 

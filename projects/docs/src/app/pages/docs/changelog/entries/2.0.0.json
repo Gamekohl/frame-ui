@@ -1,0 +1,100 @@
+{
+  "version": "2.0.0",
+  "label": "Angular 22",
+  "highlights": [
+    {
+      "title": "Angular 22 required",
+      "kind": "Breaking",
+      "description": "All packages now require Angular 22. Applications on Angular 21 should stay on 1.1.0 until they upgrade.",
+      "code": [
+        {
+          "title": "Upgrade",
+          "language": "bash",
+          "code": "ng update @angular/core@22 @angular/cli@22 @angular/cdk@22\nnpm install @frame-ui-ng/foundation@2 @frame-ui-ng/components@2 @frame-ui-ng/charts@2"
+        }
+      ]
+    },
+    {
+      "title": "A CLI that writes real code",
+      "kind": "Added",
+      "description": "Set up FrameUI, copy ready-made screens, generate typed forms, tables, and modals, look up any component API, and find directives that were never imported.",
+      "code": [
+        {
+          "title": "CLI",
+          "language": "bash",
+          "code": "npx @frame-ui-ng/cli init\nnpx @frame-ui-ng/cli add login\nnpx @frame-ui-ng/cli generate form customer --fields \"name,email:email\"\nnpx @frame-ui-ng/cli doctor --fix"
+        }
+      ]
+    },
+    {
+      "title": "Fields connect themselves",
+      "kind": "Added",
+      "description": "frField links its label, description, and errors to the control inside and shows invalid and disabled states on its own. IDs are no longer needed, and attributes you set yourself are kept."
+    },
+    {
+      "title": "Overlays work inside each other",
+      "kind": "Changed",
+      "description": "Escape closes only the innermost select, menu, combobox, date picker, or popover instead of the modal around it. Menu items can open modals and sheets, popovers take and return focus, and toasts stay visible above modals."
+    },
+    {
+      "title": "Reactive and signal forms behave alike",
+      "kind": "Changed",
+      "description": "All form controls show errors after markAllAsTouched() and support [formField]. For native inputs in signal forms, provide the Angular status classes.",
+      "code": [
+        {
+          "title": "Status classes for signal forms",
+          "language": "ts",
+          "code": "import { provideSignalFormsConfig } from '@angular/forms/signals';\nimport { NG_STATUS_CLASSES } from '@angular/forms/signals/compat';\n\nprovideSignalFormsConfig({ classes: NG_STATUS_CLASSES });"
+        }
+      ]
+    },
+    {
+      "title": "Tabs value is a plain model",
+      "kind": "Breaking",
+      "description": "[(value)] and (valueChange) keep working in templates. Code that subscribed to the valueChange class property should subscribe to value instead, and selecting the active tab again no longer emits."
+    },
+    {
+      "title": "Faster lists",
+      "kind": "Changed",
+      "description": "Virtual scroll, combobox, and command no longer recompute their full item list on every change detection run."
+    },
+    {
+      "title": "Renamed and stricter APIs",
+      "kind": "Breaking",
+      "description": "OTP pattern is now charPattern, and its ariaLabel is the regular aria-label. FrModalService.open(Component, value) always reads the second argument as configuration: pass { data: value }. Tooltip hosts use data-tooltip-state instead of data-state. Select has the combobox and listbox roles, so tests that look for a button or menu items need an update."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Changed",
+      "items": [
+        "Raised the Angular peer dependency range to >=22.0.0 <23.0.0.",
+        "Accordion, breadcrumb, combobox, field, modal, pagination, and sheet primitives now use OnPush change detection.",
+        "Updated the store and administration templates to Angular 22.",
+        "Select accepts values of any type, and dropdown triggers offer opened and closed outputs.",
+        "Menu items have a disabled input that also works on links, and checkbox items can stay open with [closeOnSelect]=\"false\".",
+        "The sheet service accepts inputs like the modal service; bodyInputs and bodyData are deprecated.",
+        "Virtual scroll keeps rows with their record when trackBy is set."
+      ]
+    },
+    {
+      "title": "Fixed",
+      "items": [
+        "Slider, sidebar, and resizable drags now end cleanly when the pointer is cancelled or the component is destroyed.",
+        "Hover card and context menu timers are cancelled on destroy, and tooltips remove their wrapper element.",
+        "Date picker emits openChange once per transition and accepts spaces in the editable input.",
+        "Confirm popover ignores Escape while it is closed.",
+        "Resizable panels and handles now work with element selectors.",
+        "Disabled and loading links no longer navigate.",
+        "The mobile sidebar has a backdrop, closes with Escape, and closes after following a link.",
+        "Themes scoped to a part of the page now reach the components inside it.",
+        "Slider keeps its form value when min or max change, and a disabled radio group disables its items.",
+        "Calendars open in the month of the selected date.",
+        "Dialogs are named after their title for screen readers.",
+        "Tooltips no longer stay wrapped around a button that was enabled again, and no longer open when focus returns after a click.",
+        "Numeric table headers are aligned with their column.",
+        "Importing from @frame-ui-ng/components and from a component path now yields the same classes, and the root path exports every component."
+      ]
+    }
+  ]
+}

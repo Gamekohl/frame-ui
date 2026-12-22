@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-item-gap: var(--frame-density-gap-lg);
   --frame-item-padding: var(--frame-density-panel-padding-md);
   --frame-item-radius: var(--frame-radius-lg);

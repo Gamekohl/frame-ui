@@ -97,7 +97,7 @@ export const PROGRESS_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add progress',
+      code: 'npx @frame-ui-ng/cli info progress',
     },
     manual: {
       steps: [

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import {
@@ -26,6 +26,7 @@ import {
     FrFieldSet,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <fieldset frFieldSet>
       <legend frFieldLegend variant="label">Profile</legend>

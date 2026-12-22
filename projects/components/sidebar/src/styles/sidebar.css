@@ -543,6 +543,15 @@ frame-sidebar-rail:hover::after {
   frame-sidebar[data-mobile-open="true"] {
     transform: translateX(0);
   }
+
+  [frSidebarProvider][data-mobile-open="true"]::before,
+  frame-sidebar-provider[data-mobile-open="true"]::before {
+    position: fixed;
+    inset: 0;
+    z-index: var(--frame-sidebar-z-index);
+    background: var(--frame-sidebar-mobile-backdrop);
+    content: "";
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

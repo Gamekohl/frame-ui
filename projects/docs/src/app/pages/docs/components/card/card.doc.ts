@@ -21,7 +21,7 @@ export const CARD_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add card',
+      code: 'npx @frame-ui-ng/cli info card',
     },
     manual: {
       steps: [

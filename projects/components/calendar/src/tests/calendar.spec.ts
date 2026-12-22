@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
@@ -7,6 +7,7 @@ import { FrCalendar, FrCalendarDateRange } from '../calendar';
 @Component({
   imports: [FrCalendar],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-calendar
       [month]="month"
@@ -25,6 +26,7 @@ class SingleCalendarHostComponent {
 @Component({
   imports: [FrCalendar],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-calendar
       mode="range"
@@ -43,13 +45,9 @@ class RangeCalendarHostComponent {
 @Component({
   imports: [FrCalendar],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <frame-calendar
-      captionLayout="dropdown"
-      [month]="month"
-      [fromYear]="2024"
-      [toYear]="2028"
-    />
+    <frame-calendar captionLayout="dropdown" [month]="month" [fromYear]="2024" [toYear]="2028" />
   `,
 })
 class DropdownCalendarHostComponent {
@@ -59,6 +57,7 @@ class DropdownCalendarHostComponent {
 @Component({
   imports: [FrCalendar],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<frame-calendar [month]="month" [dateLabels]="dateLabels" />`,
 })
 class DateLabelsCalendarHostComponent {
@@ -71,6 +70,7 @@ class DateLabelsCalendarHostComponent {
 @Component({
   imports: [FrCalendar, ReactiveFormsModule],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<frame-calendar [formControl]="control" [month]="month" />`,
 })
 class FormsCalendarHostComponent {
@@ -81,6 +81,7 @@ class FormsCalendarHostComponent {
 @Component({
   imports: [FrCalendar],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-calendar
       [month]="month"
@@ -144,7 +145,9 @@ describe('FrCalendar', () => {
     const buttons = Array.from(
       fixture.nativeElement.querySelectorAll('.frame-calendar__day'),
     ) as HTMLButtonElement[];
-    const januaryButtons = buttons.filter((button) => button.closest('section')?.getAttribute('aria-label') === 'January 2026');
+    const januaryButtons = buttons.filter(
+      (button) => button.closest('section')?.getAttribute('aria-label') === 'January 2026',
+    );
     const fifth = januaryButtons.find((button) => button.textContent?.trim() === '5')!;
     const ninth = januaryButtons.find((button) => button.textContent?.trim() === '9')!;
 
@@ -156,10 +159,16 @@ describe('FrCalendar', () => {
       from: new Date(2026, 0, 5),
       to: new Date(2026, 0, 9),
     });
-    expect(fixture.nativeElement.querySelector('frame-calendar')?.hasAttribute('data-week-number')).toBe(true);
+    expect(
+      fixture.nativeElement.querySelector('frame-calendar')?.hasAttribute('data-week-number'),
+    ).toBe(true);
     expect(fixture.nativeElement.querySelector('.frame-calendar__week-number')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('.frame-calendar__week-number-column')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('.frame-calendar__table')?.querySelectorAll('col').length).toBe(8);
+    expect(
+      fixture.nativeElement.querySelector('.frame-calendar__week-number-column'),
+    ).not.toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('.frame-calendar__table')?.querySelectorAll('col').length,
+    ).toBe(8);
     expect(fixture.nativeElement.querySelectorAll('.frame-calendar__month').length).toBe(2);
   });
 
@@ -171,7 +180,9 @@ describe('FrCalendar', () => {
     const label = fixture.nativeElement.querySelector('.frame-calendar__day-meta') as HTMLElement;
 
     expect(calendar.hasAttribute('data-date-labels')).toBe(true);
-    expect(fixture.nativeElement.querySelector('.frame-calendar__table')?.querySelectorAll('col').length).toBe(7);
+    expect(
+      fixture.nativeElement.querySelector('.frame-calendar__table')?.querySelectorAll('col').length,
+    ).toBe(7);
     expect(label.textContent?.trim()).toBe('$100');
   });
 
@@ -199,9 +210,9 @@ describe('FrCalendar', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    expect(fixture.nativeElement.querySelector('.frame-calendar__month-caption')?.textContent?.trim()).toBe(
-      'July 2026',
-    );
+    expect(
+      fixture.nativeElement.querySelector('.frame-calendar__month-caption')?.textContent?.trim(),
+    ).toBe('July 2026');
   });
 
   it('works with reactive forms', async () => {
@@ -209,7 +220,9 @@ describe('FrCalendar', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const selectedButton = fixture.nativeElement.querySelector('[aria-pressed="true"]') as HTMLButtonElement;
+    const selectedButton = fixture.nativeElement.querySelector(
+      '[aria-pressed="true"]',
+    ) as HTMLButtonElement;
     expect(selectedButton.textContent?.trim()).toBe('10');
 
     const buttons = Array.from(
@@ -243,13 +256,17 @@ describe('FrCalendar', () => {
     const fixture = TestBed.createComponent(SingleCalendarHostComponent);
     fixture.detectChanges();
 
-    const tenth = fixture.nativeElement.querySelector('[data-date="2026-06-10"]') as HTMLButtonElement;
+    const tenth = fixture.nativeElement.querySelector(
+      '[data-date="2026-06-10"]',
+    ) as HTMLButtonElement;
     tenth.focus();
     tenth.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const eleventh = fixture.nativeElement.querySelector('[data-date="2026-06-11"]') as HTMLButtonElement;
+    const eleventh = fixture.nativeElement.querySelector(
+      '[data-date="2026-06-11"]',
+    ) as HTMLButtonElement;
     expect(document.activeElement).toBe(eleventh);
     expect(eleventh.tabIndex).toBe(0);
     expect(fixture.componentInstance.selected).toBeNull();
@@ -258,7 +275,9 @@ describe('FrCalendar', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const eighteenth = fixture.nativeElement.querySelector('[data-date="2026-06-18"]') as HTMLButtonElement;
+    const eighteenth = fixture.nativeElement.querySelector(
+      '[data-date="2026-06-18"]',
+    ) as HTMLButtonElement;
     expect(document.activeElement).toBe(eighteenth);
     expect(eighteenth.tabIndex).toBe(0);
   });
@@ -267,14 +286,18 @@ describe('FrCalendar', () => {
     const fixture = TestBed.createComponent(SingleCalendarHostComponent);
     fixture.detectChanges();
 
-    const thirtieth = fixture.nativeElement.querySelector('[data-date="2026-06-30"]') as HTMLButtonElement;
+    const thirtieth = fixture.nativeElement.querySelector(
+      '[data-date="2026-06-30"]',
+    ) as HTMLButtonElement;
     thirtieth.focus();
     thirtieth.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
 
-    const julyFirst = fixture.nativeElement.querySelector('[data-date="2026-07-01"]') as HTMLButtonElement;
+    const julyFirst = fixture.nativeElement.querySelector(
+      '[data-date="2026-07-01"]',
+    ) as HTMLButtonElement;
     expect(document.activeElement).toBe(julyFirst);
     expect(julyFirst.tabIndex).toBe(0);
   });
@@ -287,7 +310,11 @@ describe('FrCalendar', () => {
 
     expect(buttons[0].getAttribute('aria-label')).toBe('Go back');
     expect(buttons[1].getAttribute('aria-label')).toBe('Go forward');
-    expect(fixture.nativeElement.querySelector('[data-testid="previous-icon"]')?.textContent).toBe('Back');
-    expect(fixture.nativeElement.querySelector('[data-testid="next-icon"]')?.textContent).toBe('Forward');
+    expect(fixture.nativeElement.querySelector('[data-testid="previous-icon"]')?.textContent).toBe(
+      'Back',
+    );
+    expect(fixture.nativeElement.querySelector('[data-testid="next-icon"]')?.textContent).toBe(
+      'Forward',
+    );
   });
 });

@@ -279,7 +279,7 @@
             "server": "projects/docs/src/main.server.ts",
             "outputMode": "server",
             "security": {
-              "allowedHosts": []
+              "allowedHosts": ["localhost", "frame-ui.com", "*.frame-ui.com"]
             },
             "ssr": {
               "entry": "projects/docs/src/server.ts"

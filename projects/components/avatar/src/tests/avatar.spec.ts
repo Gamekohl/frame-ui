@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { FrAvatarBadge } from '../avatar.badge';
@@ -20,6 +20,7 @@ import { FrAvatarSize } from '../avatar.types';
     FrAvatarGroupCount,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <span frAvatar [size]="size()">
       <img frAvatarImage [src]="src()" alt="Sarah Chen" />

@@ -19,7 +19,7 @@ import {
   signal,
   numberAttribute,
 } from '@angular/core';
-import { clampNumber, parseCssPixelValue } from '@frame-ui-ng/components/utils';
+import { clampNumber, mirrorCustomProperties, parseCssPixelValue } from '@frame-ui-ng/components/utils';
 
 import { buildTooltipPositions } from './tooltip.position';
 import { FR_TOOLTIP_TOKEN_NAMES } from './tooltip.tokens';
@@ -33,7 +33,8 @@ let nextInlineTooltipId = 0;
   host: {
     class: 'frame-tooltip__trigger',
     '[attr.aria-describedby]': 'isOpen() ? tooltipId : null',
-    '[attr.data-state]': 'isOpen() ? "open" : "closed"',
+    // Not `data-state`: toggles, accordions and menu triggers use that for themselves.
+    '[attr.data-tooltip-state]': 'isOpen() ? "open" : "closed"',
   },
 })
 export class FrTooltipDirective implements AfterViewInit, DoCheck {
@@ -106,7 +107,12 @@ export class FrTooltipDirective implements AfterViewInit, DoCheck {
 
     this.teardownListeners.push(this.listen(target, 'mouseenter', () => this.openWithDelay()));
     this.teardownListeners.push(this.listen(target, 'mouseleave', () => this.closeWithDelay()));
-    this.teardownListeners.push(this.listen(target, 'focusin', () => this.openWithDelay()));
+    this.teardownListeners.push(this.listen(target, 'focusin', (event) => {
+      // Focus returned by a closing modal or menu, or set by a click, should not pop up a hint.
+      if ((event.target as Element).matches(':focus-visible')) {
+        this.openWithDelay();
+      }
+    }));
     this.teardownListeners.push(this.listen(target, 'focusout', () => this.closeWithDelay()));
     this.teardownListeners.push(
       this.listen(target, 'keydown', (event) => {
@@ -144,6 +150,20 @@ export class FrTooltipDirective implements AfterViewInit, DoCheck {
     this.wrapped = true;
   }
 
+  private removeDisabledHostWrapper(): void {
+    if (!this.wrapper) {
+      return;
+    }
+
+    this.close();
+    this.overlayRef?.dispose();
+    this.overlayRef = null;
+    this.triggerElement = this.elementRef.nativeElement;
+    this.wrapper.replaceWith(this.triggerElement);
+    this.wrapper = null;
+    this.wrapped = false;
+  }
+
   private observeDisabledState(): void {
     const element = this.elementRef.nativeElement;
 
@@ -152,12 +172,16 @@ export class FrTooltipDirective implements AfterViewInit, DoCheck {
     }
 
     this.disabledObserver = new MutationObserver(() => {
-      if (!element.hasAttribute('disabled') || this.wrapped) {
+      if (element.hasAttribute('disabled') === this.wrapped) {
         return;
       }
 
       this.teardownTriggerListeners();
-      this.ensureDisabledHostWrapper();
+      if (this.wrapped) {
+        this.removeDisabledHostWrapper();
+      } else {
+        this.ensureDisabledHostWrapper();
+      }
       this.bindTriggerEvents();
     });
     this.disabledObserver.observe(element, { attributes: true, attributeFilter: ['disabled'] });
@@ -291,43 +315,15 @@ export class FrTooltipDirective implements AfterViewInit, DoCheck {
   }
 
   private syncCustomPropertiesToOverlay(): void {
-    const overlayPane = this.overlayRef?.overlayElement;
-    const panel = overlayPane?.querySelector<HTMLElement>('.frame-tooltip__content');
+    const pane = this.overlayRef?.overlayElement;
 
-    if (!overlayPane || !panel) {
-      return;
-    }
-
-    this.copyCustomProperties(this.elementRef.nativeElement, overlayPane, panel);
-
-    if (this.wrapper) {
-      this.copyCustomProperties(this.wrapper, overlayPane, panel);
-    }
-  }
-
-  private copyCustomProperties(source: HTMLElement, overlayPane: HTMLElement, panel: HTMLElement): void {
-    const sourceStyles = getComputedStyle(source);
-
-    // Overlay content is portaled, so copy theme tokens from the trigger into the pane.
-    for (const propertyName of FR_TOOLTIP_TOKEN_NAMES) {
-      const propertyValue = sourceStyles.getPropertyValue(propertyName);
-
-      if (propertyValue.trim()) {
-        overlayPane.style.setProperty(propertyName, propertyValue);
-        panel.style.setProperty(propertyName, propertyValue);
-      }
-    }
-
-    for (let index = 0; index < sourceStyles.length; index += 1) {
-      const propertyName = sourceStyles.item(index);
-
-      if (!propertyName.startsWith('--frame-tooltip-')) {
-        continue;
-      }
-
-      const propertyValue = sourceStyles.getPropertyValue(propertyName);
-      overlayPane.style.setProperty(propertyName, propertyValue);
-      panel.style.setProperty(propertyName, propertyValue);
+    if (pane) {
+      mirrorCustomProperties(
+        this.elementRef.nativeElement,
+        pane,
+        ['--frame-tooltip-'],
+        FR_TOOLTIP_TOKEN_NAMES,
+      );
     }
   }
 
@@ -408,6 +404,7 @@ export class FrTooltipDirective implements AfterViewInit, DoCheck {
     this.disabledObserver = null;
 
     this.teardownTriggerListeners();
+    this.wrapper?.remove();
   }
 
   private teardownTriggerListeners(): void {

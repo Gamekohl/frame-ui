@@ -130,7 +130,7 @@ export const EMPTY_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add empty',
+      code: 'npx @frame-ui-ng/cli info empty',
     },
     manual: {
       steps: [

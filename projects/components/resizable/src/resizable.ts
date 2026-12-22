@@ -28,7 +28,7 @@ let nextResizableId = 0;
 export class FrResizablePanelGroup implements AfterViewInit, OnDestroy {
   private readonly elementRef = inject(ElementRef<HTMLElement>);
   private readonly groupId = `frame-resizable-${++nextResizableId}`;
-  private readonly cleanupFns: Array<() => void> = [];
+  private endResize: (() => void) | null = null;
 
   readonly orientation = input<FrResizableOrientation>('horizontal');
   readonly disabled = input(false, { transform: booleanAttribute });
@@ -39,9 +39,7 @@ export class FrResizablePanelGroup implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    for (const cleanup of this.cleanupFns) {
-      cleanup();
-    }
+    this.endResize?.();
   }
 
   panelId(index: number): string {
@@ -51,13 +49,13 @@ export class FrResizablePanelGroup implements AfterViewInit, OnDestroy {
   panels(): HTMLElement[] {
     return Array.from(
       this.elementRef.nativeElement.children,
-    ).filter((child): child is HTMLElement => child instanceof HTMLElement && child.hasAttribute('FrResizablePanel'));
+    ).filter((child): child is HTMLElement => child instanceof HTMLElement && child.classList.contains('frame-resizable__panel'));
   }
 
   handles(): HTMLElement[] {
     return Array.from(
       this.elementRef.nativeElement.children,
-    ).filter((child): child is HTMLElement => child instanceof HTMLElement && child.hasAttribute('FrResizableHandle'));
+    ).filter((child): child is HTMLElement => child instanceof HTMLElement && child.classList.contains('frame-resizable__handle'));
   }
 
   initializeLayout(): void {
@@ -120,6 +118,7 @@ export class FrResizablePanelGroup implements AfterViewInit, OnDestroy {
         ? -1
         : 1;
 
+    this.endResize?.();
     handle.setPointerCapture?.(pointerId);
     handle.setAttribute('data-dragging', '');
     this.elementRef.nativeElement.setAttribute('data-resizing', '');
@@ -133,6 +132,7 @@ export class FrResizablePanelGroup implements AfterViewInit, OnDestroy {
     };
 
     const end = () => {
+      this.endResize = null;
       handle.removeAttribute('data-dragging');
       this.elementRef.nativeElement.removeAttribute('data-resizing');
       window.removeEventListener('pointermove', move);
@@ -141,8 +141,9 @@ export class FrResizablePanelGroup implements AfterViewInit, OnDestroy {
     };
 
     window.addEventListener('pointermove', move);
-    window.addEventListener('pointerup', end, { once: true });
-    window.addEventListener('pointercancel', end, { once: true });
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+    this.endResize = end;
   }
 
   resizeFromKeyboard(handle: HTMLElement, key: string): boolean {
@@ -223,11 +224,11 @@ export class FrResizablePanelGroup implements AfterViewInit, OnDestroy {
     let previous = handle.previousElementSibling;
     let next = handle.nextElementSibling;
 
-    while (previous && !(previous instanceof HTMLElement && previous.hasAttribute('FrResizablePanel'))) {
+    while (previous && !(previous instanceof HTMLElement && previous.classList.contains('frame-resizable__panel'))) {
       previous = previous.previousElementSibling;
     }
 
-    while (next && !(next instanceof HTMLElement && next.hasAttribute('FrResizablePanel'))) {
+    while (next && !(next instanceof HTMLElement && next.classList.contains('frame-resizable__panel'))) {
       next = next.nextElementSibling;
     }
 

@@ -22,7 +22,7 @@ export const COLLAPSIBLE_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add collapsible',
+      code: 'npx @frame-ui-ng/cli info collapsible',
     },
     manual: {
       steps: [

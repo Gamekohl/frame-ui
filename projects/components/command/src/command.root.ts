@@ -9,6 +9,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { FR_POPOVER_CONTROLLER } from '@frame-ui-ng/components/popover';
 import { DialogRef } from '@angular/cdk/dialog';
 
 import { FR_COMMAND } from './command.tokens';
@@ -45,6 +46,7 @@ const DEFAULT_FILTER: FrCommandFilter = (query, label, keywords) => {
 })
 export class FrCommand implements DoCheck {
   private readonly dialogRef = inject<DialogRef<unknown>>(DialogRef, { optional: true });
+  private readonly popover = inject(FR_POPOVER_CONTROLLER, { optional: true });
   private readonly items = new Set<FrCommandItem>();
   private readonly itemsVersion = signal(0);
   private lastFilter: FrCommandFilter | null = null;
@@ -99,10 +101,11 @@ export class FrCommand implements DoCheck {
     this.bumpItems();
   }
 
-  visibleItems(): FrCommandItem[] {
+  /** Cached because every item reads it to resolve its highlight state. */
+  readonly visibleItems = computed(() => {
     this.itemsVersion();
     return Array.from(this.items).filter((item) => item.isVisible() && !item.disabled());
-  }
+  });
 
   visibleCount(): number {
     return this.visibleItems().length;
@@ -167,7 +170,14 @@ export class FrCommand implements DoCheck {
     }
   }
 
+  /** Closes the nearest popover or dialog around the menu. */
   close(value?: unknown): void {
+    // A dialog that differs from the popover's own was opened from inside that popover.
+    if (this.popover && this.popover.dialogRef === this.dialogRef) {
+      this.popover.close();
+      return;
+    }
+
     this.dialogRef?.close(value);
   }
 
@@ -204,11 +214,6 @@ export class FrCommand implements DoCheck {
       event.preventDefault();
       this.selectHighlighted();
       return;
-    }
-
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      this.close();
     }
   }
 

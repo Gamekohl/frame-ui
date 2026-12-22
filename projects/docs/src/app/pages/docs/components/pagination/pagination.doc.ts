@@ -161,7 +161,7 @@ export const PAGINATION_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add pagination',
+      code: 'npx @frame-ui-ng/cli info pagination',
     },
     manual: {
       steps: [

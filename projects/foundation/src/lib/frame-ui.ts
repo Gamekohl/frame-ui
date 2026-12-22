@@ -1,7 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import {
   EnvironmentProviders,
-  ENVIRONMENT_INITIALIZER,
   Injectable,
   InjectionToken,
   OnDestroy,
@@ -9,6 +8,7 @@ import {
   computed,
   inject,
   makeEnvironmentProviders,
+  provideEnvironmentInitializer,
   signal,
 } from '@angular/core';
 
@@ -70,13 +70,9 @@ export function provideFrameUI(
       useValue: createFrameUIConfig(options),
     },
     ThemeService,
-    {
-      provide: ENVIRONMENT_INITIALIZER,
-      multi: true,
-      useValue: () => {
-        inject(ThemeService);
-      },
-    },
+    provideEnvironmentInitializer(() => {
+      inject(ThemeService);
+    }),
   ]);
 }
 

@@ -26,6 +26,12 @@ frame-input-group:where(:focus-within) {
   outline-offset: 2px;
 }
 
+.frame-input-group:has(
+    .frame-input-group__input:is([aria-invalid='true'], .ng-invalid.ng-touched, .ng-invalid.ng-dirty)
+  ) {
+  border-color: var(--frame-input-root-invalid-border);
+}
+
 .frame-input-group:has([frInputGroupInput]:disabled),
 [frInputGroup]:has([frInputGroupInput]:disabled),
 frame-input-group:has([frInputGroupInput]:disabled) {

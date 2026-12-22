@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-progress-height: 0.5rem;
   --frame-progress-width: 100%;
   --frame-progress-radius: var(--frame-radius-sm);

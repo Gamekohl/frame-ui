@@ -107,7 +107,7 @@ export const BADGE_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add badge',
+      code: 'npx @frame-ui-ng/cli info badge',
     },
     manual: {
       steps: [

@@ -31,7 +31,7 @@ export const MODAL_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add modal',
+      code: 'npx @frame-ui-ng/cli info modal',
     },
     manual: {
       steps: [

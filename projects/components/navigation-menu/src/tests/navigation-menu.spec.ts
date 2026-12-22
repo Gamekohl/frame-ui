@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import {
@@ -35,6 +35,7 @@ import {
     FrNavigationMenuTrigger,
     FrNavigationMenuViewport,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <nav frNavigationMenu>
       <ul frNavigationMenuList>
@@ -84,7 +85,9 @@ describe('FrNavigationMenu', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const panel = document.body.querySelector('.frame-navigation-menu__content') as HTMLElement | null;
+    const panel = document.body.querySelector(
+      '.frame-navigation-menu__content',
+    ) as HTMLElement | null;
 
     expect(panel).not.toBeNull();
     expect(trigger.getAttribute('data-state')).toBe('open');
@@ -104,7 +107,9 @@ describe('FrNavigationMenu', () => {
     const activeLink = fixture.nativeElement.querySelector(
       '[frNavigationMenuLink][data-active]',
     ) as HTMLElement | null;
-    const panel = document.body.querySelector('.frame-navigation-menu__content') as HTMLElement | null;
+    const panel = document.body.querySelector(
+      '.frame-navigation-menu__content',
+    ) as HTMLElement | null;
 
     expect(fixture.nativeElement.querySelector('.frame-navigation-menu__list')).not.toBeNull();
     expect(panel?.querySelector('.frame-navigation-menu__grid')).not.toBeNull();

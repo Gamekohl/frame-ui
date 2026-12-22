@@ -14,7 +14,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { FrContextMenuContent } from './context-menu.content';
-import { defaultPositions } from '@frame-ui-ng/components/dropdown-menu';
+import { defaultPositions, syncMenuItemDisabled } from '@frame-ui-ng/components/dropdown-menu';
 import {
   FR_DROPDOWN_MENU_PARENT,
   FrDropdownMenuTree,
@@ -30,6 +30,7 @@ import {
   hostDirectives: [CdkMenuItem, CdkMenuTrigger],
   host: {
     class: 'frame-context-menu__item frame-context-menu__sub-trigger frame-dropdown-menu__item frame-dropdown-menu__sub-trigger',
+    '[attr.disabled]': 'disabled() ? "" : null',
     '[attr.data-inset]': 'inset() ? "" : null',
     '[attr.data-state]': 'isOpen() ? "open" : "closed"',
     '[attr.data-variant]': 'variant()',
@@ -46,6 +47,7 @@ export class FrContextMenuSubTrigger implements DoCheck, OnDestroy {
   readonly menuContent: InputSignal<FrContextMenuContent | null> = input<FrContextMenuContent | null>(null, {
     alias: 'frContextMenuSubTrigger',
   });
+  readonly disabled = input(false, { transform: booleanAttribute });
   readonly inset = input(false, { transform: booleanAttribute });
   readonly triggerModeInput = input<FrDropdownMenuTriggerMode | null>(null, {
     alias: 'triggerMode',
@@ -54,6 +56,7 @@ export class FrContextMenuSubTrigger implements DoCheck, OnDestroy {
   readonly isOpen = signal(false);
 
   constructor() {
+    syncMenuItemDisabled(inject(CdkMenuItem), this.disabled);
     this.tree.register(this);
     queueMicrotask(() => this.syncCdkTrigger());
 
@@ -126,9 +129,7 @@ export class FrContextMenuSubTrigger implements DoCheck, OnDestroy {
       return;
     }
 
-    if (this.triggerMode === 'hover' || this.triggerMode === 'both') {
-      this.tree.leaveInteractiveArea(this.parent.closeDelay());
-    }
+    this.tree.leaveInteractiveArea(this.parent.closeDelay());
   }
 
   private get triggerMode(): FrDropdownMenuTriggerMode {

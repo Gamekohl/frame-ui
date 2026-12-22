@@ -159,7 +159,7 @@ export const RADIO_GROUP_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add radio-group',
+      code: 'npx @frame-ui-ng/cli info radio-group',
     },
     manual: {
       steps: [

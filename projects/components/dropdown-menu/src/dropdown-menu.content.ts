@@ -1,8 +1,11 @@
 import { CdkMenu, CdkTargetMenuAim } from '@angular/cdk/menu';
 import { ConnectedPosition } from '@angular/cdk/overlay';
 import {
+  DestroyRef,
   Directive,
+  ElementRef,
   InjectionToken,
+  Renderer2,
   TemplateRef,
   booleanAttribute,
   inject,
@@ -52,6 +55,23 @@ export class FrDropdownMenuContent {
   }
 }
 
+/**
+ * Escape closes the menu, and must not reach a surrounding modal. CdkMenu removes the panel while it
+ * handles the key, so this has to be registered before its listener: call in a constructor.
+ */
+export function keepEscapeInMenu(): void {
+  const stopListening = inject(Renderer2).listen(
+    inject(ElementRef).nativeElement,
+    'keydown',
+    (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+      }
+    },
+  );
+  inject(DestroyRef).onDestroy(stopListening);
+}
+
 /** Panel slot for dropdown menu. */
 @Directive({
   selector: '[frDropdownMenuPanel]',
@@ -61,13 +81,17 @@ export class FrDropdownMenuContent {
     '[attr.data-side]': 'side()',
     tabindex: '-1',
     '(mouseenter)': 'handleMouseEnter()',
-    '(mouseleave)': 'handleMouseLeave()'
+    '(mouseleave)': 'handleMouseLeave()',
   },
 })
 export class FrDropdownMenuPanel {
   protected readonly side = inject(FR_DROPDOWN_MENU_CONTENT).side;
   private readonly tree = inject(FrDropdownMenuTree);
   private readonly parent = inject(FR_DROPDOWN_MENU_PARENT);
+
+  constructor() {
+    keepEscapeInMenu();
+  }
 
   protected handleMouseEnter(): void {
     this.tree.enterInteractiveArea();

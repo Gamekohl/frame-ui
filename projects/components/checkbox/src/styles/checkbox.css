@@ -99,6 +99,8 @@
   opacity: var(--frame-checkbox-root-disabled-opacity, 0.55);
 }
 
-[frCheckbox][aria-invalid='true'] {
+[frCheckbox][aria-invalid='true'],
+[frCheckbox].ng-invalid.ng-touched,
+[frCheckbox].ng-invalid.ng-dirty {
   border-color: var(--frame-checkbox-root-invalid-border, color-mix(in srgb, var(--frame-destructive) 65%, var(--frame-border)));
 }

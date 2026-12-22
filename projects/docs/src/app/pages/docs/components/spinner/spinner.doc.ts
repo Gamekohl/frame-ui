@@ -91,7 +91,7 @@ export const SPINNER_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add spinner',
+      code: 'npx @frame-ui-ng/cli info spinner',
     },
     manual: {
       steps: [

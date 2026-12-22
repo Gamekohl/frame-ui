@@ -106,7 +106,7 @@ export const TOOLTIP_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add tooltip',
+      code: 'npx @frame-ui-ng/cli info tooltip',
     },
     manual: {
       steps: [

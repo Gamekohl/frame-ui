@@ -1,27 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
-import {
-  FrButton,
-  FrButtonIcon,
-  FrButtonLabel,
-} from '@frame-ui-ng/components/button';
+import { FrButton, FrButtonIcon, FrButtonLabel } from '@frame-ui-ng/components/button';
 
-import {
-  FrInputGroup,
-  FrInputGroupAddon,
-  FrInputGroupInput,
-  FrInputGroupText,
-} from '../input';
+import { FrInputGroup, FrInputGroupAddon, FrInputGroupInput, FrInputGroupText } from '../input';
 
 @Component({
-  imports: [
-    FrInputGroup,
-    FrInputGroupAddon,
-    FrInputGroupInput,
-    FrInputGroupText,
-  ],
+  imports: [FrInputGroup, FrInputGroupAddon, FrInputGroupInput, FrInputGroupText],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frInputGroup>
       <span frInputGroupAddon align="inline-start">
@@ -44,6 +31,7 @@ class TestHostComponent {}
     FrInputGroupInput,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frInputGroup>
       <input frInputGroupInput type="search" />

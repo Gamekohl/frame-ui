@@ -55,10 +55,7 @@ export class FrComboboxInput {
       return;
     }
 
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      this.root.close();
-    }
+    this.root.handleLeaveKeys(event);
   }
 }
 

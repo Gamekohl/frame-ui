@@ -131,7 +131,7 @@ export const TOGGLE_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add toggle',
+      code: 'npx @frame-ui-ng/cli info toggle',
     },
     manual: {
       steps: [

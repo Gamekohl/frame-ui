@@ -150,7 +150,7 @@ export const POPOVER_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add popover',
+      code: 'npx @frame-ui-ng/cli info popover',
     },
     manual: {
       steps: [

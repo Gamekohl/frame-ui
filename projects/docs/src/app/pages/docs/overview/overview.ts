@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FrButton, FrButtonIcon, FrButtonLabel, FrCornerHandles } from '@frame-ui-ng/components';
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -32,6 +32,7 @@ interface IntroStatus {
   selector: 'app-overview',
   imports: [FrButton, FrButtonIcon, FrButtonLabel, NgIcon, RouterLink, FrCornerHandles],
   templateUrl: './overview.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   viewProviders: [
     provideIcons({
       tablerArrowRight,
@@ -65,7 +66,7 @@ export class Overview {
     {
       title: 'Built for modern Angular',
       description:
-        'The foundation targets current Angular practices and is aligned with Angular 21+ era tooling, patterns, and ergonomics.',
+        'The foundation targets current Angular practices and is aligned with Angular 22+ era tooling, patterns, and ergonomics.',
       icon: 'tablerRocket',
     },
     {

@@ -1,5 +1,5 @@
-import { Component, inject } from '@angular/core';
-import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs/operators';
 import { ComponentsCatalogService } from './shared/services/components-catalog.service';
@@ -7,6 +7,7 @@ import { ComponentsCatalogService } from './shared/services/components-catalog.s
 @Component({
   selector: 'app-docs',
   imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './docs.html',
 })
 export class DocsComponent {

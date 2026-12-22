@@ -1,16 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { FrSpinner } from '../spinner';
 
 @Component({
   imports: [FrSpinner],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<span frSpinner size="lg" label="Saving"></span>`,
 })
 class SpinnerHostComponent {}
 
 @Component({
   imports: [FrSpinner],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<frame-spinner decorative sizeValue="2rem" duration="1s" stroke="3px" />`,
 })
 class DecorativeSpinnerHostComponent {}
@@ -39,4 +41,3 @@ describe('FrSpinner', () => {
     expect(spinner.style.getPropertyValue('--frame-spinner-stroke')).toBe('3px');
   });
 });
-

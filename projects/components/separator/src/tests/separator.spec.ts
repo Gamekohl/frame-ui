@@ -1,10 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FrSeparator } from '../separator';
 
 @Component({
   imports: [FrSeparator],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div
       frSeparator

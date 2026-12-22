@@ -250,7 +250,7 @@ export const CONTEXT_MENU_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add context-menu',
+      code: 'npx @frame-ui-ng/cli info context-menu',
     },
     manual: {
       steps: [

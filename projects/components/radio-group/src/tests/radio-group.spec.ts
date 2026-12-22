@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 
@@ -11,9 +11,22 @@ import {
 } from '../radio-group';
 
 @Component({
-  imports: [FrRadioGroup, FrRadioGroupCard, FrRadioGroupCardMeta, FrRadioGroupField, FrRadioGroupItem],
+  imports: [
+    FrRadioGroup,
+    FrRadioGroupCard,
+    FrRadioGroupCardMeta,
+    FrRadioGroupField,
+    FrRadioGroupItem,
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <div frRadioGroup [orientation]="orientation()" [variant]="variant()" [disabled]="disabled()" aria-label="Density">
+    <div
+      frRadioGroup
+      [orientation]="orientation()"
+      [variant]="variant()"
+      [disabled]="disabled()"
+      aria-label="Density"
+    >
       <label frRadioGroupCard>
         <input frRadioGroupItem type="radio" name="density" value="compact" checked />
         Compact
@@ -34,6 +47,7 @@ class RadioGroupHost {
 
 @Component({
   imports: [ReactiveFormsModule, FrRadioGroup, FrRadioGroupItem],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frRadioGroup aria-label="Plan">
       <label>
@@ -83,9 +97,9 @@ describe('FrRadioGroup', () => {
         .querySelector('[frRadioGroupField]')
         ?.classList.contains('frame-radio-group__field'),
     ).toBe(true);
-    expect(fixture.nativeElement.querySelector('[frRadioGroupField]')?.getAttribute('data-orientation')).toBe(
-      'horizontal',
-    );
+    expect(
+      fixture.nativeElement.querySelector('[frRadioGroupField]')?.getAttribute('data-orientation'),
+    ).toBe('horizontal');
 
     fixture.componentInstance.orientation.set('horizontal');
     fixture.componentInstance.variant.set('cards');

@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-select-trigger-height: var(--frame-density-control-height-lg);
   --frame-select-trigger-min-width: 12rem;
   --frame-select-trigger-gap: var(--frame-density-gap-md);

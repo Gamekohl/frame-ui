@@ -1,4 +1,4 @@
-import { Directive, InjectionToken, booleanAttribute, input } from '@angular/core';
+import { Directive, InjectionToken, booleanAttribute, inject, input } from '@angular/core';
 
 import {
   FR_DROPDOWN_MENU_CONTENT,
@@ -108,9 +108,12 @@ export class FrNavigationMenuPanel {}
   host: {
     class: 'frame-navigation-menu__link',
     '[attr.data-active]': 'active() ? "" : null',
+    '(click)': 'menu?.closeAll()',
   },
 })
 export class FrNavigationMenuLink {
+  protected readonly menu = inject(FrDropdownMenuTree, { optional: true });
+
   readonly active = input(false, { transform: booleanAttribute });
 }
 

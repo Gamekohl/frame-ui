@@ -18,7 +18,7 @@ export const CALENDAR_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add calendar',
+      code: 'npx @frame-ui-ng/cli info calendar',
     },
     manual: {
       steps: [

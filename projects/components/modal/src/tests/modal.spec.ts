@@ -1,4 +1,11 @@
-import { Component, TemplateRef, inject, input, viewChild } from '@angular/core';
+import {
+  Component,
+  TemplateRef,
+  inject,
+  input,
+  viewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
@@ -30,6 +37,7 @@ import {
     FrModalTrigger,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button [frModalTrigger]="modal">Open</button>
 
@@ -54,6 +62,7 @@ class TriggerHostComponent {}
 @Component({
   imports: [FrModalContent, FrModalPanel, FrModalTrigger],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button [frModalTrigger]="modal">Open</button>
 
@@ -67,6 +76,7 @@ class NoCloseHostComponent {}
 @Component({
   imports: [FrModalClose, FrModalContent, FrModalFooter, FrModalPanel, FrModalTrigger],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button [frModalTrigger]="modal">Open</button>
 
@@ -85,6 +95,7 @@ class DisableCloseHostComponent {}
 @Component({
   imports: [FrModalContent, FrModalPanel, FrModalTrigger],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button [frModalTrigger]="modal" style="--frame-modal-bg: rgb(1 2 3);">Open</button>
 
@@ -98,6 +109,7 @@ class CustomPropertyHostComponent {}
 @Component({
   imports: [FrModalPanel],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<frame-modal-panel>{{ data.message }}</frame-modal-panel>`,
 })
 class ProgrammaticContentComponent {
@@ -107,6 +119,7 @@ class ProgrammaticContentComponent {
 @Component({
   imports: [FrModalPanel],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<div frModalPanel class="w-full max-w-2xl">Wide modal</div>`,
 })
 class ProgrammaticWideContentComponent {}
@@ -114,6 +127,7 @@ class ProgrammaticWideContentComponent {}
 @Component({
   imports: [FrModalPanel],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-modal-panel>
       {{ data.message }}
@@ -132,6 +146,7 @@ class ProgrammaticDataComponent {
 
 @Component({
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<p class="programmatic-shell-body">{{ message() }} {{ data.suffix }}</p>`,
 })
 class ProgrammaticShellBodyComponent {
@@ -141,7 +156,10 @@ class ProgrammaticShellBodyComponent {
 
 @Component({
   standalone: true,
-  template: `<ng-template #content><frame-modal-panel>Template modal</frame-modal-panel></ng-template>`,
+  template: `<ng-template #content
+    ><frame-modal-panel>Template modal</frame-modal-panel></ng-template
+  >`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [FrModalPanel],
 })
 class ProgrammaticTemplateHostComponent {
@@ -166,7 +184,8 @@ describe('FrModal', () => {
     const fixture = TestBed.createComponent(TriggerHostComponent);
     fixture.detectChanges();
 
-    const trigger = fixture.debugElement.query(By.directive(FrModalTrigger)).nativeElement as HTMLButtonElement;
+    const trigger = fixture.debugElement.query(By.directive(FrModalTrigger))
+      .nativeElement as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable();
@@ -192,7 +211,8 @@ describe('FrModal', () => {
     const fixture = TestBed.createComponent(TriggerHostComponent);
     fixture.detectChanges();
 
-    const trigger = fixture.debugElement.query(By.directive(FrModalTrigger)).nativeElement as HTMLButtonElement;
+    const trigger = fixture.debugElement.query(By.directive(FrModalTrigger))
+      .nativeElement as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable();
@@ -216,7 +236,8 @@ describe('FrModal', () => {
     const fixture = TestBed.createComponent(NoCloseHostComponent);
     fixture.detectChanges();
 
-    const trigger = fixture.debugElement.query(By.directive(FrModalTrigger)).nativeElement as HTMLButtonElement;
+    const trigger = fixture.debugElement.query(By.directive(FrModalTrigger))
+      .nativeElement as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable();
@@ -228,7 +249,8 @@ describe('FrModal', () => {
     const fixture = TestBed.createComponent(TriggerHostComponent);
     fixture.detectChanges();
 
-    const trigger = fixture.debugElement.query(By.directive(FrModalTrigger)).nativeElement as HTMLButtonElement;
+    const trigger = fixture.debugElement.query(By.directive(FrModalTrigger))
+      .nativeElement as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable();
@@ -247,7 +269,8 @@ describe('FrModal', () => {
     const fixture = TestBed.createComponent(DisableCloseHostComponent);
     fixture.detectChanges();
 
-    const trigger = fixture.debugElement.query(By.directive(FrModalTrigger)).nativeElement as HTMLButtonElement;
+    const trigger = fixture.debugElement.query(By.directive(FrModalTrigger))
+      .nativeElement as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable();
@@ -257,7 +280,9 @@ describe('FrModal', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    expect(document.body.querySelector('frame-modal-panel')?.textContent).toContain('Guarded modal');
+    expect(document.body.querySelector('frame-modal-panel')?.textContent).toContain(
+      'Guarded modal',
+    );
     expect(trigger.getAttribute('data-state')).toBe('open');
 
     const close = document.body.querySelector('button[frmodalclose]') as HTMLButtonElement;
@@ -283,14 +308,14 @@ describe('FrModal', () => {
     expect(panel.textContent).toContain('Opened from code');
   });
 
-  it('opens component content with data as the second argument', async () => {
+  it('opens component content with positional data and a config', async () => {
     const modal = TestBed.inject(FrModalService);
     const closedResults: unknown[] = [];
 
     const modalRef = modal.open(ProgrammaticDataComponent, {
       id: 'release-1',
       message: 'Opened with data argument',
-    });
+    }, {});
     modalRef.closed.subscribe((result) => closedResults.push(result));
     modalRef.componentRef?.changeDetectorRef.detectChanges();
 
@@ -337,15 +362,19 @@ describe('FrModal', () => {
   it('opens a configured modal shell programmatically around body content', async () => {
     const modal = TestBed.inject(FrModalService);
 
-    const modalRef = modal.open(ProgrammaticShellBodyComponent, { suffix: 'from data' }, {
-      inputs: { message: 'Rendered' },
-      description: 'Shell description',
-      footerActions: [
-        { appearance: 'outline', label: 'Cancel', result: 'cancel' },
-        { label: 'Save changes', result: 'saved' },
-      ],
-      title: 'Shell title',
-    });
+    const modalRef = modal.open(
+      ProgrammaticShellBodyComponent,
+      { suffix: 'from data' },
+      {
+        inputs: { message: 'Rendered' },
+        description: 'Shell description',
+        footerActions: [
+          { appearance: 'outline', label: 'Cancel', result: 'cancel' },
+          { label: 'Save changes', result: 'saved' },
+        ],
+        title: 'Shell title',
+      },
+    );
     modalRef.componentRef?.changeDetectorRef.detectChanges();
 
     const panel = document.body.querySelector('.frame-modal__panel') as HTMLElement;
@@ -355,7 +384,9 @@ describe('FrModal', () => {
     expect(panel.textContent).toContain('Shell description');
     expect(body.textContent?.trim()).toBe('Rendered from data');
 
-    const actions = Array.from(document.body.querySelectorAll('button.frame-button')) as HTMLButtonElement[];
+    const actions = Array.from(
+      document.body.querySelectorAll('button.frame-button'),
+    ) as HTMLButtonElement[];
     actions.at(-1)?.click();
     await waitForModalLeaveAnimation();
 
@@ -366,7 +397,8 @@ describe('FrModal', () => {
     const fixture = TestBed.createComponent(CustomPropertyHostComponent);
     fixture.detectChanges();
 
-    const trigger = fixture.debugElement.query(By.directive(FrModalTrigger)).nativeElement as HTMLButtonElement;
+    const trigger = fixture.debugElement.query(By.directive(FrModalTrigger))
+      .nativeElement as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable();
@@ -375,6 +407,6 @@ describe('FrModal', () => {
     const panel = document.body.querySelector('frame-modal-panel') as HTMLElement;
 
     expect(overlayPane.style.getPropertyValue('--frame-modal-bg').trim()).toBe('rgb(1 2 3)');
-    expect(panel.style.getPropertyValue('--frame-modal-bg').trim()).toBe('rgb(1 2 3)');
+    expect(getComputedStyle(panel).getPropertyValue('--frame-modal-bg').trim()).toBe('rgb(1 2 3)');
   });
 });

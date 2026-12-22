@@ -1,3 +1,4 @@
+import { CDK_MENU } from '@angular/cdk/menu';
 import {
   DestroyRef,
   Directive,
@@ -11,6 +12,7 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { mirrorCustomProperties } from '@frame-ui-ng/components/utils';
 
 import { FrSheetContent } from './sheet.content';
 import { FrSheetRef, FrSheetService } from './sheet.service';
@@ -28,12 +30,13 @@ import { FrSheetRef, FrSheetService } from './sheet.service';
   },
 })
 export class FrSheetTrigger {
-  private static readonly CUSTOM_PROPERTY_PREFIX = '--frame-sheet-';
-
   private readonly destroyRef = inject(DestroyRef);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly sheet = inject(FrSheetService);
-  private readonly viewContainerRef = inject(ViewContainerRef);
+  // A menu item is destroyed as soon as it is chosen, and a dialog created in its view would go with it.
+  private readonly viewContainerRef = inject(CDK_MENU, { optional: true })
+    ? undefined
+    : inject(ViewContainerRef);
   private sheetRef: FrSheetRef | null = null;
 
   readonly content = input<FrSheetContent | TemplateRef<unknown> | null>(null, {
@@ -74,26 +77,10 @@ export class FrSheetTrigger {
   }
 
   private syncCustomPropertiesToOverlay(): void {
-    const overlayElement = this.sheetRef?.overlayRef.overlayElement ?? null;
+    const pane = this.sheetRef?.overlayRef.overlayElement;
 
-    if (!overlayElement) {
-      return;
-    }
-
-    const sheetPanel = overlayElement.querySelector<HTMLElement>('.frame-sheet__panel') ?? overlayElement;
-    const sourceStyles = getComputedStyle(this.elementRef.nativeElement);
-
-    for (let index = 0; index < sourceStyles.length; index += 1) {
-      const propertyName = sourceStyles.item(index);
-
-      if (!propertyName.startsWith(FrSheetTrigger.CUSTOM_PROPERTY_PREFIX)) {
-        continue;
-      }
-
-      const propertyValue = sourceStyles.getPropertyValue(propertyName);
-
-      overlayElement.style.setProperty(propertyName, propertyValue);
-      sheetPanel.style.setProperty(propertyName, propertyValue);
+    if (pane) {
+      mirrorCustomProperties(this.elementRef.nativeElement, pane, ['--frame-sheet-']);
     }
   }
 }

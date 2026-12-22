@@ -1,0 +1,44 @@
+{
+  "name": "@frame-ui-ng/cli",
+  "version": "2.0.0",
+  "description": "Set up FrameUI in Angular apps, add ready-made blocks, and generate forms, tables, and modals.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gamekohl/frame-ui.git",
+    "directory": "projects/cli"
+  },
+  "homepage": "https://frame-ui.com",
+  "bugs": {
+    "url": "https://github.com/gamekohl/frame-ui/issues"
+  },
+  "keywords": [
+    "angular",
+    "cli",
+    "components",
+    "frame-ui",
+    "generator"
+  ],
+  "bin": {
+    "frame": "./dist/index.js",
+    "frame-ui": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "scripts": {
+    "prepublishOnly": "node build.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "typescript": "~6.0.3"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

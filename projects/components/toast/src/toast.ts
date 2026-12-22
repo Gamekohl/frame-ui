@@ -1,5 +1,14 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, TemplateRef, computed, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  TemplateRef,
+  afterRenderEffect,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
 import { FrSpinner } from '@frame-ui-ng/components/spinner';
 
 import { FrToastService } from './toast.service';
@@ -12,6 +21,7 @@ import { FR_TOAST_POSITIONS, FrToastPosition, FrToastRecord } from './toast.type
   host: {
     class: 'frame-toast-viewport',
     '[attr.data-strategy]': 'strategy()',
+    '[attr.popover]': 'strategy() === "fixed" ? "manual" : null',
     '[attr.aria-live]': 'politeness()',
     '[attr.aria-label]': 'label()',
   },
@@ -115,6 +125,29 @@ export class FrToastViewport {
 
     return groups;
   });
+
+  constructor() {
+    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
+    // Modals live in the browser's top layer, which no z-index can beat, so toasts join it on top.
+    afterRenderEffect(() => {
+      const count = this.toast.toasts().length;
+
+      if (this.strategy() !== 'fixed' || typeof host.showPopover !== 'function') {
+        return;
+      }
+
+      const isOpen = host.matches(':popover-open');
+
+      if (isOpen && (count === 0 || document.querySelector('.cdk-overlay-popover:popover-open'))) {
+        host.hidePopover();
+      }
+
+      if (count > 0 && !host.matches(':popover-open')) {
+        host.showPopover();
+      }
+    });
+  }
 
   protected dismiss(id: string): void {
     this.toast.dismiss(id);

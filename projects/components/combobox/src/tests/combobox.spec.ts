@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -31,6 +31,7 @@ import {
     FrComboboxPanel,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frCombobox [(value)]="value" autoHighlight showClear>
       <input frComboboxInput placeholder="Select framework" />
@@ -64,6 +65,7 @@ class TestHostComponent {
     FrComboboxPanel,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frCombobox [formControl]="control">
       <input frComboboxInput />
@@ -91,6 +93,7 @@ class ReactiveFormsHostComponent {
     FrComboboxPanel,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frCombobox [(value)]="value" debugVisible>
       <input frComboboxInput />
@@ -118,6 +121,7 @@ class LabelRegistrationHostComponent {
     FrComboboxPanel,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frCombobox [(value)]="value">
       <input frComboboxInput />
@@ -138,6 +142,7 @@ class LazyLabelHostComponent {
 @Component({
   imports: [FrCombobox, FrComboboxInput],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frCombobox [(value)]="value" [itemToStringValue]="stringifyValue">
       <input frComboboxInput />
@@ -160,6 +165,7 @@ class LegacyStringifierHostComponent {
     FrComboboxPanel,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frCombobox [(value)]="value">
       <input frComboboxInput />
@@ -181,6 +187,7 @@ class SelectedSearchHostComponent {
 @Component({
   imports: [FrCombobox, FrComboboxChip, FrComboboxChips, FrComboboxChipsInput, FrComboboxValueList],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frCombobox multiple [(value)]="value">
       <div frComboboxChips>
@@ -211,6 +218,7 @@ class MultipleChipsHostComponent {
     FrComboboxValueList,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frCombobox multiple [(value)]="value">
       <div frComboboxChips>
@@ -252,6 +260,7 @@ class ChipsNavigationHostComponent {
     FrComboboxPanel,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frCombobox>
       <input frComboboxInput />

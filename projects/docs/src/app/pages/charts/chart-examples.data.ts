@@ -13,6 +13,7 @@ export type ChartCategory = {
   readonly id: ChartCategoryId | 'radar' | 'tooltip';
   readonly label: string;
   readonly disabled?: boolean;
+  readonly intro: string;
 };
 
 export type ChartCategoryId = FrChartType | 'sparkline';
@@ -38,15 +39,60 @@ export type ChartExample = {
 };
 
 export const chartCategories: readonly ChartCategory[] = [
-  { id: 'area', label: 'Area Charts' },
-  { id: 'bar', label: 'Bar Charts' },
-  { id: 'composed', label: 'Composed Charts' },
-  { id: 'line', label: 'Line Charts' },
-  { id: 'pie', label: 'Pie Charts' },
-  { id: 'donut', label: 'Donut Charts' },
-  { id: 'sparkline', label: 'Sparklines' },
-  { id: 'heatmap', label: 'Heatmap Charts' },
-  { id: 'radial', label: 'Radial Charts' },
+  {
+    id: 'area',
+    label: 'Area Charts',
+    intro:
+      'Area charts show how a total develops over time. The filled surface puts the weight on volume, so they suit traffic, revenue, and capacity trends. Use a line chart instead when many series overlap.',
+  },
+  {
+    id: 'bar',
+    label: 'Bar Charts',
+    intro:
+      'Bar charts compare separate categories or periods. Group the bars to compare series side by side, stack them to show the total, or switch to horizontal bars when labels are long.',
+  },
+  {
+    id: 'composed',
+    label: 'Composed Charts',
+    intro:
+      'Composed charts draw areas, bars, and lines on one shared axis. They fit dashboards that relate different measures, such as revenue as bars with a forecast as a line.',
+  },
+  {
+    id: 'line',
+    label: 'Line Charts',
+    intro:
+      'Line charts show the direction of a trend and make several series easy to compare. Choose a smooth, linear, sharp, or step curve depending on how your values change between points.',
+  },
+  {
+    id: 'pie',
+    label: 'Pie Charts',
+    intro:
+      'Pie charts show how a few categories share one total. Keep them to about five slices and prefer a bar chart when readers need to compare exact values.',
+  },
+  {
+    id: 'donut',
+    label: 'Donut Charts',
+    intro:
+      'Donut charts show parts of a whole like a pie chart, but use less ink and leave the center calm. They work well in compact dashboard cards next to a legend.',
+  },
+  {
+    id: 'sparkline',
+    label: 'Sparklines',
+    intro:
+      'Sparklines are small charts without axes or labels. Place them in table rows, stat cards, and lists to show a trend next to the current value.',
+  },
+  {
+    id: 'heatmap',
+    label: 'Heatmap Charts',
+    intro:
+      'Heatmaps encode values as color intensity on a grid. Use them for load by weekday and hour, or in calendar form for daily activity over several months.',
+  },
+  {
+    id: 'radial',
+    label: 'Radial Charts',
+    intro:
+      'Radial charts draw progress around a circle. They are useful for quotas, completion, and utilization where each value has a known maximum.',
+  },
 ];
 
 const trafficData = [

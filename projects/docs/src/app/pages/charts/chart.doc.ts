@@ -83,7 +83,7 @@ export const CHART_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add chart',
+      code: 'npx @frame-ui-ng/cli info chart',
     },
     manual: {
       steps: [

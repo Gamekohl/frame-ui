@@ -1,6 +1,8 @@
+import { FocusTrap, FocusTrapFactory } from '@angular/cdk/a11y';
+import { CDK_MENU } from '@angular/cdk/menu';
 import { ConnectedOverlayPositionChange, ConnectedPosition, Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,12 +14,14 @@ import {
   booleanAttribute,
   inject,
   input,
+  isDevMode,
   numberAttribute,
   output,
   signal,
 } from '@angular/core';
 import { FrButton, FrButtonAppearance, FrButtonLabel, FrButtonSize } from '@frame-ui-ng/components/button';
 import { FrPopoverAlignment, FrPopoverSide } from '@frame-ui-ng/components/popover';
+import { mirrorCustomProperties } from '@frame-ui-ng/components/utils';
 
 export type FrConfirmPopoverResult = 'cancel' | 'confirm';
 
@@ -76,6 +80,9 @@ export class FrConfirmPopover {
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly overlay = inject(Overlay);
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly document = inject(DOCUMENT);
+  private readonly focusTrapFactory = inject(FocusTrapFactory);
+  private focusTrap: FocusTrap | null = null;
 
   readonly config = input<FrConfirmPopoverConfig | string>({}, { alias: 'frConfirmPopover' });
   readonly align = input<FrPopoverAlignment | undefined>(undefined, { alias: 'frConfirmPopoverAlign' });
@@ -116,6 +123,13 @@ export class FrConfirmPopover {
 
   constructor() {
     this.destroyRef.onDestroy(() => this.destroy());
+
+    if (isDevMode() && inject(CDK_MENU, { optional: true })) {
+      console.warn(
+        'frConfirmPopover does not work on a menu item: the menu removes the item when it is chosen. ' +
+          'Use (click) with FrConfirmModalService.open() instead.',
+      );
+    }
   }
 
   open(): void {
@@ -142,10 +156,32 @@ export class FrConfirmPopover {
 
     this.updatePanelInputs(config);
     this.isOpen.set(true);
+    this.trapFocus();
+  }
+
+  private trapFocus(): void {
+    const pane = this.overlayRef?.overlayElement;
+
+    if (!pane || this.focusTrap) {
+      return;
+    }
+
+    this.panelRef?.changeDetectorRef.detectChanges();
+    this.focusTrap = this.focusTrapFactory.create(pane);
+    // Lands on Cancel, so a second Enter does not confirm by accident.
+    if (!this.focusTrap.focusInitialElement()) {
+      pane.querySelector<HTMLElement>('.frame-confirm-popover__content')?.focus();
+    }
   }
 
   close(result?: FrConfirmPopoverResult): void {
     this.detachPanel({ dispose: true });
+
+    // Focus was inside the removed panel.
+    if (this.document.activeElement === this.document.body) {
+      this.elementRef.nativeElement.focus();
+    }
+
     this.closed.emit(result);
 
     if (result === 'confirm') {
@@ -174,8 +210,11 @@ export class FrConfirmPopover {
 
   protected handleKeydown(event: KeyboardEvent): void {
     if (event.key === 'Escape') {
-      event.preventDefault();
-      this.close();
+      if (this.isOpen()) {
+        event.preventDefault();
+        this.close();
+      }
+
       return;
     }
 
@@ -287,26 +326,13 @@ export class FrConfirmPopover {
   }
 
   private syncCustomPropertiesToOverlay(): void {
-    const overlayPane = this.overlayRef?.overlayElement;
-    const panel = overlayPane?.querySelector<HTMLElement>('.frame-confirm-popover__content');
+    const pane = this.overlayRef?.overlayElement;
 
-    if (!overlayPane || !panel || typeof getComputedStyle === 'undefined') {
-      return;
-    }
-
-    const sourceStyles = getComputedStyle(this.elementRef.nativeElement);
-
-    // Overlay content is portaled, so copy popover-compatible token overrides from the trigger.
-    for (let index = 0; index < sourceStyles.length; index += 1) {
-      const propertyName = sourceStyles.item(index);
-
-      if (!propertyName.startsWith('--frame-popover-') && !propertyName.startsWith('--frame-confirm-popover-')) {
-        continue;
-      }
-
-      const propertyValue = sourceStyles.getPropertyValue(propertyName);
-      overlayPane.style.setProperty(propertyName, propertyValue);
-      panel.style.setProperty(propertyName, propertyValue);
+    if (pane) {
+      mirrorCustomProperties(this.elementRef.nativeElement, pane, [
+        '--frame-popover-',
+        '--frame-confirm-popover-',
+      ]);
     }
   }
 
@@ -321,6 +347,8 @@ export class FrConfirmPopover {
   }
 
   private detachPanel(options: { dispose?: boolean } = {}): void {
+    this.focusTrap?.destroy();
+    this.focusTrap = null;
     this.overlayRef?.detach();
     this.panelRef = null;
     this.isOpen.set(false);
@@ -340,6 +368,7 @@ export class FrConfirmPopover {
       <div
         class="frame-popover__content frame-confirm-popover__content frame-corner-handles"
         role="alertdialog"
+        tabindex="-1"
       [attr.aria-describedby]="descriptionId()"
       [attr.aria-labelledby]="titleId()"
       [attr.data-side]="side()"

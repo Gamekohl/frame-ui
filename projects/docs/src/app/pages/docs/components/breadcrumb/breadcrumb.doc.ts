@@ -28,7 +28,7 @@ export const BREADCRUMB_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add breadcrumb',
+      code: 'npx @frame-ui-ng/cli info breadcrumb',
     },
     manual: {
       steps: [

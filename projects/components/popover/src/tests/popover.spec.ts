@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import {
@@ -25,6 +25,7 @@ import {
     FrPopoverTitle,
     FrPopoverTrigger,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-popover [(open)]="open">
       <button [frPopoverTrigger]="content" type="button">Open</button>
@@ -86,7 +87,9 @@ describe('FrPopover', () => {
 
     expect(panel?.querySelector('.frame-popover__header')).not.toBeNull();
     expect(panel?.querySelector('.frame-popover__title')?.textContent).toContain('Workspace');
-    expect(panel?.querySelector('.frame-popover__description')?.textContent).toContain('Adjust project settings');
+    expect(panel?.querySelector('.frame-popover__description')?.textContent).toContain(
+      'Adjust project settings',
+    );
     expect(panel?.querySelector('.frame-popover__body')).not.toBeNull();
 
     const close = panel?.querySelector('[frPopoverClose]') as HTMLButtonElement;

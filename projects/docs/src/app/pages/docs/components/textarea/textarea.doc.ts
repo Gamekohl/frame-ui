@@ -127,7 +127,7 @@ export const TEXTAREA_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add textarea',
+      code: 'npx @frame-ui-ng/cli info textarea',
     },
     manual: {
       steps: [

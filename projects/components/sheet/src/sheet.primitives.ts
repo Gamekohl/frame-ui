@@ -1,5 +1,12 @@
-import { DialogRef } from '@angular/cdk/dialog';
-import { Component, Directive, booleanAttribute, inject, input } from '@angular/core';
+import { CdkDialogContainer, DialogRef } from '@angular/cdk/dialog';
+import {
+  Component,
+  Directive,
+  booleanAttribute,
+  inject,
+  input,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 
 export const FR_SHEET_SIDES = ['top', 'right', 'bottom', 'left'] as const;
 export type FrSheetSide = (typeof FR_SHEET_SIDES)[number];
@@ -7,6 +14,8 @@ export type FrSheetSide = (typeof FR_SHEET_SIDES)[number];
 export function coerceSheetSide(value: unknown): FrSheetSide {
   return value === 'top' || value === 'bottom' || value === 'left' ? value : 'right';
 }
+
+let nextTitleId = 0;
 
 /** Close control for sheet. */
 @Directive({
@@ -33,11 +42,20 @@ export class FrSheetClose {
     '[attr.data-scrollable]': 'scrollable() ? "" : null',
     '[attr.data-side]': 'side()',
   },
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ng-content />
     @if (showCloseButton()) {
       <button class="frame-sheet__close" type="button" aria-label="Close sheet" (click)="close()">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <path d="M18 6 6 18"></path>
           <path d="m6 6 12 12"></path>
         </svg>
@@ -89,9 +107,21 @@ export class FrSheetFooter {}
   selector: '[frSheetTitle], frame-sheet-title',
   host: {
     class: 'frame-sheet__title',
+    '[id]': 'id()',
   },
 })
-export class FrSheetTitle {}
+export class FrSheetTitle {
+  readonly id = input(`frame-sheet-title-${nextTitleId++}`);
+
+  constructor() {
+    const container = inject(DialogRef, { optional: true })?.containerInstance as
+      | Partial<CdkDialogContainer>
+      | undefined;
+
+    // Gives the dialog its accessible name; deferred because the container is already being rendered.
+    queueMicrotask(() => container?._addAriaLabelledBy?.(this.id()));
+  }
+}
 
 /** Description slot for sheet. */
 @Directive({

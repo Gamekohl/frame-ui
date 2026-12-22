@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {
   FrBadge,
   FrBadgeVariant,
@@ -22,6 +22,7 @@ import changelog060 from './entries/0.6.0-beta.0.json';
 import changelog100 from './entries/1.0.0.json';
 import changelog101 from './entries/1.0.1.json';
 import changelog110 from './entries/1.1.0.json';
+import changelog200 from './entries/2.0.0.json';
 
 type ChangelogSection = {
   readonly title: string;
@@ -71,10 +72,12 @@ type ChangelogEntry = {
     FrCardTitle,
     FrCornerHandles,
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './changelog.html',
 })
 export class Changelog {
   protected readonly entries: readonly ChangelogEntry[] = [
+    changelog200 as ChangelogEntry,
     changelog110 as ChangelogEntry,
     changelog101 as ChangelogEntry,
     changelog100 as ChangelogEntry,

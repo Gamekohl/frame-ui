@@ -1,0 +1,65 @@
+#!/usr/bin/env node
+import { parseArgs } from './args.js';
+import { applyPlan } from './changes.js';
+import { runAdd } from './commands/add.js';
+import { runDoctor } from './commands/doctor.js';
+import { runGenerate } from './commands/generate.js';
+import { runInfo } from './commands/info.js';
+import { runInit } from './commands/init.js';
+
+const HELP = `FrameUI CLI. Run it with "npx @frame-ui-ng/cli <command>".
+
+  init                              Install and connect FrameUI in an Angular app
+  add [block...]                    Copy ready-made screens into the app, e.g. login signup
+  generate form|table|modal <name> --fields <list>
+                                    Write a typed form, table, or form modal
+  info [component]                  Show imports, selectors, inputs, and outputs
+  doctor [--fix]                    Find setup mistakes and missing component imports
+
+Fields
+  name:type[:options][:optional], separated by commas. Types: text (default), email,
+  password, url, tel, number, textarea, select, checkbox, switch, date.
+  Example: --fields "name,email:email,plan:select:free/pro,birthday:date:optional"
+
+Options
+  --project <name>                  Application in a workspace with several
+  --cwd <path>                      Workspace folder
+  --dry-run                         Show what would change
+  --force                           Replace existing files (add, generate)
+  --path <folder>                   Target folder, relative to src/app (add, generate)
+  --package-manager <name>          npm, pnpm, yarn, or bun
+  --skip-install                    Do not install packages
+  -y, --yes                         Do not ask (init)
+  --theme class|data-theme          How dark mode is switched (init)
+  --charts                          Include @frame-ui-ng/charts (init)
+  --no-tokens                       Leave page and Tailwind colors alone (init)
+`;
+
+async function main(): Promise<void> {
+  const { command, args, options } = parseArgs(process.argv.slice(2));
+
+  switch (command) {
+    case 'help':
+      return console.log(HELP);
+    case 'init': {
+      const plan = await runInit(options);
+      return plan ? applyPlan(plan, options) : console.log('Cancelled. Nothing was changed.');
+    }
+    case 'add':
+      return runAdd(args, options);
+    case 'generate':
+    case 'g':
+      return applyPlan(runGenerate(args, options), options);
+    case 'info':
+      return runInfo(args[0], options);
+    case 'doctor':
+      return runDoctor(options);
+    default:
+      throw new Error(`Unknown command "${command}". Run "npx @frame-ui-ng/cli help".`);
+  }
+}
+
+main().catch((error: unknown) => {
+  console.error(`Error: ${error instanceof Error ? error.message : String(error)}`);
+  process.exitCode = 1;
+});

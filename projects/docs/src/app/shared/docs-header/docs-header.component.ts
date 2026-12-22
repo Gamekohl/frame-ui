@@ -7,6 +7,7 @@ import {
   ViewContainerRef,
   inject,
   viewChild,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
@@ -68,6 +69,7 @@ import {
   host: {
     '(document:keydown)': 'handleDocumentKeydown($event)',
   },
+  changeDetection: ChangeDetectionStrategy.OnPush,
   viewProviders: [provideIcons(DOCS_HEADER_ICONS)],
 })
 export class DocsHeaderComponent {
@@ -184,7 +186,7 @@ export class DocsHeaderComponent {
   }
 
   handleDocumentKeydown(event: KeyboardEvent): void {
-    if (event.defaultPrevented || !event.altKey || event.key.toLowerCase() !== 'p') {
+    if (event.defaultPrevented || !event.altKey || event.key?.toLowerCase() !== 'p') {
       return;
     }
 

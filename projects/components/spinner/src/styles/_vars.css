@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-spinner-size: 1rem;
   --frame-spinner-stroke: 2px;
   --frame-spinner-track-color: color-mix(in srgb, currentColor 24%, transparent);

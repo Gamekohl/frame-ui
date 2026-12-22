@@ -36,7 +36,7 @@ export class FrModalContent {
   readonly role = input<'dialog' | 'alertdialog'>('dialog');
   readonly width = input<string | null>(null);
 
-  buildConfig(viewContainerRef: ViewContainerRef): FrModalConfig {
+  buildConfig(viewContainerRef?: ViewContainerRef): FrModalConfig {
     return {
       ariaLabel: this.ariaLabel() ?? undefined,
       ariaLabelledBy: this.ariaLabelledBy() ?? undefined,

@@ -13,7 +13,9 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { mirrorCustomProperties } from '@frame-ui-ng/components/utils';
 
+import { syncMenuItemDisabled } from './dropdown-menu.item-state';
 import { FrDropdownMenuContent } from './dropdown-menu.content';
 import { defaultPositions } from './dropdown-menu.position';
 import { FR_DROPDOWN_MENU_PARENT, FrDropdownMenuTree } from './dropdown-menu.root';
@@ -27,14 +29,12 @@ import { FrDropdownMenuItemVariant, FrDropdownMenuTriggerMode } from './dropdown
   },
 })
 abstract class FrDropdownMenuTriggerBase implements DoCheck, OnDestroy {
-  private static readonly CUSTOM_PROPERTY_PREFIX = '--frame-dropdown-menu-';
-
   protected readonly cdkMenuTrigger = inject(CdkMenuTrigger);
   private readonly destroyRef = inject(DestroyRef);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly tree = inject(FrDropdownMenuTree);
   private readonly parent = inject(FR_DROPDOWN_MENU_PARENT);
-  protected readonly isOpen = signal(false);
+  readonly isOpen = signal(false);
   private menuContentOverride: FrDropdownMenuContent | null | undefined;
 
   constructor() {
@@ -60,6 +60,10 @@ abstract class FrDropdownMenuTriggerBase implements DoCheck, OnDestroy {
       }
 
       this.isOpen.set(false);
+
+      if (!this.isSubmenuTrigger) {
+        this.tree.reset();
+      }
     });
   }
 
@@ -110,6 +114,11 @@ abstract class FrDropdownMenuTriggerBase implements DoCheck, OnDestroy {
       this.tree.cancelClose();
 
       if (!this.cdkMenuTrigger.isOpen()) {
+        // A submenu must not make a root menu opened by click close on mouse leave.
+        if (!this.isSubmenuTrigger) {
+          this.tree.markOpenedByHover();
+        }
+
         this.cdkMenuTrigger.open();
       }
     }
@@ -125,9 +134,7 @@ abstract class FrDropdownMenuTriggerBase implements DoCheck, OnDestroy {
       return;
     }
 
-    if (this.triggerMode === 'hover' || this.triggerMode === 'both') {
-      this.tree.leaveInteractiveArea(this.closeDelay);
-    }
+    this.tree.leaveInteractiveArea(this.closeDelay);
   }
 
   close(): void {
@@ -158,30 +165,14 @@ abstract class FrDropdownMenuTriggerBase implements DoCheck, OnDestroy {
   }
 
   private syncCustomPropertiesToOverlay(): void {
-    const overlayRef = (this.cdkMenuTrigger as unknown as { overlayRef?: { overlayElement?: HTMLElement | null } })
-      .overlayRef;
-    const overlayElement = overlayRef?.overlayElement ?? null;
+    const { overlayRef } = this.cdkMenuTrigger as unknown as {
+      overlayRef?: { overlayElement?: HTMLElement | null };
+    };
 
-    if (!overlayElement) {
-      return;
-    }
-
-    const menuPanel =
-      overlayElement.querySelector<HTMLElement>('.frame-dropdown-menu__content') ?? overlayElement;
-    const sourceStyles = getComputedStyle(this.elementRef.nativeElement);
-
-    // CDK portals the menu, so trigger-scoped CSS variables must be mirrored manually.
-    for (let index = 0; index < sourceStyles.length; index += 1) {
-      const propertyName = sourceStyles.item(index);
-
-      if (!propertyName.startsWith(FrDropdownMenuTriggerBase.CUSTOM_PROPERTY_PREFIX)) {
-        continue;
-      }
-
-      const propertyValue = sourceStyles.getPropertyValue(propertyName);
-
-      overlayElement.style.setProperty(propertyName, propertyValue);
-      menuPanel.style.setProperty(propertyName, propertyValue);
+    if (overlayRef?.overlayElement) {
+      mirrorCustomProperties(this.elementRef.nativeElement, overlayRef.overlayElement, [
+        '--frame-dropdown-menu-',
+      ]);
     }
   }
 }
@@ -189,7 +180,10 @@ abstract class FrDropdownMenuTriggerBase implements DoCheck, OnDestroy {
 /** Trigger control for dropdown menu. */
 @Directive({
   selector: '[frDropdownMenuTrigger]',
-  hostDirectives: [CdkMenuTrigger],
+  exportAs: 'frDropdownMenuTrigger',
+  hostDirectives: [
+    { directive: CdkMenuTrigger, outputs: ['cdkMenuOpened: opened', 'cdkMenuClosed: closed'] },
+  ],
   host: {
     class: 'frame-dropdown-menu__trigger',
     '[attr.data-state]': 'isOpen() ? "open" : "closed"',
@@ -211,6 +205,7 @@ export class FrDropdownMenuTrigger extends FrDropdownMenuTriggerBase {
   hostDirectives: [CdkMenuItem, CdkMenuTrigger],
   host: {
     class: 'frame-dropdown-menu__item frame-dropdown-menu__sub-trigger',
+    '[attr.disabled]': 'disabled() ? "" : null',
     '[attr.data-inset]': 'inset() ? "" : null',
     '[attr.data-state]': 'isOpen() ? "open" : "closed"',
     '[attr.data-variant]': 'variant()',
@@ -220,10 +215,16 @@ export class FrDropdownMenuSubTrigger extends FrDropdownMenuTriggerBase {
   readonly menuContent = input<FrDropdownMenuContent | null>(null, {
     alias: 'frDropdownMenuSubTrigger',
   });
+  readonly disabled = input(false, { transform: booleanAttribute });
   readonly inset = input(false, { transform: booleanAttribute });
   readonly triggerModeInput = input<FrDropdownMenuTriggerMode | null>(null, {
     alias: 'triggerMode',
   });
   readonly variant = input<FrDropdownMenuItemVariant>('default');
   protected readonly isSubmenuTrigger = true;
+
+  constructor() {
+    super();
+    syncMenuItemDisabled(inject(CdkMenuItem), this.disabled);
+  }
 }

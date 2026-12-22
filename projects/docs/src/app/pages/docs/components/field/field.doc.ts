@@ -116,7 +116,7 @@ export const FIELD_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add field',
+      code: 'npx @frame-ui-ng/cli info field',
     },
     manual: {
       steps: [

@@ -39,12 +39,7 @@ export type FrTableVariant = (typeof FR_TABLE_VARIANTS)[number];
 @Component({
   selector: 'table[frTable], frame-table',
   exportAs: 'frTable',
-  imports: [
-    DataRowOutlet,
-    FooterRowOutlet,
-    HeaderRowOutlet,
-    NoDataRowOutlet,
-  ],
+  imports: [DataRowOutlet, FooterRowOutlet, HeaderRowOutlet, NoDataRowOutlet],
   host: {
     class: 'cdk-table frame-table',
     '[class.frame-corner-handles]': 'variant() === "outline" || variant() === "card"',
@@ -68,7 +63,7 @@ export type FrTableVariant = (typeof FR_TABLE_VARIANTS)[number];
       useValue: null,
     },
   ],
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
   template: `
     <ng-content select="caption" />
@@ -223,7 +218,7 @@ export class FrFooterCell {}
       useExisting: FrHeaderRow,
     },
   ],
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
   template: CDK_ROW_TEMPLATE,
 })
@@ -243,7 +238,7 @@ export class FrHeaderRow extends CdkHeaderRow {}
       useExisting: FrRow,
     },
   ],
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
   template: CDK_ROW_TEMPLATE,
 })
@@ -263,7 +258,7 @@ export class FrRow extends CdkRow {}
       useExisting: FrFooterRow,
     },
   ],
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
   template: CDK_ROW_TEMPLATE,
 })
@@ -365,4 +360,3 @@ export class FrTableVirtualRow {}
   },
 })
 export class FrTableVirtualCell {}
-

@@ -18,9 +18,11 @@ import {
   inject,
   input,
   model,
+  output,
   signal,
   ViewContainerRef,
   viewChild,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 
 import { FrControlValueAccessor, provideDsValueAccessor } from '@frame-ui-ng/components/forms';
@@ -77,6 +79,7 @@ const POSITIONS: ConnectedPosition[] = [
     '[attr.data-invalid]': 'invalid() ? "" : null',
     '[attr.data-show-clear]': 'showClear() ? "" : null',
   },
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span cdkOverlayOrigin #origin="cdkOverlayOrigin" class="frame-combobox__anchor">
       <ng-content />
@@ -128,10 +131,11 @@ export class FrCombobox
   readonly itemToStringValue = input<FrComboboxStringifier>(defaultComboboxStringifier);
   readonly multiple = input(false, { transform: booleanAttribute });
   readonly showClear = input(false, { transform: booleanAttribute });
+  readonly openChange = output<boolean>();
   readonly value = model<FrComboboxValue | FrComboboxValue[] | null>(null);
 
   readonly disabled = computed(() => this.disabledInput() || this.formDisabled());
-  readonly invalid = computed(() => this.invalidInput() || this.formInvalid());
+  readonly invalid = computed(() => this.showInvalid(this.invalidInput()));
   readonly isOpen = signal(false);
   readonly query = signal('');
   readonly queryActive = signal(false);
@@ -230,10 +234,11 @@ export class FrCombobox
     this.bumpItems();
   }
 
-  visibleItems(): FrComboboxItem[] {
+  /** Cached because every item reads it to resolve its highlight state. */
+  readonly visibleItems = computed(() => {
     this.itemsVersion();
     return Array.from(this.items).filter((item) => item.isVisible());
-  }
+  });
 
   visibleCount(): number {
     return this.visibleItems().length;
@@ -270,12 +275,27 @@ export class FrCombobox
   }
 
   open(): void {
-    if (this.disabled()) {
+    if (this.disabled() || this.isOpen()) {
       return;
     }
 
     this.measureAnchor();
     this.isOpen.set(true);
+    this.openChange.emit(true);
+  }
+
+  /** Keys that leave the field; shared by the text and the chips input. */
+  handleLeaveKeys(event: KeyboardEvent): void {
+    if (event.key === 'Tab' && this.isOpen()) {
+      this.close();
+    }
+
+    if (event.key === 'Escape' && this.isOpen()) {
+      event.preventDefault();
+      // The Escape is used up here; a surrounding modal must stay open.
+      event.stopPropagation();
+      this.close();
+    }
   }
 
   close(): void {
@@ -283,7 +303,10 @@ export class FrCombobox
       return;
     }
 
-    this.isOpen.set(false);
+    if (this.isOpen()) {
+      this.isOpen.set(false);
+      this.openChange.emit(false);
+    }
     if (!this.query()) {
       this.queryActive.set(false);
     }

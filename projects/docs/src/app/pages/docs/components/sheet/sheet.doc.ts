@@ -209,7 +209,7 @@ export const SHEET_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add sheet',
+      code: 'npx @frame-ui-ng/cli info sheet',
     },
     manual: {
       steps: [

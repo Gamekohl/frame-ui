@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-combobox-control-height: var(--frame-density-control-height-lg);
   --frame-combobox-control-radius: var(--frame-radius-md);
   --frame-combobox-control-bg: var(--frame-surface);

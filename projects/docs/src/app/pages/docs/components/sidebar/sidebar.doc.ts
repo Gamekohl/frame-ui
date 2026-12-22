@@ -252,7 +252,7 @@ export const SIDEBAR_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add sidebar',
+      code: 'npx @frame-ui-ng/cli info sidebar',
     },
     manual: {
       steps: [

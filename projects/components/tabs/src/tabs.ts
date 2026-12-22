@@ -7,7 +7,6 @@ import {
   inject,
   input,
   model,
-  output,
 } from '@angular/core';
 
 export const FR_TABS_ORIENTATIONS = ['horizontal', 'vertical'] as const;
@@ -56,11 +55,9 @@ export class FrTabs {
     transform: coerceActivation,
   });
   readonly value = model<string | null>(null);
-  readonly valueChange = output<string>();
 
   select(value: string): void {
     this.value.set(value);
-    this.valueChange.emit(value);
   }
 
   isSelected(value: string | null): boolean {
@@ -138,7 +135,9 @@ export class FrTabsList {
 
   private triggers(): HTMLElement[] {
     return Array.from(
-      this.elementRef.nativeElement.querySelectorAll<HTMLElement>('[data-frame-tabs-trigger]:not([data-disabled])'),
+      this.elementRef.nativeElement.querySelectorAll<HTMLElement>(
+        '[data-frame-tabs-trigger]:not([data-disabled])',
+      ),
     );
   }
 }
@@ -170,8 +169,12 @@ export class FrTabsTrigger {
   readonly active = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
 
-  protected readonly isActive = computed(() => this.active() || !!this.root?.isSelected(this.value()));
-  protected readonly contentId = computed(() => (this.value() ? `frame-tabs-content-${this.value()}` : null));
+  protected readonly isActive = computed(
+    () => this.active() || !!this.root?.isSelected(this.value()),
+  );
+  protected readonly contentId = computed(() =>
+    this.value() ? `frame-tabs-content-${this.value()}` : null,
+  );
 
   protected handleClick(event: Event): void {
     if (this.disabled()) {
@@ -210,7 +213,8 @@ export class FrTabsContent {
   readonly value = input.required<string>();
   readonly active = input(false, { transform: booleanAttribute });
 
-  protected readonly isActive = computed(() => this.active() || !!this.root?.isSelected(this.value()));
+  protected readonly isActive = computed(
+    () => this.active() || !!this.root?.isSelected(this.value()),
+  );
   protected readonly contentId = computed(() => `frame-tabs-content-${this.value()}`);
 }
-

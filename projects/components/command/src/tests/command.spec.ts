@@ -1,4 +1,11 @@
-import { Component, TemplateRef, inject, signal, viewChild } from '@angular/core';
+import {
+  Component,
+  TemplateRef,
+  inject,
+  signal,
+  viewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
@@ -32,6 +39,7 @@ import {
     FrCommandSeparator,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <section frCommand [closeOnSelect]="closeOnSelect()" (itemSelected)="selected.set($event)">
       <input frCommandInput placeholder="Search commands" />
@@ -80,6 +88,7 @@ class CommandHostComponent {
     FrCommandList,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button [frCommandDialogTrigger]="dialog">Open</button>
 
@@ -98,13 +107,12 @@ class CommandDialogHostComponent {}
 @Component({
   imports: [FrCommand, FrCommandInput, FrCommandItem, FrCommandList],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <section frCommand>
       <input frCommandInput />
       <div frCommandList>
-        <button frCommandItem value="programmatic" label="Programmatic">
-          Programmatic
-        </button>
+        <button frCommandItem value="programmatic" label="Programmatic">Programmatic</button>
       </div>
     </section>
   `,
@@ -114,6 +122,7 @@ class ProgrammaticCommandComponent {}
 @Component({
   imports: [FrCommand, FrCommandInput, FrCommandItem, FrCommandList],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ng-template #content>
       <section frCommand>
@@ -141,21 +150,28 @@ describe('FrCommand', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const input = fixture.debugElement.query(By.directive(FrCommandInput)).nativeElement as HTMLInputElement;
+    const input = fixture.debugElement.query(By.directive(FrCommandInput))
+      .nativeElement as HTMLInputElement;
     input.value = 'calc';
     input.dispatchEvent(new Event('input'));
     fixture.detectChanges();
 
-    const items = fixture.nativeElement.querySelectorAll('[frCommandItem]') as NodeListOf<HTMLElement>;
+    const items = fixture.nativeElement.querySelectorAll(
+      '[frCommandItem]',
+    ) as NodeListOf<HTMLElement>;
     expect(items[0].getAttribute('data-hidden')).toBe('');
     expect(items[2].hasAttribute('data-hidden')).toBe(false);
-    expect(fixture.nativeElement.querySelector('[frCommandEmpty]').hasAttribute('hidden')).toBe(true);
+    expect(fixture.nativeElement.querySelector('[frCommandEmpty]').hasAttribute('hidden')).toBe(
+      true,
+    );
 
     input.value = 'nothing';
     input.dispatchEvent(new Event('input'));
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('[frCommandEmpty]').hasAttribute('hidden')).toBe(false);
+    expect(fixture.nativeElement.querySelector('[frCommandEmpty]').hasAttribute('hidden')).toBe(
+      false,
+    );
   });
 
   it('selects the highlighted item with the keyboard', async () => {
@@ -175,7 +191,9 @@ describe('FrCommand', () => {
     const originalScrollIntoView = HTMLElement.prototype.scrollIntoView;
     const scrollCalls: ScrollIntoViewOptions[] = [];
 
-    HTMLElement.prototype.scrollIntoView = function scrollIntoView(options?: boolean | ScrollIntoViewOptions) {
+    HTMLElement.prototype.scrollIntoView = function scrollIntoView(
+      options?: boolean | ScrollIntoViewOptions,
+    ) {
       if (typeof options === 'object') {
         scrollCalls.push(options);
       }
@@ -190,7 +208,9 @@ describe('FrCommand', () => {
       root.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
       fixture.detectChanges();
 
-      expect(scrollCalls.some((call) => call.block === 'nearest' && call.inline === 'nearest')).toBe(true);
+      expect(
+        scrollCalls.some((call) => call.block === 'nearest' && call.inline === 'nearest'),
+      ).toBe(true);
     } finally {
       HTMLElement.prototype.scrollIntoView = originalScrollIntoView;
     }
@@ -203,8 +223,12 @@ describe('FrCommand', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const billing = fixture.nativeElement.querySelector('button[value="billing"]') as HTMLButtonElement;
-    const items = fixture.nativeElement.querySelectorAll('[frCommandItem]') as NodeListOf<HTMLButtonElement>;
+    const billing = fixture.nativeElement.querySelector(
+      'button[value="billing"]',
+    ) as HTMLButtonElement;
+    const items = fixture.nativeElement.querySelectorAll(
+      '[frCommandItem]',
+    ) as NodeListOf<HTMLButtonElement>;
 
     expect(billing.hasAttribute('disabled')).toBe(true);
     items[4].click();
@@ -244,7 +268,9 @@ describe('FrCommand', () => {
     const ref = command.open(ProgrammaticCommandComponent);
     ref.componentRef?.changeDetectorRef.detectChanges();
 
-    const overlayPane = document.body.querySelector('.frame-command-dialog__overlay-pane') as HTMLElement;
+    const overlayPane = document.body.querySelector(
+      '.frame-command-dialog__overlay-pane',
+    ) as HTMLElement;
     const host = document.body.querySelector('ng-component') as HTMLElement;
 
     expect(overlayPane).not.toBeNull();

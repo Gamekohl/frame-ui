@@ -1,7 +1,11 @@
 import { CdkMenuGroup, CdkMenuItem, CdkMenuItemCheckbox, CdkMenuItemRadio } from '@angular/cdk/menu';
 import { Directive, DoCheck, booleanAttribute, inject, input } from '@angular/core';
 
-import { FrDropdownMenuItemVariant } from '@frame-ui-ng/components/dropdown-menu';
+import {
+  FrDropdownMenuItemVariant,
+  syncMenuItemCloseOnSelect,
+  syncMenuItemDisabled,
+} from '@frame-ui-ng/components/dropdown-menu';
 
 /** Item slot for context menu. */
 @Directive({
@@ -9,13 +13,19 @@ import { FrDropdownMenuItemVariant } from '@frame-ui-ng/components/dropdown-menu
   hostDirectives: [CdkMenuItem],
   host: {
     class: 'frame-context-menu__item frame-dropdown-menu__item',
+    '[attr.disabled]': 'disabled() ? "" : null',
     '[attr.data-inset]': 'inset() ? "" : null',
     '[attr.data-variant]': 'variant()',
   },
 })
 export class FrContextMenuItem {
+  readonly disabled = input(false, { transform: booleanAttribute });
   readonly inset = input(false, { transform: booleanAttribute });
   readonly variant = input<FrDropdownMenuItemVariant>('default');
+
+  constructor() {
+    syncMenuItemDisabled(inject(CdkMenuItem), this.disabled);
+  }
 }
 
 /** Item slot for context menu checkbox. */
@@ -25,6 +35,7 @@ export class FrContextMenuItem {
   host: {
     class: 'frame-context-menu__item frame-context-menu__checkbox-item frame-dropdown-menu__item frame-dropdown-menu__checkbox-item',
     '[attr.data-checked]': 'checkboxItem.checked ? "" : null',
+    '[attr.disabled]': 'disabled() ? "" : null',
     '[attr.data-inset]': 'inset() ? "" : null',
     '[attr.data-variant]': 'variant()',
   },
@@ -37,8 +48,16 @@ export class FrContextMenuCheckboxItem implements DoCheck {
     alias: 'checked',
     transform: booleanAttribute,
   });
+  /** Set to `false` to keep the menu open while toggling several items. */
+  readonly closeOnSelect = input(true, { transform: booleanAttribute });
+  readonly disabled = input(false, { transform: booleanAttribute });
   readonly inset = input(false, { transform: booleanAttribute });
   readonly variant = input<FrDropdownMenuItemVariant>('default');
+
+  constructor() {
+    syncMenuItemDisabled(this.checkboxItem, this.disabled);
+    syncMenuItemCloseOnSelect(this.checkboxItem, this.closeOnSelect);
+  }
 
   ngDoCheck(): void {
     const checked = this.checked();
@@ -69,6 +88,7 @@ export class FrContextMenuRadioGroup {}
   host: {
     class: 'frame-context-menu__item frame-context-menu__radio-item frame-dropdown-menu__item frame-dropdown-menu__radio-item',
     '[attr.data-checked]': 'radioItem.checked ? "" : null',
+    '[attr.disabled]': 'disabled() ? "" : null',
     '[attr.data-inset]': 'inset() ? "" : null',
     '[attr.data-variant]': 'variant()',
   },
@@ -81,8 +101,13 @@ export class FrContextMenuRadioItem implements DoCheck {
     alias: 'checked',
     transform: booleanAttribute,
   });
+  readonly disabled = input(false, { transform: booleanAttribute });
   readonly inset = input(false, { transform: booleanAttribute });
   readonly variant = input<FrDropdownMenuItemVariant>('default');
+
+  constructor() {
+    syncMenuItemDisabled(this.radioItem, this.disabled);
+  }
 
   ngDoCheck(): void {
     const checked = this.checked();

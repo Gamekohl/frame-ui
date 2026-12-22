@@ -129,7 +129,7 @@ export const ALERT_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add alert',
+      code: 'npx @frame-ui-ng/cli info alert',
     },
     manual: {
       steps: [

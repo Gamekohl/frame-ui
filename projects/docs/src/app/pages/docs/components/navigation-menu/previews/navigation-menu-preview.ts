@@ -53,7 +53,7 @@ export type NavigationMenuPreviewConfig = {
           <nav frNavigationMenu>
             <ul frNavigationMenuList>
               <li frNavigationMenuItem>
-                <a frNavigationMenuLink href="/docs" class="frame-navigation-menu__trigger">
+                <a frNavigationMenuLink href="/docs/overview" class="frame-navigation-menu__trigger">
                   Documentation
                 </a>
               </li>
@@ -123,7 +123,7 @@ export type NavigationMenuPreviewConfig = {
                 <a frNavigationMenuLink href="/docs/theme-tokens">Tokens</a>
               </li>
               <li frNavigationMenuItem>
-                <a frNavigationMenuLink href="/docs/ai-composer">AI Composer</a>
+                <a frNavigationMenuLink href="/docs/mcp">MCP</a>
               </li>
             </ul>
           </nav>
@@ -174,7 +174,7 @@ export type NavigationMenuPreviewConfig = {
                   </ng-template>
                 </li>
                 <li frNavigationMenuItem>
-                  <a frNavigationMenuLink href="/docs">الوثائق</a>
+                  <a frNavigationMenuLink href="/docs/overview">الوثائق</a>
                 </li>
               </ul>
               <div frNavigationMenuIndicator></div>
@@ -198,7 +198,7 @@ export type NavigationMenuPreviewConfig = {
                   </button>
                 </li>
                 <li frNavigationMenuItem>
-                  <a frNavigationMenuLink active href="/docs" data-token-target="navigation-menu-link">
+                  <a frNavigationMenuLink active href="/docs/overview" data-token-target="navigation-menu-link">
                     Documentation
                   </a>
                 </li>
@@ -289,7 +289,7 @@ export type NavigationMenuPreviewConfig = {
               </li>
 
               <li frNavigationMenuItem>
-                <a frNavigationMenuLink href="/docs">Docs</a>
+                <a frNavigationMenuLink href="/docs/overview">Docs</a>
               </li>
             </ul>
             <div frNavigationMenuIndicator></div>
@@ -383,9 +383,9 @@ export class DocsNavigationMenuPreviewComponent {
       href: '/docs/components',
     },
     {
-      title: 'AI Composer',
+      title: 'MCP',
       description: 'Prompt-ready metadata for generated examples.',
-      href: '/docs/ai-composer',
+      href: '/docs/mcp',
     },
   ];
 }

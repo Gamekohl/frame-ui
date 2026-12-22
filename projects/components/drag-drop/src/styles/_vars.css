@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-drag-drop-gap: var(--frame-density-gap-lg);
   --frame-drag-drop-group-gap: var(--frame-density-gap-xl);
   --frame-drop-list-min-height: 3.5rem;

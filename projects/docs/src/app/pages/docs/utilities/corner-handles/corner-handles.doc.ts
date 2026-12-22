@@ -7,7 +7,7 @@ export const CORNER_HANDLES_DOC: ComponentDoc = {
   slug: 'corner-handles',
   breadcrumb: 'Utilities / Corner Handles',
   sectionLabel: 'Utilities',
-  sectionPath: '/docs/utilities',
+  sectionPath: '/docs/utilities/corner-handles',
 
   hero: {
     id: 'corner-handles-hero',

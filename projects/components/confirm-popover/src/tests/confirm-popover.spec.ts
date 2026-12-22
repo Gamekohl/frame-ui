@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
@@ -6,6 +6,7 @@ import { FrConfirmPopover } from '../confirm-popover';
 
 @Component({
   imports: [FrConfirmPopover],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div
       role="button"
@@ -14,7 +15,7 @@ import { FrConfirmPopover } from '../confirm-popover';
         title: 'Archive project?',
         description: 'The project can be restored from settings.',
         cancelLabel: 'Keep',
-        confirmLabel: 'Archive'
+        confirmLabel: 'Archive',
       }"
       (frConfirmPopoverConfirmed)="confirmed.set(true)"
     >
@@ -28,8 +29,13 @@ class CardTriggerHostComponent {
 
 @Component({
   imports: [FrConfirmPopover],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <button frConfirmPopover="Ship release?" frConfirmPopoverDescription="The team will be notified." type="button">
+    <button
+      frConfirmPopover="Ship release?"
+      frConfirmPopoverDescription="The team will be notified."
+      type="button"
+    >
       Ship
     </button>
   `,
@@ -38,6 +44,7 @@ class StringTriggerHostComponent {}
 
 @Component({
   imports: [FrConfirmPopover],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button
       frConfirmPopoverTitle="Discard draft?"
@@ -83,8 +90,8 @@ describe('FrConfirmPopover', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const confirmButton = Array.from(document.querySelectorAll('button.frame-button')).find((button) =>
-      button.textContent?.includes('Archive'),
+    const confirmButton = Array.from(document.querySelectorAll('button.frame-button')).find(
+      (button) => button.textContent?.includes('Archive'),
     ) as HTMLButtonElement;
     confirmButton.click();
     fixture.detectChanges();
@@ -98,7 +105,8 @@ describe('FrConfirmPopover', () => {
     const fixture = TestBed.createComponent(StringTriggerHostComponent);
     fixture.detectChanges();
 
-    const trigger = fixture.debugElement.query(By.directive(FrConfirmPopover)).nativeElement as HTMLButtonElement;
+    const trigger = fixture.debugElement.query(By.directive(FrConfirmPopover))
+      .nativeElement as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable();
@@ -113,7 +121,8 @@ describe('FrConfirmPopover', () => {
     const fixture = TestBed.createComponent(IndividualInputsHostComponent);
     fixture.detectChanges();
 
-    const trigger = fixture.debugElement.query(By.directive(FrConfirmPopover)).nativeElement as HTMLButtonElement;
+    const trigger = fixture.debugElement.query(By.directive(FrConfirmPopover))
+      .nativeElement as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable();
@@ -124,5 +133,23 @@ describe('FrConfirmPopover', () => {
     expect(panel.textContent).toContain('Your local edits will be removed.');
     expect(panel.textContent).toContain('Keep editing');
     expect(panel.textContent).toContain('Discard');
+  });
+
+  it('leaves Escape to the surrounding overlay while closed', () => {
+    const fixture = TestBed.createComponent(CardTriggerHostComponent);
+    fixture.detectChanges();
+
+    const popover = fixture.debugElement
+      .query(By.directive(FrConfirmPopover))
+      .injector.get(FrConfirmPopover);
+    const trigger = fixture.nativeElement.querySelector('[role="button"]') as HTMLElement;
+    const closed = vi.fn();
+    popover.closed.subscribe(closed);
+
+    const event = new KeyboardEvent('keydown', { key: 'Escape', cancelable: true });
+    trigger.dispatchEvent(event);
+
+    expect(closed).not.toHaveBeenCalled();
+    expect(event.defaultPrevented).toBe(false);
   });
 });

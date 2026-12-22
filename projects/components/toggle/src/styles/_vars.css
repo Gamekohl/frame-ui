@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-toggle-height: var(--frame-density-control-height-md);
   --frame-toggle-padding-x: var(--frame-density-control-padding-x-sm);
   --frame-toggle-gap: var(--frame-density-gap-md);

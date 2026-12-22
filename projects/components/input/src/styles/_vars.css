@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-input-field-gap: var(--frame-density-gap-md);
   --frame-input-header-gap: var(--frame-density-gap-lg);
   --frame-input-field-group-gap: var(--frame-density-gap-xl);

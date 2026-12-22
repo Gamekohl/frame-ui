@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-tabs-gap: var(--frame-density-gap-xl);
   --frame-tabs-list-gap: var(--frame-density-gap-sm);
   --frame-tabs-list-padding: var(--frame-density-gap-sm);

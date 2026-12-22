@@ -106,7 +106,7 @@ export const SEPARATOR_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add separator',
+      code: 'npx @frame-ui-ng/cli info separator',
     },
     manual: {
       steps: [

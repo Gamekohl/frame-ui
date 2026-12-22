@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FrButton, FrCornerHandles } from '@frame-ui-ng/components';
 
@@ -10,16 +10,34 @@ import { DocsTocItem } from '../shared/components/docs-toc/docs-toc.types';
   selector: 'app-installation',
   imports: [DocsCodeBlockComponent, DocsTocComponent, RouterLink, FrButton, FrCornerHandles],
   templateUrl: './installation.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './installation.scss',
 })
 export class Installation {
   protected readonly toc: DocsTocItem[] = [
+    { id: 'cli', title: 'Set up with the CLI' },
     { id: 'packages', title: 'Install packages' },
     { id: 'styles', title: 'Add styles' },
     { id: 'imports', title: 'Import primitives' },
-    { id: 'forms-and-icons', title: 'Forms and icons' },
+    { id: 'generate', title: 'Blocks and generators' },
     { id: 'what-next', title: 'What next' },
   ];
+
+  protected readonly cliCode = `npx @frame-ui-ng/cli init`;
+
+  protected readonly generateCode = `# ready-made screens
+npx @frame-ui-ng/cli add login signup
+
+# typed components from a list of fields
+npx @frame-ui-ng/cli generate form customer --fields "name,email:email,plan:select:free/pro"
+npx @frame-ui-ng/cli generate table customer --fields "name,email:email,plan:select:free/pro"
+
+# find missing imports and setup mistakes
+npx @frame-ui-ng/cli doctor --fix`;
+
+  protected readonly tailwindCode = `/* styles.css */
+@import 'tailwindcss';
+@import '@frame-ui-ng/components/styles.css' layer(components);`;
 
   protected readonly installCode = `npm install @frame-ui-ng/components @frame-ui-ng/foundation`;
 

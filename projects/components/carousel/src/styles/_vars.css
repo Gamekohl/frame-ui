@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-carousel-gap: var(--frame-density-gap-lg, 0.75rem);
   --frame-carousel-item-size: 100%;
   --frame-carousel-viewport-radius: var(--frame-radius-lg);

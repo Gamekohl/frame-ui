@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-pagination-gap: var(--frame-density-gap-sm);
   --frame-pagination-color: var(--frame-foreground);
   --frame-pagination-link-size: var(--frame-density-control-height-md);

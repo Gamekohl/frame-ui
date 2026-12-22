@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import {
@@ -22,6 +22,7 @@ import {
     FrCardFooter,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <section frCard size="sm" spacing="lg">
       <header frCardHeader>
@@ -39,6 +40,7 @@ class CardHostComponent {}
 @Component({
   imports: [FrCard],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<section frCard [spacing]="spacing()">Dynamic card</section>`,
 })
 class DynamicCardHostComponent {

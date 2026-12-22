@@ -1,11 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NgClass } from '@angular/common';
 import {
-  FrBadge, FrButton,
+  FrBadge,
+  FrButton,
   FrCard,
   FrCardContent,
   FrCardHeader,
-  FrCardTitle, FrCornerHandles,
+  FrCardTitle,
+  FrCornerHandles,
 } from '@frame-ui-ng/components';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
@@ -57,6 +59,7 @@ type RoadmapGroup = {
     FrCornerHandles,
   ],
   templateUrl: './roadmap.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   viewProviders: [
     provideIcons({
       tablerArrowRight,

@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-input-otp-gap: var(--frame-density-gap-md);
   --frame-input-otp-group-gap: 0;
   --frame-input-otp-slot-size: var(--frame-density-control-height-lg);

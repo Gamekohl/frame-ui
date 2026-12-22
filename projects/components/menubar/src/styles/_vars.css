@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme], [data-density], [data-shadow], .dark) {
   --frame-menubar-bg: var(--frame-surface);
   --frame-menubar-color: var(--frame-surface-foreground);
   --frame-menubar-border: var(--frame-border);

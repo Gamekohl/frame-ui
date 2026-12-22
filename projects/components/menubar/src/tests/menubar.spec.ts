@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import {
@@ -31,6 +31,7 @@ import {
     FrMenuBarSubTrigger,
     FrMenuBarTrigger,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frMenuBar [triggerMode]="triggerMode()">
       <div frMenuBarMenu>
@@ -78,12 +79,16 @@ describe('FrMenuBar', () => {
     const fixture = TestBed.createComponent(TestHostComponent);
     fixture.detectChanges();
 
-    const trigger = fixture.nativeElement.querySelector('.frame-menubar__trigger') as HTMLButtonElement;
+    const trigger = fixture.nativeElement.querySelector(
+      '.frame-menubar__trigger',
+    ) as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const panel = document.body.querySelector('.frame-dropdown-menu__content') as HTMLElement | null;
+    const panel = document.body.querySelector(
+      '.frame-dropdown-menu__content',
+    ) as HTMLElement | null;
 
     expect(panel).not.toBeNull();
     expect(trigger.classList.contains('frame-menubar__trigger')).toBe(true);
@@ -94,12 +99,16 @@ describe('FrMenuBar', () => {
     const fixture = TestBed.createComponent(TestHostComponent);
     fixture.detectChanges();
 
-    const trigger = fixture.nativeElement.querySelector('.frame-menubar__trigger') as HTMLButtonElement;
+    const trigger = fixture.nativeElement.querySelector(
+      '.frame-menubar__trigger',
+    ) as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const checkbox = document.body.querySelector('.frame-menubar__checkbox-item') as HTMLElement | null;
+    const checkbox = document.body.querySelector(
+      '.frame-menubar__checkbox-item',
+    ) as HTMLElement | null;
 
     expect(checkbox?.getAttribute('data-checked')).toBe('');
   });

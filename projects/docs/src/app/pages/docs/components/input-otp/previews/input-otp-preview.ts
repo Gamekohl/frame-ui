@@ -86,8 +86,8 @@ export type InputOtpPreviewConfig = {
         <frame-input-otp
           [formControl]="alphanumericCode"
           [maxLength]="6"
-          [pattern]="alphanumericPattern"
-          ariaLabel="Invite code"
+          [charPattern]="alphanumericPattern"
+          aria-label="Invite code"
         >
           <div frInputOtpGroup>
             @for (index of six; track index) {
@@ -130,7 +130,7 @@ export type InputOtpPreviewConfig = {
       @case ('rtl') {
         <div dir="rtl" class="docs-input-otp-rtl">
           <label class="docs-input-otp-label">رمز التحقق</label>
-          <frame-input-otp [formControl]="rtlCode" [maxLength]="6" [pattern]="anyCharacterPattern" ariaLabel="رمز التحقق">
+          <frame-input-otp [formControl]="rtlCode" [maxLength]="6" [charPattern]="anyCharacterPattern" aria-label="رمز التحقق">
             <div frInputOtpGroup>
               @for (index of six; track index) {
                 <div frInputOtpSlot [index]="index"></div>

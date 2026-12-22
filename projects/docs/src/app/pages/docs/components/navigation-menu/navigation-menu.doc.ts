@@ -125,7 +125,7 @@ export const NAVIGATION_MENU_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add navigation-menu',
+      code: 'npx @frame-ui-ng/cli info navigation-menu',
     },
     manual: {
       steps: [
