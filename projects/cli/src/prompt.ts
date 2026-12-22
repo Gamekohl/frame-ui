@@ -1,3 +1,4 @@
+import { on } from 'node:events';
 import { stdin as input, stdout as output } from 'node:process';
 import readline from 'node:readline';
 
@@ -5,6 +6,8 @@ export interface PromptChoice<T extends string> {
   value: T;
   label: string;
   description?: string;
+  /** Letter that selects the choice. */
+  key?: string;
 }
 
 interface Keypress {
@@ -43,35 +46,33 @@ export class PromptSession {
     this.startKeypressInput();
 
     try {
-      for (;;) {
-        this.renderChoices(question, choices, selectedIndex);
-        const key = await this.readKeypress();
+      this.renderChoices(question, choices, selectedIndex);
 
+      // Keeps every key, also when several arrive at once.
+      for await (const [, key] of on(input, 'keypress') as AsyncIterable<[string, Keypress]>) {
         if (key.ctrl && key.name === 'c') {
           throw new Error('Prompt cancelled.');
         }
 
         if (key.name === 'up' || key.sequence === 'k') {
           selectedIndex = wrapIndex(selectedIndex - 1, choices.length);
-          continue;
-        }
-
-        if (key.name === 'down' || key.sequence === 'j') {
+        } else if (key.name === 'down' || key.sequence === 'j') {
           selectedIndex = wrapIndex(selectedIndex + 1, choices.length);
-          continue;
-        }
-
-        if (isNumberKey(key)) {
+        } else if (isNumberKey(key)) {
           const numberIndex = Number.parseInt(key.sequence ?? '', 10) - 1;
           selectedIndex = choices[numberIndex] ? numberIndex : selectedIndex;
-          continue;
+        } else if (key.name === 'return' || key.name === 'enter') {
+          break;
+        } else {
+          const letterIndex = choices.findIndex((choice) => choice.key && choice.key === key.name);
+          selectedIndex = letterIndex >= 0 ? letterIndex : selectedIndex;
         }
 
-        if (key.name === 'return' || key.name === 'enter') {
-          this.renderFinalSelection(question, choices[selectedIndex].label);
-          return choices[selectedIndex].value;
-        }
+        this.renderChoices(question, choices, selectedIndex);
       }
+
+      this.renderFinalSelection(question, choices[selectedIndex].label);
+      return choices[selectedIndex].value;
     } finally {
       this.stopKeypressInput();
     }
@@ -86,11 +87,13 @@ export class PromptSession {
             value: 'yes',
             label: 'Yes',
             description: 'Apply the planned changes.',
+            key: 'y',
           },
           {
             value: 'no',
             label: 'No',
             description: 'Leave files unchanged.',
+            key: 'n',
           },
         ],
         defaultValue ? 'yes' : 'no',
@@ -124,14 +127,6 @@ export class PromptSession {
       input.pause();
       this.inputResumed = false;
     }
-  }
-
-  private readKeypress(): Promise<Keypress> {
-    return new Promise((resolve) => {
-      input.once('keypress', (_chunk: string, key: Keypress) => {
-        resolve(key);
-      });
-    });
   }
 
   private renderChoices<T extends string>(
