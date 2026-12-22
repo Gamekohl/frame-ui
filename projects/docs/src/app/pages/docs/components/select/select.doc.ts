@@ -207,7 +207,7 @@ frameworkControl = new FormControl<string | null>('angular');`,
     },
     {
       language: 'html',
-      code: `<button [frSelect]="frameworkMenu" [formControl]="frameworkControl" indicatorPosition="end" type="button">
+      code: `<button [frSelect]="frameworkMenu" aria-label="Framework" [formControl]="frameworkControl" indicatorPosition="end" type="button">
   <frame-select-value placeholder="Choose a framework"></frame-select-value>
   <span frSelectIcon>
     <ng-icon name="tablerChevronDown" size="16" />
@@ -284,7 +284,7 @@ campaignControl = new FormControl<string | null>('launch');`,
         {
           language: 'html',
           code: `<div class="campaign-select">
-  <button [frSelect]="campaignMenu" [formControl]="campaignControl" indicatorPosition="end" [debugVisible]="true" type="button">
+  <button [frSelect]="campaignMenu" aria-label="Campaign type" [formControl]="campaignControl" indicatorPosition="end" [debugVisible]="true" type="button">
     <frame-select-value placeholder="Choose a campaign type"></frame-select-value>
     <span frSelectIcon>
       <ng-icon name="tablerChevronDown" size="16" />
@@ -335,7 +335,7 @@ environmentControl = new FormControl<string | null>('production');`,
         },
         {
           language: 'html',
-          code: `<button [frSelect]="environmentMenu" [formControl]="environmentControl" indicatorPosition="end" type="button">
+          code: `<button [frSelect]="environmentMenu" aria-label="Environment" [formControl]="environmentControl" indicatorPosition="end" type="button">
   <span frSelectIcon position="leading">
     <ng-icon name="tablerStack2" size="16" />
   </span>
@@ -382,7 +382,7 @@ surfaceControl = new FormControl<string | null>('marketing');`,
         },
         {
           language: 'html',
-          code: `<button [frSelect]="surfaceMenu" [formControl]="surfaceControl" type="button">
+          code: `<button [frSelect]="surfaceMenu" aria-label="Surface" [formControl]="surfaceControl" type="button">
   <frame-select-value placeholder="Choose a surface"></frame-select-value>
   <span frSelectIcon>
     <ng-icon name="tablerChevronDown" size="16" />
@@ -438,6 +438,7 @@ channelControl = new FormControl<string | null>(null, {
           language: 'html',
           code: `<button
   [frSelect]="channelMenu"
+  aria-label="Channel"
   [formControl]="channelControl"
   [invalid]="channelControl.invalid && (channelControl.touched || channelControl.dirty)"
   type="button"
@@ -483,7 +484,7 @@ templateControl = new FormControl<string | null>({ value: 'brief', disabled: tru
         },
         {
           language: 'html',
-          code: `<button [frSelect]="templateMenu" [formControl]="templateControl" type="button">
+          code: `<button [frSelect]="templateMenu" aria-label="Template" [formControl]="templateControl" type="button">
   <frame-select-value placeholder="Choose a template"></frame-select-value>
   <span frSelectIcon>
     <ng-icon name="tablerChevronDown" size="16" />

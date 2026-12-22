@@ -33,6 +33,8 @@ export class FrSelectLabel {}
   hostDirectives: [FrDropdownMenuSeparator],
   host: {
     class: 'frame-select__separator',
+    // A listbox may only hold options and groups, so the line is not announced.
+    role: 'none',
   },
 })
 export class FrSelectSeparator {}

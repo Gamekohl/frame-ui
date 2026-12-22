@@ -234,10 +234,10 @@ export class FrSidebarTrigger {
   selector: '[frSidebarRail], frame-sidebar-rail',
   host: {
     class: 'frame-sidebar__rail',
-    role: 'separator',
-    tabindex: '0',
-    'aria-label': 'Resize sidebar',
-    'aria-orientation': 'vertical',
+    // In icon mode the rail only takes drags, so there is nothing to focus.
+    '[attr.role]': 'canToggle() ? "button" : null',
+    '[attr.tabindex]': 'canToggle() ? 0 : null',
+    '[attr.aria-label]': 'canToggle() ? label : null',
     '(click)': 'toggle()',
     '(pointerdown)': 'startResize($event)',
     '(keydown.enter)': 'toggle()',
@@ -245,6 +245,7 @@ export class FrSidebarTrigger {
   },
 })
 export class FrSidebarRail {
+  protected readonly label = inject(FRAME_UI_CONFIG).labels.toggleSidebar;
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   private readonly sidebar = inject(FrSidebar, { optional: true });
@@ -259,12 +260,12 @@ export class FrSidebarRail {
 
   readonly provider = inject(FR_SIDEBAR_PROVIDER, { optional: true });
 
-  toggle(): void {
-    if (this.suppressClick) {
-      return;
-    }
+  protected readonly canToggle = computed(
+    () => this.sidebar?.collapsible() !== 'icon' || !!this.provider?.isMobile(),
+  );
 
-    if (this.sidebar?.collapsible() === 'icon' && !this.provider?.isMobile()) {
+  toggle(): void {
+    if (this.suppressClick || !this.canToggle()) {
       return;
     }
 

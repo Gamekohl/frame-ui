@@ -352,7 +352,7 @@ dateLabel = computed(() =>
         },
         {
           language: 'html',
-          code: `<button [frSelect]="calendarSelect" [value]="dateLabel()" type="button">
+          code: `<button [frSelect]="calendarSelect" aria-label="Date" [value]="dateLabel()" type="button">
   <frame-select-value placeholder="Pick a date"></frame-select-value>
   <span frSelectIcon>
     <ng-icon name="tablerChevronDown" size="16" />

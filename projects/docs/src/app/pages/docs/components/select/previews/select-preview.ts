@@ -137,6 +137,7 @@ export type SelectPreviewConfig = {
           <button
             type="button"
             [frSelect]="menu"
+            [attr.aria-label]="config().placeholder ?? 'Option'"
             [formControl]="control"
             [indicatorPosition]="config().indicatorPosition ?? 'start'"
             [invalid]="showInvalid()"

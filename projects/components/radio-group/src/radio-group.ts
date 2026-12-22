@@ -58,7 +58,6 @@ export class FrRadioGroupItem {
     'data-orientation': 'horizontal',
     '[attr.data-disabled]': 'disabled() ? "" : null',
     '[attr.data-invalid]': 'invalid() ? "" : null',
-    role: 'group',
   },
 })
 export class FrRadioGroupField {

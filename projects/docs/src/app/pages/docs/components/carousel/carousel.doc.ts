@@ -40,7 +40,7 @@ export const CAROUSEL_DOC: ComponentDoc = {
     },
     {
       language: 'html',
-      code: `<section #carousel="frCarousel" frCarousel>
+      code: `<div #carousel="frCarousel" frCarousel>
   <div frCarouselContent>
     <div frCarouselItem>Slide 1</div>
     <div frCarouselItem>Slide 2</div>
@@ -55,7 +55,7 @@ export const CAROUSEL_DOC: ComponentDoc = {
       <button frCarouselDot [index]="index"></button>
     }
   </div>
-</section>`,
+</div>`,
     },
   ],
 
@@ -139,9 +139,9 @@ export const CAROUSEL_DOC: ComponentDoc = {
         },
         {
           language: 'html',
-          code: `<section frCarousel class="feature-carousel">
+          code: `<div frCarousel class="feature-carousel">
   ...
-</section>`,
+</div>`,
         },
         {
           language: 'css',
@@ -170,11 +170,11 @@ export const CAROUSEL_DOC: ComponentDoc = {
         },
         {
           language: 'html',
-          code: `<section #carousel="frCarousel" frCarousel>
+          code: `<div #carousel="frCarousel" frCarousel>
   <div frCarouselContent>
-    <article frCarouselItem>Slide 1</article>
-    <article frCarouselItem>Slide 2</article>
-    <article frCarouselItem>Slide 3</article>
+    <div frCarouselItem>Slide 1</div>
+    <div frCarouselItem>Slide 2</div>
+    <div frCarouselItem>Slide 3</div>
   </div>
   <div frCarouselControls>
     <button frCarouselPrevious appearance="outline">Previous</button>
@@ -185,7 +185,7 @@ export const CAROUSEL_DOC: ComponentDoc = {
       <button frCarouselDot [index]="index"></button>
     }
   </div>
-</section>`,
+</div>`,
         },
       ],
     },
@@ -204,11 +204,11 @@ export const CAROUSEL_DOC: ComponentDoc = {
         },
         {
           language: 'html',
-          code: `<section #carousel="frCarousel" frCarousel>
+          code: `<div #carousel="frCarousel" frCarousel>
   <div frCarouselContent>
-    <article frCarouselItem>Slide 1</article>
-    <article frCarouselItem>Slide 2</article>
-    <article frCarouselItem>Slide 3</article>
+    <div frCarouselItem>Slide 1</div>
+    <div frCarouselItem>Slide 2</div>
+    <div frCarouselItem>Slide 3</div>
   </div>
   <div frCarouselControls>
     <button frCarouselPrevious appearance="outline">
@@ -218,7 +218,7 @@ export const CAROUSEL_DOC: ComponentDoc = {
       Next
     </button>
   </div>
-</section>`,
+</div>`,
         },
       ],
     },
@@ -238,10 +238,10 @@ export const CAROUSEL_DOC: ComponentDoc = {
         },
         {
           language: 'html',
-          code: `<section #carousel="frCarousel" frCarousel>
+          code: `<div #carousel="frCarousel" frCarousel>
   <div frCarouselContent>
     @for (slide of slides; track slide.title) {
-      <article frCarouselItem>...</article>
+      <div frCarouselItem>...</div>
     }
   </div>
   <div frCarouselThumbs>
@@ -251,7 +251,7 @@ export const CAROUSEL_DOC: ComponentDoc = {
       </button>
     }
   </div>
-</section>`,
+</div>`,
         },
       ],
     },
@@ -270,12 +270,12 @@ export const CAROUSEL_DOC: ComponentDoc = {
         },
         {
           language: 'html',
-          code: `<section frCarousel orientation="vertical">
+          code: `<div frCarousel orientation="vertical">
   <div frCarouselContent>
-    <article frCarouselItem>Slide 1</article>
-    <article frCarouselItem>Slide 2</article>
+    <div frCarouselItem>Slide 1</div>
+    <div frCarouselItem>Slide 2</div>
   </div>
-</section>`,
+</div>`,
         },
       ],
     },
@@ -301,9 +301,9 @@ readonly carouselOptions = {
         },
         {
           language: 'html',
-          code: `<section frCarousel [opts]="carouselOptions">
+          code: `<div frCarousel [opts]="carouselOptions">
   ...
-</section>`,
+</div>`,
         },
       ],
     },
@@ -327,19 +327,19 @@ readonly selected = signal(0);
         },
         {
           language: 'html',
-          code: `<section
+          code: `<div
   frCarousel
   (selectedChange)="selected.set($event)"
 >
   <div frCarouselContent>
-    <article frCarouselItem>Slide 1</article>
-    <article frCarouselItem>Slide 2</article>
-    <article frCarouselItem>Slide 3</article>
+    <div frCarouselItem>Slide 1</div>
+    <div frCarouselItem>Slide 2</div>
+    <div frCarouselItem>Slide 3</div>
   </div>
 
   <button frCarouselPrevious appearance="outline">Previous</button>
   <button frCarouselNext appearance="outline">Next</button>
-</section>`,
+</div>`,
         },
       ],
     },
@@ -364,9 +364,9 @@ readonly autoplayPlugin: FrCarouselPlugin = (api) => {
         },
         {
           language: 'html',
-          code: `<section frCarousel [loop]="true" [plugins]="[autoplayPlugin]">
+          code: `<div frCarousel [loop]="true" [plugins]="[autoplayPlugin]">
   ...
-</section>`,
+</div>`,
         },
       ],
     }

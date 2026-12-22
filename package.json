@@ -45,6 +45,7 @@
     "@tailwindcss/postcss": "^4.3.3",
     "@types/express": "^5.0.6",
     "@types/node": "^26.2.0",
+    "axe-core": "^4.14.1",
     "esbuild": "^0.28.2",
     "jsdom": "^30.0.1",
     "ng-packagr": "^22.3.0",

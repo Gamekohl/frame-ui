@@ -52,9 +52,9 @@ const formHtml = `<form aria-label="Loading account settings">
   <div frSkeleton width="7rem" height="2.25rem" radius="var(--frame-radius-md)"></div>
 </form>`;
 
-const tableHtml = `<div role="table" aria-label="Loading deployment rows">
+const tableHtml = `<div role="status" aria-label="Loading deployment rows">
   @for (row of loadingRows; track row) {
-    <div role="row" class="loading-row">
+    <div class="loading-row">
       <div frSkeleton width="32%" height="0.875rem"></div>
       <div frSkeleton width="22%" height="0.875rem"></div>
       <div frSkeleton width="18%" height="0.875rem"></div>

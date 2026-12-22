@@ -68,7 +68,8 @@ export class FrMenuBarMenu {}
   ],
   host: {
     class: 'frame-menubar__trigger',
-    role: 'menuitem',
+    // Bound because CdkMenuTrigger writes its own role to the host.
+    '[attr.role]': '"menuitem"',
   },
 })
 export class FrMenuBarTrigger {}

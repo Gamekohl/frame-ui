@@ -85,9 +85,9 @@ export type SkeletonPreviewConfig = {
       }
 
       @case ('table') {
-        <div class="docs-skeleton-table" role="table" aria-label="Loading deployment rows">
+        <div class="docs-skeleton-table" role="status" aria-label="Loading deployment rows">
           @for (row of tableRows; track row) {
-            <div class="docs-skeleton-table__row" role="row">
+            <div class="docs-skeleton-table__row">
               <div frSkeleton width="32%" height="0.875rem"></div>
               <div frSkeleton width="22%" height="0.875rem"></div>
               <div frSkeleton width="18%" height="0.875rem"></div>

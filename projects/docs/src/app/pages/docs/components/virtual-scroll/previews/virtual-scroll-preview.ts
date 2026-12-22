@@ -159,6 +159,7 @@ export type VirtualScrollPreviewConfig = {
             <button
               type="button"
               [frSelect]="selectMenu"
+              aria-label="Surface"
               [formControl]="selectControl"
               indicatorPosition="end"
             >

@@ -248,6 +248,7 @@
         "Slider keeps its form value when min or max change, and a disabled radio group disables its items.",
         "Calendars open in the month of the selected date.",
         "Dialogs are named after their title for screen readers.",
+        "Screen readers read the label of radio group fields, the state of calendar days, and the editable date picker correctly. The sidebar rail is a button, menubar triggers are menu items, and command lists have a name.",
         "Tooltips no longer stay wrapped around a button that was enabled again, and no longer open when focus returns after a click.",
         "Numeric table headers are aligned with their column.",
         "Importing from @frame-ui-ng/components and from a component path now yields the same classes, and the root path exports every component.",

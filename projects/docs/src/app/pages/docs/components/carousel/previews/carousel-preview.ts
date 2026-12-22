@@ -30,7 +30,7 @@ export type CarouselPreviewConfig = {
     >
       @switch (config().mode ?? 'basic') {
         @case ('vertical') {
-          <section
+          <div
             frCarousel
             orientation="vertical"
             class="docs-carousel docs-carousel--vertical"
@@ -38,16 +38,16 @@ export type CarouselPreviewConfig = {
           >
             <div frCarouselContent>
               @for (slide of shortSlides; track slide) {
-                <article frCarouselItem class="docs-carousel-slide docs-carousel-slide--vertical">
+                <div frCarouselItem class="docs-carousel-slide docs-carousel-slide--vertical">
                   {{ slide }}
-                </article>
+                </div>
               }
             </div>
-          </section>
+          </div>
         }
 
         @case ('options') {
-          <section
+          <div
             #carousel="frCarousel"
             frCarousel
             [opts]="{ align: 'center', loop: true, slidesToScroll: 1 }"
@@ -56,7 +56,7 @@ export type CarouselPreviewConfig = {
           >
             <div frCarouselContent>
               @for (slide of slides; track slide) {
-                <article frCarouselItem class="docs-carousel-slide">{{ slide }}</article>
+                <div frCarouselItem class="docs-carousel-slide">{{ slide }}</div>
               }
             </div>
 
@@ -79,19 +79,19 @@ export type CarouselPreviewConfig = {
                 }
               </div>
             </div>
-          </section>
+          </div>
         }
 
         @case ('api') {
           <div class="docs-carousel-shell">
-            <section
+            <div
               frCarousel
               class="docs-carousel docs-carousel--wide"
               (selectedChange)="selectedSlide.set($event)"
             >
               <div frCarouselContent>
                 @for (slide of slides; track slide) {
-                  <article frCarouselItem class="docs-carousel-slide">{{ slide }}</article>
+                  <div frCarouselItem class="docs-carousel-slide">{{ slide }}</div>
                 }
               </div>
 
@@ -100,12 +100,12 @@ export type CarouselPreviewConfig = {
                 <p>Showing slide {{ selectedSlide() + 1 }} of {{ slides.length }}</p>
                 <button frCarouselNext appearance="outline" type="button">Next</button>
               </div>
-            </section>
+            </div>
           </div>
         }
 
         @case ('plugins') {
-          <section
+          <div
             #carousel="frCarousel"
             frCarousel
             loop
@@ -114,7 +114,7 @@ export type CarouselPreviewConfig = {
           >
             <div frCarouselContent>
               @for (slide of shortSlides; track slide) {
-                <article frCarouselItem class="docs-carousel-slide">{{ slide }}</article>
+                <div frCarouselItem class="docs-carousel-slide">{{ slide }}</div>
               }
             </div>
 
@@ -137,14 +137,14 @@ export type CarouselPreviewConfig = {
                 }
               </div>
             </div>
-          </section>
+          </div>
         }
 
         @case ('thumbnails') {
-          <section #carousel="frCarousel" frCarousel class="docs-carousel docs-carousel--wide">
+          <div #carousel="frCarousel" frCarousel class="docs-carousel docs-carousel--wide">
             <div frCarouselContent>
               @for (slide of shortSlides; track slide) {
-                <article frCarouselItem class="docs-carousel-slide">{{ slide }}</article>
+                <div frCarouselItem class="docs-carousel-slide">{{ slide }}</div>
               }
             </div>
 
@@ -155,11 +155,11 @@ export type CarouselPreviewConfig = {
                 </button>
               }
             </div>
-          </section>
+          </div>
         }
 
         @case ('inspector') {
-          <section
+          <div
             #carousel="frCarousel"
             frCarousel
             class="docs-carousel docs-carousel--wide"
@@ -167,13 +167,13 @@ export type CarouselPreviewConfig = {
           >
             <div frCarouselContent data-token-target="carousel-content">
               @for (slide of shortSlides; track slide) {
-                <article
+                <div
                   frCarouselItem
                   class="docs-carousel-slide"
                   data-token-target="carousel-item"
                 >
                   {{ slide }}
-                </article>
+                </div>
               }
             </div>
 
@@ -204,16 +204,16 @@ export type CarouselPreviewConfig = {
                 </button>
               }
             </div>
-          </section>
+          </div>
         }
 
         @default {
-          <section #carousel="frCarousel" frCarousel class="docs-carousel docs-carousel--hero">
+          <div #carousel="frCarousel" frCarousel class="docs-carousel docs-carousel--hero">
             <div frCarouselContent>
               @for (slide of shortSlides; track slide) {
-                <article frCarouselItem class="docs-carousel-slide docs-carousel-slide--hero">
+                <div frCarouselItem class="docs-carousel-slide docs-carousel-slide--hero">
                   {{ slide }}
-                </article>
+                </div>
               }
             </div>
 
@@ -236,7 +236,7 @@ export type CarouselPreviewConfig = {
                 }
               </div>
             </div>
-          </section>
+          </div>
         }
       }
     </div>

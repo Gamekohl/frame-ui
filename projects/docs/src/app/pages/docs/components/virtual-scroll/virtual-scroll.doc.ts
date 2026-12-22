@@ -330,7 +330,7 @@ trackOption = (_index: number, option: { value: string }) => option.value;`,
         },
         {
           language: 'html',
-          code: `<button [frSelect]="surfaceMenu" [formControl]="surfaceControl" indicatorPosition="end" type="button">
+          code: `<button [frSelect]="surfaceMenu" aria-label="Surface" [formControl]="surfaceControl" indicatorPosition="end" type="button">
   <frame-select-value placeholder="Choose a surface"></frame-select-value>
   <span frSelectIcon>
     <ng-icon name="tablerChevronDown" size="16" />

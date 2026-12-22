@@ -47,20 +47,20 @@ export type SeparatorPreviewConfig = {
 
       @case ('menu') {
         <div class="docs-separator-menu" role="list">
-          <article role="listitem">
+          <div role="listitem">
             <strong>Notifications</strong>
             <span>Choose when the workspace should interrupt you.</span>
-          </article>
+          </div>
           <div frSeparator></div>
-          <article role="listitem">
+          <div role="listitem">
             <strong>Security</strong>
             <span>Review sessions, passkeys, and recovery methods.</span>
-          </article>
+          </div>
           <div frSeparator></div>
-          <article role="listitem">
+          <div role="listitem">
             <strong>Billing</strong>
             <span>Manage invoices, seats, and payment details.</span>
-          </article>
+          </div>
         </div>
       }
 
@@ -199,7 +199,7 @@ export type SeparatorPreviewConfig = {
       color: var(--frame-foreground);
     }
 
-    .docs-separator-menu article {
+    .docs-separator-menu [role='listitem'] {
       display: grid;
       gap: 0.25rem;
       padding: 0.875rem;

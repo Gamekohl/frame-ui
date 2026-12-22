@@ -245,7 +245,7 @@ describe('FrCalendar', () => {
 
     expect(tabbableDays.length).toBe(1);
     expect(tabbableDays[0].getAttribute('data-date')).toBe('2026-06-10');
-    expect(tabbableDays[0].getAttribute('aria-selected')).toBe('true');
+    expect(tabbableDays[0].closest('td')!.getAttribute('aria-selected')).toBe('true');
   });
 
   it('moves focus between days with arrow keys without selecting', async () => {

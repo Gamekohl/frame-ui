@@ -192,6 +192,7 @@ const VALUE_ACCESSOR = {
                   @for (day of week; track day.key) {
                     <td
                       class="frame-calendar__cell"
+                      [attr.aria-selected]="day.selected ? 'true' : 'false'"
                       [attr.data-outside]="day.outside ? '' : null"
                       [attr.data-selected]="day.selected ? '' : null"
                       [attr.data-range-start]="day.rangeStart ? '' : null"
@@ -208,7 +209,6 @@ const VALUE_ACCESSOR = {
                         [attr.tabindex]="dayTabIndex(day)"
                         [attr.aria-label]="dayLabel(day.date)"
                         [attr.aria-pressed]="day.selected ? 'true' : 'false'"
-                        [attr.aria-selected]="day.selected ? 'true' : 'false'"
                         [attr.aria-current]="day.today ? 'date' : null"
                         (click)="selectDay(day)"
                         (focus)="focusedDate.set(day.date)"

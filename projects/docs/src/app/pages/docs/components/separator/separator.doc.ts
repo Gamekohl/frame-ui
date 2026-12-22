@@ -23,17 +23,17 @@ const verticalHtml = `<nav aria-label="Product sections">
 </nav>`;
 
 const menuHtml = `<div role="list">
-  <article role="listitem">
+  <div role="listitem">
     <strong>Notifications</strong>
     <span>Choose when the workspace should interrupt you.</span>
-  </article>
+  </div>
 
   <div frSeparator></div>
 
-  <article role="listitem">
+  <div role="listitem">
     <strong>Security</strong>
     <span>Review sessions, passkeys, and recovery methods.</span>
-  </article>
+  </div>
 </div>`;
 
 const listHtml = `<div class="summary-list">

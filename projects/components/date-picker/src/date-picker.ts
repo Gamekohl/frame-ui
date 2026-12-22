@@ -42,6 +42,8 @@ export type FrDatePickerPreset = {
 export type FrDatePickerFormatter = (value: FrDatePickerValue, locale: string) => string;
 export type FrDatePickerParser = (value: string, locale: string) => FrDatePickerValue | undefined;
 
+let nextDialogId = 0;
+
 const POSITIONS: ConnectedPosition[] = [
   {
     originX: 'start',
@@ -104,6 +106,8 @@ const POSITIONS: ConnectedPosition[] = [
             [value]="inputValue()"
             [attr.aria-expanded]="isOpen()"
             [attr.aria-invalid]="invalid() ? 'true' : null"
+            role="combobox"
+            [attr.aria-controls]="isOpen() ? dialogId : null"
             aria-haspopup="dialog"
             (click)="open()"
             (input)="handleInput($any($event.target).value)"
@@ -160,7 +164,12 @@ const POSITIONS: ConnectedPosition[] = [
       (detach)="handleDetach()"
       (positionChange)="handlePositionChange($event)"
     >
-      <div class="frame-date-picker__content frame-corner-handles" role="dialog" [attr.aria-label]="dialogLabel()">
+      <div
+        class="frame-date-picker__content frame-corner-handles"
+        role="dialog"
+        [id]="dialogId"
+        [attr.aria-label]="dialogLabel()"
+      >
         <ng-container [ngTemplateOutlet]="headerTemplate() ?? null" />
 
         <frame-calendar
@@ -256,6 +265,8 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
   readonly formatter = input<FrDatePickerFormatter>(defaultFormatter);
   readonly parser = input<FrDatePickerParser>(defaultParser);
   readonly timeLabel = input(inject(FRAME_UI_CONFIG).labels.time);
+  protected readonly dialogId = `frame-date-picker-dialog-${nextDialogId++}`;
+
   /** Id for the inner button or input, so a `<label for>` can point at it. */
   readonly inputId = input<string | null>(null);
   readonly ariaLabel = input<string | null>(null, { alias: 'aria-label' });

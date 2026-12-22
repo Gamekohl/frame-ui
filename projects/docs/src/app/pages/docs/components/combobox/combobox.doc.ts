@@ -426,7 +426,7 @@ nameOf = (id: unknown) => this.knownCities.get(id as string) ?? '';`,
         {
           language: 'html',
           code: `<div frCombobox>
-  <button frComboboxTrigger type="button">
+  <button frComboboxTrigger type="button" aria-label="Assign owner">
     <span>Assign owner</span>
     <ng-icon name="tablerChevronDown" size="16" />
   </button>

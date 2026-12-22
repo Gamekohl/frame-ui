@@ -133,7 +133,7 @@ function addDays(date: Date, days: number): Date {
         }
 
         @case ('select-trigger') {
-          <button [frSelect]="calendarSelect" [value]="dateLabel()" type="button">
+          <button [frSelect]="calendarSelect" aria-label="Date" [value]="dateLabel()" type="button">
             <frame-select-value placeholder="Pick a date"></frame-select-value>
             <span frSelectIcon>
               <ng-icon name="tablerChevronDown" size="16" />
