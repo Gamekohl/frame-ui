@@ -178,6 +178,7 @@
     {
       "title": "Fixed",
       "items": [
+        "A select with virtual scroll stays open when the focused option scrolls out of view.",
         "Slider, badge, checkbox, item, menubar, navigation menu, radio group, tabs, and toggle show a visible keyboard focus.",
         "Icons in small and large icon buttons are no longer squeezed.",
         "Charts no longer crash with very large data sets, highlight the right bar and heatmap cell, keep calendar days on their date in every time zone, and let the page scroll on touch.",

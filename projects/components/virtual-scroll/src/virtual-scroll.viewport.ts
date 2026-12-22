@@ -2,6 +2,7 @@ import {
   Directive,
   DestroyRef,
   ElementRef,
+  EmbeddedViewRef,
   computed,
   inject,
   input,
@@ -95,6 +96,22 @@ export class FrVirtualViewport {
 
     element.scrollTop = nextScrollTop;
     this.scrollTop.set(nextScrollTop);
+  }
+
+  /** Takes the focus over from a row that is about to go, so it does not fall back to the page. */
+  keepFocus(view: EmbeddedViewRef<unknown>): void {
+    const element = this.elementRef.nativeElement;
+    const active = element.ownerDocument.activeElement;
+
+    if (!active || !view.rootNodes.some((node: Node) => node.contains(active))) {
+      return;
+    }
+
+    if (!element.hasAttribute('tabindex')) {
+      element.tabIndex = -1;
+    }
+
+    element.focus({ preventScroll: true });
   }
 
   protected handleScroll(): void {

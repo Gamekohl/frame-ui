@@ -56,6 +56,21 @@ class ObjectItemsHostComponent {
   readonly items = signal<{ name: string }[]>([{ name: 'Old' }]);
 }
 
+@Component({
+  imports: [FrVirtualViewport, FrVirtualContent, FrVirtualFor],
+  template: `
+    <div frVirtualViewport [itemSize]="32" [overscan]="0">
+      <div frVirtualContent>
+        <button class="row" *frVirtualFor="let item of items; trackBy: trackBy">{{ item }}</button>
+      </div>
+    </div>
+  `,
+})
+class TrackedHostComponent {
+  protected readonly items = Array.from({ length: 100 }, (_, index) => index);
+  protected readonly trackBy = (_index: number, item: number) => item;
+}
+
 describe('FrVirtualViewport', () => {
   it('renders only the visible slice with overscan', () => {
     const fixture = TestBed.createComponent(TestHostComponent);
@@ -140,5 +155,24 @@ describe('FrVirtualViewport', () => {
     fixture.detectChanges();
 
     expect(toString).not.toHaveBeenCalled();
+  });
+
+  // A menu around the list closes as soon as the focus falls back to the page.
+  it('keeps the focus inside when the focused row scrolls away', () => {
+    const fixture = TestBed.createComponent(TrackedHostComponent);
+    document.body.append(fixture.nativeElement);
+    fixture.detectChanges();
+
+    const viewport = fixture.nativeElement.querySelector('[frvirtualviewport]') as HTMLElement;
+    const row = fixture.nativeElement.querySelector('.row') as HTMLElement;
+    row.focus();
+    viewport.scrollTop = 20 * 32;
+    viewport.dispatchEvent(new Event('scroll'));
+    fixture.detectChanges();
+
+    expect(row.isConnected).toBe(false);
+    expect(document.activeElement).toBe(viewport);
+
+    fixture.nativeElement.remove();
   });
 });

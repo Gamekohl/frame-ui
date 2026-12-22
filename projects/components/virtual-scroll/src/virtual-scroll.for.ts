@@ -87,8 +87,8 @@ export class FrVirtualFor<T> implements DoCheck {
     }
 
     while (this.views.length > visible.length) {
-      this.viewContainerRef.remove(this.views.length - 1);
-      this.views.pop();
+      this.viewport.keepFocus(this.views.pop()!);
+      this.viewContainerRef.remove(this.views.length);
     }
 
     for (let offset = 0; offset < visible.length; offset += 1) {
@@ -115,6 +115,7 @@ export class FrVirtualFor<T> implements DoCheck {
 
     for (const [identity, view] of previous) {
       if (view && !kept.has(identity)) {
+        this.viewport.keepFocus(view);
         this.viewContainerRef.remove(this.viewContainerRef.indexOf(view));
       }
     }
