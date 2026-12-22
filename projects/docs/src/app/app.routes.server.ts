@@ -8,6 +8,7 @@ interface ComponentCatalogEntry {
 
 interface BlockCatalogCategory {
   readonly id: string;
+  readonly blocks: readonly { readonly id: string }[];
 }
 
 const STORE_TEMPLATE_PAGES = [
@@ -41,7 +42,7 @@ function loadComponentSlugs(): string[] {
   return entries.map((entry) => entry.slug);
 }
 
-function loadBlockCategorySlugs(): string[] {
+function loadBlockCategories(): BlockCatalogCategory[] {
   const filePath = join(
     process.cwd(),
     'projects',
@@ -52,9 +53,8 @@ function loadBlockCategorySlugs(): string[] {
     'blocks.json',
   );
   const fileContents = readFileSync(filePath, 'utf-8');
-  const entries = JSON.parse(fileContents) as BlockCatalogCategory[];
 
-  return entries.map((entry) => entry.id);
+  return JSON.parse(fileContents) as BlockCatalogCategory[];
 }
 
 export const serverRoutes: ServerRoute[] = [
@@ -79,7 +79,14 @@ export const serverRoutes: ServerRoute[] = [
     path: 'blocks/:category',
     renderMode: RenderMode.Prerender,
     async getPrerenderParams() {
-      return loadBlockCategorySlugs().map((category) => ({ category }));
+      return loadBlockCategories().map(({ id }) => ({ category: id }));
+    },
+  },
+  {
+    path: 'block-preview/:id',
+    renderMode: RenderMode.Prerender,
+    async getPrerenderParams() {
+      return loadBlockCategories().flatMap(({ blocks }) => blocks.map(({ id }) => ({ id })));
     },
   },
   {

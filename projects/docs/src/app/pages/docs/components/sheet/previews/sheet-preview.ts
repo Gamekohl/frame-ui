@@ -228,7 +228,7 @@ class DocsProgrammaticSheetBodyComponent {
     .docs-sheet-center--custom {
       --frame-sheet-bg: color-mix(in srgb, var(--frame-primary) 8%, var(--frame-background));
       --frame-sheet-border: color-mix(in srgb, var(--frame-primary) 30%, var(--frame-border));
-      --frame-sheet-inline-size: min(100vw, 32rem);
+      --frame-sheet-width: min(100vw, 32rem);
     }
 
     .docs-sheet-panel-custom {

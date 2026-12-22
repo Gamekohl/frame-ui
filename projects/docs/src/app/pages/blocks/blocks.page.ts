@@ -1,6 +1,7 @@
-import { NgComponentOutlet } from '@angular/common';
+import { httpResource } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { DomSanitizer, type SafeResourceUrl } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { combineLatest } from 'rxjs';
@@ -14,11 +15,10 @@ import { FrCornerHandles } from '@frame-ui-ng/components';
 import { FrTabsModule } from '@frame-ui-ng/components/tabs';
 
 import { DocsCodeBlockComponent } from '../docs/shared/components/docs-code-block/docs-code-block';
-import { BLOCK_CATEGORIES } from './blocks.registry';
-import { BlockDefinition, BlockPreviewDevice, BlockPreviewInputs } from './blocks.models';
+import { BLOCK_CATEGORIES, type BlockDefinition } from './blocks.models';
 
 type ViewMode = 'code' | 'preview';
-type DeviceMode = BlockPreviewDevice;
+type DeviceMode = 'desktop' | 'mobile';
 
 @Component({
   selector: 'docs-blocks-page',
@@ -26,7 +26,6 @@ type DeviceMode = BlockPreviewDevice;
     DocsCodeBlockComponent,
     FrCornerHandles,
     FrTabsModule,
-    NgComponentOutlet,
     NgIcon,
     RouterLink,
   ],
@@ -59,7 +58,24 @@ export class BlocksPage {
     return this.selectedCategory().blocks.find((block) => block.id === this.selectedId()) ?? null;
   });
 
+  /** The files the CLI installs, copied next to the page by the build (see `assets` in angular.json). */
+  protected readonly code = httpResource.text(() =>
+    this.viewMode() === 'code'
+      ? `/content/blocks/${this.selectedCategoryId()}/${this.selectedId()}.ts`
+      : undefined,
+  );
+  /** Built once: a new object would reload the iframe. */
+  protected readonly previewUrls: Record<string, SafeResourceUrl>;
+
   constructor() {
+    const sanitizer = inject(DomSanitizer);
+
+    this.previewUrls = Object.fromEntries(
+      this.categories
+        .flatMap((category) => category.blocks)
+        .map(({ id }) => [id, sanitizer.bypassSecurityTrustResourceUrl(`/block-preview/${id}`)]),
+    );
+
     combineLatest([this.route.paramMap, this.route.fragment])
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(([paramMap, fragment]) => {
@@ -97,11 +113,5 @@ export class BlocksPage {
 
     this.selectedId.set(block.id);
     this.deviceMode.set(mode);
-  }
-
-  protected previewInputs(block: BlockDefinition): BlockPreviewInputs {
-    const device = this.selectedId() === block.id ? this.deviceMode() : 'desktop';
-
-    return block.previewInputs({ device });
   }
 }

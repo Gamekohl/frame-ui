@@ -121,12 +121,10 @@ const disabledHtml = `<nav frPagination aria-label="Disabled pagination">
 </nav>`;
 
 const customStylingCss = `.product-pagination {
-  --frame-pagination-link-radius: var(--frame-radius-full);
-  --frame-pagination-link-hover-bg: color-mix(in srgb, var(--frame-primary) 12%, transparent);
-  --frame-pagination-link-hover-color: var(--frame-primary);
-  --frame-pagination-link-active-bg: var(--frame-primary);
-  --frame-pagination-link-active-border: var(--frame-primary);
-  --frame-pagination-link-active-color: var(--frame-primary-foreground);
+  --frame-pagination-radius: var(--frame-radius-full);
+  --frame-pagination-active-bg: var(--frame-primary);
+  --frame-pagination-active-border: var(--frame-primary);
+  --frame-pagination-active-color: var(--frame-primary-foreground);
 }`;
 
 const rtlHtml = `<div dir="rtl">
@@ -195,7 +193,7 @@ export const PAGINATION_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'pagination-tokens',
     title: 'Token Inspector',
-    description: 'Inspect the pagination root, content, links, active state, controls, and ellipsis.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsPaginationPreviewComponent,
       inputs: {
@@ -206,71 +204,56 @@ export const PAGINATION_DOC: ComponentDoc = {
           id: 'pagination-root',
           label: 'Root',
           selector: '[data-token-target="pagination-root"]',
-          description: 'The root establishes centered navigation and inherited foreground color.',
-          tokens: ['--frame-pagination-color'],
+          tokens: [
+            '--frame-pagination-color',
+          ],
         },
         {
           id: 'pagination-content',
           label: 'Content',
           selector: '[data-token-target="pagination-content"]',
-          description: 'Content controls item wrapping, alignment, and spacing.',
-          tokens: ['--frame-pagination-gap'],
+          tokens: [
+            '--frame-pagination-gap',
+          ],
         },
         {
           id: 'pagination-link',
           label: 'Link',
           selector: '[data-token-target="pagination-link"]',
-          description: 'Links define shared sizing, padding, radius, color, hover, and focus treatment.',
           tokens: [
-            '--frame-pagination-link-size',
-            '--frame-pagination-link-min-width',
-            '--frame-pagination-link-padding-x',
-            '--frame-pagination-link-gap',
-            '--frame-pagination-link-radius',
-            '--frame-pagination-link-bg',
-            '--frame-pagination-link-color',
-            '--frame-pagination-link-border',
-            '--frame-pagination-link-hover-bg',
-            '--frame-pagination-link-hover-color',
-            '--frame-pagination-link-focus-shadow',
+            '--frame-pagination-size',
+            '--frame-pagination-radius',
+            '--frame-pagination-color',
           ],
         },
         {
           id: 'pagination-active-link',
           label: 'Active link',
           selector: '[data-token-target="pagination-active-link"]',
-          description: 'The active page uses aria-current and active state tokens.',
           tokens: [
-            '--frame-pagination-link-active-bg',
-            '--frame-pagination-link-active-color',
-            '--frame-pagination-link-active-border',
+            '--frame-pagination-active-bg',
+            '--frame-pagination-active-color',
+            '--frame-pagination-active-border',
           ],
         },
         {
           id: 'pagination-previous',
           label: 'Previous',
           selector: '[data-token-target="pagination-previous"]',
-          description: 'Previous and next controls share the link token contract and can hide their text.',
-          tokens: ['--frame-pagination-link-size', '--frame-pagination-link-gap'],
-        },
-        {
-          id: 'pagination-ellipsis',
-          label: 'Ellipsis',
-          selector: '[data-token-target="pagination-ellipsis"]',
-          description: 'Ellipsis communicates skipped pages with an accessible hidden label.',
-          tokens: ['--frame-pagination-ellipsis-color'],
+          tokens: [
+            '--frame-pagination-size',
+          ],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override pagination tokens to customize link shape, active treatment, hover color, and focus ring.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview rounds pagination items into pills and uses the primary color for active state.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsPaginationPreviewComponent,
         inputs: {
@@ -386,23 +369,12 @@ import { FrDropdownMenuModule } from '@frame-ui-ng/components/dropdown-menu';`,
   tokensDescription:
     'Pagination defines tokens for layout spacing, link sizing, active and hover states, disabled opacity, focus ring, and ellipsis color.',
   tokens: `
-  --frame-pagination-gap: 0.25rem;
-  --frame-pagination-color: var(--frame-foreground);
-  --frame-pagination-link-size: 2.25rem;
-  --frame-pagination-link-min-width: 2.25rem;
-  --frame-pagination-link-padding-x: 0.75rem;
-  --frame-pagination-link-gap: 0.375rem;
-  --frame-pagination-link-radius: var(--frame-radius-md);
-  --frame-pagination-link-bg: transparent;
-  --frame-pagination-link-color: var(--frame-muted-foreground);
-  --frame-pagination-link-border: transparent;
-  --frame-pagination-link-hover-bg: var(--frame-accent);
-  --frame-pagination-link-hover-color: var(--frame-accent-foreground);
-  --frame-pagination-link-active-bg: var(--frame-surface);
-  --frame-pagination-link-active-color: var(--frame-foreground);
-  --frame-pagination-link-active-border: var(--frame-border);
-  --frame-pagination-link-disabled-opacity: 0.5;
-  --frame-pagination-ellipsis-color: var(--frame-muted-foreground);
+  --frame-pagination-gap: var(--frame-density-gap-sm);
+  --frame-pagination-size: var(--frame-density-control-height-md);
+  --frame-pagination-radius: var(--frame-radius-md);
+  --frame-pagination-active-bg: var(--frame-surface);
+  --frame-pagination-active-color: var(--frame-foreground);
+  --frame-pagination-active-border: var(--frame-border);
   `,
 };
 

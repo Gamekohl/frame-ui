@@ -1,9 +1,7 @@
-@import './_vars.css';
-
 .frame-field-set,
 fieldset.frame-field-set {
   display: grid;
-  gap: var(--frame-field-set-gap);
+  gap: var(--frame-density-panel-padding-lg);
   min-inline-size: 0;
   border: 0;
   margin: 0;
@@ -12,9 +10,9 @@ fieldset.frame-field-set {
 
 .frame-field-legend,
 legend.frame-field-legend {
-  color: var(--frame-field-legend-color);
-  font-size: var(--frame-field-legend-font-size);
-  font-weight: var(--frame-field-legend-font-weight);
+  color: var(--frame-foreground);
+  font-size: 1rem;
+  font-weight: 700;
   line-height: 1.25;
   margin: 0;
   padding: 0;
@@ -22,19 +20,19 @@ legend.frame-field-legend {
 
 .frame-field-legend[data-variant='label'],
 legend.frame-field-legend[data-variant='label'] {
-  font-size: var(--frame-field-label-font-size);
-  font-weight: var(--frame-field-label-font-weight);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .frame-field-group {
   display: grid;
-  gap: var(--frame-field-group-gap);
+  gap: var(--frame-field-group-gap, var(--frame-density-gap-xl));
   min-inline-size: 0;
 }
 
 .frame-field {
   display: grid;
-  gap: var(--frame-field-gap);
+  gap: var(--frame-field-gap, var(--frame-density-gap-md));
   min-inline-size: 0;
 }
 
@@ -45,41 +43,41 @@ legend.frame-field-legend[data-variant='label'] {
 
 .frame-field-content {
   display: grid;
-  gap: var(--frame-field-content-gap);
+  gap: var(--frame-density-gap-md);
   min-inline-size: 0;
 }
 
 .frame-field-label,
 label.frame-field-label {
-  color: var(--frame-field-label-color);
-  font-size: var(--frame-field-label-font-size);
-  font-weight: var(--frame-field-label-font-weight);
+  color: var(--frame-foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
   line-height: 1.3;
 }
 
 .frame-field-description {
-  color: var(--frame-field-description-color);
-  font-size: var(--frame-field-description-font-size);
+  color: var(--frame-muted-foreground);
+  font-size: 0.8125rem;
   line-height: 1.45;
   margin: 0;
   text-wrap: pretty;
 }
 
 .frame-field-error {
-  color: var(--frame-field-error-color);
-  font-size: var(--frame-field-error-font-size);
+  color: var(--frame-field-error-color, var(--frame-destructive));
+  font-size: 0.6125rem;
   line-height: 1.45;
   margin: 0;
 }
 
 .frame-field[data-invalid] {
-  color: var(--frame-field-error-color);
+  color: var(--frame-field-error-color, var(--frame-destructive));
 }
 
 .frame-field[data-invalid] .frame-field-label,
 .frame-field[data-invalid] label.frame-field-label,
 frame-field[data-invalid] .frame-field-label {
-  color: var(--frame-field-error-color);
+  color: var(--frame-field-error-color, var(--frame-destructive));
 }
 
 .frame-field[data-disabled] {
@@ -95,9 +93,9 @@ frame-field[data-disabled] .frame-field-label {
 .frame-field-separator {
   display: flex;
   align-items: center;
-  gap: var(--frame-field-separator-gap);
-  color: var(--frame-field-separator-color);
-  font-size: var(--frame-field-separator-font-size);
+  gap: var(--frame-density-gap-lg);
+  color: var(--frame-muted-foreground);
+  font-size: 0.75rem;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -107,12 +105,12 @@ frame-field[data-disabled] .frame-field-label {
   content: '';
   flex: 1 1 auto;
   block-size: 1px;
-  background: var(--frame-field-separator-bg);
+  background: var(--frame-border);
 }
 
 .frame-field-separator:empty {
   block-size: 1px;
-  background: var(--frame-field-separator-bg);
+  background: var(--frame-border);
 }
 
 .frame-field-separator:empty::before,

@@ -158,6 +158,6 @@ export const CORNER_HANDLES_DOC: ComponentDoc = {
   --frame-corner-handle-size: var(--frame-frame-tick-size, 0.375rem);
   --frame-corner-handle-inset: 0px;
   --frame-corner-handle-color: var(--frame-frame-accent);
-  --frame-corner-handle-radius: var(--frame-radius);
+  --frame-corner-handle-radius: 0px;
   `,
 };

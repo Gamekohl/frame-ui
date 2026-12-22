@@ -282,9 +282,7 @@ const virtualHtml = `<div frTableVirtual style="--frame-table-virtual-columns: 8
 const customCss = `.workspace-table {
   --frame-table-radius: var(--frame-radius-lg);
   --frame-table-header-bg: color-mix(in srgb, var(--frame-primary) 12%, var(--frame-surface));
-  --frame-table-row-hover-bg: color-mix(in srgb, var(--frame-primary) 10%, transparent);
-  --frame-table-row-border: color-mix(in srgb, var(--frame-primary) 20%, transparent);
-  --frame-table-shadow: 0 18px 45px rgb(0 0 0 / 0.08);
+  --frame-table-hover-bg: color-mix(in srgb, var(--frame-primary) 10%, transparent);
 }`;
 
 const rtlHtml = `<div dir="rtl">
@@ -309,29 +307,16 @@ const rtlHtml = `<div dir="rtl">
   </table>
 </div>`;
 
-const tokens = `--frame-table-bg: var(--frame-background);
+const tokens = `--frame-table-bg: var(--frame-surface);
 --frame-table-color: var(--frame-foreground);
 --frame-table-border: var(--frame-border);
---frame-table-radius: var(--frame-radius-md);
---frame-table-shadow: var(--frame-shadow-sm);
---frame-table-caption-color: var(--frame-muted-foreground);
---frame-table-caption-font-size: 0.875rem;
---frame-table-header-bg: transparent;
---frame-table-header-color: var(--frame-muted-foreground);
---frame-table-header-font-size: 0.875rem;
---frame-table-header-font-weight: 500;
---frame-table-row-border: var(--frame-border);
---frame-table-row-hover-bg: var(--frame-accent);
---frame-table-row-selected-bg: color-mix(in srgb, var(--frame-primary) 10%, transparent);
---frame-table-row-striped-bg: color-mix(in srgb, var(--frame-muted) 45%, transparent);
---frame-table-cell-padding-block: 0.75rem;
---frame-table-cell-padding-inline: 1rem;
---frame-table-cell-font-size: 0.875rem;
---frame-table-cell-line-height: 1.5;
---frame-table-footer-bg: transparent;
---frame-table-footer-font-weight: 600;
---frame-table-transition-duration: 150ms;
---frame-table-sticky-shadow: 1px 0 0 var(--frame-table-border);`;
+--frame-table-radius: var(--frame-radius-lg);
+--frame-table-header-bg: color-mix(in srgb, var(--frame-muted) 70%, var(--frame-table-bg, var(--frame-surface)));
+--frame-table-hover-bg: color-mix(in srgb, var(--frame-accent) 72%, var(--frame-table-bg, var(--frame-surface)));
+--frame-table-selected-bg: color-mix(in srgb, var(--frame-primary) 10%, var(--frame-table-bg, var(--frame-surface)));
+--frame-table-striped-bg: color-mix(in srgb, var(--frame-muted) 36%, var(--frame-table-bg, var(--frame-surface)));
+--frame-table-cell-padding-y: var(--frame-density-gap-lg);
+--frame-table-cell-padding-x: var(--frame-density-gap-xl);`;
 
 export const TABLE_DOC: ComponentDoc = {
   slug: 'table',
@@ -387,8 +372,7 @@ export const TABLE_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Inspect the container, table root, caption, header cells, body rows, and data cells used by the CDK-backed table.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsTablePreviewComponent,
       inputs: {
@@ -399,66 +383,46 @@ export const TABLE_DOC: ComponentDoc = {
           id: 'container',
           label: 'Container',
           selector: '[data-token-target="table-container"]',
-          description: 'The scroll container clips wide tables and carries the table radius.',
-          tokens: ['--frame-table-radius'],
+          tokens: [
+            '--frame-table-radius',
+          ],
         },
         {
           id: 'root',
           label: 'Table root',
           selector: '[data-token-target="table-root"]',
-          description: 'The table root controls the surface, foreground color, border, radius, shadow, and density.',
           tokens: [
             '--frame-table-bg',
             '--frame-table-color',
             '--frame-table-border',
             '--frame-table-radius',
-            '--frame-table-shadow',
-            '--frame-table-cell-font-size',
-            '--frame-table-cell-line-height',
           ],
-        },
-        {
-          id: 'caption',
-          label: 'Caption',
-          selector: '[data-token-target="table-caption"]',
-          description: 'Caption tokens tune supporting table copy beneath the data grid.',
-          tokens: ['--frame-table-caption-color', '--frame-table-caption-font-size'],
         },
         {
           id: 'header',
           label: 'Header cell',
           selector: '[data-token-target="table-head"]',
-          description: 'Header cells define column labels and inherit the header row surface.',
           tokens: [
             '--frame-table-header-bg',
-            '--frame-table-header-color',
-            '--frame-table-header-font-size',
-            '--frame-table-header-font-weight',
           ],
         },
         {
           id: 'row',
           label: 'Body row',
           selector: '[data-token-target="table-row"]',
-          description: 'Rows carry the border, hover, selected, striped, and transition styling.',
           tokens: [
-            '--frame-table-row-border',
-            '--frame-table-row-hover-bg',
-            '--frame-table-row-selected-bg',
-            '--frame-table-row-striped-bg',
-            '--frame-table-transition-duration',
+            '--frame-table-hover-bg',
+            '--frame-table-selected-bg',
+            '--frame-table-striped-bg',
           ],
         },
         {
           id: 'cell',
           label: 'Data cell',
           selector: '[data-token-target="table-cell"]',
-          description: 'Cells define the table spacing rhythm and text alignment helpers.',
           tokens: [
-            '--frame-table-cell-padding-block',
-            '--frame-table-cell-padding-inline',
-            '--frame-table-cell-font-size',
-            '--frame-table-cell-line-height',
+            '--frame-table-cell-padding-y',
+            '--frame-table-cell-padding-x',
           ],
         },
       ],
@@ -466,12 +430,11 @@ export const TABLE_DOC: ComponentDoc = {
   },
 
   styling: {
-    description:
-      'Override tokens on the table or a parent wrapper to tune density, surfaces, borders, row hover states, and card treatments locally.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview uses local CSS variables to give the table a stronger workspace-card treatment.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsTablePreviewComponent,
         inputs: {
@@ -681,7 +644,5 @@ ${basicTs}`,
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune table surfaces, captions, header treatment, row states, cell spacing, footers, and sticky columns.',
   tokens,
 };

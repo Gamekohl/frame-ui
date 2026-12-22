@@ -182,7 +182,7 @@ export type SpinnerPreviewConfig = {
       --frame-spinner-size: 2.25rem;
       --frame-spinner-stroke: 3px;
       --frame-spinner-track-color: color-mix(in srgb, var(--frame-primary) 18%, transparent);
-      --frame-spinner-indicator-color: var(--frame-primary);
+      --frame-spinner-color: var(--frame-primary);
       --frame-spinner-duration: 560ms;
       filter: drop-shadow(0 0 18px color-mix(in srgb, var(--frame-primary) 30%, transparent));
     }

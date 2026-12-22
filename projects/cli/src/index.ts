@@ -32,7 +32,6 @@ Options
   --package-manager <name>          npm, pnpm, yarn, or bun
   --skip-install                    Do not install packages
   -y, --yes                         Do not ask (init)
-  --theme class|data-theme          How dark mode is switched (init)
   --charts                          Include @frame-ui-ng/charts (init)
   --no-tokens                       Leave page and Tailwind colors alone (init)
 `;

@@ -80,7 +80,6 @@ const customCss = `.favorite-toggle {
   --frame-toggle-hover-bg: color-mix(in srgb, var(--frame-primary) 16%, var(--frame-background));
   --frame-toggle-pressed-bg: var(--frame-primary);
   --frame-toggle-pressed-color: var(--frame-primary-foreground);
-  --frame-toggle-pressed-shadow: 0 14px 32px color-mix(in srgb, var(--frame-primary) 28%, transparent);
 }`;
 
 const rtlHtml = `<div dir="rtl" lang="ar">
@@ -90,28 +89,15 @@ const rtlHtml = `<div dir="rtl" lang="ar">
   </button>
 </div>`;
 
-const tokens = `--frame-toggle-height: 2.25rem;
---frame-toggle-padding-x: 0.75rem;
---frame-toggle-gap: 0.5rem;
+const tokens = `--frame-toggle-height: var(--frame-density-control-height-md);
+--frame-toggle-padding-x: var(--frame-density-control-padding-x-sm);
 --frame-toggle-radius: var(--frame-radius-md);
---frame-toggle-font-size: 0.875rem;
---frame-toggle-font-weight: 600;
 --frame-toggle-bg: transparent;
 --frame-toggle-color: var(--frame-foreground);
 --frame-toggle-border: transparent;
 --frame-toggle-hover-bg: var(--frame-muted);
---frame-toggle-hover-color: var(--frame-foreground);
---frame-toggle-pressed-bg: var(--frame-accent, var(--frame-muted));
---frame-toggle-pressed-color: var(--frame-accent-foreground, var(--frame-foreground));
---frame-toggle-pressed-shadow: inset 0 1px 2px rgb(0 0 0 / 0.08);
---frame-toggle-outline-bg: var(--frame-background);
---frame-toggle-outline-border: var(--frame-border);
---frame-toggle-outline-hover-bg: var(--frame-muted);
---frame-toggle-outline-pressed-bg: var(--frame-muted);
---frame-toggle-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-ring) 28%, transparent);
---frame-toggle-disabled-opacity: 0.5;
---frame-toggle-transition-duration: 160ms;
---frame-toggle-icon-size: 1rem;`;
+--frame-toggle-pressed-bg: var(--frame-accent);
+--frame-toggle-pressed-color: var(--frame-accent-foreground);`;
 
 export const TOGGLE_DOC: ComponentDoc = {
   slug: 'toggle',
@@ -154,8 +140,7 @@ export const TOGGLE_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the toggle root, pressed state, outline variant, icon, or label to inspect the tokens that shape the control.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsTogglePreviewComponent,
       containerClass: 'block',
@@ -167,7 +152,6 @@ export const TOGGLE_DOC: ComponentDoc = {
           id: 'root',
           label: 'Toggle root',
           selector: '[data-token-target="toggle-root"]',
-          description: 'The root controls base sizing, radius, surface, text color, and interaction timing.',
           tokens: [
             '--frame-toggle-height',
             '--frame-toggle-padding-x',
@@ -175,53 +159,27 @@ export const TOGGLE_DOC: ComponentDoc = {
             '--frame-toggle-bg',
             '--frame-toggle-color',
             '--frame-toggle-hover-bg',
-            '--frame-toggle-transition-duration',
           ],
         },
         {
           id: 'pressed',
           label: 'Pressed state',
           selector: '[data-token-target="toggle-pressed"]',
-          description: 'Pressed toggles use dedicated selected-state surface, foreground, and shadow tokens.',
-          tokens: ['--frame-toggle-pressed-bg', '--frame-toggle-pressed-color', '--frame-toggle-pressed-shadow'],
-        },
-        {
-          id: 'outline',
-          label: 'Outline variant',
-          selector: '[data-token-target="toggle-outline"]',
-          description: 'The outline variant adds a border and separate hover/pressed surface tokens.',
           tokens: [
-            '--frame-toggle-outline-bg',
-            '--frame-toggle-outline-border',
-            '--frame-toggle-outline-hover-bg',
-            '--frame-toggle-outline-pressed-bg',
+            '--frame-toggle-pressed-bg',
+            '--frame-toggle-pressed-color',
           ],
-        },
-        {
-          id: 'icon',
-          label: 'Icon',
-          selector: '[data-token-target="toggle-icon"]',
-          description: 'Projected icons inherit the toggle icon size token.',
-          tokens: ['--frame-toggle-icon-size', '--frame-toggle-gap'],
-        },
-        {
-          id: 'label',
-          label: 'Label',
-          selector: '[data-token-target="toggle-label"]',
-          description: 'Labels use the root font size, weight, color, and gap rhythm.',
-          tokens: ['--frame-toggle-font-size', '--frame-toggle-font-weight', '--frame-toggle-gap'],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override toggle tokens on an individual control or a toolbar wrapper to tune selected states, border treatment, sizing, and motion.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview uses local token overrides for a stronger selected favorite action.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsTogglePreviewComponent,
         inputs: {
@@ -350,7 +308,5 @@ export const TOGGLE_DOC: ComponentDoc = {
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune toggle sizing, surface states, focus ring, disabled state, icon sizing, and transition timing.',
   tokens,
 };

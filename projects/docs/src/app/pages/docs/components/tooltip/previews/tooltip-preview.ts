@@ -223,8 +223,8 @@ export type TooltipPreviewConfig = {
     }
 
     .docs-tooltip-static-panel--soft {
-      --frame-tooltip-content-bg: var(--frame-muted);
-      --frame-tooltip-content-color: var(--frame-muted-foreground);
+      --frame-tooltip-bg: var(--frame-muted);
+      --frame-tooltip-color: var(--frame-muted-foreground);
       display: inline-flex;
       align-items: center;
       gap: 0.375rem;
@@ -237,15 +237,15 @@ export type TooltipPreviewConfig = {
     }
 
     .docs-tooltip-custom-trigger {
-      --frame-tooltip-content-bg: linear-gradient(
+      --frame-tooltip-bg: linear-gradient(
         135deg,
         color-mix(in srgb, var(--frame-success) 32%, var(--frame-foreground)),
         color-mix(in srgb, var(--frame-info) 28%, var(--frame-foreground))
       );
-      --frame-tooltip-content-color: var(--frame-background);
-      --frame-tooltip-content-radius: var(--frame-radius-full);
-      --frame-tooltip-content-padding: 0.5rem 0.875rem;
-      --frame-tooltip-content-shadow: 0 16px 36px color-mix(in srgb, var(--frame-success) 24%, transparent);
+      --frame-tooltip-color: var(--frame-background);
+      --frame-tooltip-radius: var(--frame-radius-full);
+      --frame-tooltip-padding: 0.5rem 0.875rem;
+      --frame-tooltip-shadow: 0 16px 36px color-mix(in srgb, var(--frame-success) 24%, transparent);
     }
 
     .docs-tooltip-disabled-trigger {

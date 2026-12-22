@@ -170,8 +170,7 @@ export const VIRTUAL_SCROLL_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Inspect the list shell, viewport, content padding, item rows, and meta text. Virtual Scroll is intentionally structural, so most of its styling comes from inherited surface tokens plus the helper classes.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsVirtualScrollPreviewComponent,
       containerClass: 'block',
@@ -179,53 +178,16 @@ export const VIRTUAL_SCROLL_DOC: ComponentDoc = {
         config: inspectorConfig,
       },
       inspectorTargets: [
-        {
-          id: 'panel',
-          label: 'List shell',
-          selector: '[data-token-target="panel"]',
-          description: 'The outer shell inherits border, radius, and surface tokens from the FrameUI instead of defining its own component-specific contract.',
-          tokens: ['--frame-border', '--frame-radius-lg', '--frame-surface'],
-        },
-        {
-          id: 'viewport',
-          label: 'Viewport',
-          selector: '[data-token-target="viewport"]',
-          description: 'The viewport is the scrolling window. Its height and overscan inputs determine how much of the virtual range is visible and buffered.',
-          tokens: ['--frame-border', '--frame-surface'],
-        },
-        {
-          id: 'content',
-          label: 'Virtual content',
-          selector: '[data-token-target="content"]',
-          description: 'The content wrapper applies dynamic top and bottom padding to represent the items that are not currently rendered.',
-          tokens: ['--frame-surface'],
-        },
-        {
-          id: 'item',
-          label: 'Item row',
-          selector: '[data-token-target="item"]',
-          description: 'Item rows inherit foreground, accent hover, and border tokens. You can compose them with other component styles when needed.',
-          tokens: ['--frame-foreground', '--frame-border', '--frame-accent', '--frame-accent-foreground'],
-        },
-        {
-          id: 'meta',
-          label: 'Item meta',
-          selector: '[data-token-target="meta"]',
-          description: 'Meta text uses the shared muted-foreground token to stay secondary to the main row label.',
-          tokens: ['--frame-muted-foreground'],
-        },
       ],
     },
   },
 
   styling: {
-    description:
-      'Virtual Scroll does not define dedicated `--frame-virtual-scroll-*` tokens. Customize it by overriding shared surface tokens locally or by targeting the helper classes for row density and spacing.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description:
-        'This preview applies local surface-token overrides so the list shell, hover treatment, and supporting text pick up a branded tone.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsVirtualScrollPreviewComponent,
         inputs: {

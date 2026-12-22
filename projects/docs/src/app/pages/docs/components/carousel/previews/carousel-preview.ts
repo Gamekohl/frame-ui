@@ -261,7 +261,7 @@ export type CarouselPreviewConfig = {
       display: grid;
       min-block-size: 14rem;
       place-items: center;
-      border-radius: calc(var(--frame-carousel-viewport-radius) - 2px);
+      border-radius: calc(var(--frame-radius-lg) - 2px);
       background: color-mix(in srgb, var(--frame-muted) 72%, var(--frame-surface));
       color: var(--frame-foreground);
       font-size: clamp(1.75rem, 6vw, 3.25rem);

@@ -1,53 +1,38 @@
-@import './_vars.css';
-
 .frame-avatar {
-  --frame-avatar-badge-size-current: var(
-    --frame-avatar-badge-size,
-    calc(var(--frame-avatar-size-current, var(--frame-avatar-root-size, 2.5rem)) * 0.35)
-  );
-  --frame-avatar-badge-font-size-current: var(
-    --frame-avatar-badge-font-size,
-    calc(var(--frame-avatar-font-size-current, var(--frame-avatar-root-font-size, 0.875rem)) * 0.72)
-  );
   position: relative;
-  inline-size: var(--frame-avatar-size-current, var(--frame-avatar-root-size, 2.5rem));
-  block-size: var(--frame-avatar-size-current, var(--frame-avatar-root-size, 2.5rem));
+  inline-size: var(--frame-avatar-size, 2.5rem);
+  block-size: var(--frame-avatar-size, 2.5rem);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   overflow: visible;
   flex: 0 0 auto;
-  border: 1px solid var(--frame-avatar-root-border, transparent);
-  border-radius: var(--frame-avatar-root-radius, var(--frame-radius-full));
-  background: var(--frame-avatar-root-bg, var(--frame-muted));
-  box-shadow: var(--frame-avatar-root-shadow, none);
-  color: var(--frame-avatar-root-color, var(--frame-muted-foreground));
-  font-size: var(--frame-avatar-font-size-current, var(--frame-avatar-root-font-size, 0.875rem));
-  font-weight: var(--frame-avatar-root-font-weight, 600);
+  border: 1px solid var(--frame-avatar-border, transparent);
+  border-radius: var(--frame-avatar-radius, var(--frame-radius-full));
+  background: var(--frame-avatar-bg, var(--frame-muted));
+  box-shadow: none;
+  color: var(--frame-avatar-color, var(--frame-muted-foreground));
+  font-size: var(--frame-avatar-font-size, 0.875rem);
+  font-weight: 600;
   line-height: 1;
   text-transform: uppercase;
   user-select: none;
   vertical-align: middle;
 }
 
-.frame-avatar[data-size='xs'] {
-  --frame-avatar-size-current: var(--frame-avatar-size-xs, 1rem);
-  --frame-avatar-font-size-current: var(--frame-avatar-font-size-xs, 0.5rem);
+.frame-avatar:where([data-size='xs']) {
+  --frame-avatar-size: 1.5rem;
+  --frame-avatar-font-size: 0.5rem;
 }
 
-.frame-avatar[data-size='sm'] {
-  --frame-avatar-size-current: var(--frame-avatar-size-sm, 2rem);
-  --frame-avatar-font-size-current: var(--frame-avatar-font-size-sm, 0.75rem);
+.frame-avatar:where([data-size='sm']) {
+  --frame-avatar-size: 2rem;
+  --frame-avatar-font-size: 0.75rem;
 }
 
-.frame-avatar[data-size='md'] {
-  --frame-avatar-size-current: var(--frame-avatar-size-md, 2.5rem);
-  --frame-avatar-font-size-current: var(--frame-avatar-font-size-md, 0.875rem);
-}
-
-.frame-avatar[data-size='lg'] {
-  --frame-avatar-size-current: var(--frame-avatar-size-lg, 3.5rem);
-  --frame-avatar-font-size-current: var(--frame-avatar-font-size-lg, 1rem);
+.frame-avatar:where([data-size='lg']) {
+  --frame-avatar-size: 3.5rem;
+  --frame-avatar-font-size: 1rem;
 }
 
 .frame-avatar__image,
@@ -62,7 +47,7 @@
 .frame-avatar__image {
   inline-size: 100%;
   block-size: 100%;
-  object-fit: var(--frame-avatar-image-fit, cover);
+  object-fit: cover;
   opacity: 0;
   transition: opacity 160ms ease;
 }
@@ -77,7 +62,7 @@
   justify-content: center;
   inline-size: 100%;
   block-size: 100%;
-  padding: var(--frame-avatar-fallback-padding, 0.25rem);
+  padding: 0.25rem;
   line-height: inherit;
   text-align: center;
   transition: opacity 160ms ease;
@@ -89,7 +74,7 @@
   justify-content: center;
   inline-size: 100%;
   block-size: 100%;
-  font-size: var(--frame-avatar-icon-size, 1rem);
+  font-size: 1rem;
   line-height: inherit;
   transition: opacity 160ms ease;
 }
@@ -114,18 +99,18 @@
   inset-inline-end: 0;
   inset-block-end: 0;
   z-index: 2;
-  min-inline-size: var(--frame-avatar-badge-size-current);
-  block-size: var(--frame-avatar-badge-size-current);
+  min-inline-size: 1.25rem;
+  block-size: 1.25rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding-inline: 0.25rem;
-  border: 2px solid var(--frame-avatar-badge-border, var(--frame-surface));
-  border-radius: var(--frame-avatar-badge-radius, var(--frame-radius-full));
-  background: var(--frame-avatar-badge-bg, var(--frame-primary));
-  color: var(--frame-avatar-badge-color, var(--frame-primary-foreground));
-  font-size: var(--frame-avatar-badge-font-size-current);
-  font-weight: var(--frame-avatar-badge-font-weight, 700);
+  border: 2px solid var(--frame-surface);
+  border-radius: var(--frame-radius-full);
+  background: var(--frame-primary);
+  color: var(--frame-primary-foreground);
+  font-size: 0.675rem;
+  font-weight: 700;
   line-height: 1;
   transform: translate(18%, 18%);
 }
@@ -137,13 +122,11 @@
 
 .frame-avatar-group > .frame-avatar,
 .frame-avatar-group > .frame-avatar-group__count {
-  margin-inline-start: calc(var(--frame-avatar-group-overlap) * -1);
+  margin-inline-start: calc(var(--frame-avatar-group-overlap, 0.625rem) * -1);
   box-shadow: var(--frame-shadow-sm);
   transition:
-    margin-inline-start var(--frame-avatar-group-transition-duration, 180ms)
-      var(--frame-avatar-group-transition-timing, ease),
-    transform var(--frame-avatar-group-transition-duration, 180ms)
-      var(--frame-avatar-group-transition-timing, ease);
+    margin-inline-start 180ms ease,
+    transform 180ms ease;
 }
 
 .frame-avatar-group > :first-child {
@@ -161,36 +144,36 @@
 }
 
 .frame-avatar-group[data-size='sm'] > .frame-avatar-group__count {
-  inline-size: var(--frame-avatar-size-sm, 2rem);
-  block-size: var(--frame-avatar-size-sm, 2rem);
-  font-size: var(--frame-avatar-font-size-sm, 0.75rem);
+  inline-size: 2rem;
+  block-size: 2rem;
+  font-size: 0.75rem;
 }
 
 .frame-avatar-group[data-size='md'] > .frame-avatar-group__count {
-  inline-size: var(--frame-avatar-size-md, 2.5rem);
-  block-size: var(--frame-avatar-size-md, 2.5rem);
-  font-size: var(--frame-avatar-font-size-md, 0.875rem);
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  font-size: 0.875rem;
 }
 
 .frame-avatar-group[data-size='lg'] > .frame-avatar-group__count {
-  inline-size: var(--frame-avatar-size-lg, 3.5rem);
-  block-size: var(--frame-avatar-size-lg, 3.5rem);
-  font-size: var(--frame-avatar-font-size-lg, 1rem);
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  font-size: 1rem;
 }
 
-.frame-avatar-group[data-size='sm'] > .frame-avatar {
-  --frame-avatar-size-current: var(--frame-avatar-size-sm, 2rem);
-  --frame-avatar-font-size-current: var(--frame-avatar-font-size-sm, 0.75rem);
+.frame-avatar-group:where([data-size='sm']) > .frame-avatar {
+  --frame-avatar-size: 2rem;
+  --frame-avatar-font-size: 0.75rem;
 }
 
-.frame-avatar-group[data-size='md'] > .frame-avatar {
-  --frame-avatar-size-current: var(--frame-avatar-size-md, 2.5rem);
-  --frame-avatar-font-size-current: var(--frame-avatar-font-size-md, 0.875rem);
+.frame-avatar-group:where([data-size='md']) > .frame-avatar {
+  --frame-avatar-size: 2.5rem;
+  --frame-avatar-font-size: 0.875rem;
 }
 
-.frame-avatar-group[data-size='lg'] > .frame-avatar {
-  --frame-avatar-size-current: var(--frame-avatar-size-lg, 3.5rem);
-  --frame-avatar-font-size-current: var(--frame-avatar-font-size-lg, 1rem);
+.frame-avatar-group:where([data-size='lg']) > .frame-avatar {
+  --frame-avatar-size: 3.5rem;
+  --frame-avatar-font-size: 1rem;
 }
 
 .frame-avatar-group__count {
@@ -198,10 +181,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--frame-avatar-group-count-border, var(--frame-border));
-  border-radius: var(--frame-avatar-root-radius, var(--frame-radius-full));
-  background: var(--frame-avatar-group-count-bg, var(--frame-surface));
-  color: var(--frame-avatar-group-count-color, var(--frame-muted-foreground));
-  font-weight: var(--frame-avatar-root-font-weight, 600);
-  box-shadow: var(--frame-avatar-root-shadow, none);
+  border: 1px solid var(--frame-border);
+  border-radius: var(--frame-avatar-radius, var(--frame-radius-full));
+  background: var(--frame-surface);
+  color: var(--frame-muted-foreground);
+  font-weight: 600;
+  box-shadow: none;
 }

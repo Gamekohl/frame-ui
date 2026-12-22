@@ -1,31 +1,29 @@
-@import './_vars.css';
-
 .frame-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--frame-badge-root-gap);
+  gap: var(--frame-density-gap-sm);
   width: fit-content;
-  min-block-size: var(--frame-badge-root-min-height);
+  min-block-size: var(--frame-badge-height, calc(1.125rem + var(--frame-density-gap-sm)));
   border: 1px solid transparent;
-  border-radius: var(--frame-badge-root-radius);
-  background: var(--frame-badge-root-bg);
-  color: var(--frame-badge-root-color);
+  border-radius: var(--frame-badge-radius, var(--frame-radius-sm));
+  background: var(--frame-badge-bg, var(--frame-primary));
+  color: var(--frame-badge-color, var(--frame-primary-foreground));
   box-sizing: border-box;
-  font-size: var(--frame-badge-root-font-size);
-  font-weight: var(--frame-badge-root-font-weight);
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1;
-  padding-block: var(--frame-badge-root-padding-block);
-  padding-inline: var(--frame-badge-root-padding-inline);
+  padding-block: calc(var(--frame-density-gap-sm) * 0.75);
+  padding-inline: var(--frame-badge-padding-x, calc(var(--frame-density-gap-md) * 1.25));
   text-align: center;
   text-decoration: none;
   vertical-align: middle;
   white-space: nowrap;
   transition:
-    background-color var(--frame-badge-root-transition-duration) ease,
-    border-color var(--frame-badge-root-transition-duration) ease,
-    color var(--frame-badge-root-transition-duration) ease,
-    box-shadow var(--frame-badge-root-transition-duration) ease;
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .frame-badge[href] {
@@ -37,8 +35,8 @@
 }
 
 .frame-badge:focus-visible {
-  outline: none;
-  box-shadow: var(--frame-badge-root-focus-shadow);
+  outline: 1px solid var(--frame-ring);
+  outline-offset: 2px;
 }
 
 .frame-badge[data-variant='secondary'] {
@@ -47,9 +45,9 @@
 }
 
 .frame-badge[data-variant='success'] {
-  border-color: var(--frame-badge-success-border);
-  background: var(--frame-badge-success-bg);
-  color: var(--frame-badge-success-color);
+  border-color: color-mix(in srgb, var(--frame-success) 32%, transparent);
+  background: color-mix(in srgb, var(--frame-success) 16%, var(--frame-surface));
+  color: color-mix(in srgb, var(--frame-success) 78%, var(--frame-foreground));
 }
 
 .frame-badge[data-variant='destructive'] {
@@ -76,7 +74,7 @@
 
 .frame-badge[data-variant='link'][href]:hover {
   text-decoration: underline;
-  text-underline-offset: var(--frame-badge-link-underline-offset);
+  text-underline-offset: 0.1875rem;
 }
 
 .frame-badge__icon,
@@ -86,25 +84,25 @@
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  inline-size: var(--frame-badge-icon-size);
-  block-size: var(--frame-badge-icon-size);
+  inline-size: 0.475rem;
+  block-size: 0.475rem;
 }
 
 .frame-badge__icon[data-icon='inline-start'],
 .frame-badge__spinner[data-icon='inline-start'],
 .frame-badge > .frame-spinner:first-child {
-  margin-inline-start: var(--frame-badge-icon-offset);
+  margin-inline-start: -0.125rem;
 }
 
 .frame-badge__icon[data-icon='inline-end'],
 .frame-badge__spinner[data-icon='inline-end'],
 .frame-badge > .frame-spinner:last-child {
-  margin-inline-end: var(--frame-badge-icon-offset);
+  margin-inline-end: -0.125rem;
 }
 
 .frame-badge__spinner,
 .frame-badge > .frame-spinner {
-  --frame-spinner-size: var(--frame-badge-icon-size);
+  --frame-spinner-size: 0.475rem;
   --frame-spinner-stroke: 0.125rem;
 }
 

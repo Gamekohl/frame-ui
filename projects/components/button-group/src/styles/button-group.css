@@ -1,5 +1,5 @@
 .frame-button-group {
-  --frame-button-group-radius: var(--frame-button-root-radius, var(--frame-radius-md));
+  --frame-button-group-radius: var(--frame-button-radius, var(--frame-radius-md));
   position: relative;
   display: inline-flex;
   align-items: stretch;

@@ -62,9 +62,6 @@ const semanticHtml = `<section aria-labelledby="keyboard-region-title">
 const customCss = `.health-card {
   --frame-separator-color: linear-gradient(90deg, transparent, var(--frame-primary), transparent);
   --frame-separator-thickness: 2px;
-  --frame-separator-horizontal-margin-block: 0.25rem;
-  --frame-separator-vertical-height: 1.5rem;
-  --frame-separator-vertical-margin-inline: 0.25rem;
 }`;
 
 const rtlHtml = `<section dir="rtl" lang="ar">
@@ -81,12 +78,7 @@ const rtlHtml = `<section dir="rtl" lang="ar">
 </section>`;
 
 const tokens = `--frame-separator-color: var(--frame-border);
---frame-separator-thickness: 1px;
---frame-separator-radius: var(--frame-radius-sm);
---frame-separator-horizontal-width: 100%;
---frame-separator-horizontal-margin-block: 0;
---frame-separator-vertical-height: 100%;
---frame-separator-vertical-margin-inline: 0;`;
+--frame-separator-thickness: 1px;`;
 
 export const SEPARATOR_DOC: ComponentDoc = {
   slug: 'separator',
@@ -135,8 +127,7 @@ export const SEPARATOR_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the card, horizontal separator, or vertical separator to inspect the tokens that control the separator surface and sizing.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsSeparatorPreviewComponent,
       containerClass: 'block',
@@ -145,36 +136,21 @@ export const SEPARATOR_DOC: ComponentDoc = {
       },
       inspectorTargets: [
         {
-          id: 'card',
-          label: 'Preview surface',
-          selector: '[data-token-target="separator-card"]',
-          description: 'The surrounding surface demonstrates how separators inherit local token overrides from an ancestor.',
-          tokens: ['--frame-surface', '--frame-border', '--frame-radius-lg'],
-        },
-        {
           id: 'horizontal',
           label: 'Horizontal separator',
           selector: '[data-token-target="separator-horizontal"]',
-          description: 'Horizontal separators use logical inline sizing and block-axis thickness.',
           tokens: [
             '--frame-separator-color',
             '--frame-separator-thickness',
-            '--frame-separator-radius',
-            '--frame-separator-horizontal-width',
-            '--frame-separator-horizontal-margin-block',
           ],
         },
         {
           id: 'vertical',
           label: 'Vertical separator',
           selector: '[data-token-target="separator-vertical"]',
-          description: 'Vertical separators use the same thickness token, with a dedicated block-size and inline margin.',
           tokens: [
             '--frame-separator-color',
             '--frame-separator-thickness',
-            '--frame-separator-radius',
-            '--frame-separator-vertical-height',
-            '--frame-separator-vertical-margin-inline',
           ],
         },
       ],
@@ -182,12 +158,11 @@ export const SEPARATOR_DOC: ComponentDoc = {
   },
 
   styling: {
-    description:
-      'Override separator tokens on the separator itself or on an ancestor to adjust color, thickness, radius, and orientation-specific spacing.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview uses local token overrides for a stronger divider treatment inside a compact status card.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsSeparatorPreviewComponent,
         inputs: {
@@ -351,8 +326,6 @@ export const SEPARATOR_DOC: ComponentDoc = {
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune separator color, thickness, radius, and orientation-specific sizing or spacing.',
   tokens,
 };
 

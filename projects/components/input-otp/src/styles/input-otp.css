@@ -1,10 +1,8 @@
-@import './_vars.css';
-
 .frame-input-otp {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--frame-input-otp-gap);
+  gap: var(--frame-input-otp-gap, var(--frame-density-gap-md));
 }
 
 .frame-input-otp__native {
@@ -16,7 +14,6 @@
   min-height: 0;
   border: 0;
   background: transparent;
-  box-shadow: none;
   caret-color: transparent;
   color: transparent;
   opacity: 0.01;
@@ -33,7 +30,7 @@
   position: relative;
   z-index: 2;
   display: inline-flex;
-  gap: var(--frame-input-otp-group-gap);
+  gap: 0;
   pointer-events: none;
 }
 
@@ -42,31 +39,30 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: var(--frame-input-otp-slot-size);
-  block-size: var(--frame-input-otp-slot-size);
-  border: 1px solid var(--frame-input-otp-slot-border);
+  inline-size: var(--frame-input-otp-slot-size, var(--frame-density-control-height-lg));
+  block-size: var(--frame-input-otp-slot-size, var(--frame-density-control-height-lg));
+  border: 1px solid var(--frame-input-border, var(--frame-border));
   border-radius: 0;
-  background: var(--frame-input-otp-slot-bg);
-  color: var(--frame-input-otp-slot-color);
-  font-size: var(--frame-input-otp-slot-font-size);
-  font-weight: var(--frame-input-otp-slot-font-weight);
+  background: var(--frame-input-bg, var(--frame-surface));
+  color: var(--frame-input-color, var(--frame-surface-foreground));
+  font-size: 1rem;
+  font-weight: 500;
   line-height: 1;
   pointer-events: auto;
   transition:
     border-color 140ms ease,
-    box-shadow 140ms ease,
     color 140ms ease,
     opacity 140ms ease;
 }
 
 .frame-input-otp__slot:first-child {
-  border-start-start-radius: var(--frame-input-otp-slot-radius);
-  border-end-start-radius: var(--frame-input-otp-slot-radius);
+  border-start-start-radius: var(--frame-input-radius, var(--frame-radius-md));
+  border-end-start-radius: var(--frame-input-radius, var(--frame-radius-md));
 }
 
 .frame-input-otp__slot:last-child {
-  border-start-end-radius: var(--frame-input-otp-slot-radius);
-  border-end-end-radius: var(--frame-input-otp-slot-radius);
+  border-start-end-radius: var(--frame-input-radius, var(--frame-radius-md));
+  border-end-end-radius: var(--frame-input-radius, var(--frame-radius-md));
 }
 
 .frame-input-otp__slot + .frame-input-otp__slot {
@@ -75,25 +71,23 @@
 
 .frame-input-otp__slot[data-active] {
   z-index: 1;
-  border-color: var(--frame-input-otp-slot-focus-border);
-  box-shadow: var(--frame-input-otp-slot-focus-shadow);
+  border-color: color-mix(in srgb, var(--frame-ring) 70%, var(--frame-border));
 }
 
 .frame-input-otp__slot[data-invalid],
 .frame-input-otp[data-invalid] .frame-input-otp__slot {
-  border-color: var(--frame-input-otp-slot-invalid-border);
-  box-shadow: var(--frame-input-otp-slot-invalid-shadow);
+  border-color: color-mix(in srgb, var(--frame-destructive) 65%, var(--frame-border));
 }
 
 .frame-input-otp__slot[data-disabled],
 .frame-input-otp[data-disabled] .frame-input-otp__slot {
-  background: var(--frame-input-otp-slot-disabled-bg);
-  color: var(--frame-input-otp-slot-disabled-color);
-  opacity: var(--frame-input-otp-slot-disabled-opacity);
+  background: color-mix(in srgb, var(--frame-surface) 55%, var(--frame-muted));
+  color: color-mix(in srgb, var(--frame-surface-foreground) 52%, var(--frame-muted-foreground));
+  opacity: 0.55;
 }
 
 .frame-input-otp__slot-char--empty {
-  color: var(--frame-input-otp-slot-placeholder-color);
+  color: var(--frame-muted-foreground);
 }
 
 .frame-input-otp__separator {
@@ -102,15 +96,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: var(--frame-input-otp-slot-size);
-  color: var(--frame-input-otp-separator-color);
+  inline-size: var(--frame-input-otp-slot-size, var(--frame-density-control-height-lg));
+  color: var(--frame-muted-foreground);
   pointer-events: none;
 }
 
 .frame-input-otp__separator::before {
   content: '';
-  inline-size: var(--frame-input-otp-separator-size);
-  block-size: var(--frame-input-otp-separator-size);
+  inline-size: 0.375rem;
+  block-size: 0.375rem;
   border-radius: var(--frame-radius-full);
   background: currentColor;
 }

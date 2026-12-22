@@ -176,7 +176,7 @@ export const DATE_PICKER_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description: 'Inspect the date picker panel surface, presets, calendar, and optional time input.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsDatePickerPreviewComponent,
       inputs: {
@@ -188,40 +188,19 @@ export const DATE_PICKER_DOC: ComponentDoc = {
           id: 'content',
           label: 'Panel',
           selector: '.docs-date-picker-inspector',
-          description: 'The panel wraps presets, calendar, and optional time input with surface, radius, shadow, padding, and motion tokens.',
           tokens: [
-            '--frame-date-picker-content-bg',
-            '--frame-date-picker-content-border',
-            '--frame-date-picker-content-radius',
-            '--frame-date-picker-content-shadow',
-            '--frame-date-picker-content-padding',
-            '--frame-date-picker-motion-duration',
-          ],
-        },
-        {
-          id: 'preset',
-          label: 'Preset',
-          selector: '.docs-date-picker-inspector .frame-date-picker__preset',
-          description: 'Preset buttons provide quick relative date choices in a footer row below the calendar.',
-          tokens: [
-            '--frame-date-picker-preset-height',
-            '--frame-date-picker-preset-radius',
-            '--frame-date-picker-preset-hover-bg',
+            '--frame-date-picker-panel-bg',
           ],
         },
         {
           id: 'calendar',
           label: 'Calendar',
           selector: '.docs-date-picker-inspector .frame-calendar',
-          description: 'The picker reuses FrCalendar, so calendar-specific day, caption, range, and navigation tokens still apply.',
-          tokens: ['--frame-calendar-bg', '--frame-calendar-cell-size', '--frame-calendar-day-selected-bg'],
-        },
-        {
-          id: 'time',
-          label: 'Time input',
-          selector: '.docs-date-picker-inspector .frame-date-picker__time',
-          description: 'The optional time row separates date selection from time selection while preserving one Date form value.',
-          tokens: ['--frame-date-picker-time-border', '--frame-date-picker-time-padding'],
+          tokens: [
+            '--frame-calendar-bg',
+            '--frame-calendar-cell-size',
+            '--frame-calendar-selected-bg',
+          ],
         },
       ],
     },
@@ -351,33 +330,13 @@ export const DATE_PICKER_DOC: ComponentDoc = {
   tokensDescription:
     'Date picker tokens style the trigger and overlay shell. The inner calendar keeps using the existing calendar token contract.',
   tokens: `
-  --frame-date-picker-trigger-height: 2.5rem;
-  --frame-date-picker-trigger-width: 17.5rem;
-  --frame-date-picker-trigger-padding: 0 0.75rem;
-  --frame-date-picker-trigger-gap: 0.5rem;
-  --frame-date-picker-trigger-radius: var(--frame-radius-md);
-  --frame-date-picker-trigger-bg: var(--frame-background);
-  --frame-date-picker-trigger-color: var(--frame-foreground);
-  --frame-date-picker-trigger-border: var(--frame-border);
-  --frame-date-picker-trigger-hover-border: color-mix(in srgb, var(--frame-ring) 42%, var(--frame-border));
-  --frame-date-picker-trigger-placeholder-color: var(--frame-muted-foreground);
-  --frame-date-picker-trigger-disabled-opacity: 0.5;
-  --frame-date-picker-trigger-invalid-border: var(--frame-destructive);
-  --frame-date-picker-trigger-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-ring) 26%, transparent);
-  --frame-date-picker-content-bg: var(--frame-surface);
-  --frame-date-picker-content-color: var(--frame-surface-foreground);
-  --frame-date-picker-content-border: var(--frame-border);
-  --frame-date-picker-content-radius: var(--frame-radius-lg);
-  --frame-date-picker-content-shadow: var(--frame-shadow-md);
-  --frame-date-picker-content-padding: 0.25rem;
-  --frame-date-picker-presets-border: var(--frame-border);
-  --frame-date-picker-preset-height: 2rem;
-  --frame-date-picker-preset-radius: var(--frame-radius-md);
-  --frame-date-picker-preset-hover-bg: var(--frame-muted);
-  --frame-date-picker-time-border: var(--frame-border);
-  --frame-date-picker-time-padding: 0.75rem;
-  --frame-date-picker-motion-duration: 140ms;
-  --frame-date-picker-motion-easing: cubic-bezier(0.16, 1, 0.3, 1);
+  --frame-date-picker-height: var(--frame-density-control-height-lg);
+  --frame-date-picker-width: 17.5rem;
+  --frame-date-picker-radius: var(--frame-radius-md);
+  --frame-date-picker-bg: var(--frame-background);
+  --frame-date-picker-border: var(--frame-border);
+  --frame-date-picker-color: var(--frame-foreground);
+  --frame-date-picker-panel-bg: var(--frame-surface);
   `,
 };
 

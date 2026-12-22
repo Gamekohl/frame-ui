@@ -7,8 +7,7 @@
         <p class="max-w-3xl text-base leading-8 text-foreground">
           FrameUI components read CSS variables. Change the variables and the components follow.
           The main values are primary color, background, text, surfaces, borders, focus color,
-          status colors, radius, density, and shadows. Your app can own those values, or FrameUI can
-          manage the light/dark selector for smaller setups.
+          status colors, radius, density, and shadows.
         </p>
       </div>
     </header>
@@ -91,7 +90,7 @@
         </div>
         <div class="border border-border bg-surface p-4">
           <h3 class="text-sm font-semibold text-foreground">Light and dark</h3>
-          <p class="mt-2 text-sm leading-6 text-muted-foreground">Either your app or FrameUI controls the selector.</p>
+          <p class="mt-2 text-sm leading-6 text-muted-foreground">One service that works with your own switch, too.</p>
         </div>
         <div class="border border-border bg-surface p-4">
           <h3 class="text-sm font-semibold text-foreground">Radius</h3>
@@ -108,110 +107,24 @@
       </div>
     </section>
 
-    <section frCornerHandles animate.enter="slide-in-enter" style="--docs-enter-delay: 220ms" id="source-of-truth" class="scroll-mt-24 space-y-6">
+    <section frCornerHandles animate.enter="slide-in-enter" style="--docs-enter-delay: 220ms" id="light-and-dark" class="scroll-mt-24 space-y-5">
       <div class="space-y-3">
-        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Choose who controls the theme</h2>
+        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Light and dark</h2>
         <p class="text-base leading-8 text-foreground">
-          The decision is two small questions: who controls the light/dark state, and which DOM switch
-          does the app use? In existing apps, the host app should usually control the theme and FrameUI
-          should follow it. In new or isolated apps, FrameUI can control the switch directly.
+          <code>ThemeService</code> reads and switches the theme. There is nothing to configure: it
+          sets <code>data-theme</code> and the <code>.dark</code> class on <code>&lt;html&gt;</code>,
+          and it follows when your app, Tailwind, or another library changes one of them.
         </p>
       </div>
 
-      <div class="grid gap-4 md:grid-cols-2">
-        <section class="rounded-xl border border-emerald-500/30 bg-emerald-500/8 p-5">
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-300">
-            Preferred
-          </p>
-          <h3 class="mt-2 text-lg font-semibold tracking-tight text-foreground">App controls the theme</h3>
-          <p class="mt-2 text-sm leading-7 text-foreground">
-            Tailwind, Bootstrap, or your app-level CSS keeps writing light/dark values. FrameUI reads
-            the resulting <code>--frame-*</code> variables.
-          </p>
-        </section>
+      <docs-code-block [code]="themeToggleCode" language="ts" title="theme-toggle.ts" rounded />
 
-        <section class="rounded-xl border border-amber-500/30 bg-amber-500/8 p-5">
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amber-700 dark:text-amber-300">
-            Supported
-          </p>
-          <h3 class="mt-2 text-lg font-semibold tracking-tight text-foreground">FrameUI controls the theme</h3>
-          <p class="mt-2 text-sm leading-7 text-foreground">
-            FrameUI can write the root selector directly. This is useful for smaller apps or apps
-            without an existing theme switch.
-          </p>
-        </section>
-      </div>
+      <p class="text-base leading-8 text-foreground">
+        A theme that is already on the page wins over <code>defaultTheme</code>. To restore a saved
+        choice without a flash, set the attribute before the app starts:
+      </p>
 
-      <section id="frame-controls-data-theme" class="space-y-4">
-        <div class="space-y-2">
-          <h3 class="text-xl font-semibold tracking-tight text-foreground">FrameUI controls <code>data-theme</code></h3>
-          <p class="text-sm leading-7 text-foreground">
-            Use this when FrameUI should manage light/dark state directly. The service writes
-            <code>html[data-theme="light"]</code> or <code>html[data-theme="dark"]</code>.
-          </p>
-        </div>
-
-        <docs-code-block
-          [code]="frameControlsDataThemeCode"
-          language="ts"
-          title="App config"
-          rounded
-        />
-      </section>
-
-      <section id="frame-controls-class" class="space-y-4">
-        <div class="space-y-2">
-          <h3 class="text-xl font-semibold tracking-tight text-foreground">FrameUI controls <code>.dark</code></h3>
-          <p class="text-sm leading-7 text-foreground">
-            Use this when FrameUI should manage the theme, but the app expects the shared
-            <code>html.dark</code> selector, for example in a Tailwind setup.
-          </p>
-        </div>
-
-        <docs-code-block
-          [code]="frameControlsClassCode"
-          language="ts"
-          title="App config"
-          rounded
-        />
-      </section>
-
-      <section id="app-controls-class" class="space-y-4">
-        <div class="space-y-2">
-          <h3 class="text-xl font-semibold tracking-tight text-foreground">App controls <code>.dark</code></h3>
-          <p class="text-sm leading-7 text-foreground">
-            Use this when a shell, CMS, Tailwind-based app, or another design layer already owns dark
-            mode. FrameUI reads <code>html.dark</code> and does not write light/dark state. In this
-            setup, <code>ThemeService.theme()</code> can be read, but <code>ThemeService.setTheme()</code>
-            throws because the app owns the switch.
-          </p>
-        </div>
-
-        <docs-code-block
-          [code]="appControlsClassCode"
-          language="ts"
-          title="App config"
-          rounded
-        />
-      </section>
-
-      <section id="app-controls-data-theme" class="space-y-4">
-        <div class="space-y-2">
-          <h3 class="text-xl font-semibold tracking-tight text-foreground">App controls <code>data-theme</code></h3>
-          <p class="text-sm leading-7 text-foreground">
-            Use this when the app already writes <code>html[data-theme="light"]</code> or
-            <code>html[data-theme="dark"]</code>. FrameUI reads that attribute and keeps
-            <code>ThemeService.theme()</code> in sync without changing it.
-          </p>
-        </div>
-
-        <docs-code-block
-          [code]="appControlsDataThemeCode"
-          language="ts"
-          title="App config"
-          rounded
-        />
-      </section>
+      <docs-code-block [code]="restoreThemeCode" language="html" title="index.html" rounded />
     </section>
 
     <section frCornerHandles id="global-appearance-options" class="scroll-mt-24 space-y-6">
@@ -234,25 +147,6 @@
       />
     </section>
 
-    <section frCornerHandles id="migration" class="scroll-mt-24 space-y-6">
-      <div class="space-y-3">
-        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Migration</h2>
-        <p class="text-base leading-8 text-foreground">
-          The old <code>strategy</code>, <code>mode</code>, <code>attribute</code>, and
-          <code>className</code> options were replaced by <code>theme.controlledBy</code> and
-          <code>theme.using</code>. The new names describe the actual decision instead of the internal
-          implementation.
-        </p>
-      </div>
-
-      <docs-code-block
-        [code]="migrationCode"
-        language="ts"
-        title="Before and after"
-        rounded
-      />
-    </section>
-
     <section frCornerHandles id="tailwind-css" class="scroll-mt-24 space-y-6">
       <div class="space-y-3">
         <h2 class="text-2xl font-semibold tracking-tight text-foreground">Tailwind CSS</h2>
@@ -271,11 +165,8 @@
       />
 
       <p class="text-sm leading-7 text-foreground">
-        In this setup, Tailwind owns the palette and the <code>.dark</code> selector, while the
-        component library reads the same values through FrameUI variables. If you want FrameUI to
-        drive the same selector instead, use
-        <code>theme: &#123; controlledBy: 'frame', using: 'class' &#125;</code>, but host-app-first remains the
-        recommended baseline.
+        Tailwind owns the palette and the components read the same values. The theme service sets the
+        <code>.dark</code> class, so Tailwind's <code>dark:</code> utilities switch with it.
       </p>
     </section>
 
@@ -297,9 +188,8 @@
       />
 
       <p class="text-sm leading-7 text-foreground">
-        Bootstrap usually writes <code>data-bs-theme</code>. FrameUI does not need to observe that
-        attribute for visual theming. Let Bootstrap keep controlling the page and map the FrameUI
-        variables to Bootstrap variables in CSS.
+        Bootstrap switches with <code>data-bs-theme</code>. The components follow through the mapped
+        variables, so FrameUI does not need to know about that attribute.
       </p>
     </section>
 

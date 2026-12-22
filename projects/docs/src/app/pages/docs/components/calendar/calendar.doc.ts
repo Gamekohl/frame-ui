@@ -50,8 +50,7 @@ date = new FormControl<Date | null>(new Date());`,
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Inspect the calendar shell, navigation, caption, weekday labels, day cells, selected state, and range state.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsCalendarPreviewComponent,
       inputs: {
@@ -64,108 +63,75 @@ date = new FormControl<Date | null>(new Date());`,
           id: 'root',
           label: 'Calendar',
           selector: '.docs-calendar-inspector-demo',
-          description: 'The calendar root controls surface, border, radius, padding, typography, and cell sizing.',
           tokens: [
             '--frame-calendar-bg',
             '--frame-calendar-color',
             '--frame-calendar-border',
             '--frame-calendar-radius',
-            '--frame-calendar-width',
             '--frame-calendar-padding',
             '--frame-calendar-cell-size',
-            '--frame-calendar-effective-cell-size',
-            '--frame-calendar-column-count',
-            '--frame-calendar-month-flex',
-          ],
-        },
-        {
-          id: 'navigation',
-          label: 'Navigation',
-          selector: '.docs-calendar-inspector-demo .frame-calendar__nav-button',
-          description: 'Navigation buttons use compact square controls with hover and focus treatment.',
-          tokens: [
-            '--frame-calendar-nav-size',
-            '--frame-calendar-nav-radius',
-            '--frame-calendar-nav-hover-bg',
-            '--frame-calendar-focus-shadow',
           ],
         },
         {
           id: 'caption',
           label: 'Caption',
           selector: '.docs-calendar-inspector-demo .frame-calendar__caption',
-          description: 'The caption inherits calendar foreground color and establishes the visible month.',
-          tokens: ['--frame-calendar-color'],
+          tokens: [
+            '--frame-calendar-color',
+          ],
         },
         {
           id: 'weekday',
           label: 'Weekday',
           selector: '.docs-calendar-inspector-demo .frame-calendar__weekday',
-          description: 'Weekday labels use the calendar cell size and muted foreground color.',
           tokens: [
             '--frame-calendar-cell-size',
-            '--frame-calendar-muted-color',
           ],
         },
         {
           id: 'day',
           label: 'Day Cell',
           selector: '.docs-calendar-inspector-demo .frame-calendar__day',
-          description: 'Day cells define the interactive hit target, radius, hover color, and focus ring.',
           tokens: [
             '--frame-calendar-cell-size',
             '--frame-calendar-cell-radius',
-            '--frame-calendar-day-hover-bg',
-            '--frame-calendar-day-hover-color',
-            '--frame-calendar-focus-shadow',
           ],
         },
         {
           id: 'selected',
           label: 'Selected Day',
           selector: '.docs-calendar-inspector-demo [data-range-start] .frame-calendar__day',
-          description: 'Selected range endpoints use the selected day background and foreground colors.',
           tokens: [
-            '--frame-calendar-day-selected-bg',
-            '--frame-calendar-day-selected-color',
-            '--frame-calendar-day-range-outline',
+            '--frame-calendar-selected-bg',
+            '--frame-calendar-selected-color',
           ],
         },
         {
           id: 'range',
           label: 'Range Fill',
           selector: '.docs-calendar-inspector-demo [data-range-middle]',
-          description: 'Middle range cells use a subtle background band behind the day button.',
-          tokens: ['--frame-calendar-day-range-bg'],
-        },
-        {
-          id: 'disabled',
-          label: 'Disabled Date',
-          selector: '.docs-calendar-inspector-demo [data-disabled-date] .frame-calendar__day',
-          description: 'Disabled dates are unavailable for selection and use reduced opacity plus decoration.',
           tokens: [
-            '--frame-calendar-day-disabled-opacity',
-            '--frame-calendar-day-disabled-date-decoration',
+            '--frame-calendar-range-bg',
           ],
         },
         {
           id: 'metadata',
           label: 'Date Label',
           selector: '.docs-calendar-inspector-demo .frame-calendar__day-meta',
-          description: 'Date labels render compact metadata below the day number.',
-          tokens: ['--frame-calendar-cell-size'],
+          tokens: [
+            '--frame-calendar-cell-size',
+          ],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override calendar tokens locally to tune the surface, selected day color, focus ring, navigation controls, or cell size.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview increases the cell size and uses the built-in date label slot.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsCalendarPreviewComponent,
         inputs: {
@@ -177,7 +143,7 @@ date = new FormControl<Date | null>(new Date());`,
           language: 'css',
           code: `.booking-calendar {
   --frame-calendar-cell-size: 3rem;
-  --frame-calendar-day-selected-bg: var(--frame-primary);
+  --frame-calendar-selected-bg: var(--frame-primary);
 }`,
         },
       ],
@@ -488,32 +454,17 @@ date: Date | null = new Date();`,
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune calendar surface, navigation, cells, selected dates, ranges, disabled dates, and focus treatment.',
   tokens: `
   --frame-calendar-bg: var(--frame-surface);
   --frame-calendar-color: var(--frame-surface-foreground);
   --frame-calendar-border: var(--frame-border);
   --frame-calendar-radius: var(--frame-radius-lg);
-  --frame-calendar-width: fit-content;
-  --frame-calendar-padding: 0.875rem;
-  --frame-calendar-gap: 1rem;
-  --frame-calendar-cell-size: 2.25rem;
-  --frame-calendar-effective-cell-size: var(--frame-calendar-cell-size);
-  --frame-calendar-cell-gap-block: 0.125rem;
-  --frame-calendar-cell-gap-inline: 0.125rem;
-  --frame-calendar-column-count: 7;
-  --frame-calendar-month-flex: 0 0 calc(var(--frame-calendar-effective-cell-size) * var(--frame-calendar-column-count));
+  --frame-calendar-padding: var(--frame-density-control-padding-x-md);
+  --frame-calendar-cell-size: var(--frame-density-control-height-md);
   --frame-calendar-cell-radius: var(--frame-radius-md);
-  --frame-calendar-muted-color: var(--frame-muted-foreground);
-  --frame-calendar-day-hover-bg: var(--frame-muted);
-  --frame-calendar-day-selected-bg: var(--frame-primary);
-  --frame-calendar-day-selected-color: var(--frame-primary-foreground);
-  --frame-calendar-day-range-bg: color-mix(in srgb, var(--frame-primary) 14%, transparent);
-  --frame-calendar-day-today-border: color-mix(in srgb, var(--frame-primary) 55%, var(--frame-border));
-  --frame-calendar-day-disabled-opacity: 0.38;
-  --frame-calendar-select-min-width: 5rem;
-  --frame-calendar-select-padding-inline: 0.75rem;
+  --frame-calendar-selected-bg: var(--frame-primary);
+  --frame-calendar-selected-color: var(--frame-primary-foreground);
+  --frame-calendar-range-bg: color-mix(in srgb, var(--frame-primary) 14%, transparent);
   `,
 };
 

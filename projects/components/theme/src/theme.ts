@@ -12,23 +12,15 @@ import {
   signal,
 } from '@angular/core';
 
-export type FrameUIThemeController = 'frame' | 'app';
-export type FrameUIThemeSelector = 'data-theme' | 'class';
 export type FrameUITheme = 'light' | 'dark';
 export type FrameUIDensity = 'compact' | 'default' | 'comfortable';
 export type FrameUIShadow = 'flat' | 'default' | 'raised';
-
-export interface FrameUIThemeConfig {
-  controlledBy: FrameUIThemeController;
-  using: FrameUIThemeSelector;
-}
 
 export interface FrameUIConfig {
   defaultTheme: FrameUITheme;
   density: FrameUIDensity | null;
   disableCornerHandles: boolean;
   shadow: FrameUIShadow | null;
-  theme: FrameUIThemeConfig;
 }
 
 const DEFAULT_CONFIG: FrameUIConfig = {
@@ -36,15 +28,7 @@ const DEFAULT_CONFIG: FrameUIConfig = {
   density: null,
   disableCornerHandles: false,
   shadow: null,
-  theme: {
-    controlledBy: 'frame',
-    using: 'data-theme',
-  },
 };
-
-const CORNER_HANDLES_ATTRIBUTE = 'data-frame-corner-handles';
-const DENSITY_ATTRIBUTE = 'data-density';
-const SHADOW_ATTRIBUTE = 'data-shadow';
 
 export const FRAME_UI_CONFIG = new InjectionToken<FrameUIConfig>(
   'FRAME_UI_CONFIG',
@@ -58,7 +42,6 @@ export interface FrameUIOptions {
   density?: FrameUIDensity;
   disableCornerHandles?: boolean;
   shadow?: FrameUIShadow;
-  theme?: Partial<FrameUIThemeConfig>;
 }
 
 export function provideFrameUI(
@@ -79,27 +62,19 @@ export function provideFrameUI(
 export function createFrameUIConfig(
   options: FrameUIOptions = {},
 ): FrameUIConfig {
-  const defaultTheme = options.defaultTheme ?? DEFAULT_CONFIG.defaultTheme;
-
-  return {
-    defaultTheme,
-    density: options.density ?? DEFAULT_CONFIG.density,
-    disableCornerHandles:
-      options.disableCornerHandles ?? DEFAULT_CONFIG.disableCornerHandles,
-    shadow: options.shadow ?? DEFAULT_CONFIG.shadow,
-    theme: {
-      controlledBy:
-        options.theme?.controlledBy ?? DEFAULT_CONFIG.theme.controlledBy,
-      using: options.theme?.using ?? DEFAULT_CONFIG.theme.using,
-    },
-  };
+  return { ...DEFAULT_CONFIG, ...options };
 }
 
+/**
+ * Reads and switches light and dark. The page itself holds the state, as `data-theme` and as a
+ * `.dark` class, so it does not matter whether this service, a Tailwind toggle, or an inline script
+ * changes it.
+ */
 @Injectable()
 export class ThemeService implements OnDestroy {
-  private readonly document = inject(DOCUMENT);
+  private readonly root = inject(DOCUMENT).documentElement;
   private readonly config = inject(FRAME_UI_CONFIG);
-  private readonly activeTheme = signal(this.config.defaultTheme);
+  private readonly activeTheme = signal<FrameUITheme>('light');
   private observer: MutationObserver | null = null;
 
   readonly theme: Signal<FrameUITheme> = this.activeTheme.asReadonly();
@@ -107,134 +82,73 @@ export class ThemeService implements OnDestroy {
   readonly isDark = computed(() => this.activeTheme() === 'dark');
 
   constructor() {
-    this.applyCornerHandlesPreference();
-    this.applyDensityPreference();
-    this.applyShadowPreference();
+    const { density, disableCornerHandles, shadow } = this.config;
 
-    if (this.config.theme.controlledBy === 'app') {
-      this.syncFromDom();
-      this.observeThemeChanges();
-      return;
+    if (density) this.root.setAttribute('data-density', density);
+    if (shadow) this.root.setAttribute('data-shadow', shadow);
+    if (disableCornerHandles) this.root.setAttribute('data-frame-corner-handles', 'false');
+
+    const initial = this.pageTheme() ?? this.config.defaultTheme;
+
+    // Light is what the stylesheet shows anyway. Writing it on the server would hide the choice an
+    // inline script restores before the app starts.
+    if (initial === 'dark' || this.root.classList.contains('dark')) {
+      this.setTheme(initial);
     }
 
-    this.applyTheme(this.activeTheme());
+    if (typeof MutationObserver !== 'undefined') {
+      this.observer = new MutationObserver(() => this.followPage());
+      this.observer.observe(this.root, { attributeFilter: ['class', 'data-theme'] });
+    }
   }
 
-  setTheme(name: FrameUITheme): void {
-    if (!isFrameUITheme(name)) {
-      throw new Error(`Unknown theme "${name}".`);
-    }
+  setTheme(theme: FrameUITheme): void {
+    const attribute = this.root.getAttribute('data-theme');
 
-    if (this.config.theme.controlledBy === 'app') {
-      throw new Error(
-        'ThemeService is configured to read app-controlled theme state and cannot set the theme.',
-      );
-    }
+    this.activeTheme.set(theme);
+    this.root.classList.toggle('dark', theme === 'dark');
 
-    this.activeTheme.set(name);
-    this.applyTheme(name);
+    // Other libraries keep their own theme names here.
+    if (!attribute || isFrameUITheme(attribute)) {
+      this.root.setAttribute('data-theme', theme);
+    }
   }
 
   toggleTheme(): FrameUITheme {
-    const nextTheme = this.activeTheme() === 'dark' ? 'light' : 'dark';
+    this.setTheme(this.isDark() ? 'light' : 'dark');
 
-    this.setTheme(nextTheme);
-
-    return nextTheme;
+    return this.activeTheme();
   }
 
   ngOnDestroy(): void {
     this.observer?.disconnect();
-    this.observer = null;
   }
 
-  private applyTheme(name: FrameUITheme): void {
-    const root = this.document?.documentElement;
+  private pageTheme(): FrameUITheme | null {
+    const attribute = this.root.getAttribute('data-theme');
 
-    if (!root) {
-      return;
-    }
-
-    if (this.config.theme.using === 'class') {
-      root.classList.toggle('dark', name === 'dark');
-      return;
-    }
-
-    root.setAttribute('data-theme', name);
+    return isFrameUITheme(attribute)
+      ? attribute
+      : this.root.classList.contains('dark')
+        ? 'dark'
+        : null;
   }
 
-  private applyCornerHandlesPreference(): void {
-    const root = this.document?.documentElement;
+  /** Class and attribute always agree after `setTheme`, so the one that differs was changed. */
+  private followPage(): void {
+    const theme = this.activeTheme();
+    const byClass = this.root.classList.contains('dark') ? 'dark' : 'light';
+    const next = byClass === theme ? this.attributeTheme(theme) : byClass;
 
-    if (!root) {
-      return;
+    if (next !== theme) {
+      this.setTheme(next);
     }
-
-    if (this.config.disableCornerHandles) {
-      root.setAttribute(CORNER_HANDLES_ATTRIBUTE, 'false');
-      return;
-    }
-
-    root.removeAttribute(CORNER_HANDLES_ATTRIBUTE);
   }
 
-  private applyDensityPreference(): void {
-    const root = this.document?.documentElement;
+  private attributeTheme(current: FrameUITheme): FrameUITheme {
+    const attribute = this.root.getAttribute('data-theme') ?? 'light';
 
-    if (!root || !this.config.density) {
-      return;
-    }
-
-    root.setAttribute(DENSITY_ATTRIBUTE, this.config.density);
-  }
-
-  private applyShadowPreference(): void {
-    const root = this.document?.documentElement;
-
-    if (!root || !this.config.shadow) {
-      return;
-    }
-
-    root.setAttribute(SHADOW_ATTRIBUTE, this.config.shadow);
-  }
-
-  private observeThemeChanges(): void {
-    const root = this.document?.documentElement;
-
-    if (!root || typeof MutationObserver === 'undefined') {
-      return;
-    }
-
-    const attributeFilter =
-      this.config.theme.using === 'class' ? ['class'] : ['data-theme'];
-
-    this.observer = new MutationObserver(() => {
-      this.syncFromDom();
-    });
-    this.observer.observe(root, {
-      attributeFilter,
-      attributes: true,
-    });
-  }
-
-  private syncFromDom(): void {
-    const root = this.document?.documentElement;
-
-    if (!root) {
-      return;
-    }
-
-    this.activeTheme.set(this.readThemeFromDom(root));
-  }
-
-  private readThemeFromDom(root: HTMLElement): FrameUITheme {
-    if (this.config.theme.using === 'class') {
-      return root.classList.contains('dark') ? 'dark' : 'light';
-    }
-
-    const theme = root.getAttribute('data-theme');
-
-    return isFrameUITheme(theme) ? theme : this.config.defaultTheme;
+    return isFrameUITheme(attribute) ? attribute : current;
   }
 }
 

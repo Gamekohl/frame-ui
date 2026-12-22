@@ -106,22 +106,15 @@ const inspectorConfig: SwitchPreviewConfig = {
 };
 
 const customStylingConfig: SwitchPreviewConfig = {
-  style: `--frame-switch-field-gap: 1rem;
---frame-switch-width: 2.75rem;
---frame-switch-height: 1.5rem;
---frame-switch-thumb-size: 1.125rem;
+  style: `--frame-switch-height: 1.5rem;
 --frame-switch-bg: color-mix(in srgb, var(--frame-muted) 82%, var(--frame-surface));
---frame-switch-checked-bg: green;
---frame-switch-checked-hover-bg: darkgreen;
---frame-switch-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-primary) 18%, transparent);
---frame-switch-label-font-weight: 700;
---frame-switch-description-color: color-mix(in srgb, var(--frame-primary) 42%, var(--frame-muted-foreground));`,
+--frame-switch-checked-bg: green;`,
   items: [
     {
       id: 'custom-switch',
       label: 'Enable guided setup',
       description:
-        'This preview applies local spacing, sizing, thumb, and checked-state overrides.',
+        'This preview sets the height and both track colors.',
       initialChecked: true,
       icon: 'tablerRocket',
     },
@@ -186,8 +179,7 @@ notificationsControl = new FormControl(true, { nonNullable: true });`,
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the field wrapper, switch control, content stack, label, description, or error copy to inspect the tokens that govern sizing, spacing, checked state, and validation treatment.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsSwitchPreviewComponent,
       containerClass: 'block',
@@ -196,86 +188,27 @@ notificationsControl = new FormControl(true, { nonNullable: true });`,
       },
       inspectorTargets: [
         {
-          id: 'field',
-          label: 'Field wrapper',
-          selector: '[data-token-target="switch-field"]',
-          description:
-            'The field wrapper controls the spacing between the switch and its content stack, plus the disabled text color contract.',
-          tokens: [
-            '--frame-switch-field-gap',
-            '--frame-switch-field-color',
-            '--frame-switch-field-disabled-color',
-          ],
-        },
-        {
           id: 'control',
           label: 'Switch control',
           selector: '[data-token-target="switch-control"]',
-          description:
-            'The control tokens define the switch track dimensions, thumb size, checked and hover states, focus ring, and invalid treatment.',
           tokens: [
-            '--frame-switch-width',
             '--frame-switch-height',
-            '--frame-switch-thumb-size',
-            '--frame-switch-padding',
             '--frame-switch-radius',
             '--frame-switch-bg',
-            '--frame-switch-hover-bg',
             '--frame-switch-checked-bg',
-            '--frame-switch-checked-hover-bg',
             '--frame-switch-thumb-bg',
-            '--frame-switch-thumb-shadow',
-            '--frame-switch-border-shadow',
-            '--frame-switch-checked-border-shadow',
-            '--frame-switch-focus-shadow',
-            '--frame-switch-invalid-border',
-            '--frame-switch-invalid-shadow',
-            '--frame-switch-disabled-opacity',
           ],
-        },
-        {
-          id: 'content',
-          label: 'Content stack',
-          selector: '[data-token-target="switch-content"]',
-          description:
-            'The content wrapper sets the vertical spacing rhythm between the label, description, and error message.',
-          tokens: ['--frame-switch-content-gap'],
-        },
-        {
-          id: 'label',
-          label: 'Label',
-          selector: '[data-token-target="switch-label"]',
-          description:
-            'Label tokens control the primary type scale and emphasis for the switch row.',
-          tokens: ['--frame-switch-label-font-size', '--frame-switch-label-font-weight'],
-        },
-        {
-          id: 'description',
-          label: 'Description',
-          selector: '[data-token-target="switch-description"]',
-          description: 'Description tokens keep the supporting copy quieter than the main label.',
-          tokens: ['--frame-switch-description-color', '--frame-switch-description-font-size'],
-        },
-        {
-          id: 'error',
-          label: 'Error text',
-          selector: '[data-token-target="switch-error"]',
-          description:
-            'Error tokens define the validation color and supporting type scale below the label.',
-          tokens: ['--frame-switch-error-color', '--frame-switch-error-font-size'],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Scope switch token overrides to a wrapper when a settings area needs different spacing, a larger track, or a more pronounced checked state without changing the primitive structure.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description:
-        'This preview applies local overrides to the field spacing, control size, thumb scale, checked state, and helper-text tone.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsSwitchPreviewComponent,
         inputs: {
@@ -298,7 +231,7 @@ guidedSetupControl = new FormControl(true, { nonNullable: true });`,
     <span frSwitchContent>
       <span frSwitchLabel>Enable guided setup</span>
       <span frSwitchDescription>
-        This preview applies local spacing, sizing, thumb, and checked-state overrides.
+        This preview sets the height and both track colors.
       </span>
     </span>
   </label>
@@ -457,40 +390,11 @@ confirmationControl = new FormControl(true, {
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune switch sizing, checked-state surfaces, thumb treatment, field spacing, and helper-text typography without changing the primitive structure.',
   tokens: `
-  --frame-switch-field-gap: 0.75rem;
-  --frame-switch-field-color: var(--frame-foreground);
-  --frame-switch-field-disabled-color: var(--frame-muted-foreground);
-  --frame-switch-content-gap: 0.25rem;
-  --frame-switch-label-font-size: 0.875rem;
-  --frame-switch-label-font-weight: 600;
-  --frame-switch-description-color: var(--frame-muted-foreground);
-  --frame-switch-description-font-size: 0.8125rem;
-  --frame-switch-error-color: var(--frame-destructive);
-  --frame-switch-error-font-size: 0.8125rem;
-  --frame-switch-width: 2.25rem;
   --frame-switch-height: 1.25rem;
-  --frame-switch-thumb-size: 1rem;
-  --frame-switch-padding: 0.125rem;
-  --frame-switch-sm-width: 1.75rem;
-  --frame-switch-sm-height: 1rem;
-  --frame-switch-sm-thumb-size: 0.75rem;
   --frame-switch-radius: var(--frame-radius-sm);
   --frame-switch-bg: var(--frame-border);
-  --frame-switch-hover-bg: color-mix(in srgb, var(--frame-border) 82%, var(--frame-foreground));
   --frame-switch-checked-bg: var(--frame-primary);
-  --frame-switch-checked-hover-bg: color-mix(in srgb, var(--frame-primary) 88%, var(--frame-foreground));
   --frame-switch-thumb-bg: var(--frame-background);
-  --frame-switch-thumb-shadow: 0 1px 2px rgb(0 0 0 / 0.22);
-  --frame-switch-border-shadow: inset 0 0 0 1px color-mix(in srgb, var(--frame-border) 70%, transparent);
-  --frame-switch-checked-border-shadow: inset 0 0 0 1px color-mix(in srgb, var(--frame-primary) 80%, var(--frame-border));
-  --frame-switch-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-ring) 28%, transparent);
-  --frame-switch-invalid-border: color-mix(in srgb, var(--frame-destructive) 65%, var(--frame-border));
-  --frame-switch-invalid-shadow: inset 0 0 0 1px color-mix(in srgb, var(--frame-destructive) 40%, transparent), 0 0 0 3px color-mix(in srgb, var(--frame-destructive) 14%, transparent);
-  --frame-switch-disabled-opacity: 0.5;
-  --frame-switch-transition-duration: 160ms;
-  --frame-switch-transition-easing: cubic-bezier(0.16, 1, 0.3, 1);
   `,
 };

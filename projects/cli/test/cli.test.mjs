@@ -87,7 +87,7 @@ test('init connects provider, styles, and Tailwind once', () => {
   const config = app.read('src/app/app.config.ts');
   assertParses(config);
   assert.match(config, /import \{ provideFrameUI \} from '@frame-ui-ng\/components\/theme';/);
-  assert.match(config, /provideRouter\(\[\]\),\n    provideFrameUI\(\{ theme: \{ using: 'class' \} \}\),/);
+  assert.match(config, /provideRouter\(\[\]\),\n    provideFrameUI\(\),/);
 
   const css = app.read('src/styles.css');
   assert.match(css, /^@import 'tailwindcss';\n@import '@frame-ui-ng\/components\/styles.css' layer\(components\);/);
@@ -149,6 +149,9 @@ test('add writes a block with the app prefix and never overwrites silently', () 
   assertParses(code);
   assert.match(code, /selector: 'shop-login'/);
   assert.match(app.run('add', 'login').output, /already exists/);
+
+  const charts = app.run('add', 'analytics', '--dry-run').output;
+  assert.match(charts, /add the FrameUI styles|load the FrameUI styles/);
   assert.match(app.run('add', 'nope').output, /Unknown block "nope"/);
   assert.match(workspace({ installed: false }).run('add', 'login').output, /cli init/);
 });
@@ -272,15 +275,28 @@ test('styles works with Sass and reads workspace libraries', () => {
 test('doctor moves apps from the foundation package', () => {
   const app = workspace({
     files: {
-      'src/app/app.config.ts': CONFIG.replace('providers: [', 'providers: [\n    provideFrameUI(),').replace(
+      'src/app/app.config.ts': CONFIG.replace('providers: [', "providers: [\n    provideFrameUI({\n      theme: {\n        controlledBy: 'app',\n        using: 'class',\n      },\n    }),").replace(
         /^/,
         "import { provideFrameUI } from '@frame-ui-ng/foundation';\n",
       ),
       'src/styles.css': "@import '@frame-ui-ng/foundation/styles.css';\n@import '@frame-ui-ng/components/styles.css';\n",
     },
   });
-  assert.match(app.run('doctor').output, /app\.config\.ts still imports @frame-ui-ng\/foundation/);
+  assert.match(app.run('doctor').output, /app\.config\.ts still uses names from FrameUI 1/);
   app.run('doctor', '--fix');
   assert.match(app.read('src/app/app.config.ts'), /from '@frame-ui-ng\/components\/theme'/);
+  assert.match(app.read('src/app/app.config.ts'), /provideFrameUI\(\),/);
   assert.doesNotMatch(app.read('src/styles.css'), /foundation/);
+});
+
+test('doctor renames variables and reports removed ones', () => {
+  const app = workspace({
+    files: {
+      'src/app/page.css': '.a { --frame-button-root-height: 3rem; --frame-button-loading-size: 2rem; --frame-button-bg: red; }',
+      'node_modules/@frame-ui-ng/components/styles/button.css': '.frame-button{height:var(--frame-button-height);background:var(--frame-button-bg)}',
+    },
+  });
+  assert.match(app.run('doctor').output, /page\.css: --frame-button-loading-size no longer exists/);
+  app.run('doctor', '--fix');
+  assert.match(app.read('src/app/page.css'), /--frame-button-height: 3rem; --frame-button-loading-size: 2rem; --frame-button-bg: red/);
 });

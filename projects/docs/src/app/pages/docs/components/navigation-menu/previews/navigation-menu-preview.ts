@@ -312,13 +312,10 @@ export type NavigationMenuPreviewConfig = {
     }
 
     .docs-navigation-menu-custom {
-      --frame-navigation-menu-bg: color-mix(in srgb, var(--frame-primary) 8%, transparent);
-      --frame-navigation-menu-trigger-hover-bg: color-mix(in srgb, var(--frame-primary) 14%, transparent);
-      --frame-navigation-menu-trigger-open-bg: var(--frame-primary);
-      --frame-navigation-menu-trigger-open-color: var(--frame-primary-foreground);
-      --frame-navigation-menu-link-hover-bg: color-mix(in srgb, var(--frame-primary) 12%, transparent);
-      --frame-dropdown-menu-panel-radius: var(--frame-radius-lg);
-      --frame-dropdown-menu-panel-shadow: 0 24px 70px color-mix(in srgb, var(--frame-primary) 18%, transparent);
+      --frame-navigation-menu-active-bg: color-mix(in srgb, var(--frame-primary) 14%, transparent);
+      --frame-navigation-menu-active-color: var(--frame-primary-foreground);
+      --frame-dropdown-menu-radius: var(--frame-radius-lg);
+      --frame-dropdown-menu-shadow: 0 24px 70px color-mix(in srgb, var(--frame-primary) 18%, transparent);
     }
   `,
 })

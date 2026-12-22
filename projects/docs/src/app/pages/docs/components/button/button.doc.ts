@@ -87,14 +87,11 @@ const inspectorConfig: ButtonPreviewConfig = {
 
 const customStylingConfig: ButtonPreviewConfig = {
   className: 'flex flex-wrap items-center gap-3',
-  style: `--frame-button-root-height: 2.75rem;
---frame-button-root-padding-x: 1.25rem;
---frame-button-root-radius: var(--frame-radius-lg);
---frame-button-root-font-size: 0.9375rem;
---frame-button-root-gap: 0.625rem;
-  --frame-button-root-bg: color-mix(in srgb, var(--frame-primary) 90%, black);
---frame-button-root-color: var(--frame-primary-foreground);
-  --frame-button-root-hover-filter: brightness(1.01);
+  style: `--frame-button-height: 2.75rem;
+--frame-button-padding-x: 1.25rem;
+--frame-button-radius: var(--frame-radius-lg);
+  --frame-button-bg: color-mix(in srgb, var(--frame-primary) 90%, black);
+--frame-button-color: var(--frame-primary-foreground);
   --frame-button-icon-size: 1.125rem;
   --frame-spinner-size: 1.125rem;`,
   items: [
@@ -166,8 +163,7 @@ viewProviders: [provideIcons({ tablerPlus, tablerArrowRight, tablerX })]`,
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the button shell, icon, label, or loading indicator to inspect the tokens that control spacing, height, radius, icon sizing, and loading treatment. Click a region to pin the inspector while you review the current values.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsButtonPreviewComponent,
       containerClass: 'block',
@@ -179,53 +175,31 @@ viewProviders: [provideIcons({ tablerPlus, tablerArrowRight, tablerX })]`,
           id: 'root',
           label: 'Button shell',
           selector: '[data-token-target="button-root"]',
-          description:
-            'The root token set defines the button height, padding, typography, radius, and interactive treatment used across appearances.',
           tokens: [
-            '--frame-button-root-gap',
-            '--frame-button-root-height',
-            '--frame-button-root-padding-x',
-            '--frame-button-root-radius',
-            '--frame-button-root-font-size',
-            '--frame-button-root-font-weight',
-            '--frame-button-root-bg',
-            '--frame-button-root-color',
-            '--frame-button-root-hover-filter',
-            '--frame-button-root-active-filter',
-            '--frame-button-root-disabled-opacity',
+            '--frame-button-height',
+            '--frame-button-padding-x',
+            '--frame-button-radius',
+            '--frame-button-bg',
+            '--frame-button-color',
           ],
         },
         {
           id: 'icon',
           label: 'Button icon',
           selector: '[data-token-target="button-icon"]',
-          description:
-            'Icons scale through their own token and adjust automatically with the button size presets.',
-          tokens: ['--frame-button-icon-size', '--frame-button-root-gap'],
-        },
-        {
-          id: 'label',
-          label: 'Button label',
-          selector: '[data-token-target="button-label"]',
-          description:
-            'The label inherits the root typography while allowing a separate label weight token when needed.',
           tokens: [
-            '--frame-button-root-font-size',
-            '--frame-button-root-font-weight',
-            '--frame-button-label-weight',
+            '--frame-button-icon-size',
           ],
         },
         {
           id: 'loading',
           label: 'Loading indicator',
           selector: '[data-token-target="button-loading"]',
-          description:
-            'The loading slot can host FrSpinner, so shared spinner tokens drive custom loading indicators across button modes.',
           tokens: [
             '--frame-spinner-size',
             '--frame-spinner-stroke',
             '--frame-spinner-track-color',
-            '--frame-spinner-indicator-color',
+            '--frame-spinner-color',
             '--frame-spinner-duration',
           ],
         },
@@ -234,13 +208,11 @@ viewProviders: [provideIcons({ tablerPlus, tablerArrowRight, tablerX })]`,
   },
 
   styling: {
-    description:
-      'Override button tokens on a local wrapper when a product area needs a different height, radius, or visual density while keeping the same markup and behavior.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description:
-        'This preview applies local token overrides to adjust height, radius, icon scale, and the filled button surface. For app-wide radius changes, set the shared radius tokens instead.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsButtonPreviewComponent,
         inputs: {
@@ -451,31 +423,18 @@ ${customStylingConfig.style}
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune button height, spacing, icon sizing, loading indicators, and interaction states without changing the markup structure.',
   tokens: `
-  --frame-button-root-gap: 0.5rem;
-  --frame-button-root-height: 2.25rem;
-  --frame-button-root-padding-x: 1rem;
-  --frame-button-root-radius: var(--frame-radius-md);
-  --frame-button-root-shadow: var(--frame-shadow-sm);
-  --frame-button-root-font-size: 0.875rem;
-  --frame-button-root-font-weight: 600;
-  --frame-button-root-ring-color: var(--frame-ring);
-  --frame-button-root-focus-shadow: var(--frame-button-root-shadow), 0 0 0 3px color-mix(in srgb, var(--frame-button-root-ring-color) 35%, transparent);
-  --frame-button-root-hover-filter: brightness(0.98);
-  --frame-button-root-active-filter: brightness(0.96);
-  --frame-button-root-disabled-opacity: 0.55;
-  --frame-button-root-disabled-shadow: none;
-  --frame-button-loading-size: 1rem;
-  --frame-button-loading-stroke: 2px;
-  --frame-button-loading-track: color-mix(in srgb, currentColor 24%, transparent);
-  --frame-spinner-size: 1rem;
-  --frame-spinner-stroke: 2px;
-  --frame-spinner-track-color: color-mix(in srgb, currentColor 24%, transparent);
-  --frame-spinner-indicator-color: currentColor;
+  --frame-button-height: var(--frame-density-control-height-md);
+  --frame-button-padding-x: var(--frame-density-control-padding-x-lg);
+  --frame-button-radius: var(--frame-radius-md);
+  --frame-button-shadow: var(--frame-shadow-sm);
+  --frame-button-bg: var(--frame-primary);
+  --frame-button-color: var(--frame-primary-foreground);
+  --frame-button-border: color-mix(in srgb, var(--frame-primary) 84%, var(--frame-primary-foreground));
+  --frame-button-hover-bg: color-mix(in srgb, var(--frame-button-bg) 88%, var(--frame-foreground));
+  --frame-button-hover-border: var(--frame-button-border);
+  --frame-button-active-bg: color-mix(in srgb, var(--frame-button-bg) 84%, var(--frame-foreground));
   --frame-button-icon-size: 1rem;
-  --frame-button-label-weight: inherit;
   `,
 };
 

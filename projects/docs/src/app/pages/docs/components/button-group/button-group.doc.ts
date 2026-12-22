@@ -70,13 +70,10 @@ const mixedConfig: ButtonGroupPreviewConfig = {
 
 const customStylingConfig: ButtonGroupPreviewConfig = {
   className: 'w-full max-w-xl',
-  style: `--frame-button-root-height: 2.75rem;
---frame-button-root-padding-x: 1.125rem;
---frame-button-root-font-size: 0.9375rem;
---frame-button-root-radius: var(--frame-radius-lg);
---frame-button-root-gap: 0.625rem;
---frame-button-root-border: color-mix(in srgb, var(--frame-primary) 18%, transparent);
---frame-button-root-hover-filter: brightness(1.01);
+  style: `--frame-button-height: 2.75rem;
+--frame-button-padding-x: 1.125rem;
+--frame-button-radius: var(--frame-radius-lg);
+--frame-button-border: color-mix(in srgb, var(--frame-primary) 18%, transparent);
 --frame-button-icon-size: 1rem;`,
   items: [
     { label: 'Create', icon: 'tablerPlus', appearance: 'outline' },
@@ -161,13 +158,11 @@ import { FrButtonGroupModule } from '@frame-ui-ng/components/button-group';`,
   },
 
   styling: {
-    description:
-      'Button group itself is structural, so most visual customization happens by scoping button tokens to the grouped children. That keeps the shared borders and collapsed radii while letting you tune the contained buttons.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description:
-        'This preview applies button-level token overrides inside the group to change height, radius, icon sizing, and border treatment.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsButtonGroupPreviewComponent,
         inputs: {

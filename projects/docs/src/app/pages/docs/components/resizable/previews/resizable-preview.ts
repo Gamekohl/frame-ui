@@ -162,10 +162,7 @@ export type ResizablePreviewConfig = {
       --frame-resizable-border: color-mix(in srgb, var(--frame-primary) 22%, var(--frame-border));
       --frame-resizable-bg: linear-gradient(135deg, var(--frame-surface), color-mix(in srgb, var(--frame-primary) 8%, var(--frame-surface)));
       --frame-resizable-handle-size: 0.75rem;
-      --frame-resizable-handle-hover-bg: color-mix(in srgb, var(--frame-primary) 22%, transparent);
       --frame-resizable-handle-active-bg: color-mix(in srgb, var(--frame-primary) 34%, transparent);
-      --frame-resizable-handle-indicator-bg: var(--frame-primary);
-      --frame-resizable-handle-indicator-size: 2.5rem;
     }
   `,
 })

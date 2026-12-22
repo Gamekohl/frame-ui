@@ -62,8 +62,7 @@ export const CAROUSEL_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Inspect the carousel root, scroll viewport, slide item, dots, and thumbnails.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsCarouselPreviewComponent,
       inputs: {
@@ -76,65 +75,61 @@ export const CAROUSEL_DOC: ComponentDoc = {
           id: 'root',
           label: 'Carousel',
           selector: '[data-token-target="carousel-root"]',
-          description:
-            'The carousel root owns orientation, alignment, direction, and the shared viewport tokens.',
-          tokens: ['--frame-carousel-gap', '--frame-carousel-item-size'],
+          tokens: [
+            '--frame-carousel-gap',
+            '--frame-carousel-item-size',
+          ],
         },
         {
           id: 'content',
           label: 'Content',
           selector: '[data-token-target="carousel-content"]',
-          description:
-            'The content element is the scrollable snap viewport and controls slide rhythm.',
-          tokens: ['--frame-carousel-gap', '--frame-carousel-viewport-radius'],
+          tokens: [
+            '--frame-carousel-gap',
+            '--frame-carousel-radius',
+          ],
         },
         {
           id: 'item',
           label: 'Item',
           selector: '[data-token-target="carousel-item"]',
-          description: 'Each item uses the item size token and scroll snap alignment.',
-          tokens: ['--frame-carousel-item-size', '--frame-carousel-snap-align'],
-        },
-        {
-          id: 'dot',
-          label: 'Dot',
-          selector: '[data-token-target="carousel-dot"]',
-          description: 'Dot controls reflect the selected snap point.',
-          tokens: ['--frame-carousel-dot-size', '--frame-carousel-dot-active-size', '--frame-carousel-dot-bg', '--frame-carousel-dot-active-bg'],
+          tokens: [
+            '--frame-carousel-item-size',
+          ],
         },
         {
           id: 'control',
           label: 'Control',
           selector: '[data-token-target="carousel-control"]',
-          description: 'Optional controls use the button primitive and can be placed anywhere in the carousel layout.',
-          tokens: ['--frame-carousel-control-gap', '--frame-carousel-control-size'],
+          tokens: [
+            '--frame-carousel-control-size',
+          ],
         },
         {
           id: 'thumb',
           label: 'Thumb',
           selector: '[data-token-target="carousel-thumb"]',
-          description: 'Thumbnail controls provide a larger selectable preview target.',
-          tokens: ['--frame-carousel-thumb-size', '--frame-carousel-thumb-gap', '--frame-carousel-thumb-radius', '--frame-carousel-thumb-border', '--frame-carousel-thumb-active-border'],
+          tokens: [
+            '--frame-carousel-thumb-size',
+          ],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override carousel tokens locally to tune slide width, gap, viewport radius, dots, and thumbnails.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview customizes slide sizing, gap, radius, and dot color.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsCarouselPreviewComponent,
         inputs: {
           config: {
             style: `--frame-carousel-gap: 1.25rem;
 --frame-carousel-item-size: min(100%, 18rem);
---frame-carousel-viewport-radius: var(--frame-radius-lg);
---frame-carousel-dot-active-bg: var(--frame-primary);`,
+--frame-carousel-radius: var(--frame-radius-lg);`,
           },
         },
       },
@@ -154,8 +149,7 @@ export const CAROUSEL_DOC: ComponentDoc = {
           code: `.feature-carousel {
   --frame-carousel-gap: 1.25rem;
   --frame-carousel-item-size: min(100%, 18rem);
-  --frame-carousel-viewport-radius: var(--frame-radius-lg);
-  --frame-carousel-dot-active-bg: var(--frame-primary);
+  --frame-carousel-radius: var(--frame-radius-lg);
 }`,
         },
       ],
@@ -380,17 +374,13 @@ readonly autoplayPlugin: FrCarouselPlugin = (api) => {
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune carousel spacing, slide sizing, viewport shape, dots, and thumbnails.',
   tokens: `
-  --frame-carousel-gap: 1rem;
+  --frame-carousel-gap: var(--frame-density-gap-lg, 0.75rem);
   --frame-carousel-item-size: 100%;
-  --frame-carousel-viewport-radius: var(--frame-radius-lg);
-  --frame-carousel-vertical-size: 20rem;
-  --frame-carousel-control-gap: 0.625rem;
-  --frame-carousel-control-size: 2.5rem;
-  --frame-carousel-dot-size: 0.5rem;
-  --frame-carousel-dot-active-size: 1.75rem;
+  --frame-carousel-radius: var(--frame-radius-lg);
+  --frame-carousel-bg: var(--frame-surface);
+  --frame-carousel-border: var(--frame-border);
+  --frame-carousel-control-size: var(--frame-density-control-height-lg, 2.5rem);
   --frame-carousel-thumb-size: 4.25rem;
   `,
 };

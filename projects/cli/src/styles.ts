@@ -1,4 +1,3 @@
-import type { Theme } from './args.js';
 
 export const COMPONENT_STYLES = '@frame-ui-ng/components/styles.css';
 export const CHART_STYLES = '@frame-ui-ng/charts/styles.css';
@@ -18,7 +17,6 @@ const TOKENS = [
   'accent-foreground',
   'destructive',
   'destructive-foreground',
-  'input',
   'ring',
 ];
 
@@ -28,13 +26,6 @@ export function usesTailwind(css: string): boolean {
 
 export function importsStyles(css: string, styles: string): boolean {
   return css.includes(`'${styles}'`) || css.includes(`"${styles}"`);
-}
-
-/** Tailwind apps mostly switch with a `.dark` class; FrameUI alone uses `data-theme`. */
-export function detectTheme(css: string): Theme {
-  const variant = css.match(/@custom-variant\s+dark[^;]*/)?.[0];
-
-  return variant ? (variant.includes('data-theme') ? 'data-theme' : 'class') : usesTailwind(css) ? 'class' : 'data-theme';
 }
 
 export function addStyleImports(css: string, styles: string[]): string {
@@ -60,12 +51,12 @@ export function addStyleImports(css: string, styles: string[]): string {
 }
 
 /** First setup: page colors, and Tailwind colors connected in the direction the app already defines. */
-export function addTheme(css: string, theme: Theme): string {
+export function addTheme(css: string): string {
   if (css.includes(MARKER)) {
     return css;
   }
 
-  const blocks = [MARKER, ...(usesTailwind(css) ? tailwindBlocks(css, theme) : [])];
+  const blocks = [MARKER, ...(usesTailwind(css) ? tailwindBlocks(css) : [])];
 
   // Without it the page behind the components stays white in dark mode.
   if (!/(^|[\s,}])body\b[^{]*\{[^}]*background/.test(css)) {
@@ -75,7 +66,7 @@ export function addTheme(css: string, theme: Theme): string {
   return blocks.length > 1 ? `${css.trimEnd()}\n\n${blocks.join('\n\n')}\n` : css;
 }
 
-function tailwindBlocks(css: string, theme: Theme): string[] {
+function tailwindBlocks(css: string): string[] {
   const isDefined = (name: string) => new RegExp(`${name}\\s*:`).test(css);
   const fromApp = TOKENS.filter(
     (token) => isDefined(`--color-${token}`) && !isDefined(`--frame-${token}`),
@@ -84,11 +75,7 @@ function tailwindBlocks(css: string, theme: Theme): string[] {
   const blocks: string[] = [];
 
   if (!/@custom-variant\s+dark/.test(css)) {
-    blocks.push(
-      theme === 'class'
-        ? '@custom-variant dark (&:where(.dark, .dark *));'
-        : '@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));',
-    );
+    blocks.push('@custom-variant dark (&:where(.dark, .dark *));');
   }
 
   if (fromFrame.length > 0) {

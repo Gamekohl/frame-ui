@@ -176,16 +176,11 @@ const inspectorConfig: AvatarPreviewConfig = {
 
 const customStylingConfig: AvatarPreviewConfig = {
   className: 'grid w-full max-w-2xl gap-6',
-  style: `--frame-avatar-root-radius: var(--frame-radius-lg);
---frame-avatar-root-bg: color-mix(in srgb, var(--frame-primary) 10%, var(--frame-surface));
---frame-avatar-root-border: color-mix(in srgb, var(--frame-primary) 22%, transparent);
---frame-avatar-root-color: var(--frame-primary);
---frame-avatar-size-md: 2.75rem;
---frame-avatar-badge-bg: var(--frame-primary);
---frame-avatar-badge-color: var(--frame-primary-foreground);
---frame-avatar-badge-size: 1rem;
---frame-avatar-group-overlap: 0.875rem;
---frame-avatar-group-count-bg: color-mix(in srgb, var(--frame-primary) 8%, var(--frame-surface));`,
+  style: `--frame-avatar-radius: var(--frame-radius-lg);
+--frame-avatar-bg: color-mix(in srgb, var(--frame-primary) 10%, var(--frame-surface));
+--frame-avatar-border: color-mix(in srgb, var(--frame-primary) 22%, transparent);
+--frame-avatar-color: var(--frame-primary);
+--frame-avatar-group-overlap: 0.875rem;`,
   avatars: [
     {
       imageSrc: AVATAR_PREVIEW_IMAGE,
@@ -263,8 +258,7 @@ export const AVATAR_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the avatar shell, image, fallback, badge, or group count to inspect the tokens that control sizing, surfaces, overlays, and overlap behavior. Click a region to pin the inspector while you review the current values.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsAvatarPreviewComponent,
       containerClass: 'block',
@@ -276,75 +270,28 @@ export const AVATAR_DOC: ComponentDoc = {
           id: 'root',
           label: 'Avatar shell',
           selector: '[data-token-target="hero-root"]',
-          description:
-            'The root avatar token set controls size, radius, background, border, and default text styling.',
           tokens: [
-            '--frame-avatar-root-size',
-            '--frame-avatar-root-radius',
-            '--frame-avatar-root-bg',
-            '--frame-avatar-root-border',
-            '--frame-avatar-root-color',
-            '--frame-avatar-root-font-size',
-            '--frame-avatar-root-font-weight',
+            '--frame-avatar-size',
+            '--frame-avatar-radius',
+            '--frame-avatar-bg',
+            '--frame-avatar-border',
+            '--frame-avatar-color',
           ],
-        },
-        {
-          id: 'image',
-          label: 'Avatar image',
-          selector: '[data-token-target="hero-image"]',
-          description: 'Image presentation is controlled through the shared object-fit token.',
-          tokens: ['--frame-avatar-image-fit'],
         },
         {
           id: 'fallback',
           label: 'Fallback content',
           selector: '[data-token-target="fallback-fallback"]',
-          description:
-            'Fallback content inherits the root sizing while adding its own internal padding for initials or short labels.',
           tokens: [
-            '--frame-avatar-fallback-padding',
-            '--frame-avatar-root-color',
-            '--frame-avatar-root-font-size',
-          ],
-        },
-        {
-          id: 'badge',
-          label: 'Badge',
-          selector: '[data-token-target="hero-badge"]',
-          description:
-            'Badges define their own size, color, radius, and border so counts stay legible over the avatar.',
-          tokens: [
-            '--frame-avatar-badge-size',
-            '--frame-avatar-badge-radius',
-            '--frame-avatar-badge-bg',
-            '--frame-avatar-badge-border',
-            '--frame-avatar-badge-color',
-            '--frame-avatar-badge-font-size',
-            '--frame-avatar-badge-font-weight',
+            '--frame-avatar-color',
           ],
         },
         {
           id: 'group',
           label: 'Avatar group',
           selector: '[data-token-target="group-group"]',
-          description:
-            'Groups use overlap and motion tokens to control how tightly stacked avatars spread apart on hover.',
           tokens: [
             '--frame-avatar-group-overlap',
-            '--frame-avatar-group-transition-duration',
-            '--frame-avatar-group-transition-timing',
-          ],
-        },
-        {
-          id: 'group-count',
-          label: 'Group count',
-          selector: '[data-token-target="group-count"]',
-          description:
-            'The count chip has its own background, border, and foreground tokens for overflow cases.',
-          tokens: [
-            '--frame-avatar-group-count-bg',
-            '--frame-avatar-group-count-border',
-            '--frame-avatar-group-count-color',
           ],
         },
       ],
@@ -352,13 +299,11 @@ export const AVATAR_DOC: ComponentDoc = {
   },
 
   styling: {
-    description:
-      'Override avatar tokens on a local wrapper when a specific product area needs different radii, badge treatments, or grouping density while keeping the same markup and behaviors.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description:
-        'This preview applies local token overrides to reshape the avatar, tweak badge sizing, and loosen the group overlap.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsAvatarPreviewComponent,
         inputs: {
@@ -559,41 +504,13 @@ ${customStylingConfig.style}
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune avatar sizing, fallback spacing, badge styling, and group overlap without changing the component markup.',
   tokens: `
-  --frame-avatar-root-size: 2.5rem;
-  --frame-avatar-root-radius: var(--frame-radius-full);
-  --frame-avatar-root-bg: var(--frame-muted);
-  --frame-avatar-root-border: transparent;
-  --frame-avatar-root-color: var(--frame-muted-foreground);
-  --frame-avatar-root-font-size: 0.875rem;
-  --frame-avatar-root-font-weight: 600;
-  --frame-avatar-root-shadow: none;
-  --frame-avatar-size-xs: 1.5rem;
-  --frame-avatar-size-sm: 2rem;
-  --frame-avatar-size-md: 2.5rem;
-  --frame-avatar-size-lg: 3.5rem;
-  --frame-avatar-font-size-xs: 0.5rem;
-  --frame-avatar-font-size-sm: 0.75rem;
-  --frame-avatar-font-size-md: 0.875rem;
-  --frame-avatar-font-size-lg: 1rem;
-  --frame-avatar-image-fit: cover;
-  --frame-avatar-fallback-padding: 0.25rem;
-  --frame-avatar-icon-size: 1rem;
-  --frame-avatar-badge-size: 0.875rem;
-  --frame-avatar-badge-radius: var(--frame-radius-full);
-  --frame-avatar-badge-bg: var(--frame-primary);
-  --frame-avatar-badge-border: var(--frame-surface);
-  --frame-avatar-badge-color: var(--frame-primary-foreground);
-  --frame-avatar-badge-font-size: 0.625rem;
-  --frame-avatar-badge-font-weight: 700;
+  --frame-avatar-size: 2.5rem;
+  --frame-avatar-radius: var(--frame-radius-full);
+  --frame-avatar-bg: var(--frame-muted);
+  --frame-avatar-color: var(--frame-muted-foreground);
+  --frame-avatar-border: transparent;
   --frame-avatar-group-overlap: 0.625rem;
-  --frame-avatar-group-transition-duration: 180ms;
-  --frame-avatar-group-transition-timing: ease;
-  --frame-avatar-group-count-bg: var(--frame-surface);
-  --frame-avatar-group-count-border: var(--frame-border);
-  --frame-avatar-group-count-color: var(--frame-muted-foreground);
   `,
 };
 

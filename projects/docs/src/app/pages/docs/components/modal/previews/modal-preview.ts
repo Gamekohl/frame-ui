@@ -155,8 +155,6 @@ class DocsModalPreviewDialogComponent {
       --frame-modal-radius: var(--frame-radius-lg);
       --frame-modal-padding: 1.75rem;
       --frame-modal-shadow: 0 32px 100px rgb(0 0 0 / 0.26), 0 0 0 1px color-mix(in srgb, var(--frame-primary) 16%, transparent);
-      --frame-modal-close-hover-bg: color-mix(in srgb, var(--frame-primary) 12%, transparent);
-      --frame-modal-close-hover-color: var(--frame-primary);
     }
   `],
   template: `

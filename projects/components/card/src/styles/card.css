@@ -1,39 +1,37 @@
-@import './_vars.css';
-
 .frame-card {
   display: flex;
   flex-direction: column;
-  gap: var(--frame-card-gap, var(--frame-card-spacing));
+  gap: var(--frame-card-gap, var(--frame-card-spacing, var(--frame-density-panel-padding-md)));
   overflow: hidden;
-  border: 1px solid var(--frame-card-border);
-  border-radius: var(--frame-card-radius);
-  background: var(--frame-card-bg);
-  box-shadow: var(--frame-card-shadow);
+  border: 1px solid var(--frame-card-border, var(--frame-border));
+  border-radius: var(--frame-card-radius, var(--frame-radius-md));
+  background: var(--frame-card-bg, var(--frame-surface));
+  box-shadow: var(--frame-card-shadow, var(--frame-shadow-sm));
   box-sizing: border-box;
-  color: var(--frame-card-color);
-  font-size: var(--frame-card-font-size);
-  padding-block: var(--frame-card-spacing);
+  color: var(--frame-card-color, var(--frame-surface-foreground));
+  font-size: 0.875rem;
+  padding-block: var(--frame-card-spacing, var(--frame-density-panel-padding-md));
   height: fit-content;
 }
 
-.frame-card[data-size='sm'] {
-  --frame-card-spacing: var(--frame-card-spacing-sm);
+.frame-card:where([data-size='sm']) {
+  --frame-card-spacing: var(--frame-density-gap-lg);
 }
 
-.frame-card[data-spacing='sm'] {
-  --frame-card-spacing: var(--frame-card-spacing-sm);
+.frame-card:where([data-spacing='sm']) {
+  --frame-card-spacing: var(--frame-density-gap-lg);
 }
 
-.frame-card[data-spacing='md'] {
-  --frame-card-spacing: var(--frame-card-spacing-md);
+.frame-card:where([data-spacing='md']) {
+  --frame-card-spacing: var(--frame-density-panel-padding-md);
 }
 
-.frame-card[data-spacing='lg'] {
-  --frame-card-spacing: var(--frame-card-spacing-lg);
+.frame-card:where([data-spacing='lg']) {
+  --frame-card-spacing: calc(var(--frame-density-panel-padding-md) + var(--frame-density-gap-sm));
 }
 
-.frame-card[data-spacing='xl'] {
-  --frame-card-spacing: var(--frame-card-spacing-xl);
+.frame-card:where([data-spacing='xl']) {
+  --frame-card-spacing: calc(var(--frame-density-panel-padding-md) + var(--frame-density-gap-xl));
 }
 
 .frame-card > img:first-child,
@@ -44,7 +42,7 @@
 
 .frame-card > img:first-child,
 .frame-card > picture:first-child {
-  margin-block-start: calc(0rem - var(--frame-card-spacing));
+  margin-block-start: calc(0rem - var(--frame-card-spacing, var(--frame-density-panel-padding-md)));
 }
 
 .frame-card__header {
@@ -52,13 +50,13 @@
   grid-template-columns: minmax(0, 1fr);
   grid-auto-rows: min-content;
   align-items: start;
-  gap: var(--frame-card-header-gap);
-  padding-inline: var(--frame-card-spacing);
+  gap: var(--frame-density-gap-sm);
+  padding-inline: var(--frame-card-spacing, var(--frame-density-panel-padding-md));
 }
 
 .frame-card__header:has(.frame-card__action) {
   grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: var(--frame-card-action-gap);
+  column-gap: var(--frame-density-gap-xl);
 }
 
 .frame-card__header:has(.frame-card__description) {
@@ -68,18 +66,18 @@
 .frame-card__title {
   min-width: 0;
   margin: 0;
-  color: var(--frame-card-title-color);
-  font-size: var(--frame-card-title-font-size);
-  font-weight: var(--frame-card-title-font-weight);
-  line-height: var(--frame-card-title-line-height);
+  color: var(--frame-foreground);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 .frame-card__description {
   min-width: 0;
   margin: 0;
-  color: var(--frame-card-description-color);
-  font-size: var(--frame-card-description-font-size);
-  line-height: var(--frame-card-description-line-height);
+  color: var(--frame-muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 
 .frame-card__action {
@@ -90,7 +88,7 @@
 }
 
 .frame-card__content {
-  padding-inline: var(--frame-card-spacing);
+  padding-inline: var(--frame-card-spacing, var(--frame-density-panel-padding-md));
 }
 
 .frame-card__content > :first-child,
@@ -106,11 +104,11 @@
 .frame-card__footer {
   display: flex;
   align-items: center;
-  gap: var(--frame-card-footer-gap);
-  margin-block-end: calc(0rem - var(--frame-card-spacing));
-  border-block-start: 1px solid var(--frame-card-footer-border);
-  background: var(--frame-card-footer-bg);
-  padding: var(--frame-card-spacing);
+  gap: var(--frame-density-gap-md);
+  margin-block-end: calc(0rem - var(--frame-card-spacing, var(--frame-density-panel-padding-md)));
+  border-block-start: 1px solid var(--frame-border);
+  background: color-mix(in srgb, var(--frame-muted) 48%, transparent);
+  padding: var(--frame-card-spacing, var(--frame-density-panel-padding-md));
 }
 
 .frame-card__footer[data-align='end'] {

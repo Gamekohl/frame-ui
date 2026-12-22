@@ -208,7 +208,6 @@ export type TogglePreviewConfig = {
       --frame-toggle-hover-bg: color-mix(in srgb, var(--frame-primary) 16%, var(--frame-background));
       --frame-toggle-pressed-bg: var(--frame-primary);
       --frame-toggle-pressed-color: var(--frame-primary-foreground);
-      --frame-toggle-pressed-shadow: 0 14px 32px color-mix(in srgb, var(--frame-primary) 28%, transparent);
     }
   `,
 })

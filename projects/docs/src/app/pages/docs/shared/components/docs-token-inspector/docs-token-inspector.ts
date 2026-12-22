@@ -65,6 +65,8 @@ export class DocsTokenInspectorComponent {
   readonly containerClass = input<string | undefined>(undefined);
   readonly targets = input.required<DocsTokenInspectorTarget[]>();
   readonly layout = input<'popover' | 'side-panel'>('popover');
+  /** The variable list of the page: a variable nobody set has no computed value to show. */
+  readonly defaults = input('');
 
   private readonly canvasRef = viewChild<ElementRef<HTMLElement>>('canvas');
   private readonly previewHostRef = viewChild<ElementRef<HTMLElement>>('previewHost');
@@ -286,7 +288,7 @@ export class DocsTokenInspectorComponent {
           },
           tokenValues: target.tokens.map((name) => ({
             name,
-            value: styles.getPropertyValue(name).trim() || 'not set',
+            value: styles.getPropertyValue(name).trim() || this.defaultValue(name),
           })),
         } as MeasuredInspectorTarget;
       })
@@ -311,6 +313,14 @@ export class DocsTokenInspectorComponent {
     if (pinnedId && !measuredTargets.some((target) => target.id === pinnedId)) {
       this.pinnedTargetId.set(null);
     }
+  }
+
+  private defaultValue(name: string): string {
+    const line = this.defaults()
+      .split('\n')
+      .find((entry) => entry.trim().startsWith(`${name}:`));
+
+    return line?.trim().slice(name.length + 1).trim().replace(/;$/, '') ?? 'not set';
   }
 
   private observeResize(): void {

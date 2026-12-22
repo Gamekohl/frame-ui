@@ -67,7 +67,6 @@ const tableTs = `readonly loadingRows = Array.from({ length: 5 }, (_, index) => 
 const customCss = `.metric-card {
   --frame-skeleton-bg: color-mix(in srgb, var(--frame-primary) 16%, var(--frame-muted));
   --frame-skeleton-highlight: color-mix(in srgb, var(--frame-primary-foreground) 55%, transparent);
-  --frame-skeleton-animation-duration: 1s;
 }`;
 
 const rtlHtml = `<div class="profile-placeholder" dir="rtl" lang="ar">
@@ -83,8 +82,7 @@ const tokens = `--frame-skeleton-bg: color-mix(in srgb, var(--frame-muted) 84%, 
 --frame-skeleton-highlight: color-mix(in srgb, var(--frame-background) 64%, transparent);
 --frame-skeleton-radius: var(--frame-radius-md);
 --frame-skeleton-width: 100%;
---frame-skeleton-height: 1rem;
---frame-skeleton-animation-duration: 1.4s;`;
+--frame-skeleton-height: 1rem;`;
 
 export const SKELETON_DOC: ComponentDoc = {
   slug: 'skeleton',
@@ -133,8 +131,7 @@ export const SKELETON_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the skeleton surface or individual placeholders to inspect the tokens that control shape, color, size, and motion.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsSkeletonPreviewComponent,
       containerClass: 'block',
@@ -143,30 +140,25 @@ export const SKELETON_DOC: ComponentDoc = {
       },
       inspectorTargets: [
         {
-          id: 'surface',
-          label: 'Preview surface',
-          selector: '[data-token-target="skeleton-surface"]',
-          description: 'The surrounding card demonstrates how skeleton tokens can be inherited from a local loading region.',
-          tokens: ['--frame-surface', '--frame-border', '--frame-radius-lg'],
-        },
-        {
           id: 'avatar',
           label: 'Circular skeleton',
           selector: '[data-token-target="skeleton-avatar"]',
-          description: 'Circular placeholders use the same primitive with a pill radius and explicit sizing.',
-          tokens: ['--frame-skeleton-width', '--frame-skeleton-height', '--frame-skeleton-radius', '--frame-skeleton-bg'],
+          tokens: [
+            '--frame-skeleton-width',
+            '--frame-skeleton-height',
+            '--frame-skeleton-radius',
+            '--frame-skeleton-bg',
+          ],
         },
         {
           id: 'line',
           label: 'Text line',
           selector: '[data-token-target="skeleton-line"]',
-          description: 'Line placeholders use width and height tokens to match the rhythm of the future content.',
           tokens: [
             '--frame-skeleton-width',
             '--frame-skeleton-height',
             '--frame-skeleton-bg',
             '--frame-skeleton-highlight',
-            '--frame-skeleton-animation-duration',
           ],
         },
       ],
@@ -174,12 +166,11 @@ export const SKELETON_DOC: ComponentDoc = {
   },
 
   styling: {
-    description:
-      'Override skeleton tokens on a loading region or on an individual placeholder to tune color, radius, dimensions, and shimmer timing.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview uses local token overrides for a stronger branded loading state.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsSkeletonPreviewComponent,
         inputs: {
@@ -299,7 +290,5 @@ ${tableTs}` },
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune skeleton color, highlight, radius, default size, and animation speed.',
   tokens,
 };

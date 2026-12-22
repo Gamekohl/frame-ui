@@ -99,13 +99,13 @@ const STATIC_ROUTES = {
   '/blocks/authentication': {
     title: `Angular Login and Signup Form Blocks | ${SITE_NAME}`,
     description:
-      'Copy complete Angular authentication screens: login, signup, password reset, invitation, and two-factor verification with reactive forms.',
+      'Copy complete Angular authentication screens: login, signup, password reset, and two-factor verification with reactive forms.',
     path: '/blocks/authentication',
   },
   '/blocks/dashboard': {
     title: `Angular Dashboard Blocks | ${SITE_NAME}`,
     description:
-      'Copy Angular dashboard sections with metrics, charts, tables, and activity feeds built from FrameUI components.',
+      'Copy complete Angular dashboard pages: app shell with sidebar, analytics with charts, team members, and account settings.',
     path: '/blocks/dashboard',
   },
   '/charts/area': {

@@ -215,8 +215,7 @@ export const DRAG_DROP_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Inspect the list surface, draggable item, placeholder, preview, and drag handle tokens that shape drag-and-drop density and interaction treatment.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsDragDropPreviewComponent,
       inputs: {
@@ -227,40 +226,23 @@ export const DRAG_DROP_DOC: ComponentDoc = {
           id: 'list',
           label: 'Drop list',
           selector: '[frDropList]',
-          description:
-            'The drop list token set controls the receiving surface, spacing, minimum height, and active drag border.',
           tokens: [
-            '--frame-drop-list-min-height',
             '--frame-drop-list-padding',
             '--frame-drop-list-radius',
             '--frame-drop-list-bg',
             '--frame-drop-list-border',
-            '--frame-drop-list-hover-border',
           ],
         },
         {
           id: 'drag',
           label: 'Drag item',
           selector: '[frDrag]',
-          description:
-            'Drag item tokens control the row surface, spacing, shadow, radius, and hover state.',
           tokens: [
-            '--frame-drag-gap',
             '--frame-drag-padding',
             '--frame-drag-radius',
             '--frame-drag-bg',
             '--frame-drag-border',
-            '--frame-drag-shadow',
-            '--frame-drag-hover-bg',
           ],
-        },
-        {
-          id: 'handle',
-          label: 'Drag handle',
-          selector: '[frDragHandle]',
-          description:
-            'The handle provides a focused movement affordance while leaving the rest of the card available for content and actions.',
-          tokens: ['--frame-drag-handle-color', '--frame-drag-handle-hover-color'],
         },
       ],
     },
@@ -559,13 +541,11 @@ export const DRAG_DROP_DOC: ComponentDoc = {
   ],
 
   styling: {
-    description:
-      'Override the drag and drop tokens on a local wrapper when a board needs denser cards, stronger previews, or a different receiving surface.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description:
-        'This preview tightens the list surface, changes the active drag border, and gives draggable rows a compact card treatment.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsDragDropPreviewComponent,
         inputs: {
@@ -573,10 +553,8 @@ export const DRAG_DROP_DOC: ComponentDoc = {
             mode: 'reorder',
             style: `--frame-drop-list-padding: 0.375rem;
 --frame-drop-list-radius: var(--frame-radius-lg);
---frame-drop-list-hover-border: var(--frame-primary);
 --frame-drag-padding: 0.75rem;
---frame-drag-radius: var(--frame-radius-md);
---frame-drag-shadow: none;`,
+--frame-drag-radius: var(--frame-radius-md);`,
           },
         },
       },
@@ -586,10 +564,8 @@ export const DRAG_DROP_DOC: ComponentDoc = {
           code: `.compact-board {
   --frame-drop-list-padding: 0.375rem;
   --frame-drop-list-radius: var(--frame-radius-lg);
-  --frame-drop-list-hover-border: var(--frame-primary);
   --frame-drag-padding: 0.75rem;
   --frame-drag-radius: var(--frame-radius-md);
-  --frame-drag-shadow: none;
 }`,
         },
       ],
@@ -597,30 +573,14 @@ export const DRAG_DROP_DOC: ComponentDoc = {
   },
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune drag surfaces, drop-list spacing, placeholders, previews, and handle affordances.',
   tokens: `
-  --frame-drag-drop-gap: 0.75rem;
-  --frame-drag-drop-group-gap: 1rem;
-  --frame-drop-list-min-height: 3.5rem;
-  --frame-drop-list-padding: 0.5rem;
-  --frame-drop-list-radius: var(--frame-radius-lg);
   --frame-drop-list-bg: var(--frame-surface);
   --frame-drop-list-border: var(--frame-border);
-  --frame-drop-list-hover-border: color-mix(in srgb, var(--frame-primary) 45%, var(--frame-border));
-  --frame-drag-gap: 0.75rem;
-  --frame-drag-padding: 0.875rem;
-  --frame-drag-radius: var(--frame-radius-md);
+  --frame-drop-list-radius: var(--frame-radius-lg);
+  --frame-drop-list-padding: var(--frame-density-gap-md);
   --frame-drag-bg: var(--frame-background);
-  --frame-drag-color: var(--frame-foreground);
   --frame-drag-border: var(--frame-border);
-  --frame-drag-shadow: var(--frame-shadow-sm);
-  --frame-drag-hover-bg: var(--frame-accent);
-  --frame-drag-preview-shadow: var(--frame-shadow-lg);
-  --frame-drag-placeholder-opacity: 0.24;
-  --frame-drag-sort-duration: 250ms;
-  --frame-drag-sort-easing: cubic-bezier(0, 0, 0.2, 1);
-  --frame-drag-handle-color: var(--frame-muted-foreground);
-  --frame-drag-handle-hover-color: var(--frame-foreground);
+  --frame-drag-radius: var(--frame-radius-md);
+  --frame-drag-padding: var(--frame-density-control-padding-x-md);
   `,
 };

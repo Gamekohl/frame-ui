@@ -18,11 +18,6 @@ export const appConfig: ApplicationConfig = {
     ),
     provideClientHydration(withEventReplay()),
     provideHttpClient(),
-    provideFrameUI({
-      theme: {
-        controlledBy: 'app',
-        using: 'class',
-      }
-    }),
+    provideFrameUI(),
   ],
 };

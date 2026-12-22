@@ -1,39 +1,36 @@
-@import './_vars.css';
-
 .frame-toggle {
   appearance: none;
   display: inline-flex;
-  min-block-size: var(--frame-toggle-height);
+  min-block-size: var(--frame-toggle-height, var(--frame-density-control-height-md));
   align-items: center;
   justify-content: center;
-  gap: var(--frame-toggle-gap);
-  border: 1px solid var(--frame-toggle-border);
-  border-radius: var(--frame-toggle-radius);
-  background: var(--frame-toggle-bg);
-  color: var(--frame-toggle-color);
+  gap: var(--frame-density-gap-md);
+  border: 1px solid var(--frame-toggle-border, transparent);
+  border-radius: var(--frame-toggle-radius, var(--frame-radius-md));
+  background: var(--frame-toggle-bg, transparent);
+  color: var(--frame-toggle-color, var(--frame-foreground));
   cursor: pointer;
   font: inherit;
-  font-size: var(--frame-toggle-font-size);
-  font-weight: var(--frame-toggle-font-weight);
+  font-size: var(--frame-toggle-font-size, 0.875rem);
+  font-weight: 600;
   line-height: 1;
   padding-block: 0;
-  padding-inline: var(--frame-toggle-padding-x);
+  padding-inline: var(--frame-toggle-padding-x, var(--frame-density-control-padding-x-sm));
   text-decoration: none;
   transition:
-    background-color var(--frame-toggle-transition-duration) ease,
-    border-color var(--frame-toggle-transition-duration) ease,
-    box-shadow var(--frame-toggle-transition-duration) ease,
-    color var(--frame-toggle-transition-duration) ease,
-    opacity var(--frame-toggle-transition-duration) ease,
-    transform var(--frame-toggle-transition-duration) ease;
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease,
+    transform 160ms ease;
   user-select: none;
   vertical-align: middle;
   white-space: nowrap;
 }
 
 .frame-toggle:where(:not(:disabled, [data-disabled])):hover {
-  background: var(--frame-toggle-hover-bg);
-  color: var(--frame-toggle-hover-color);
+  background: var(--frame-toggle-hover-bg, var(--frame-muted));
+  color: var(--frame-foreground);
 }
 
 .frame-toggle:where(:not(:disabled, [data-disabled])):active {
@@ -41,32 +38,30 @@
 }
 
 .frame-toggle:where(:not(:disabled, [data-disabled])):focus-visible {
-  outline: 2px solid transparent;
+  outline: 1px solid var(--frame-ring);
   outline-offset: 2px;
-  box-shadow: var(--frame-toggle-focus-shadow);
 }
 
 .frame-toggle[data-state='on'] {
-  background: var(--frame-toggle-pressed-bg);
-  color: var(--frame-toggle-pressed-color);
-  box-shadow: var(--frame-toggle-pressed-shadow);
+  background: var(--frame-toggle-pressed-bg, var(--frame-accent));
+  color: var(--frame-toggle-pressed-color, var(--frame-accent-foreground));
 }
 
-.frame-toggle[data-variant='outline'] {
-  --frame-toggle-bg: var(--frame-toggle-outline-bg);
-  --frame-toggle-border: var(--frame-toggle-outline-border);
-  --frame-toggle-hover-bg: var(--frame-toggle-outline-hover-bg);
-  --frame-toggle-pressed-bg: var(--frame-toggle-outline-pressed-bg);
+.frame-toggle:where([data-variant='outline']) {
+  --frame-toggle-bg: var(--frame-background);
+  --frame-toggle-border: var(--frame-border);
+  --frame-toggle-hover-bg: var(--frame-muted);
+  --frame-toggle-pressed-bg: var(--frame-muted);
 }
 
-.frame-toggle[data-size='sm'] {
+.frame-toggle:where([data-size='sm']) {
   --frame-toggle-height: var(--frame-density-control-height-sm);
   --frame-toggle-padding-x: 0.625rem;
   --frame-toggle-font-size: 0.8125rem;
   --frame-toggle-icon-size: 0.9375rem;
 }
 
-.frame-toggle[data-size='lg'] {
+.frame-toggle:where([data-size='lg']) {
   --frame-toggle-height: var(--frame-density-control-height-xl);
   --frame-toggle-padding-x: 1rem;
   --frame-toggle-font-size: 0.9375rem;
@@ -75,26 +70,25 @@
 
 .frame-toggle:where(:disabled, [data-disabled]) {
   cursor: not-allowed;
-  opacity: var(--frame-toggle-disabled-opacity);
+  opacity: 0.5;
 }
 
 .frame-toggle:where(:disabled, [data-disabled]):where(:hover, :focus-visible, :active) {
   transform: none;
-  box-shadow: none;
 }
 
 .frame-toggle__icon {
   display: inline-flex;
-  inline-size: var(--frame-toggle-icon-size);
-  block-size: var(--frame-toggle-icon-size);
+  inline-size: var(--frame-toggle-icon-size, 1rem);
+  block-size: var(--frame-toggle-icon-size, 1rem);
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
 }
 
 .frame-toggle__icon ng-icon {
-  inline-size: var(--frame-toggle-icon-size);
-  block-size: var(--frame-toggle-icon-size);
+  inline-size: var(--frame-toggle-icon-size, 1rem);
+  block-size: var(--frame-toggle-icon-size, 1rem);
 }
 
 .frame-toggle__label {

@@ -159,7 +159,7 @@ function sources(workspace: Workspace, app: App): string[] {
 
   return [app.sourceRoot, ...libraries]
     .filter((folder) => fs.existsSync(folder))
-    .flatMap(sourceFiles)
+    .flatMap((folder) => sourceFiles(folder))
     .map((file) => fs.readFileSync(file, 'utf8'));
 }
 

@@ -114,15 +114,9 @@ const customStylingConfig: ComboboxPreviewConfig = {
   placeholder: 'Add teammates',
   multiple: true,
   initialValue: ['next', 'nuxt'],
-  style: `--frame-combobox-control-height: 3rem;
---frame-combobox-control-radius: var(--frame-radius-lg);
---frame-combobox-control-border: color-mix(in srgb, var(--frame-primary) 22%, var(--frame-border));
---frame-combobox-control-focus-border: color-mix(in srgb, var(--frame-primary) 55%, var(--frame-border));
---frame-combobox-panel-radius: var(--frame-radius-lg);
---frame-combobox-panel-shadow: 0 24px 60px color-mix(in srgb, var(--frame-primary) 12%, transparent);
---frame-combobox-item-radius: var(--frame-radius-lg);
---frame-combobox-chip-bg: green;
---frame-combobox-chip-color: white`,
+  style: `--frame-combobox-height: 3rem;
+--frame-combobox-radius: var(--frame-radius-lg);
+--frame-combobox-border: color-mix(in srgb, var(--frame-primary) 22%, var(--frame-border));`,
   groups: frameworkGroups,
 };
 
@@ -200,8 +194,7 @@ export const COMBOBOX_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the control, clear action, panel, option rows, or group labels to inspect the tokens that shape the combobox surface. Click a region to pin the popover while you compare the current values.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsComboboxPreviewComponent,
       containerClass: 'w-full',
@@ -214,82 +207,34 @@ export const COMBOBOX_DOC: ComponentDoc = {
           id: 'control',
           label: 'Control shell',
           selector: '[data-token-target="combobox-control"]',
-          description:
-            'The input shell defines height, radius, border, focus ring, and base typography for the searchable control.',
           tokens: [
-            '--frame-combobox-control-height',
-            '--frame-combobox-control-radius',
-            '--frame-combobox-control-bg',
-            '--frame-combobox-control-color',
-            '--frame-combobox-control-border',
-            '--frame-combobox-control-font-size',
-            '--frame-combobox-control-padding-inline',
-            '--frame-combobox-control-focus-border',
-            '--frame-combobox-control-focus-shadow',
+            '--frame-combobox-height',
+            '--frame-combobox-radius',
+            '--frame-combobox-bg',
+            '--frame-combobox-color',
+            '--frame-combobox-border',
+            '--frame-combobox-padding-x',
           ],
-        },
-        {
-          id: 'clear',
-          label: 'Clear action',
-          selector: '[data-token-target="combobox-clear"]',
-          description:
-            'The clear affordance is positioned independently so it can sit inside input-based comboboxes without changing the field layout.',
-          tokens: ['--frame-combobox-clear-offset'],
         },
         {
           id: 'panel',
           label: 'Overlay panel',
           selector: '[data-token-target="combobox-panel-preview"]',
-          description:
-            'Panel tokens control the dropdown surface, shadow, radius, padding, and motion when the overlay opens above or below the field.',
           tokens: [
             '--frame-combobox-panel-max-height',
-            '--frame-combobox-panel-radius',
             '--frame-combobox-panel-bg',
-            '--frame-combobox-panel-color',
-            '--frame-combobox-panel-border',
-            '--frame-combobox-panel-shadow',
-            '--frame-combobox-panel-padding',
-            '--frame-combobox-motion-duration',
-            '--frame-combobox-motion-easing',
           ],
-        },
-        {
-          id: 'item',
-          label: 'Option row',
-          selector: '[data-token-target="combobox-item-preview"]',
-          description:
-            'Each option row uses dedicated sizing and spacing tokens so dense command-style lists and roomy picker menus can share the same markup.',
-          tokens: [
-            '--frame-combobox-item-height',
-            '--frame-combobox-item-gap',
-            '--frame-combobox-item-radius',
-            '--frame-combobox-item-font-size',
-            '--frame-combobox-item-padding',
-            '--frame-combobox-item-indicator-offset',
-            '--frame-combobox-item-disabled-opacity',
-          ],
-        },
-        {
-          id: 'group-label',
-          label: 'Group label',
-          selector: '[data-token-target="combobox-group-label-preview"]',
-          description:
-            'Muted labels and empty states share a quieter typography layer that helps organize long option collections.',
-          tokens: ['--frame-combobox-muted-font-size', '--frame-combobox-muted-padding'],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override combobox tokens on a local wrapper when a picker needs a different density, a more branded panel, or custom chip styling without changing the combobox structure itself.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description:
-        'This preview applies local token overrides to the control, dropdown, and chips so the same combobox API can feel more tailored to a specific product area.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsComboboxPreviewComponent,
         inputs: {
@@ -552,67 +497,15 @@ frameworkControl = new FormControl<string | null>(null, {
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune the combobox field, overlay panel, option rows, muted labels, chips, and validation treatment without changing the component markup.',
   tokens: `
-  --frame-combobox-control-height: 2.5rem;
-  --frame-combobox-control-radius: var(--frame-radius-md);
-  --frame-combobox-control-bg: var(--frame-surface);
-  --frame-combobox-control-color: var(--frame-surface-foreground);
-  --frame-combobox-control-border: var(--frame-border);
-  --frame-combobox-control-font-size: 0.875rem;
-  --frame-combobox-control-padding-inline: 0.875rem;
-  --frame-combobox-control-disabled-bg: color-mix(in srgb, var(--frame-surface) 78%, var(--frame-muted));
-  --frame-combobox-control-disabled-color: var(--frame-muted-foreground);
-  --frame-combobox-control-disabled-opacity: 0.6;
-  --frame-combobox-control-focus-border: color-mix(in srgb, var(--frame-ring) 70%, var(--frame-border));
-  --frame-combobox-control-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-ring) 22%, transparent);
-  --frame-combobox-control-invalid-border: color-mix(in srgb, var(--frame-destructive) 65%, var(--frame-border));
-  --frame-combobox-control-invalid-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-destructive) 14%, transparent);
-  --frame-combobox-control-transition-duration: 150ms;
-  --frame-combobox-clear-offset: 0.375rem;
+  --frame-combobox-height: var(--frame-density-control-height-lg);
+  --frame-combobox-radius: var(--frame-radius-md);
+  --frame-combobox-bg: var(--frame-surface);
+  --frame-combobox-color: var(--frame-surface-foreground);
+  --frame-combobox-border: var(--frame-border);
+  --frame-combobox-padding-x: var(--frame-density-control-padding-x-md);
   --frame-combobox-panel-max-height: min(18rem, 50vh);
-  --frame-combobox-panel-radius: var(--frame-radius-md);
   --frame-combobox-panel-bg: var(--frame-surface);
-  --frame-combobox-panel-color: var(--frame-surface-foreground);
-  --frame-combobox-panel-border: var(--frame-border);
-  --frame-combobox-panel-shadow: var(--frame-shadow-md);
-  --frame-combobox-panel-padding: 0.25rem;
-  --frame-combobox-motion-duration: 140ms;
-  --frame-combobox-motion-easing: cubic-bezier(0.16, 1, 0.3, 1);
-  --frame-combobox-motion-distance: 0.2rem;
-  --frame-combobox-motion-scale: 0.98;
-  --frame-combobox-list-gap: 0.125rem;
-  --frame-combobox-item-height: 2rem;
-  --frame-combobox-item-gap: 0.5rem;
-  --frame-combobox-item-radius: var(--frame-radius-sm);
-  --frame-combobox-item-font-size: 0.875rem;
-  --frame-combobox-item-padding: 0.375rem 0.5rem 0.375rem 2rem;
-  --frame-combobox-item-indicator-offset: 0.625rem;
-  --frame-combobox-item-disabled-opacity: 0.5;
-  --frame-combobox-muted-font-size: 0.8125rem;
-  --frame-combobox-muted-padding: 0.5rem;
-  --frame-combobox-separator-margin: 0.25rem -0.25rem;
-  --frame-combobox-separator-bg: var(--frame-border);
-  --frame-combobox-chip-gap: 0.25rem;
-  --frame-combobox-chip-height: 1.375rem;
-  --frame-combobox-chip-radius: var(--frame-radius-sm);
-  --frame-combobox-chip-bg: var(--frame-primary);
-  --frame-combobox-chip-color: var(--frame-primary-foreground);
-  --frame-combobox-chip-font-size: 0.75rem;
-  --frame-combobox-chip-font-weight: 600;
-  --frame-combobox-chip-padding-block: 0.1875rem;
-  --frame-combobox-chip-padding-inline: 0.625rem 0.25rem;
-  --frame-combobox-chip-remove-size: 1rem;
-  --frame-combobox-chip-remove-radius: var(--frame-radius-sm);
-  --frame-combobox-chip-remove-bg: color-mix(in srgb, currentColor 12%, transparent);
-  --frame-combobox-chip-remove-hover-bg: color-mix(in srgb, currentColor 20%, transparent);
-  --frame-combobox-chips-gap: 0.375rem;
-  --frame-combobox-chips-padding: 0.375rem;
-  --frame-combobox-chips-input-min-width: 8rem;
-  --frame-combobox-chips-input-padding: 0.25rem;
-  --frame-combobox-error-color: var(--frame-destructive);
-  --frame-combobox-error-font-size: 0.8125rem;
   `,
 };
 

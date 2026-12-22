@@ -36,8 +36,6 @@ const disabledConfig: CheckboxPreviewConfig = {
 };
 
 const invalidConfig: CheckboxPreviewConfig = {
-  style: `--frame-checkbox-root-invalid-border: var(--frame-destructive);
---frame-checkbox-label-color: color-mix(in srgb, var(--frame-destructive) 32%, var(--frame-foreground));`,
   items: [
     { label: 'Accept security policy before continuing', invalid: true },
   ],
@@ -58,15 +56,10 @@ const inspectorConfig: CheckboxPreviewConfig = {
 };
 
 const customStylingConfig: CheckboxPreviewConfig = {
-  style: `--frame-checkbox-root-size: 1.125rem;
---frame-checkbox-root-radius: var(--frame-radius-sm);
---frame-checkbox-root-border: color-mix(in srgb, var(--frame-primary) 24%, var(--frame-border));
---frame-checkbox-root-hover-border: color-mix(in srgb, var(--frame-primary) 50%, var(--frame-border));
---frame-checkbox-root-checked-bg: green;
---frame-checkbox-root-checked-border: darkgreen;
---frame-checkbox-indicator-size: 0.5625rem;
---frame-checkbox-field-gap: 0.875rem;
---frame-checkbox-label-color: color-mix(in srgb, var(--frame-primary) 28%, var(--frame-foreground));`,
+  style: `--frame-checkbox-size: 1.125rem;
+--frame-checkbox-radius: var(--frame-radius-sm);
+--frame-checkbox-border: color-mix(in srgb, var(--frame-primary) 24%, var(--frame-border));
+--frame-checkbox-checked-bg: green;`,
   items: [
     { label: 'Use compact approval flow', checked: true },
     { label: 'Send rollout summary to Slack', indeterminate: true },
@@ -123,8 +116,7 @@ export const CHECKBOX_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the field wrapper, checkbox box, or label to inspect the tokens that control sizing, checked states, label spacing, and invalid treatment. Click a region to pin the inspector while you review the current values.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsCheckboxPreviewComponent,
       containerClass: 'block',
@@ -133,63 +125,28 @@ export const CHECKBOX_DOC: ComponentDoc = {
       },
       inspectorTargets: [
         {
-          id: 'field',
-          label: 'Checkbox field',
-          selector: '[data-token-target="checked-field"]',
-          description:
-            'The field wrapper is responsible for layout spacing between the control and its label, and it also inherits the label color contract.',
-          tokens: ['--frame-checkbox-field-gap', '--frame-checkbox-label-color', '--frame-checkbox-label-disabled-color'],
-        },
-        {
           id: 'box',
           label: 'Checkbox box',
           selector: '[data-token-target="checked-box"]',
-          description:
-            'The checkbox box tokens control its size, border, radius, checked fill, focus ring, and invalid border treatment.',
           tokens: [
-            '--frame-checkbox-root-size',
-            '--frame-checkbox-root-bg',
-            '--frame-checkbox-root-border',
-            '--frame-checkbox-root-radius',
-            '--frame-checkbox-root-hover-bg',
-            '--frame-checkbox-root-hover-border',
-            '--frame-checkbox-root-checked-bg',
-            '--frame-checkbox-root-checked-border',
-            '--frame-checkbox-root-checked-color',
-            '--frame-checkbox-root-ring-color',
-            '--frame-checkbox-root-focus-shadow',
-            '--frame-checkbox-root-invalid-border',
-            '--frame-checkbox-root-disabled-opacity',
+            '--frame-checkbox-size',
+            '--frame-checkbox-bg',
+            '--frame-checkbox-border',
+            '--frame-checkbox-radius',
+            '--frame-checkbox-checked-bg',
+            '--frame-checkbox-checked-color',
           ],
-        },
-        {
-          id: 'indicator',
-          label: 'Indicator shape',
-          selector: '[data-token-target="mixed-box"]',
-          description:
-            'Indicator sizing for both the checkmark and indeterminate bar comes from the indicator and indeterminate dimension tokens.',
-          tokens: ['--frame-checkbox-indicator-size', '--frame-checkbox-indeterminate-width', '--frame-checkbox-indeterminate-height'],
-        },
-        {
-          id: 'label',
-          label: 'Checkbox label',
-          selector: '[data-token-target="checked-label"]',
-          description:
-            'Labels follow the checkbox field spacing and color tokens while keeping typography intentionally simple and native.',
-          tokens: ['--frame-checkbox-label-color', '--frame-checkbox-label-disabled-color'],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Customize the checkbox by scoping token overrides to a wrapper or form section. This keeps the checkbox semantics intact while letting you adjust size, spacing, and checked treatment locally.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description:
-        'This preview applies local token overrides to adjust the checkbox size, border treatment, indicator scale, and label spacing.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsCheckboxPreviewComponent,
         inputs: {
@@ -359,29 +316,13 @@ ${customStylingConfig.style}
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune checkbox size, checked-state surfaces, focus treatment, field spacing, and label colors without changing the native input structure.',
   tokens: `
-  --frame-checkbox-root-size: 1rem;
-  --frame-checkbox-root-bg: var(--frame-surface);
-  --frame-checkbox-root-border: var(--frame-border);
-  --frame-checkbox-root-color: var(--frame-primary-foreground);
-  --frame-checkbox-root-radius: var(--frame-radius-sm);
-  --frame-checkbox-root-hover-bg: var(--frame-checkbox-root-bg);
-  --frame-checkbox-root-hover-border: color-mix(in srgb, var(--frame-border) 80%, var(--frame-foreground));
-  --frame-checkbox-root-checked-bg: var(--frame-primary);
-  --frame-checkbox-root-checked-border: var(--frame-primary);
-  --frame-checkbox-root-checked-color: var(--frame-primary-foreground);
-  --frame-checkbox-root-ring-color: var(--frame-ring);
-  --frame-checkbox-root-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-checkbox-root-ring-color) 35%, transparent);
-  --frame-checkbox-root-disabled-opacity: 0.55;
-  --frame-checkbox-root-invalid-border: color-mix(in srgb, var(--frame-primary) 45%, var(--frame-border));
-  --frame-checkbox-indicator-size: 0.5rem;
-  --frame-checkbox-indeterminate-width: 0.5rem;
-  --frame-checkbox-indeterminate-height: 0.125rem;
-  --frame-checkbox-field-gap: 0.75rem;
-  --frame-checkbox-label-color: var(--frame-foreground);
-  --frame-checkbox-label-disabled-color: var(--frame-muted-foreground);
+  --frame-checkbox-size: 1rem;
+  --frame-checkbox-radius: var(--frame-radius-sm);
+  --frame-checkbox-bg: var(--frame-surface);
+  --frame-checkbox-border: var(--frame-border);
+  --frame-checkbox-checked-bg: var(--frame-primary);
+  --frame-checkbox-checked-color: var(--frame-primary-foreground);
   `,
 };
 

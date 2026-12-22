@@ -52,15 +52,17 @@
       <div class="space-y-3">
         <h2 class="text-2xl font-semibold tracking-tight text-foreground">Component tokens</h2>
         <p class="text-base leading-8 text-foreground">
-          Component tokens refine a specific primitive. Use them when a component needs local spacing,
-          typography, border, or state adjustments without changing the whole system.
+          Every component has a few variables of its own, usually fewer than ten. They follow one
+          pattern: <code>--frame-card-bg</code>, <code>--frame-card-border</code>,
+          <code>--frame-card-radius</code>. Common names are <code>bg</code>, <code>color</code>,
+          <code>border</code>, <code>radius</code>, <code>shadow</code>, <code>padding</code>,
+          <code>gap</code>, <code>height</code>, and <code>active-bg</code>.
         </p>
         <p class="text-base leading-8 text-foreground">
-          Start with the shared values first: color, background, text, surface, border, focus, status
-          colors, radius, density, and shadow. Component tokens are for precise overrides when one
-          component or one section needs a different treatment. FrameUI defines component defaults
-          with low specificity, so overrides can live on <code>:root</code>, <code>html</code>, a
-          theme selector, or a local wrapper.
+          They are not set by default and fall back to the shared tokens. So changing
+          <code>--frame-surface</code> on a section also changes the cards inside it, and a component
+          variable works on <code>:root</code>, on a wrapper, or on the component. For font sizes,
+          motion, and other details, write CSS against the <code>.frame-*</code> classes.
         </p>
       </div>
 

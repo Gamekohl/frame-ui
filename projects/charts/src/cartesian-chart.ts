@@ -1,238 +1,170 @@
-import { chartColor } from './chart-colors';
-import { formatChartLabel, toChartLabel } from './chart-format';
-import {
-  FrChartCurve,
-  FrChartDataPoint,
-  FrChartPoint,
-  FrChartSeries,
-  FrChartSeriesModel,
-  FrChartSeriesType,
-  FrChartTick,
-} from './chart.types';
-import { coerceNumber } from './chart-utils';
+import { axisWidth, buildXAxis, buildYAxis } from './axis';
+import { buildBars, stackTotals } from './bar-chart';
+import { ChartModelOptions, EMPTY_MODEL } from './chart-model-options';
+import { buildChartScale } from './chart-scale';
+import { ChartArea, ChartModel, ChartPoint, ChartSeriesModel, ChartValues } from './chart.types';
+import { clampNumber, extent, toNumber } from './chart-utils';
+import { areaPath, linePath } from './line-path';
 
-type BuildCartesianSeriesOptions = {
-  readonly baselineY: number;
-  readonly curve: FrChartCurve;
-  readonly data: readonly FrChartDataPoint[];
-  readonly defaultType?: FrChartSeriesType;
-  readonly series: readonly FrChartSeries[];
-  readonly seriesSpacing?: number;
-  readonly xForIndex: (index: number) => number;
-  readonly xKey: string;
-  readonly yForValue: (value: number) => number;
-};
+const TOP = 16;
+const RIGHT = 16;
 
-export function buildCartesianSeries({
-  baselineY,
-  curve,
-  data,
-  defaultType = 'line',
-  series,
-  seriesSpacing = 0,
-  xForIndex,
-  yForValue,
-}: BuildCartesianSeriesOptions): readonly FrChartSeriesModel[] {
-  return series.map((item, index) => {
-    const yOffset = (index - (series.length - 1) / 2) * seriesSpacing;
-    const points = data.map((datum, datumIndex) => {
-      const value = coerceNumber(datum[item.key], 0);
-      return {
-        x: xForIndex(datumIndex),
-        y: yForValue(value) + yOffset,
-        value,
-      };
-    });
-    const path = pathForPoints(points, curve);
-    const areaPaths = buildAreaPaths(points, baselineY, curve);
+export function buildCartesianChart(options: ChartModelOptions): ChartModel {
+  const { data, formats, height, type, width, xKey } = options;
+  const sparkline = type.endsWith('-sparkline');
+  const horizontal =
+    type === 'bar-sparkline' || (type === 'bar' && options.barOrientation === 'horizontal');
+  const stacked = options.barLayout === 'stacked' && !sparkline;
+  const series = options.series.filter((item) => !item.hidden);
+  const values = series.map((item): ChartValues => data.map((datum) => toNumber(datum[item.key])));
+  const hasBars = series.some((item) => item.type === 'bar');
+  const showXAxis = options.showXAxis && !sparkline;
+  const showYAxis = options.showYAxis && !sparkline;
+  const labels = data.map((datum, index) => formats.label(datum[xKey] ?? index + 1));
+
+  const y = sparkline ? 6 : TOP;
+  const plotHeight = Math.max(height - y - (sparkline ? 6 : showXAxis ? 36 : 8), 1);
+
+  // Lines may start anywhere, bars and areas need the zero line to be honest.
+  const fromZero = hasBars || type === 'area';
+  const range = extent(stacked ? stackedValues() : values.flat());
+  const legend = options.series.map((item) => ({ ...item, toggles: true }));
+
+  if (!range) {
+    return { ...EMPTY_MODEL, legend };
+  }
+
+  const [low, high] = range;
+  const scale = buildChartScale(fromZero ? Math.min(low, 0) : low, fromZero ? Math.max(high, 0) : high, {
+    intervals: clampNumber(Math.floor(horizontal ? width / 90 : plotHeight / 48), 2, 5),
+    min: options.min,
+    max: options.max,
+    nice: !sparkline,
+  });
+  const valueLabels = scale.ticks.map(options.formatValue);
+
+  const x = sparkline ? 6 : showYAxis ? axisWidth(horizontal ? labels : valueLabels, width) : 12;
+  const plot: ChartArea = {
+    x,
+    y,
+    width: Math.max(width - x - (sparkline ? 6 : RIGHT), 1),
+    height: plotHeight,
+  };
+
+  const count = data.length;
+  const share = (value: number) =>
+    clampNumber((value - scale.min) / (scale.max - scale.min), 0, 1);
+  const valueX = (value: number) => plot.x + share(value) * plot.width;
+  const valueY = (value: number) => plot.y + (1 - share(value)) * plot.height;
+  const bandX = (index: number) => plot.x + (plot.width / count) * (index + 0.5);
+  const bandY = (index: number) => plot.y + (plot.height / count) * (index + 0.5);
+  const indexX = (index: number) =>
+    hasBars || count <= 1 ? bandX(index) : plot.x + (index / (count - 1)) * plot.width;
+  const baseline = valueY(0);
+
+  const models = series.map((item, seriesIndex): ChartSeriesModel => {
+    const shift =
+      type === 'line' ? (seriesIndex - (series.length - 1) / 2) * options.seriesSpacing : 0;
+    const points =
+      item.type === 'bar'
+        ? []
+        : values[seriesIndex].map((value, index): ChartPoint | null =>
+            value === null ? null : { x: indexX(index), y: valueY(value) + shift },
+          );
 
     return {
-      key: item.key,
-      label: item.label ?? toChartLabel(item.key),
-      color: item.color ?? chartColor(index),
-      type: item.type ?? defaultType,
+      ...item,
+      values: values[seriesIndex],
       points,
-      path,
-      areaPath: areaPaths.join(' '),
-      areaPaths,
+      path: linePath(points, options.curve, plot.width),
+      areaPath: item.type === 'area' ? areaPath(points, options.curve, plot.width, baseline) : '',
     };
   });
-}
 
-export function pathForPoints(points: readonly FrChartPoint[], curve: FrChartCurve = 'smooth'): string {
-  if (!points.length) {
-    return '';
-  }
+  return {
+    ...EMPTY_MODEL,
+    plot,
+    count,
+    horizontal,
+    followsPointer: horizontal || sparkline,
+    gridLines: options.showGrid && !sparkline ? scale.ticks.map(valueLine) : [],
+    zeroLine: scale.min < 0 && scale.max > 0 && type !== 'bar-sparkline' ? valueLine(0) : null,
+    xTicks: !showXAxis
+      ? []
+      : horizontal
+        ? buildXAxis(valueLabels, (index) => valueX(scale.ticks[index]), plot, width)
+        : buildXAxis(labels, indexX, plot, width),
+    yTicks: !showYAxis
+      ? []
+      : horizontal
+        ? buildYAxis(labels, bandY, plot)
+        : buildYAxis(valueLabels, (index) => valueY(scale.ticks[index]), plot),
+    series: models,
+    bars: buildBars({
+      bandSize: (horizontal ? plot.height : plot.width) / count,
+      center: horizontal ? bandY : indexX,
+      horizontal,
+      position: horizontal ? valueX : valueY,
+      series: models.filter((item) => item.type === 'bar'),
+      stacked,
+    }),
+    legend,
+    indexAt: (pointX, pointY) => {
+      const position = horizontal
+        ? (pointY - plot.y) / plot.height
+        : (pointX - plot.x) / plot.width;
+      const index = hasBars ? Math.floor(position * count) : Math.round(position * (count - 1));
 
-  if (points.length === 1 || curve === 'linear' || curve === 'sharp') {
-    return points.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`).join(' ');
-  }
+      return clampNumber(index, 0, count - 1);
+    },
+    pointAt: (index) => {
+      const datum = data[index];
 
-  if (curve === 'step') {
-    return points.reduce((path, point, index, all) => {
-      if (index === 0) {
-        return `M ${point.x} ${point.y}`;
+      if (!datum) {
+        return null;
       }
 
-      return `${path} H ${point.x} V ${point.y}`;
-    }, '');
-  }
+      const present = models.flatMap((item) => {
+        const value = item.values[index];
 
-  return points.reduce((path, point, index, all) => {
-    if (index === 0) {
-      return `M ${point.x} ${point.y}`;
-    }
+        return value === null || value === undefined ? [] : { item, value };
+      });
+      const first = present[0]?.value ?? 0;
 
-    const previous = all[index - 1];
-    const controlX = (previous.x + point.x) / 2;
-    return `${path} C ${controlX} ${previous.y}, ${controlX} ${point.y}, ${point.x} ${point.y}`;
-  }, '');
-}
+      return {
+        datum,
+        label: labels[index],
+        values: present.map(({ item, value }) => ({
+          color: item.color,
+          key: item.key,
+          label: item.label,
+          value,
+        })),
+        x: horizontal ? valueX(first) : indexX(index),
+        y: horizontal ? bandY(index) : valueY(first),
+        dots: present.flatMap(({ item }) => {
+          const point = item.points[index];
 
-export function buildAreaPath(
-  points: readonly FrChartPoint[],
-  baselineY: number,
-  curve: FrChartCurve = 'smooth',
-): string {
-  return buildAreaPaths(points, baselineY, curve).join(' ');
-}
-
-export function buildAreaPaths(
-  points: readonly FrChartPoint[],
-  baselineY: number,
-  curve: FrChartCurve = 'smooth',
-): readonly string[] {
-  if (!points.length) {
-    return [];
-  }
-
-  const crossesBaseline = points.some((point, index) => {
-    const previous = points[index - 1];
-
-    return (
-      !!previous &&
-      previous.y !== baselineY &&
-      point.y !== baselineY &&
-      Math.sign(previous.y - baselineY) !== Math.sign(point.y - baselineY)
-    );
-  });
-  const areaCurve: FrChartCurve = crossesBaseline ? 'linear' : curve;
-  const segments = splitPointsAtBaseline(points, baselineY);
-
-  return segments.map((segment) => closeAreaPath(segment, baselineY, areaCurve)).filter(Boolean);
-}
-
-function splitPointsAtBaseline(points: readonly FrChartPoint[], baselineY: number): readonly FrChartPoint[][] {
-  if (points.length <= 1) {
-    return [Array.from(points)];
-  }
-
-  const segments: FrChartPoint[][] = [[points[0]]];
-
-  for (let index = 1; index < points.length; index++) {
-    const previous = points[index - 1];
-    const current = points[index];
-    const active = segments[segments.length - 1];
-    const crossesBaseline =
-      previous.y !== baselineY &&
-      current.y !== baselineY &&
-      Math.sign(previous.y - baselineY) !== Math.sign(current.y - baselineY);
-
-    if (crossesBaseline) {
-      const ratio = (baselineY - previous.y) / (current.y - previous.y);
-      const crossing = {
-        x: previous.x + (current.x - previous.x) * ratio,
-        y: baselineY,
-        value: 0,
+          return point ? { ...point, color: item.color } : [];
+        }),
       };
+    },
+  };
 
-      active.push(crossing);
-      segments.push([crossing, current]);
-      continue;
-    }
-
-    active.push(current);
+  function valueLine(value: number) {
+    return horizontal
+      ? { x1: valueX(value), x2: valueX(value), y1: plot.y, y2: plot.y + plot.height }
+      : { x1: plot.x, x2: plot.x + plot.width, y1: valueY(value), y2: valueY(value) };
   }
 
-  return segments.filter((segment) => segment.length > 1);
-}
+  /** Bars add up, lines and areas in the same chart do not. */
+  function stackedValues(): number[] {
+    const totals = stackTotals();
 
-function closeAreaPath(
-  points: readonly FrChartPoint[],
-  baselineY: number,
-  curve: FrChartCurve,
-): string {
-  const path = pathForPoints(points, curve);
-  const first = points[0];
-  const last = points.at(-1);
-
-  return first && last ? `${path} L ${last.x} ${baselineY} L ${first.x} ${baselineY} Z` : '';
-}
-
-export function buildXTicks(
-  data: readonly FrChartDataPoint[],
-  xKey: string,
-  xForIndex: (index: number) => number,
-): readonly FrChartTick[] {
-  if (!data.length) {
-    return [];
+    return values.flatMap((column, seriesIndex) =>
+      column.flatMap((value, index) =>
+        value === null ? [] : series[seriesIndex].type === 'bar' ? totals.add(index, value)[1] : value,
+      ),
+    );
   }
-
-  const maxTicks = Math.min(6, data.length);
-  const step = data.length <= 1 ? 1 : (data.length - 1) / (maxTicks - 1 || 1);
-  const indexes = new Set(Array.from({ length: maxTicks }, (_, index) => Math.round(index * step)));
-
-  return Array.from(indexes).map((index) => ({
-    label: formatChartLabel(data[index]?.[xKey] ?? index + 1),
-    x: xForIndex(index),
-  }));
-}
-
-export function buildYTicks(
-  min: number,
-  max: number,
-  yForValue: (value: number) => number,
-  formatValue: (value: number) => string,
-): readonly FrChartTick[] {
-  const tickCount = 5;
-  const range = max - min || 1;
-
-  return Array.from({ length: tickCount }, (_, index) => {
-    const value = min + (range / (tickCount - 1)) * index;
-    return {
-      label: formatValue(value),
-      y: yForValue(value),
-    };
-  }).reverse();
-}
-
-export function buildValueTicks(
-  min: number,
-  max: number,
-  positionForValue: (value: number) => number,
-  formatValue: (value: number) => string,
-  axis: 'x' | 'y',
-): readonly FrChartTick[] {
-  const tickCount = 5;
-  const range = max - min || 1;
-
-  return Array.from({ length: tickCount }, (_, index) => {
-    const value = min + (range / (tickCount - 1)) * index;
-    const position = positionForValue(value);
-
-    return axis === 'x'
-      ? { label: formatValue(value), x: position }
-      : { label: formatValue(value), y: position };
-  });
-}
-
-export function buildCategoryTicks(
-  data: readonly FrChartDataPoint[],
-  xKey: string,
-  yForIndex: (index: number) => number,
-): readonly FrChartTick[] {
-  return data.map((datum, index) => ({
-    label: formatChartLabel(datum[xKey] ?? index + 1),
-    y: yForIndex(index),
-  }));
 }

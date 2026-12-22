@@ -1,8 +1,6 @@
-@import './_vars.css';
-
 .frame-radio-group {
   display: grid;
-  gap: var(--frame-radio-group-gap);
+  gap: var(--frame-radio-group-gap, var(--frame-density-gap-lg));
   min-width: 0;
 }
 
@@ -10,7 +8,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--frame-radio-group-horizontal-gap);
+  gap: var(--frame-density-gap-xl);
 }
 
 .frame-radio-group[data-disabled] {
@@ -18,7 +16,7 @@
 }
 
 .frame-radio-group[data-variant='cards'] {
-  gap: var(--frame-radio-group-card-gap);
+  gap: var(--frame-density-gap-lg);
 }
 
 .frame-radio-group__item {
@@ -27,28 +25,28 @@
   display: inline-grid;
   place-content: center;
   flex: 0 0 auto;
-  inline-size: var(--frame-radio-group-item-size);
-  block-size: var(--frame-radio-group-item-size);
+  inline-size: var(--frame-radio-group-size, 1rem);
+  block-size: var(--frame-radio-group-size, 1rem);
   margin: 0;
-  border: 1px solid var(--frame-radio-group-item-border);
+  border: 1px solid var(--frame-radio-group-border, var(--frame-border));
   border-radius: var(--frame-radius-full);
-  background: var(--frame-radio-group-item-bg);
-  color: var(--frame-radio-group-item-color);
+  background: var(--frame-radio-group-bg, var(--frame-surface));
+  color: var(--frame-radio-group-checked-color, var(--frame-primary));
   cursor: pointer;
   outline: none;
   vertical-align: middle;
   transition:
-    background-color var(--frame-radio-group-transition-duration) var(--frame-radio-group-transition-easing),
-    border-color var(--frame-radio-group-transition-duration) var(--frame-radio-group-transition-easing),
-    box-shadow var(--frame-radio-group-transition-duration) var(--frame-radio-group-transition-easing),
-    opacity var(--frame-radio-group-transition-duration) var(--frame-radio-group-transition-easing),
-    transform var(--frame-radio-group-transition-duration) var(--frame-radio-group-transition-easing);
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    opacity 150ms ease,
+    transform 150ms ease;
 }
 
 .frame-radio-group__item::before {
   content: '';
-  inline-size: var(--frame-radio-group-item-dot-size);
-  block-size: var(--frame-radio-group-item-dot-size);
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
   aspect-ratio: 1;
   border-radius: var(--frame-radius-full);
   background: currentColor;
@@ -58,19 +56,20 @@
 }
 
 .frame-radio-group__item:where(:not(:disabled)):hover {
-  border-color: var(--frame-radio-group-item-hover-border);
+  border-color: color-mix(in srgb, var(--frame-border) 72%, var(--frame-foreground));
   transform: translate(-1px, -1px);
   box-shadow: 2px 2px 0 color-mix(in srgb, var(--frame-frame-line-muted, var(--frame-border)) 82%, transparent);
 }
 
 .frame-radio-group__item:focus-visible {
-  box-shadow: var(--frame-radio-group-item-focus-shadow);
+  outline: 1px solid var(--frame-ring);
+  outline-offset: 2px;
   transform: translate(-1px, -1px);
 }
 
 .frame-radio-group__item:checked {
-  border-color: var(--frame-radio-group-item-checked-border);
-  background: var(--frame-radio-group-item-checked-bg);
+  border-color: var(--frame-radio-group-checked-color, var(--frame-primary));
+  background: var(--frame-radio-group-bg, var(--frame-surface));
 }
 
 .frame-radio-group__item:checked::before {
@@ -79,7 +78,7 @@
 
 .frame-radio-group__item:disabled {
   cursor: not-allowed;
-  opacity: var(--frame-radio-group-item-disabled-opacity);
+  opacity: 0.5;
 }
 
 .frame-radio-group__field {
@@ -92,24 +91,24 @@
 .frame-radio-group__item[aria-invalid='true'],
 .frame-radio-group__item.ng-invalid.ng-touched,
 .frame-radio-group__item.ng-invalid.ng-dirty {
-  border-color: var(--frame-radio-group-item-invalid-border);
+  border-color: var(--frame-destructive);
 }
 
 .frame-radio-group__card {
   display: flex;
   align-items: flex-start;
-  gap: var(--frame-radio-group-card-gap);
+  gap: var(--frame-density-gap-lg);
   min-width: 0;
-  padding: var(--frame-radio-group-card-padding);
-  border: 1px solid var(--frame-radio-group-card-border);
-  border-radius: var(--frame-radio-group-card-radius);
-  background: var(--frame-radio-group-card-bg);
+  padding: var(--frame-radio-group-card-padding, var(--frame-density-panel-padding-md));
+  border: 1px solid var(--frame-border);
+  border-radius: var(--frame-radio-group-card-radius, var(--frame-radius-lg));
+  background: var(--frame-radio-group-card-bg, var(--frame-surface));
   cursor: pointer;
   transition:
-    border-color var(--frame-radio-group-transition-duration) var(--frame-radio-group-transition-easing),
-    box-shadow var(--frame-radio-group-transition-duration) var(--frame-radio-group-transition-easing),
-    opacity var(--frame-radio-group-transition-duration) var(--frame-radio-group-transition-easing),
-    transform var(--frame-radio-group-transition-duration) var(--frame-radio-group-transition-easing);
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    opacity 150ms ease,
+    transform 150ms ease;
 }
 
 .frame-radio-group__card:has(.frame-radio-group__card-meta) {
@@ -119,24 +118,24 @@
 }
 
 .frame-radio-group__card:has(.frame-radio-group__item:where(:not(:disabled)):hover) {
-  border-color: var(--frame-radio-group-card-hover-border);
+  border-color: color-mix(in srgb, var(--frame-border) 70%, var(--frame-foreground));
   transform: translate(-1px, -1px);
   box-shadow: 2px 2px 0 color-mix(in srgb, var(--frame-frame-line-muted, var(--frame-border)) 82%, transparent);
 }
 
 .frame-radio-group__card:has(.frame-radio-group__item:checked) {
-  border-color: var(--frame-radio-group-card-checked-border);
-  box-shadow: var(--frame-radio-group-card-checked-shadow);
+  border-color: var(--frame-radio-group-checked-color, var(--frame-primary));
+  box-shadow: none;
 }
 
 .frame-radio-group__card:has(.frame-radio-group__item:disabled) {
   cursor: not-allowed;
-  opacity: var(--frame-radio-group-card-disabled-opacity);
+  opacity: 0.55;
 }
 
 .frame-radio-group__card-meta {
-  color: var(--frame-radio-group-card-meta-color);
-  font-size: var(--frame-radio-group-card-meta-font-size);
-  font-weight: var(--frame-radio-group-card-meta-font-weight);
+  color: var(--frame-muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
   white-space: nowrap;
 }

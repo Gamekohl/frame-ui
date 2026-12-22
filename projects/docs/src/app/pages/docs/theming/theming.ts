@@ -19,87 +19,39 @@ export class Theming {
   protected readonly toc: DocsTocItem[] = [
     { id: 'how-it-works', title: 'How it works' },
     { id: 'what-you-can-change', title: 'What you can change' },
-    {
-      id: 'source-of-truth',
-      title: 'Choose who controls the theme',
-      children: [
-        { id: 'frame-controls-data-theme', title: 'FrameUI controls data-theme', level: 2 },
-        {
-          id: 'frame-controls-class',
-          title: 'FrameUI controls .dark',
-          level: 2,
-        },
-        {
-          id: 'app-controls-class',
-          title: 'App controls .dark',
-          level: 2,
-        },
-        {
-          id: 'app-controls-data-theme',
-          title: 'App controls data-theme',
-          level: 2,
-        },
-      ],
-    },
+    { id: 'light-and-dark', title: 'Light and dark' },
     { id: 'global-appearance-options', title: 'Global appearance options' },
-    { id: 'migration', title: 'Migration' },
     { id: 'tailwind-css', title: 'Tailwind CSS' },
     { id: 'bootstrap-and-other-css-frameworks', title: 'Bootstrap and other CSS frameworks' },
     { id: 'local-overrides', title: 'Local overrides' },
   ];
 
-  protected readonly frameControlsDataThemeCode = `import { provideFrameUI } from '@frame-ui-ng/components/theme';
+  protected readonly themeToggleCode = `import { Component, inject } from '@angular/core';
+import { FrButton } from '@frame-ui-ng/components/button';
+import { ThemeService } from '@frame-ui-ng/components/theme';
 
-export const appConfig = {
-  providers: [
-    provideFrameUI({
-      defaultTheme: 'light',
-      theme: {
-        controlledBy: 'frame',
-        using: 'data-theme',
-      },
-    }),
-  ],
-};`;
+@Component({
+  selector: 'app-theme-toggle',
+  imports: [FrButton],
+  template: \`
+    <button frButton appearance="ghost" type="button" (click)="toggle()">
+      {{ theme.isDark() ? 'Light' : 'Dark' }} mode
+    </button>
+  \`,
+})
+export class ThemeToggle {
+  protected readonly theme = inject(ThemeService);
 
-  protected readonly frameControlsClassCode = `import { provideFrameUI } from '@frame-ui-ng/components/theme';
+  protected toggle(): void {
+    localStorage.setItem('theme', this.theme.toggleTheme());
+  }
+}`;
 
-export const appConfig = {
-  providers: [
-    provideFrameUI({
-      theme: {
-        controlledBy: 'frame',
-        using: 'class',
-      },
-    }),
-  ],
-};`;
-
-  protected readonly appControlsClassCode = `import { provideFrameUI } from '@frame-ui-ng/components/theme';
-
-export const appConfig = {
-  providers: [
-    provideFrameUI({
-      theme: {
-        controlledBy: 'app',
-        using: 'class',
-      },
-    }),
-  ],
-};`;
-
-  protected readonly appControlsDataThemeCode = `import { provideFrameUI } from '@frame-ui-ng/components/theme';
-
-export const appConfig = {
-  providers: [
-    provideFrameUI({
-      theme: {
-        controlledBy: 'app',
-        using: 'data-theme',
-      },
-    }),
-  ],
-};`;
+  protected readonly restoreThemeCode = `<script>
+  document.documentElement.dataset.theme =
+    localStorage.getItem('theme') ??
+    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>`;
 
   protected readonly globalAppearanceCode = `import { provideFrameUI } from '@frame-ui-ng/components/theme';
 
@@ -112,20 +64,6 @@ export const appConfig = {
     }),
   ],
 };`;
-
-  protected readonly migrationCode = `// Before
-provideFrameUI({
-  strategy: 'class',
-  mode: 'observe',
-});
-
-// After
-provideFrameUI({
-  theme: {
-    controlledBy: 'app',
-    using: 'class',
-  },
-});`;
 
   protected readonly tailwindCode = `@import "tailwindcss";
 

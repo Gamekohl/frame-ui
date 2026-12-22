@@ -3,7 +3,6 @@ import { TestBed } from '@angular/core/testing';
 
 import {
   createFrameUIConfig,
-  FRAME_UI_CONFIG,
   provideFrameUI,
   ThemeService,
 } from '../theme';
@@ -31,26 +30,8 @@ describe('FrameUI', () => {
     });
 
     expect(config.defaultTheme).toBe('dark');
-    expect(config.theme).toEqual({
-      controlledBy: 'frame',
-      using: 'data-theme',
-    });
     expect(config.density).toBeNull();
     expect(config.disableCornerHandles).toBe(false);
-  });
-
-  it('creates a theme config', () => {
-    const config = createFrameUIConfig({
-      theme: {
-        controlledBy: 'app',
-        using: 'class',
-      },
-    });
-
-    expect(config.theme).toEqual({
-      controlledBy: 'app',
-      using: 'class',
-    });
   });
 
   it('creates a density config', () => {
@@ -69,99 +50,80 @@ describe('FrameUI', () => {
     expect(config.shadow).toBe('raised');
   });
 
-  it('applies the active theme attribute', () => {
-    TestBed.configureTestingModule({
-      providers: [
-        provideFrameUI({
-          theme: {
-            controlledBy: 'frame',
-            using: 'data-theme',
-          },
-        }),
-      ],
-    });
+  function themeService(options?: Parameters<typeof provideFrameUI>[0]) {
+    TestBed.configureTestingModule({ providers: [provideFrameUI(options)] });
 
-    const config = TestBed.inject(FRAME_UI_CONFIG);
-    const document = TestBed.inject(DOCUMENT);
-    const themeService = TestBed.inject(ThemeService);
-    const root = document.documentElement;
+    return TestBed.inject(ThemeService);
+  }
 
-    expect(config.defaultTheme).toBe('light');
-    expect(root.getAttribute('data-theme')).toBe('light');
+  const root = document.documentElement;
+  const page = () => [root.getAttribute('data-theme'), root.classList.contains('dark')];
+  const mutations = () => new Promise((resolve) => setTimeout(resolve));
 
-    themeService.setTheme('dark');
+  it('leaves a light page alone and switches attribute and class', () => {
+    const theme = themeService();
 
-    expect(themeService.theme()).toBe('dark');
-    expect(root.getAttribute('data-theme')).toBe('dark');
+    expect(theme.theme()).toBe('light');
+    expect(page()).toEqual([null, false]);
+
+    expect(theme.toggleTheme()).toBe('dark');
+    expect(theme.isDark()).toBe(true);
+    expect(page()).toEqual(['dark', true]);
+
+    theme.setTheme('light');
+    expect(page()).toEqual(['light', false]);
   });
 
-  it('ignores unsupported externally managed theme names', () => {
-    const root = document.documentElement;
+  it('prefers what the page already shows over the default', () => {
+    root.setAttribute('data-theme', 'light');
+    expect(themeService({ defaultTheme: 'dark' }).theme()).toBe('light');
+    expect(page()).toEqual(['light', false]);
+  });
 
+  it('applies a dark default', () => {
+    expect(themeService({ defaultTheme: 'dark' }).isDark()).toBe(true);
+    expect(page()).toEqual(['dark', true]);
+  });
+
+  it.each([
+    ['class', () => root.classList.toggle('dark'), () => root.classList.toggle('dark')],
+    [
+      'attribute',
+      () => root.setAttribute('data-theme', 'dark'),
+      () => root.setAttribute('data-theme', 'light'),
+    ],
+    [
+      'removed attribute',
+      () => root.setAttribute('data-theme', 'dark'),
+      () => root.removeAttribute('data-theme'),
+    ],
+  ])('follows an app that switches by %s', async (_name, toDark, toLight) => {
+    const theme = themeService();
+
+    toDark();
+    await mutations();
+    expect(theme.theme()).toBe('dark');
+    expect(page()).toEqual(['dark', true]);
+
+    root.classList.add('unrelated');
+    await mutations();
+    expect(theme.theme()).toBe('dark');
+
+    toLight();
+    await mutations();
+    expect(theme.theme()).toBe('light');
+    expect(page()).toEqual(['light', false]);
+    root.classList.remove('unrelated');
+  });
+
+  it('keeps theme names of other libraries', async () => {
     root.setAttribute('data-theme', 'midnight');
+    const theme = themeService();
 
-    TestBed.configureTestingModule({
-      providers: [
-        provideFrameUI({
-          theme: {
-            controlledBy: 'app',
-            using: 'data-theme',
-          },
-        }),
-      ],
-    });
-
-    const themeService = TestBed.inject(ThemeService);
-
-    expect(themeService.theme()).toBe('light');
-    expect(root.getAttribute('data-theme')).toBe('midnight');
-  });
-
-  it('can manage a Tailwind-style dark class', () => {
-    TestBed.configureTestingModule({
-      providers: [
-        provideFrameUI({
-          theme: {
-            controlledBy: 'frame',
-            using: 'class',
-          },
-        }),
-      ],
-    });
-
-    const document = TestBed.inject(DOCUMENT);
-    const themeService = TestBed.inject(ThemeService);
-    const root = document.documentElement;
-
-    expect(root.classList.contains('dark')).toBe(false);
-
-    themeService.setTheme('dark');
-
-    expect(themeService.theme()).toBe('dark');
-    expect(themeService.isDark()).toBe(true);
-    expect(root.classList.contains('dark')).toBe(true);
-  });
-
-  it('can observe an externally managed dark class', () => {
-    const root = document.documentElement;
-
-    root.classList.add('dark');
-
-    TestBed.configureTestingModule({
-      providers: [
-        provideFrameUI({
-          theme: {
-            controlledBy: 'app',
-            using: 'class',
-          },
-        }),
-      ],
-    });
-
-    const themeService = TestBed.inject(ThemeService);
-
-    expect(themeService.theme()).toBe('dark');
-    expect(themeService.isDark()).toBe(true);
+    theme.setTheme('dark');
+    await mutations();
+    expect(theme.isDark()).toBe(true);
+    expect(page()).toEqual(['midnight', true]);
   });
 
   it('can disable component corner handles globally', () => {

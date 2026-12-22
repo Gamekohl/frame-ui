@@ -27,9 +27,33 @@
       ]
     },
     {
+      "title": "A quarter of the CSS variables",
+      "kind": "Breaking",
+      "description": "Components now have 289 variables instead of 1,063, and all follow one pattern: --frame-button-bg, not --frame-button-root-bg. The theme needs 48 tokens instead of 70. Variables can be set on any element and reach the components inside it. The CLI renames yours and lists the ones that are gone.",
+      "code": [
+        {
+          "title": "Rename variables",
+          "language": "bash",
+          "code": "npx @frame-ui-ng/cli doctor --fix"
+        }
+      ]
+    },
+    {
+      "title": "No theme controller option",
+      "kind": "Breaking",
+      "description": "provideFrameUI({ theme }) is gone, because there is nothing left to choose. ThemeService takes over the theme your page already has, follows changes made elsewhere, and setTheme() always works. Components still react to both .dark and data-theme.",
+      "code": [
+        {
+          "title": "app.config.ts",
+          "language": "ts",
+          "code": "// before: provideFrameUI({ theme: { using: 'class' } })\nprovideFrameUI();"
+        }
+      ]
+    },
+    {
       "title": "Load only the styles you use",
       "kind": "Added",
-      "description": "Every component has its own stylesheet, and the CLI writes a file with just the ones your app needs. An app with a single button loads 26 kB of CSS instead of 270 kB.",
+      "description": "Every component has its own stylesheet, and the CLI writes a file with just the ones your app needs. An app with a single button loads 12 kB of CSS instead of 270 kB.",
       "code": [
         {
           "title": "Terminal",
@@ -47,6 +71,23 @@
           "title": "CLI",
           "language": "bash",
           "code": "npx @frame-ui-ng/cli init\nnpx @frame-ui-ng/cli add login\nnpx @frame-ui-ng/cli generate form customer --fields \"name,email:email\"\nnpx @frame-ui-ng/cli doctor --fix"
+        }
+      ]
+    },
+    {
+      "title": "Charts rebuilt",
+      "kind": "Changed",
+      "description": "Charts draw large data sets several times faster, work with the keyboard, and announce values to screen readers. New inputs: min, max, labelFormatter, emptyText, and heatmapLegendLabels. Missing values are gaps now instead of zeros, numbers follow the app's LOCALE_ID, and chartClick fires on click. FrChartDatum was removed, use FrChartDataPoint."
+    },
+    {
+      "title": "Blocks you can ship",
+      "kind": "Changed",
+      "description": "Eight complete pages replace the old demos: login, signup, password-reset, two-factor, workspace-shell, analytics, team-members, and account-settings. Each is one component with typed inputs and outputs, validation, and loading and error states. The preview runs the same file the CLI installs.",
+      "code": [
+        {
+          "title": "Terminal",
+          "language": "bash",
+          "code": "npx @frame-ui-ng/cli add workspace-shell team-members"
         }
       ]
     },
@@ -92,6 +133,8 @@
     {
       "title": "Changed",
       "items": [
+        "The switch has a new look: an even gap around the thumb, a pill shape as soon as the theme has rounded corners, and a clear difference between on and off. --frame-switch-radius sets another shape.",
+        "Charts have 12 CSS variables instead of 24, and --frame-chart-height works without the height input.",
         "Raised the Angular peer dependency range to >=22.0.0 <23.0.0.",
         "Accordion, breadcrumb, combobox, field, modal, pagination, and sheet primitives now use OnPush change detection.",
         "Updated the store and administration templates to Angular 22.",
@@ -107,6 +150,9 @@
     {
       "title": "Fixed",
       "items": [
+        "Slider, badge, checkbox, item, menubar, navigation menu, radio group, tabs, and toggle show a visible keyboard focus.",
+        "Icons in small and large icon buttons are no longer squeezed.",
+        "Charts no longer crash with very large data sets, highlight the right bar and heatmap cell, keep calendar days on their date in every time zone, and let the page scroll on touch.",
         "Slider, sidebar, and resizable drags now end cleanly when the pointer is cancelled or the component is destroyed.",
         "Hover card and context menu timers are cancelled on destroy, and tooltips remove their wrapper element.",
         "Date picker emits openChange once per transition and accepts spaces in the editable input.",

@@ -1,20 +1,18 @@
-@import './_vars.css';
-
 .frame-collapsible {
   display: block;
   background: transparent;
 }
 
 .frame-collapsible__trigger {
-  gap: var(--frame-collapsible-trigger-gap, 0.5rem);
-  color: var(--frame-collapsible-trigger-color, var(--frame-foreground));
+  gap: var(--frame-density-gap-md);
+  color: var(--frame-foreground);
   transition:
     color 160ms ease,
     box-shadow 160ms ease;
 }
 
 .frame-collapsible__trigger[data-state='open'] {
-  color: var(--frame-collapsible-trigger-open-color, var(--frame-collapsible-trigger-color, var(--frame-foreground)));
+  color: var(--frame-foreground);
 }
 
 .frame-collapsible__trigger:focus-visible {
@@ -24,35 +22,33 @@
 
 .frame-collapsible__trigger:where(:disabled, [data-disabled]) {
   cursor: not-allowed;
-  opacity: var(--frame-collapsible-trigger-disabled-opacity, 0.55);
+  opacity: 0.55;
 }
 
 .frame-collapsible__content {
   box-sizing: border-box;
-  color: var(--frame-collapsible-content-color, var(--frame-muted-foreground));
+  color: var(--frame-muted-foreground);
   display: flow-root;
-  font-size: var(--frame-collapsible-content-font-size, 0.875rem);
-  line-height: var(--frame-collapsible-content-line-height, 1.6);
+  font-size: 0.875rem;
+  line-height: 1.6;
   overflow: hidden;
   padding-block-start: 0;
   transition:
-    height var(--frame-collapsible-content-transition-duration, 220ms)
-      var(--frame-collapsible-content-transition-timing, ease),
-    opacity var(--frame-collapsible-content-transition-duration, 220ms)
-      var(--frame-collapsible-content-transition-timing, ease);
+    height 220ms ease,
+    opacity 220ms ease;
   will-change: height, opacity;
 }
 
 .frame-collapsible__content::after {
   content: '';
   display: block;
-  height: var(--frame-collapsible-content-padding-block-start, 0.75rem);
+  height: 0.75rem;
 }
 
 .frame-collapsible__content[data-state='closed'] {
-  opacity: var(--frame-collapsible-content-opacity-closed, 0);
+  opacity: 0;
 }
 
 .frame-collapsible__content[data-state='open'] {
-  opacity: var(--frame-collapsible-content-opacity-open, 1);
+  opacity: 1;
 }

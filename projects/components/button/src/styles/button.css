@@ -1,45 +1,37 @@
-@import './_vars.css';
-
 @import './button-label.css';
 @import './button-icon.css';
 
 .frame-button {
-  --frame-button-root-bg: var(--frame-primary);
-  --frame-button-root-border: color-mix(in srgb, var(--frame-primary) 84%, var(--frame-primary-foreground));
-  --frame-button-root-color: var(--frame-primary-foreground);
-  --frame-button-root-hover-bg: color-mix(in srgb, var(--frame-primary) 88%, var(--frame-foreground));
-  --frame-button-root-hover-border: var(--frame-button-root-border);
-  --frame-button-root-hover-color: var(--frame-button-root-color);
-  --frame-button-root-active-bg: color-mix(in srgb, var(--frame-primary) 84%, var(--frame-foreground));
-  --frame-button-root-active-border: var(--frame-button-root-hover-border);
-  --frame-button-root-active-color: var(--frame-button-root-hover-color);
-  --frame-spinner-size: var(--frame-button-loading-size, 1rem);
-  --frame-spinner-stroke: var(--frame-button-loading-stroke, 2px);
-  --frame-spinner-track-color: var(
-    --frame-button-loading-track,
-    color-mix(in srgb, currentColor 24%, transparent)
-  );
-  --frame-spinner-indicator-color: currentColor;
+  --frame-button-bg: var(--frame-primary);
+  --frame-button-border: color-mix(in srgb, var(--frame-primary) 84%, var(--frame-primary-foreground));
+  --frame-button-color: var(--frame-primary-foreground);
+  --frame-button-hover-bg: color-mix(in srgb, var(--frame-button-bg) 88%, var(--frame-foreground));
+  --frame-button-hover-border: var(--frame-button-border);
+  --frame-button-active-bg: color-mix(in srgb, var(--frame-button-bg) 84%, var(--frame-foreground));
+  --frame-spinner-size: 1rem;
+  --frame-spinner-stroke: 2px;
+  --frame-spinner-track-color: color-mix(in srgb, currentColor 24%, transparent);
+  --frame-spinner-color: currentColor;
   appearance: none;
   -webkit-appearance: none;
   position: relative;
   display: inline-flex;
   min-width: fit-content;
-  min-height: var(--frame-button-root-height, 2.5rem);
+  min-height: var(--frame-button-height, var(--frame-density-control-height-md));
   align-items: center;
   justify-content: center;
-  gap: var(--frame-button-root-gap, 0.5rem);
-  border: 1px solid var(--frame-button-root-border);
-  border-radius: var(--frame-button-root-radius, var(--frame-radius-md));
-  background-color: var(--frame-button-root-bg);
-  box-shadow: var(--frame-button-root-shadow, var(--frame-shadow-sm));
-  color: var(--frame-button-root-color);
+  gap: var(--frame-density-gap-md);
+  border: 1px solid var(--frame-button-border);
+  border-radius: var(--frame-button-radius, var(--frame-radius-md));
+  background-color: var(--frame-button-bg);
+  box-shadow: var(--frame-button-shadow, var(--frame-shadow-sm));
+  color: var(--frame-button-color);
   cursor: pointer;
   font: inherit;
-  font-size: var(--frame-button-root-font-size, 0.875rem);
-  font-weight: var(--frame-button-root-font-weight, 600);
+  font-size: 0.875rem;
+  font-weight: 600;
   line-height: 1;
-  padding-inline: var(--frame-button-root-padding-x, 1rem);
+  padding-inline: var(--frame-button-padding-x, var(--frame-density-control-padding-x-lg));
   text-decoration: none;
   transition:
     background-color 150ms ease,
@@ -55,10 +47,10 @@
 }
 
 .frame-icon-button {
-  inline-size: var(--frame-button-root-height, 2.5rem);
-  min-inline-size: var(--frame-button-root-height, 2.5rem);
-  block-size: var(--frame-button-root-height, 2.5rem);
-  min-block-size: var(--frame-button-root-height, 2.5rem);
+  inline-size: var(--frame-button-height, var(--frame-density-control-height-md));
+  min-inline-size: var(--frame-button-height, var(--frame-density-control-height-md));
+  block-size: var(--frame-button-height, var(--frame-density-control-height-md));
+  min-block-size: var(--frame-button-height, var(--frame-density-control-height-md));
   padding-inline: 0;
   flex: 0 0 auto;
 }
@@ -68,11 +60,11 @@
   position: absolute;
   inset-block-start: 50%;
   inset-inline-start: 50%;
-  inline-size: var(--frame-spinner-size);
-  block-size: var(--frame-spinner-size);
-  border: var(--frame-spinner-stroke) solid var(--frame-spinner-track-color);
+  inline-size: var(--frame-spinner-size, 1rem);
+  block-size: var(--frame-spinner-size, 1rem);
+  border: var(--frame-spinner-stroke, 2px) solid var(--frame-spinner-track-color, color-mix(in srgb, currentColor 24%, transparent));
   border-radius: var(--frame-radius-full);
-  border-top-color: var(--frame-spinner-indicator-color);
+  border-top-color: var(--frame-spinner-color, currentColor);
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, -50%);
@@ -83,25 +75,22 @@
 }
 
 .frame-button:where(:not(:disabled, [data-disabled])):hover {
-  background-color: var(--frame-button-root-hover-bg);
-  border-color: var(--frame-button-root-hover-border);
-  color: var(--frame-button-root-hover-color);
-  filter: var(--frame-button-root-hover-filter, brightness(0.98));
+  background-color: var(--frame-button-hover-bg);
+  border-color: var(--frame-button-hover-border);
+  filter: brightness(0.98);
 }
 
 .frame-button:where(:not(:disabled, [data-disabled])):active {
-  background-color: var(--frame-button-root-active-bg);
-  border-color: var(--frame-button-root-active-border);
-  /* box-shadow: var(--frame-button-root-active-shadow, inset 0 1px 2px rgb(0 0 0 / 0.12)); */
-  color: var(--frame-button-root-active-color);
-  filter: var(--frame-button-root-active-filter, brightness(0.96));
+  background-color: var(--frame-button-active-bg);
+  border-color: var(--frame-button-hover-border);
+  filter: brightness(0.96);
   transform: translateY(1px);
 }
 
 .frame-button:focus-visible {
-  outline: 1px solid var(--frame-button-root-ring-color, var(--frame-ring));
+  outline: 1px solid var(--frame-ring);
   outline-offset: 2px;
-  box-shadow: var(--frame-button-root-focus-shadow, none);
+  box-shadow: none;
 }
 
 .frame-button[data-loading]::after {
@@ -132,50 +121,46 @@
 
 .frame-button:where(:disabled, [data-disabled]) {
   cursor: not-allowed;
-  opacity: var(--frame-button-root-disabled-opacity, 0.55);
+  opacity: 0.55;
   filter: none;
   transform: none;
   transition: none;
-  box-shadow: var(--frame-button-root-disabled-shadow, none);
+  box-shadow: none;
 }
 
-.frame-button[data-appearance='outline'] {
-  --frame-button-root-bg: var(--frame-surface);
-  --frame-button-root-border: var(--frame-border);
-  --frame-button-root-color: var(--frame-surface-foreground);
-  --frame-button-root-hover-bg: color-mix(in srgb, var(--frame-surface) 76%, var(--frame-muted));
-  --frame-button-root-hover-border: var(--frame-border-strong);
-  --frame-button-root-hover-color: var(--frame-button-root-color);
-  --frame-button-root-active-bg: color-mix(in srgb, var(--frame-surface) 65%, var(--frame-muted));
-  --frame-button-root-active-border: var(--frame-button-root-hover-border);
-  --frame-button-root-active-color: var(--frame-button-root-hover-color);
+.frame-button:where([data-appearance='outline']) {
+  --frame-button-bg: var(--frame-surface);
+  --frame-button-border: var(--frame-border);
+  --frame-button-color: var(--frame-surface-foreground);
+  --frame-button-hover-bg: color-mix(in srgb, var(--frame-surface) 76%, var(--frame-muted));
+  --frame-button-hover-border: var(--frame-border-strong);
+  --frame-button-active-bg: color-mix(in srgb, var(--frame-surface) 65%, var(--frame-muted));
 }
 
-.frame-button[data-appearance='ghost'] {
-  --frame-button-root-bg: transparent;
-  --frame-button-root-border: transparent;
-  --frame-button-root-color: var(--frame-foreground);
-  --frame-button-root-hover-bg: color-mix(in srgb, var(--frame-muted) 78%, transparent);
-  --frame-button-root-hover-border: var(--frame-button-root-border);
-  --frame-button-root-hover-color: var(--frame-button-root-color);
-  --frame-button-root-active-bg: color-mix(in srgb, var(--frame-muted) 80%, transparent);
-  --frame-button-root-active-border: var(--frame-button-root-hover-border);
-  --frame-button-root-active-color: var(--frame-button-root-hover-color);
-  --frame-button-root-shadow: none;
+.frame-button:where([data-appearance='ghost']) {
+  --frame-button-bg: transparent;
+  --frame-button-border: transparent;
+  --frame-button-color: var(--frame-foreground);
+  --frame-button-hover-bg: color-mix(in srgb, var(--frame-muted) 78%, transparent);
+  --frame-button-active-bg: color-mix(in srgb, var(--frame-muted) 80%, transparent);
+  --frame-button-shadow: none;
 }
 
 .frame-button[data-size='sm'] {
-  --frame-button-root-height: var(--frame-density-control-height-sm);
-  min-height: var(--frame-button-root-height);
+  --frame-button-height: var(--frame-density-control-height-sm);
   padding-inline: 0.75rem;
   font-size: 0.8125rem;
 }
 
 .frame-button[data-size='lg'] {
-  --frame-button-root-height: var(--frame-density-control-height-xl);
-  min-height: var(--frame-button-root-height);
+  --frame-button-height: var(--frame-density-control-height-xl);
   padding-inline: 1.25rem;
   font-size: 0.9375rem;
+}
+
+/* Size paddings would squeeze the icon. */
+.frame-icon-button[data-size] {
+  padding-inline: 0;
 }
 
 .frame-button__loading {

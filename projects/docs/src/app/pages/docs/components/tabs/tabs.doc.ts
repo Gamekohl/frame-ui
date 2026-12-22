@@ -117,11 +117,9 @@ const routerHtml = `<nav frTabsList variant="line" aria-label="Project routes">
 <router-outlet />`;
 
 const customCss = `.workspace-tabs {
-  --frame-tabs-list-bg: color-mix(in srgb, var(--frame-primary) 10%, var(--frame-background));
-  --frame-tabs-trigger-active-bg: var(--frame-primary);
-  --frame-tabs-trigger-active-color: var(--frame-primary-foreground);
-  --frame-tabs-trigger-active-shadow: 0 10px 30px color-mix(in srgb, var(--frame-primary) 22%, transparent);
-  --frame-tabs-trigger-hover-bg: color-mix(in srgb, var(--frame-primary) 16%, var(--frame-background));
+  --frame-tabs-bg: color-mix(in srgb, var(--frame-primary) 10%, var(--frame-background));
+  --frame-tabs-active-bg: var(--frame-primary);
+  --frame-tabs-active-color: var(--frame-primary-foreground);
 }`;
 
 const rtlHtml = `<div frTabs defaultValue="overview" dir="rtl" lang="ar">
@@ -136,27 +134,15 @@ const rtlHtml = `<div frTabs defaultValue="overview" dir="rtl" lang="ar">
   </div>
 </div>`;
 
-const tokens = `--frame-tabs-gap: 1rem;
---frame-tabs-list-gap: 0.25rem;
---frame-tabs-list-padding: 0.25rem;
---frame-tabs-list-bg: var(--frame-muted);
---frame-tabs-list-border: transparent;
---frame-tabs-list-radius: var(--frame-radius-lg);
---frame-tabs-trigger-height: 2.25rem;
---frame-tabs-trigger-padding-x: 0.875rem;
---frame-tabs-trigger-radius: var(--frame-radius-md);
---frame-tabs-trigger-bg: transparent;
---frame-tabs-trigger-color: var(--frame-muted-foreground);
---frame-tabs-trigger-hover-bg: color-mix(in srgb, var(--frame-background) 62%, transparent);
---frame-tabs-trigger-hover-color: var(--frame-foreground);
---frame-tabs-trigger-active-bg: var(--frame-background);
---frame-tabs-trigger-active-color: var(--frame-foreground);
---frame-tabs-trigger-active-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
---frame-tabs-trigger-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-ring) 28%, transparent);
---frame-tabs-trigger-disabled-opacity: 0.5;
---frame-tabs-line-color: var(--frame-border);
---frame-tabs-line-active-color: var(--frame-primary);
---frame-tabs-content-padding: 1rem 0 0;`;
+const tokens = `--frame-tabs-gap: var(--frame-density-gap-xl);
+--frame-tabs-bg: var(--frame-muted);
+--frame-tabs-radius: var(--frame-radius-lg);
+--frame-tabs-height: var(--frame-density-control-height-md);
+--frame-tabs-padding-x: var(--frame-density-control-padding-x-md);
+--frame-tabs-color: var(--frame-muted-foreground);
+--frame-tabs-active-bg: var(--frame-background);
+--frame-tabs-active-color: var(--frame-foreground);
+--frame-tabs-indicator: var(--frame-primary);`;
 
 export const TABS_DOC: ComponentDoc = {
   slug: 'tabs',
@@ -206,8 +192,7 @@ export const TABS_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the root, list, triggers, or content to inspect the tokens that control tabs spacing, surfaces, active state, focus ring, and content rhythm.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsTabsPreviewComponent,
       containerClass: 'block',
@@ -219,68 +204,48 @@ export const TABS_DOC: ComponentDoc = {
           id: 'root',
           label: 'Tabs root',
           selector: '[data-token-target="tabs-root"]',
-          description: 'The root controls orientation and the gap between list and content.',
-          tokens: ['--frame-tabs-gap'],
+          tokens: [
+            '--frame-tabs-gap',
+          ],
         },
         {
           id: 'list',
           label: 'Tabs list',
           selector: '[data-token-target="tabs-list"]',
-          description: 'The list controls the container surface, padding, gap, border, and radius.',
           tokens: [
-            '--frame-tabs-list-gap',
-            '--frame-tabs-list-padding',
-            '--frame-tabs-list-bg',
-            '--frame-tabs-list-border',
-            '--frame-tabs-list-radius',
+            '--frame-tabs-bg',
+            '--frame-tabs-radius',
           ],
         },
         {
           id: 'active-trigger',
           label: 'Active trigger',
           selector: '[data-token-target="tabs-active-trigger"]',
-          description: 'Active triggers use dedicated background, foreground, and shadow tokens.',
           tokens: [
-            '--frame-tabs-trigger-height',
-            '--frame-tabs-trigger-padding-x',
-            '--frame-tabs-trigger-radius',
-            '--frame-tabs-trigger-active-bg',
-            '--frame-tabs-trigger-active-color',
-            '--frame-tabs-trigger-active-shadow',
-            '--frame-tabs-trigger-focus-shadow',
+            '--frame-tabs-height',
+            '--frame-tabs-padding-x',
+            '--frame-tabs-active-bg',
+            '--frame-tabs-active-color',
           ],
         },
         {
           id: 'trigger',
           label: 'Inactive trigger',
           selector: '[data-token-target="tabs-trigger"]',
-          description: 'Inactive triggers use muted text and hover tokens.',
           tokens: [
-            '--frame-tabs-trigger-bg',
-            '--frame-tabs-trigger-color',
-            '--frame-tabs-trigger-hover-bg',
-            '--frame-tabs-trigger-hover-color',
-            '--frame-tabs-trigger-disabled-opacity',
+            '--frame-tabs-color',
           ],
-        },
-        {
-          id: 'content',
-          label: 'Content',
-          selector: '[data-token-target="tabs-content"]',
-          description: 'Content spacing is controlled separately from trigger rhythm.',
-          tokens: ['--frame-tabs-content-padding'],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override tabs tokens on the root or an ancestor to tune list surface, trigger shape, active treatment, line variant, and content spacing.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview uses local token overrides for a more branded active tab.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsTabsPreviewComponent,
         inputs: {
@@ -412,7 +377,5 @@ export const TABS_DOC: ComponentDoc = {
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune root spacing, list surface, trigger shape, active states, line variant, focus ring, and content padding.',
   tokens,
 };

@@ -6,6 +6,7 @@ import { applyPlan, newFile, type Plan } from '../changes.js';
 import { planInstall } from '../package-manager.js';
 import { usesTailwind } from '../styles.js';
 import { dependencyRange, packageFolder, readJson, readWorkspace, resolveApp } from '../workspace.js';
+import { FRAME_VERSION, planSetup } from './init.js';
 
 interface Block {
   id: string;
@@ -58,7 +59,7 @@ export function planAdd(ids: string[], options: Options): Plan {
   const changes = selected.map((block) =>
     newFile(
       path.join(app.sourceRoot, 'app', options.path ?? '', block.id, `${block.id}.ts`),
-      `${block.code.replace("selector: 'app-", `selector: '${app.prefix}-`)}\n`,
+      block.code.replace("selector: 'app-", `selector: '${app.prefix}-`),
       block.title.toLowerCase(),
       options,
     ),
@@ -72,10 +73,15 @@ export function planAdd(ids: string[], options: Options): Plan {
     notes.push('Blocks use Tailwind CSS 4 for their layout. Set it up with "ng add tailwindcss", then run "npx @frame-ui-ng/cli init" again.');
   }
 
+  // Blocks with a chart also need its package and stylesheet.
+  const charts = selected.some((block) => block.code.includes("'@frame-ui-ng/charts'"));
+  const setup = charts ? planSetup(workspace, app, { ...options, charts }) : undefined;
+
   return {
-    changes,
-    notes,
+    changes: [...changes, ...(setup?.changes ?? [])],
+    notes: [...notes, ...(setup?.notes ?? [])],
     install: planInstall(workspace, options, {
+      ...(charts ? { '@frame-ui-ng/charts': FRAME_VERSION } : {}),
       '@ng-icons/core': iconsVersion,
       '@ng-icons/tabler-icons': iconsVersion,
     }),

@@ -1,23 +1,21 @@
-@import './_vars.css';
-
 .frame-input-group {
   display: flex;
   align-items: stretch;
   width: 100%;
-  min-block-size: var(--frame-input-group-height);
-  border: 1px solid var(--frame-input-group-border);
-  border-radius: var(--frame-input-group-radius);
-  background: var(--frame-input-group-bg);
+  min-block-size: var(--frame-input-height, var(--frame-density-control-height-lg));
+  border: 1px solid var(--frame-input-border, var(--frame-border));
+  border-radius: var(--frame-input-radius, var(--frame-radius-md));
+  background: var(--frame-input-bg, var(--frame-surface));
   overflow: hidden;
   transition:
-    border-color var(--frame-input-group-transition-duration) ease,
-    box-shadow var(--frame-input-group-transition-duration) ease,
-    background-color var(--frame-input-group-transition-duration) ease;
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
 }
 
 .frame-input-group:where(:focus-within) {
-  border-color: var(--frame-input-group-focus-border);
-  box-shadow: var(--frame-input-group-focus-shadow);
+  border-color: color-mix(in srgb, var(--frame-ring) 70%, var(--frame-border));
+  box-shadow: none;
   outline: 1px solid var(--frame-ring);
   outline-offset: 2px;
 }
@@ -25,13 +23,13 @@
 .frame-input-group:has(
     .frame-input-group__input:is([aria-invalid='true'], .ng-invalid.ng-touched, .ng-invalid.ng-dirty)
   ) {
-  border-color: var(--frame-input-root-invalid-border);
+  border-color: color-mix(in srgb, var(--frame-destructive) 65%, var(--frame-border));
 }
 
 .frame-input-group:has(.frame-input-group__input:disabled) {
-  background: var(--frame-input-group-disabled-bg);
-  border-color: var(--frame-input-group-disabled-border);
-  opacity: var(--frame-input-root-disabled-opacity);
+  background: color-mix(in srgb, var(--frame-surface) 55%, var(--frame-muted));
+  border-color: color-mix(in srgb, var(--frame-border) 82%, var(--frame-muted));
+  opacity: 0.55;
 }
 
 .frame-input-group__input {
@@ -41,11 +39,11 @@
   min-width: 0;
   min-block-size: 100%;
   border: 0;
-  font-size: var(--frame-input-root-font-size);
+  font-size: 0.875rem;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  padding-inline: var(--frame-input-group-input-padding-inline);
+  padding-inline: var(--frame-input-padding-x, var(--frame-density-control-padding-x-md));
   outline: none;
 }
 
@@ -56,11 +54,11 @@
 .frame-input-group__input:disabled {
   cursor: not-allowed;
   opacity: 1;
-  color: var(--frame-input-group-disabled-color);
+  color: color-mix(in srgb, var(--frame-surface-foreground) 52%, var(--frame-muted-foreground));
 }
 
 .frame-input-group__input:disabled::placeholder {
-  color: var(--frame-input-group-disabled-color);
+  color: color-mix(in srgb, var(--frame-surface-foreground) 52%, var(--frame-muted-foreground));
 }
 
 .frame-input-group__input:focus-visible {
@@ -76,10 +74,10 @@
   justify-content: center;
   flex: 0 0 auto;
   min-block-size: 100%;
-  min-inline-size: var(--frame-input-group-addon-min-width);
-  background: var(--frame-input-group-addon-bg);
-  color: var(--frame-input-group-addon-color);
-  padding-inline: var(--frame-input-group-addon-padding-inline);
+  min-inline-size: var(--frame-density-control-height-lg);
+  background: color-mix(in srgb, var(--frame-surface) 80%, var(--frame-muted));
+  color: var(--frame-muted-foreground);
+  padding-inline: var(--frame-density-control-padding-x-sm);
   white-space: nowrap;
 }
 
@@ -101,15 +99,15 @@
 }
 
 .frame-input-group:has(.frame-input-group__input:disabled) .frame-input-group__addon {
-  color: var(--frame-input-group-disabled-color);
+  color: color-mix(in srgb, var(--frame-surface-foreground) 52%, var(--frame-muted-foreground));
 }
 
 .frame-input-group__addon[data-align='inline-start'] {
-  border-inline-end: 1px solid var(--frame-input-group-addon-border);
+  border-inline-end: 1px solid var(--frame-border);
 }
 
 .frame-input-group__addon[data-align='inline-end'] {
-  border-inline-start: 1px solid var(--frame-input-group-addon-border);
+  border-inline-start: 1px solid var(--frame-border);
 }
 
 .frame-input-group__addon[data-variant='ghost'] {
@@ -127,8 +125,8 @@
 }
 
 .frame-input-group__text {
-  font-size: var(--frame-input-group-text-font-size);
-  font-weight: var(--frame-input-group-text-font-weight);
+  font-size: 0.8125rem;
+  font-weight: 600;
   line-height: 1;
   white-space: nowrap;
 }

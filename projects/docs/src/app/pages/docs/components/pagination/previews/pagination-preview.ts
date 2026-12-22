@@ -251,13 +251,10 @@ export type PaginationPreviewConfig = {
     }
 
     .docs-pagination-custom {
-      --frame-pagination-link-radius: var(--frame-radius-full);
-      --frame-pagination-link-hover-bg: color-mix(in srgb, var(--frame-primary) 12%, transparent);
-      --frame-pagination-link-hover-color: var(--frame-primary);
-      --frame-pagination-link-active-bg: var(--frame-primary);
-      --frame-pagination-link-active-border: var(--frame-primary);
-      --frame-pagination-link-active-color: var(--frame-primary-foreground);
-      --frame-pagination-link-focus-shadow: 0 0 0 4px color-mix(in srgb, var(--frame-primary) 20%, transparent);
+      --frame-pagination-radius: var(--frame-radius-full);
+      --frame-pagination-active-bg: var(--frame-primary);
+      --frame-pagination-active-border: var(--frame-primary);
+      --frame-pagination-active-color: var(--frame-primary-foreground);
     }
   `,
 })

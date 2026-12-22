@@ -63,13 +63,10 @@ const customLinkHtml = `<nav frNavigationMenu>
 </nav>`;
 
 const customStylingCss = `.product-navigation {
-  --frame-navigation-menu-bg: color-mix(in srgb, var(--frame-primary) 8%, transparent);
-  --frame-navigation-menu-trigger-hover-bg: color-mix(in srgb, var(--frame-primary) 14%, transparent);
-  --frame-navigation-menu-trigger-open-bg: var(--frame-primary);
-  --frame-navigation-menu-trigger-open-color: var(--frame-primary-foreground);
-  --frame-navigation-menu-link-hover-bg: color-mix(in srgb, var(--frame-primary) 12%, transparent);
-  --frame-dropdown-menu-panel-radius: var(--frame-radius-lg);
-  --frame-dropdown-menu-panel-shadow: 0 24px 70px color-mix(in srgb, var(--frame-primary) 18%, transparent);
+  --frame-navigation-menu-active-bg: color-mix(in srgb, var(--frame-primary) 14%, transparent);
+  --frame-navigation-menu-active-color: var(--frame-primary-foreground);
+  --frame-dropdown-menu-radius: var(--frame-radius-lg);
+  --frame-dropdown-menu-shadow: 0 24px 70px color-mix(in srgb, var(--frame-primary) 18%, transparent);
 }`;
 
 const rtlHtml = `<div dir="rtl">
@@ -160,8 +157,7 @@ export const NAVIGATION_MENU_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'navigation-menu-tokens',
     title: 'Token Inspector',
-    description:
-      'Inspect the navigation shell, triggers, dropdown-backed panel, link cards, indicator, and viewport tokens.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsNavigationMenuPreviewComponent,
       containerClass: 'w-full',
@@ -175,137 +171,48 @@ export const NAVIGATION_MENU_DOC: ComponentDoc = {
           id: 'navigation-menu-root',
           label: 'Navigation menu',
           selector: '[data-token-target="navigation-menu-root"]',
-          description:
-            'The root controls overall color and positioning for the navigation menu primitive.',
-          tokens: ['--frame-navigation-menu-color'],
+          tokens: [
+            '--frame-navigation-menu-color',
+          ],
         },
         {
           id: 'navigation-menu-list',
           label: 'List',
           selector: '[data-token-target="navigation-menu-list"]',
-          description:
-            'The list owns horizontal layout, spacing, background, padding, and radius for top-level navigation items.',
           tokens: [
-            '--frame-navigation-menu-gap',
-            '--frame-navigation-menu-padding',
             '--frame-navigation-menu-radius',
-            '--frame-navigation-menu-bg',
           ],
         },
         {
           id: 'navigation-menu-trigger',
           label: 'Trigger',
           selector: '[data-token-target="navigation-menu-trigger"]',
-          description:
-            'Triggers open dropdown-backed panels and expose hover, focus, and open state tokens.',
           tokens: [
-            '--frame-navigation-menu-trigger-height',
-            '--frame-navigation-menu-trigger-padding-x',
-            '--frame-navigation-menu-trigger-gap',
-            '--frame-navigation-menu-trigger-radius',
-            '--frame-navigation-menu-trigger-font-size',
-            '--frame-navigation-menu-trigger-font-weight',
-            '--frame-navigation-menu-trigger-bg',
-            '--frame-navigation-menu-trigger-color',
-            '--frame-navigation-menu-trigger-hover-bg',
-            '--frame-navigation-menu-trigger-hover-color',
-            '--frame-navigation-menu-trigger-open-bg',
-            '--frame-navigation-menu-trigger-open-color',
-            '--frame-navigation-menu-trigger-focus-shadow',
+            '--frame-navigation-menu-height',
+            '--frame-navigation-menu-radius',
+            '--frame-navigation-menu-active-bg',
+            '--frame-navigation-menu-active-color',
           ],
         },
         {
           id: 'navigation-menu-panel',
           label: 'Panel',
           selector: '[data-token-target="navigation-menu-panel"]',
-          description:
-            'Panels reuse dropdown-menu surface tokens and add navigation-menu content width and grid spacing.',
           tokens: [
-            '--frame-navigation-menu-content-width',
-            '--frame-navigation-menu-content-gap',
-            '--frame-dropdown-menu-panel-bg',
-            '--frame-dropdown-menu-panel-border',
-            '--frame-dropdown-menu-panel-radius',
-            '--frame-dropdown-menu-panel-shadow',
-            '--frame-dropdown-menu-panel-padding',
+            '--frame-dropdown-menu-bg',
+            '--frame-dropdown-menu-border',
+            '--frame-dropdown-menu-radius',
+            '--frame-dropdown-menu-shadow',
+            '--frame-dropdown-menu-padding',
           ],
         },
         {
           id: 'navigation-menu-link',
           label: 'Link',
           selector: '[data-token-target="navigation-menu-link"]',
-          description:
-            'Links work as standalone top-level links or rich cards inside dropdown content.',
           tokens: [
-            '--frame-navigation-menu-link-gap',
-            '--frame-navigation-menu-link-padding',
-            '--frame-navigation-menu-link-radius',
-            '--frame-navigation-menu-link-bg',
-            '--frame-navigation-menu-link-color',
-            '--frame-navigation-menu-link-hover-bg',
-            '--frame-navigation-menu-link-hover-color',
-            '--frame-navigation-menu-link-active-bg',
-            '--frame-navigation-menu-link-active-color',
-          ],
-        },
-        {
-          id: 'navigation-menu-link-title',
-          label: 'Link title',
-          selector: '[data-token-target="navigation-menu-link-title"]',
-          description: 'Title tokens define the primary text treatment inside navigation links.',
-          tokens: [
-            '--frame-navigation-menu-link-title-font-size',
-            '--frame-navigation-menu-link-title-font-weight',
-          ],
-        },
-        {
-          id: 'navigation-menu-link-description',
-          label: 'Link description',
-          selector: '[data-token-target="navigation-menu-link-description"]',
-          description: 'Description tokens tune secondary explanatory text inside rich links.',
-          tokens: [
-            '--frame-navigation-menu-link-description-color',
-            '--frame-navigation-menu-link-description-font-size',
-          ],
-        },
-        {
-          id: 'navigation-menu-link-separator',
-          label: 'Link separator',
-          selector: '[data-token-target="navigation-menu-link-separator"]',
-          description: 'Separators divide related navigation-link groups inside dropdown panels.',
-          tokens: [
-            '--frame-navigation-menu-link-separator-color',
-            '--frame-navigation-menu-link-separator-margin-y',
-          ],
-        },
-        {
-          id: 'navigation-menu-feature',
-          label: 'Feature link',
-          selector: '[data-token-target="navigation-menu-feature"]',
-          description: 'Feature links use a larger visual treatment for promoted destinations.',
-          tokens: [
-            '--frame-navigation-menu-feature-bg',
-            '--frame-navigation-menu-feature-color',
-          ],
-        },
-        {
-          id: 'navigation-menu-indicator',
-          label: 'Indicator',
-          selector: '[data-token-target="navigation-menu-indicator"]',
-          description: 'The indicator is a small bridge between the trigger row and open content.',
-          tokens: ['--frame-navigation-menu-indicator-size', '--frame-navigation-menu-indicator-bg'],
-        },
-        {
-          id: 'navigation-menu-viewport',
-          label: 'Viewport',
-          selector: '[data-token-target="navigation-menu-viewport"]',
-          description:
-            'The viewport primitive mirrors dropdown-menu panel surface tokens for persistent or custom panel layouts.',
-          tokens: [
-            '--frame-navigation-menu-viewport-radius',
-            '--frame-navigation-menu-viewport-border',
-            '--frame-navigation-menu-viewport-bg',
-            '--frame-navigation-menu-viewport-shadow',
+            '--frame-navigation-menu-active-bg',
+            '--frame-navigation-menu-active-color',
           ],
         },
       ],
@@ -313,12 +220,11 @@ export const NAVIGATION_MENU_DOC: ComponentDoc = {
   },
 
   styling: {
-    description:
-      'Override navigation-menu tokens for the top-level trigger row and link cards, and dropdown-menu tokens for opened panel surfaces.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview customizes the trigger row, panel radius, shadow, and link hover treatment.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsNavigationMenuPreviewComponent,
         inputs: {
@@ -407,35 +313,10 @@ export const NAVIGATION_MENU_DOC: ComponentDoc = {
   tokensDescription:
     'Navigation Menu defines tokens for trigger rows, rich links, feature cards, indicator, and viewport while opened panels reuse the dropdown-menu surface token contract.',
   tokens: `
-  --frame-navigation-menu-gap: 0.25rem;
-  --frame-navigation-menu-padding: 0.25rem;
-  --frame-navigation-menu-radius: var(--frame-radius-md);
-  --frame-navigation-menu-bg: transparent;
   --frame-navigation-menu-color: var(--frame-foreground);
-  --frame-navigation-menu-trigger-height: 2.25rem;
-  --frame-navigation-menu-trigger-padding-x: 0.875rem;
-  --frame-navigation-menu-trigger-gap: 0.375rem;
-  --frame-navigation-menu-trigger-radius: var(--frame-radius-sm);
-  --frame-navigation-menu-trigger-font-size: 0.875rem;
-  --frame-navigation-menu-trigger-font-weight: 500;
-  --frame-navigation-menu-trigger-bg: transparent;
-  --frame-navigation-menu-trigger-color: var(--frame-navigation-menu-color);
-  --frame-navigation-menu-trigger-hover-bg: var(--frame-accent);
-  --frame-navigation-menu-trigger-hover-color: var(--frame-accent-foreground);
-  --frame-navigation-menu-trigger-open-bg: var(--frame-accent);
-  --frame-navigation-menu-trigger-open-color: var(--frame-accent-foreground);
-  --frame-navigation-menu-content-width: 36rem;
-  --frame-navigation-menu-content-gap: 0.75rem;
-  --frame-navigation-menu-link-gap: 0.25rem;
-  --frame-navigation-menu-link-padding: 0.75rem;
-  --frame-navigation-menu-link-radius: var(--frame-radius-md);
-  --frame-navigation-menu-link-hover-bg: var(--frame-accent);
-  --frame-navigation-menu-link-active-bg: var(--frame-accent);
-  --frame-navigation-menu-link-separator-color: var(--frame-border);
-  --frame-navigation-menu-link-separator-margin-y: 0.25rem;
-  --frame-navigation-menu-feature-bg: linear-gradient(135deg, var(--frame-muted), color-mix(in srgb, var(--frame-primary) 12%, var(--frame-surface)));
-  --frame-navigation-menu-indicator-size: 0.625rem;
-  --frame-navigation-menu-viewport-bg: var(--frame-dropdown-menu-panel-bg, var(--frame-surface));
+  --frame-navigation-menu-height: var(--frame-density-control-height-md);
+  --frame-navigation-menu-active-bg: var(--frame-accent);
+  --frame-navigation-menu-active-color: var(--frame-accent-foreground);
   `,
 };
 

@@ -1,9 +1,7 @@
-@import './_vars.css';
-
 .frame-tabs {
   display: grid;
   align-content: start;
-  gap: var(--frame-tabs-gap);
+  gap: var(--frame-tabs-gap, var(--frame-density-gap-xl));
 }
 
 .frame-tabs[data-orientation='vertical'] {
@@ -15,12 +13,12 @@
   display: inline-flex;
   align-self: start;
   align-items: center;
-  gap: var(--frame-tabs-list-gap);
+  gap: var(--frame-density-gap-sm);
   width: fit-content;
-  padding: var(--frame-tabs-list-padding);
-  border: 1px solid var(--frame-tabs-list-border);
-  border-radius: var(--frame-tabs-list-radius);
-  background: var(--frame-tabs-list-bg);
+  padding: var(--frame-density-gap-sm);
+  border: 1px solid transparent;
+  border-radius: var(--frame-tabs-radius, var(--frame-radius-lg));
+  background: var(--frame-tabs-bg, var(--frame-muted));
 }
 
 .frame-tabs__list[data-orientation='vertical'] {
@@ -29,9 +27,9 @@
 }
 
 .frame-tabs__list[data-variant='line'] {
-  gap: var(--frame-tabs-line-list-gap);
+  gap: var(--frame-density-gap-xl);
   padding: 0;
-  border-block-end: 1px solid var(--frame-tabs-line-color);
+  border-block-end: 1px solid var(--frame-border);
   border-radius: 0;
   background: transparent;
 }
@@ -41,13 +39,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--frame-tabs-trigger-height);
+  min-height: var(--frame-tabs-height, var(--frame-density-control-height-md));
   gap: 0.5rem;
-  padding-inline: var(--frame-tabs-trigger-padding-x);
+  padding-inline: var(--frame-tabs-padding-x, var(--frame-density-control-padding-x-md));
   border: 0;
-  border-radius: var(--frame-tabs-trigger-radius);
-  background: var(--frame-tabs-trigger-bg);
-  color: var(--frame-tabs-trigger-color);
+  border-radius: var(--frame-radius-md);
+  background: transparent;
+  color: var(--frame-tabs-color, var(--frame-muted-foreground));
   cursor: pointer;
   font: inherit;
   font-size: 0.875rem;
@@ -55,39 +53,37 @@
   text-decoration: none;
   transition:
     background-color 160ms ease,
-    box-shadow 180ms ease,
     color 160ms ease,
     transform 180ms ease;
   white-space: nowrap;
 }
 
 .frame-tabs__trigger:hover {
-  background: var(--frame-tabs-trigger-hover-bg);
-  color: var(--frame-tabs-trigger-hover-color);
+  background: color-mix(in srgb, var(--frame-background) 62%, transparent);
+  color: var(--frame-foreground);
 }
 
 .frame-tabs__trigger[data-active],
 .frame-tabs__trigger.active,
 .frame-tabs__trigger.router-link-active {
-  background: var(--frame-tabs-trigger-active-bg);
-  color: var(--frame-tabs-trigger-active-color);
-  box-shadow: var(--frame-tabs-trigger-active-shadow);
+  background: var(--frame-tabs-active-bg, var(--frame-background));
+  color: var(--frame-tabs-active-color, var(--frame-foreground));
   transform: translateY(-1px);
 }
 
 .frame-tabs__trigger:focus-visible {
-  outline: 0;
-  box-shadow: var(--frame-tabs-trigger-focus-shadow);
+  outline: 1px solid var(--frame-ring);
+  outline-offset: -1px;
 }
 
 .frame-tabs__trigger[data-disabled] {
   cursor: not-allowed;
-  opacity: var(--frame-tabs-trigger-disabled-opacity);
+  opacity: 0.5;
 }
 
 .frame-tabs__list[data-variant='line'] .frame-tabs__trigger {
-  min-height: calc(var(--frame-tabs-trigger-height) + 0.125rem);
-  padding-inline: var(--frame-tabs-line-trigger-padding-x);
+  min-height: calc(var(--frame-tabs-height, var(--frame-density-control-height-md)) + 0.125rem);
+  padding-inline: var(--frame-density-control-padding-x-sm);
   border-radius: 0;
   transform: none;
 }
@@ -98,7 +94,7 @@
   inset-block-end: -1px;
   height: 2px;
   border-radius: var(--frame-radius-full);
-  background: var(--frame-tabs-line-active-color);
+  background: var(--frame-tabs-indicator, var(--frame-primary));
   content: '';
   opacity: 0;
   transform: scaleX(0);
@@ -112,7 +108,6 @@
 .frame-tabs__list[data-variant='line'] .frame-tabs__trigger.active,
 .frame-tabs__list[data-variant='line'] .frame-tabs__trigger.router-link-active {
   background: transparent;
-  box-shadow: none;
   transform: none;
 }
 
@@ -139,10 +134,10 @@
 .frame-tabs__content {
   display: block;
   min-width: 0;
-  padding: var(--frame-tabs-content-padding);
+  padding: var(--frame-tabs-content-padding, var(--frame-density-gap-xl) 0 0);
 }
 
-.frame-tabs[data-orientation='vertical'] {
+.frame-tabs:where([data-orientation='vertical']) {
   --frame-tabs-content-padding: 0;
 }
 

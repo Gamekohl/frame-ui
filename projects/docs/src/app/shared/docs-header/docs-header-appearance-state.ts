@@ -233,10 +233,10 @@ export class DocsHeaderAppearanceState {
 
     if (mode === 'dark') {
       localStorage.setItem('theme', 'dark');
-      root.classList.add('dark');
+      this.themeService.setTheme('dark');
     } else {
       localStorage.removeItem('theme');
-      root.classList.remove('dark');
+      this.themeService.setTheme('light');
     }
 
     if (this.selectedPalette() === 'custom') {

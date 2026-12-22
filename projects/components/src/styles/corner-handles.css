@@ -9,10 +9,7 @@
 
 .frame-corner-handles::before {
   --frame-corner-handle-offset: var(--frame-corner-handle-inset, 0px);
-  --frame-corner-handle-active-size: var(
-    --frame-corner-handle-size,
-    var(--frame-frame-tick-size, 0.375rem)
-  );
+  --frame-corner-handle-active-size: var(--frame-corner-handle-size, var(--frame-frame-tick-size, 0.375rem));
   position: absolute;
   display: block;
   inset: var(--frame-corner-handle-offset);
@@ -53,10 +50,7 @@
 .frame-button.frame-corner-handles {
   --frame-corner-handle-color: color-mix(in srgb, var(--frame-primary-foreground) 88%, transparent);
   --frame-corner-handle-offset: var(--frame-corner-handle-inset, 0px);
-  --frame-corner-handle-active-size: var(
-    --frame-corner-handle-size,
-    var(--frame-frame-tick-size, 0.375rem)
-  );
+  --frame-corner-handle-active-size: var(--frame-corner-handle-size, var(--frame-frame-tick-size, 0.375rem));
   background-image:
     linear-gradient(var(--frame-corner-handle-color, var(--frame-frame-accent)), var(--frame-corner-handle-color, var(--frame-frame-accent))),
     linear-gradient(var(--frame-corner-handle-color, var(--frame-frame-accent)), var(--frame-corner-handle-color, var(--frame-frame-accent))),
@@ -109,15 +103,15 @@
 .frame-input-control.frame-corner-handles {
   --frame-corner-handle-color: var(--frame-input-frame-color);
   --frame-corner-handle-inset: var(--frame-frame-tick-inset, 0.25rem);
-  --frame-corner-handle-radius: var(--frame-input-root-radius);
+  --frame-corner-handle-radius: var(--frame-input-radius, var(--frame-radius-md));
 }
 
 .frame-popover__content.frame-corner-handles {
-  --frame-corner-handle-radius: var(--frame-popover-content-radius);
+  --frame-corner-handle-radius: var(--frame-popover-radius, var(--frame-radius-md));
 }
 
 .frame-sheet__panel.frame-corner-handles {
-  --frame-corner-handle-radius: var(--frame-sheet-radius);
+  --frame-corner-handle-radius: var(--frame-sheet-radius, 0px);
 }
 
 .frame-corner-handles:where(
@@ -144,10 +138,7 @@
   .frame-navigation-menu__viewport
 ) {
   --frame-corner-handle-offset: var(--frame-corner-handle-inset, 0px);
-  --frame-corner-handle-active-size: var(
-    --frame-corner-handle-size,
-    var(--frame-frame-tick-size, 0.375rem)
-  );
+  --frame-corner-handle-active-size: var(--frame-corner-handle-size, var(--frame-frame-tick-size, 0.375rem));
   background-image:
     linear-gradient(var(--frame-corner-handle-color, var(--frame-frame-accent)), var(--frame-corner-handle-color, var(--frame-frame-accent))),
     linear-gradient(var(--frame-corner-handle-color, var(--frame-frame-accent)), var(--frame-corner-handle-color, var(--frame-frame-accent))),

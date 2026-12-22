@@ -34,7 +34,7 @@ export type ChartExample = {
   readonly data: readonly FrChartDataPoint[];
   readonly series: readonly FrChartSeries[];
   readonly code: readonly DocsCodeBlock[];
-  readonly barLabel?: string;
+  readonly max?: number;
   readonly valueFormatter?: (value: number) => string;
 };
 
@@ -197,7 +197,9 @@ const sparklineData = [
 ];
 
 const sparklineBarData = [
-  { team: 'Progress', value: 90 },
+  { team: 'Checkout', value: 90 },
+  { team: 'Search', value: 64 },
+  { team: 'Billing', value: 35 },
 ];
 
 const serviceVolumeData = [
@@ -303,152 +305,68 @@ supportLoadData = supportLoadDays.flatMap((day, dayIndex) =>
 
 supportLoadSeries = [{ key: 'tickets', label: 'Tickets' }];`;
 
-export const chartTokens = `[frChart],
-frame-chart {
-  --frame-chart-height: 20rem;
-  /* Seed palette. Additional chart colors are generated from these tokens. */
-  --frame-chart-1: var(--frame-primary);
-  --frame-chart-2: color-mix(in srgb, var(--frame-primary) 58%, var(--frame-foreground));
-  --frame-chart-3: color-mix(in srgb, var(--frame-success, #16a34a) 82%, var(--frame-foreground));
-  --frame-chart-4: color-mix(in srgb, var(--frame-warning, #f59e0b) 82%, var(--frame-foreground));
-  --frame-chart-5: color-mix(in srgb, var(--frame-destructive, #dc2626) 82%, var(--frame-foreground));
-  --frame-chart-grid-color: color-mix(in srgb, var(--frame-border) 78%, transparent);
-  --frame-chart-axis-color: var(--frame-muted-foreground);
-  --frame-chart-tooltip-bg: var(--frame-popover, var(--frame-surface));
-  --frame-chart-tooltip-color: var(--frame-popover-foreground, var(--frame-foreground));
-  --frame-chart-tooltip-border: var(--frame-border);
-  --frame-chart-tooltip-offset-x: 0.875rem;
-  --frame-chart-tooltip-offset-y: 1rem;
-  --frame-chart-tooltip-shadow: var(--frame-shadow-lg, 0 12px 30px rgb(0 0 0 / 0.12));
-  --frame-chart-tooltip-motion-duration: 140ms;
-  --frame-chart-tooltip-motion-easing: cubic-bezier(0.16, 1, 0.3, 1);
-  --frame-chart-tooltip-motion-distance: 0.2rem;
-  --frame-chart-tooltip-motion-scale: 0.98;
-  --frame-chart-heatmap-empty-bg: color-mix(in srgb, var(--frame-muted) 72%, transparent);
-  --frame-chart-heatmap-border: color-mix(in srgb, var(--frame-border) 72%, transparent);
-  --frame-chart-heatmap-radius: 0.35rem;
-  --frame-chart-heatmap-label-color: var(--frame-muted-foreground);
-  --frame-chart-heatmap-active-stroke: var(--frame-foreground);
-}`;
+export const chartTokens = `--frame-chart-height: 20rem; /* 5rem for sparklines */
+/* More than five series get colors mixed from these. */
+--frame-chart-1: var(--frame-primary);
+--frame-chart-2: color-mix(in srgb, var(--frame-primary) 58%, var(--frame-foreground));
+--frame-chart-3: color-mix(in srgb, var(--frame-success) 82%, var(--frame-foreground));
+--frame-chart-4: color-mix(in srgb, var(--frame-warning) 82%, var(--frame-foreground));
+--frame-chart-5: color-mix(in srgb, var(--frame-destructive) 82%, var(--frame-foreground));
+--frame-chart-grid-color: color-mix(in srgb, var(--frame-border) 78%, transparent);
+--frame-chart-axis-color: var(--frame-muted-foreground);
+--frame-chart-heatmap-empty-bg: color-mix(in srgb, var(--frame-muted) 72%, transparent);
+--frame-chart-tooltip-bg: var(--frame-surface);
+--frame-chart-tooltip-color: var(--frame-foreground);
+--frame-chart-tooltip-border: var(--frame-border);`;
+
+const palette = [
+  '--frame-chart-1',
+  '--frame-chart-2',
+  '--frame-chart-3',
+  '--frame-chart-4',
+  '--frame-chart-5',
+];
 
 export const chartInspectorTargets: DocsTokenInspectorTarget[] = [
   {
-    id: 'chart-root',
-    label: 'Chart root',
-    selector: 'frame-chart',
-    description: 'The root chart host defines the chart height, seed palette, tooltip surface, and layout contract.',
-    tokens: [
-      '--frame-chart-height',
-      '--frame-chart-1',
-      '--frame-chart-2',
-      '--frame-chart-3',
-      '--frame-chart-4',
-      '--frame-chart-5',
-      '--frame-chart-tooltip-offset-x',
-      '--frame-chart-tooltip-offset-y',
-    ],
-  },
-  {
     id: 'chart-surface',
-    label: 'SVG surface',
+    label: 'Chart',
     selector: '.frame-chart__surface',
-    description: 'The SVG surface reads the chart height token and provides the drawing canvas.',
     tokens: ['--frame-chart-height'],
   },
   {
     id: 'chart-grid',
     label: 'Grid',
     selector: '.frame-chart__grid',
-    description: 'Grid lines use the muted chart grid token to sit behind the data marks.',
     tokens: ['--frame-chart-grid-color'],
   },
   {
     id: 'chart-axis',
     label: 'Axis labels',
     selector: '.frame-chart__axis',
-    description: 'Axis text uses the chart axis color token for low-emphasis labels.',
     tokens: ['--frame-chart-axis-color'],
   },
   {
-    id: 'chart-line',
-    label: 'Line marks',
-    selector: '.frame-chart__line',
-    description: 'Line and area charts consume the chart color series tokens.',
-    tokens: ['--frame-chart-1', '--frame-chart-2', '--frame-chart-3', '--frame-chart-4', '--frame-chart-5'],
-  },
-  {
-    id: 'chart-area',
-    label: 'Area fill',
-    selector: '.frame-chart__area',
-    description: 'Area fills reuse the active chart color while lowering opacity.',
-    tokens: ['--frame-chart-1', '--frame-chart-2', '--frame-chart-3', '--frame-chart-4', '--frame-chart-5'],
-  },
-  {
-    id: 'chart-bar',
-    label: 'Bars',
-    selector: '.frame-chart__bar',
-    description: 'Bar charts map each series to the chart color sequence.',
-    tokens: ['--frame-chart-1', '--frame-chart-2', '--frame-chart-3', '--frame-chart-4', '--frame-chart-5'],
+    id: 'chart-marks',
+    label: 'Lines, bars and slices',
+    selector:
+      '.frame-chart__series, .frame-chart__bars, .frame-chart__pie, .frame-chart__radial',
+    tokens: palette,
   },
   {
     id: 'chart-heatmap',
     label: 'Heatmap cells',
-    selector: '.frame-chart__heatmap-cell',
-    description: 'Heatmap cells blend the active chart color with the empty cell token based on value intensity.',
-    tokens: [
-      '--frame-chart-1',
-      '--frame-chart-heatmap-empty-bg',
-      '--frame-chart-heatmap-border',
-      '--frame-chart-heatmap-radius',
-      '--frame-chart-heatmap-active-stroke',
-    ],
-  },
-  {
-    id: 'chart-pie',
-    label: 'Pie and donut slices',
-    selector: '.frame-chart__pie-slice',
-    description:
-      'Pie and donut charts read optional datum colors first, then use the seed palette and generated colors for the remaining slices.',
-    tokens: ['--frame-chart-1', '--frame-chart-2', '--frame-chart-3', '--frame-chart-4', '--frame-chart-5'],
-  },
-  {
-    id: 'chart-radial',
-    label: 'Radial segments',
-    selector: '.frame-chart__radial-segment',
-    description:
-      'Radial charts use the same chart palette and optional datum colors while muted tracks inherit the grid token.',
-    tokens: [
-      '--frame-chart-1',
-      '--frame-chart-2',
-      '--frame-chart-3',
-      '--frame-chart-4',
-      '--frame-chart-5',
-      '--frame-chart-grid-color',
-    ],
-  },
-  {
-    id: 'chart-legend',
-    label: 'Legend',
-    selector: '.frame-chart__legend',
-    description: 'The legend inherits muted foreground styling while its markers use resolved chart colors.',
-    tokens: ['--frame-chart-1', '--frame-chart-2', '--frame-chart-3', '--frame-chart-4', '--frame-chart-5'],
+    selector: '.frame-chart__heatmap',
+    tokens: ['--frame-chart-1', '--frame-chart-heatmap-empty-bg'],
   },
   {
     id: 'chart-tooltip',
     label: 'Tooltip',
     selector: '.frame-chart__tooltip',
-    description: 'The tooltip uses offset tokens to avoid sitting directly below the cursor and shares dropdown-style enter motion.',
     tokens: [
       '--frame-chart-tooltip-bg',
       '--frame-chart-tooltip-color',
       '--frame-chart-tooltip-border',
-      '--frame-chart-tooltip-offset-x',
-      '--frame-chart-tooltip-offset-y',
-      '--frame-chart-tooltip-shadow',
-      '--frame-chart-tooltip-motion-duration',
-      '--frame-chart-tooltip-motion-easing',
-      '--frame-chart-tooltip-motion-distance',
-      '--frame-chart-tooltip-motion-scale',
     ],
   },
 ];
@@ -830,44 +748,29 @@ export const chartExamples: readonly ChartExample[] = [
     id: 'sparkline-bar',
     category: 'sparkline',
     title: 'Bar Sparkline',
-    description: 'Horizontal mini bars for short ranked summaries in narrow layouts',
+    description: 'Horizontal bars against a fixed maximum, for progress in narrow layouts',
     type: 'bar-sparkline',
     xKey: 'team',
+    max: 100,
     data: sparklineBarData,
-    series: [{ key: 'value', label: 'Queued' }],
-    barLabel: '90%',
+    series: [{ key: 'value', label: 'Progress' }],
+    valueFormatter: (value) => `${value}%`,
     code: [
       {
         language: 'ts',
-        code: `${importsCode}\n\nsparklineBarData = ${JSON.stringify(sparklineBarData, null, 2)};\n\nsparklineSeries = [{ key: 'value', label: 'Queued' }];`,
+        code: `${importsCode}\n\nprogressData = ${JSON.stringify(sparklineBarData, null, 2)};\n\nprogressSeries = [{ key: 'value', label: 'Progress' }];\n\npercent = (value: number) => \`\${value}%\`;`,
       },
       {
         language: 'html',
-        code: `<div class="sparkline-bar-label">
-  <frame-chart
-    type="bar-sparkline"
-    xKey="team"
-    aria-label="Queued work by team"
-    [data]="sparklineBarData"
-    [series]="sparklineSeries"
-  />
-  <span>90%</span>
-</div>`,
-      },
-      {
-        language: 'css',
-        code: `.sparkline-bar-label {
-  position: relative;
-}
-
-.sparkline-bar-label span {
-  position: absolute;
-  top: 50%;
-  right: 1rem;
-  color: var(--frame-primary-foreground);
-  font-weight: 800;
-  transform: translateY(-50%);
-}`,
+        code: `<frame-chart
+  type="bar-sparkline"
+  xKey="team"
+  max="100"
+  aria-label="Progress by team"
+  [data]="progressData"
+  [series]="progressSeries"
+  [valueFormatter]="percent"
+/>`,
       },
     ],
   },

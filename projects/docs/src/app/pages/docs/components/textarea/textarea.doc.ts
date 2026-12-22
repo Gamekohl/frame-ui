@@ -88,14 +88,9 @@ const inspectorConfig: TextareaPreviewConfig = {
 };
 
 const customStylingConfig: TextareaPreviewConfig = {
-  style: `--frame-textarea-root-min-height: 8rem;
---frame-textarea-root-radius: var(--frame-radius-lg);
---frame-textarea-root-border: color-mix(in srgb, var(--frame-primary) 24%, var(--frame-border));
---frame-textarea-root-focus-border: color-mix(in srgb, var(--frame-primary) 60%, var(--frame-border));
---frame-textarea-root-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-primary) 18%, transparent);
---frame-textarea-root-padding-block: 0.875rem;
---frame-textarea-root-resize: none;
---frame-field-description-color: color-mix(in srgb, var(--frame-primary) 28%, var(--frame-muted-foreground));`,
+  style: `--frame-textarea-min-height: 8rem;
+--frame-input-radius: var(--frame-radius-lg);
+--frame-input-border: color-mix(in srgb, var(--frame-primary) 24%, var(--frame-border));`,
   items: [
     {
       id: 'custom-textarea',
@@ -178,8 +173,7 @@ summaryControl = new FormControl(
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the field wrapper, label, badge, textarea surface, description, or error text to inspect the tokens that shape the multi-line control and its supporting layout.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsTextareaPreviewComponent,
       containerClass: 'block',
@@ -191,93 +185,58 @@ summaryControl = new FormControl(
           id: 'field',
           label: 'Field wrapper',
           selector: '[data-token-target="textarea-field"]',
-          description: 'The field wrapper distributes the spacing and invalid-state inheritance around the textarea.',
-          tokens: ['--frame-field-gap', '--frame-field-content-gap', '--frame-field-error-color'],
+          tokens: [
+            '--frame-field-gap',
+            '--frame-field-error-color',
+          ],
         },
         {
           id: 'label',
           label: 'Label',
           selector: '[data-token-target="textarea-label"]',
-          description: 'Labels keep the primary type scale and inherit the field error color when validation fails.',
           tokens: [
-            '--frame-field-label-font-size',
-            '--frame-field-label-font-weight',
-            '--frame-field-label-color',
             '--frame-field-error-color',
-          ],
-        },
-        {
-          id: 'badge',
-          label: 'Badge',
-          selector: '[data-token-target="textarea-badge"]',
-          description: 'Badges can annotate status or rollout phase without introducing a separate annotation system.',
-          tokens: [
-            '--frame-input-badge-height',
-            '--frame-input-badge-padding-inline',
-            '--frame-input-badge-radius',
-            '--frame-input-badge-border',
-            '--frame-input-badge-bg',
-            '--frame-input-badge-color',
           ],
         },
         {
           id: 'content',
           label: 'Content stack',
           selector: '[data-token-target="textarea-content"]',
-          description: 'The content stack spaces the textarea, helper text, and validation message consistently.',
-          tokens: ['--frame-field-content-gap', '--frame-field-gap'],
+          tokens: [
+            '--frame-field-gap',
+          ],
         },
         {
           id: 'control',
           label: 'Textarea surface',
           selector: '[data-token-target="textarea-control"]',
-          description: 'Textarea tokens define minimum height, padding, radius, focus ring, invalid border, and resize behavior.',
           tokens: [
-            '--frame-textarea-root-min-height',
-            '--frame-textarea-root-radius',
-            '--frame-textarea-root-bg',
-            '--frame-textarea-root-color',
-            '--frame-textarea-root-border',
-            '--frame-textarea-root-font-size',
-            '--frame-textarea-root-padding-block',
-            '--frame-textarea-root-padding-inline',
-            '--frame-textarea-root-placeholder-color',
-            '--frame-textarea-root-hover-border',
-            '--frame-textarea-root-focus-border',
-            '--frame-textarea-root-focus-shadow',
-            '--frame-textarea-root-invalid-border',
-            '--frame-textarea-root-invalid-shadow',
-            '--frame-textarea-root-disabled-opacity',
-            '--frame-textarea-root-readonly-bg',
-            '--frame-textarea-root-resize',
+            '--frame-textarea-min-height',
+            '--frame-input-radius',
+            '--frame-input-bg',
+            '--frame-input-color',
+            '--frame-input-border',
+            '--frame-input-padding-x',
           ],
-        },
-        {
-          id: 'description',
-          label: 'Description text',
-          selector: '[data-token-target="textarea-description"]',
-          description: 'Descriptions use a quieter type scale so they support the input without overpowering it.',
-          tokens: ['--frame-field-description-color', '--frame-field-description-font-size'],
         },
         {
           id: 'error',
           label: 'Error text',
           selector: '[data-token-target="textarea-error"]',
-          description: 'Error tokens define the validation color and supporting type scale below the textarea.',
-          tokens: ['--frame-field-error-color', '--frame-field-error-font-size'],
+          tokens: [
+            '--frame-field-error-color',
+          ],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override textarea tokens on a local wrapper when a form section needs a taller writing surface, different resize behavior, or a more branded focus treatment without changing the composition.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description:
-        'This preview applies local overrides to the textarea height, radius, focus ring, padding, and helper-text tone.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsTextareaPreviewComponent,
         inputs: {
@@ -451,27 +410,14 @@ disabledNoteControl = new FormControl(
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune textarea height, padding, resize behavior, borders, focus treatment, and invalid styling without changing the primitive structure.',
   tokens: `
-  --frame-textarea-root-min-height: 5rem;
-  --frame-textarea-root-radius: var(--frame-radius-md);
-  --frame-textarea-root-bg: var(--frame-surface);
-  --frame-textarea-root-color: var(--frame-surface-foreground);
-  --frame-textarea-root-border: var(--frame-border);
-  --frame-textarea-root-font-size: 0.875rem;
-  --frame-textarea-root-padding-block: 0.625rem;
-  --frame-textarea-root-padding-inline: 0.875rem;
-  --frame-textarea-root-placeholder-color: var(--frame-muted-foreground);
-  --frame-textarea-root-hover-border: color-mix(in srgb, var(--frame-border) 80%, var(--frame-foreground));
-  --frame-textarea-root-focus-border: color-mix(in srgb, var(--frame-ring) 70%, var(--frame-border));
-  --frame-textarea-root-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-ring) 22%, transparent);
-  --frame-textarea-root-invalid-border: color-mix(in srgb, var(--frame-destructive) 65%, var(--frame-border));
-  --frame-textarea-root-invalid-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-destructive) 14%, transparent);
-  --frame-textarea-root-disabled-opacity: 0.55;
-  --frame-textarea-root-readonly-bg: color-mix(in srgb, var(--frame-surface) 80%, var(--frame-muted));
-  --frame-textarea-root-transition-duration: 150ms;
-  --frame-textarea-root-resize: vertical;
+  --frame-textarea-min-height: calc(var(--frame-density-control-height-lg) + var(--frame-density-control-height-lg));
+  --frame-input-height: var(--frame-density-control-height-lg);
+  --frame-input-radius: var(--frame-radius-md);
+  --frame-input-bg: var(--frame-surface);
+  --frame-input-color: var(--frame-surface-foreground);
+  --frame-input-border: var(--frame-border);
+  --frame-input-padding-x: var(--frame-density-control-padding-x-md);
   `,
 };
 

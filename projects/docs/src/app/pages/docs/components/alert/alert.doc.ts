@@ -91,15 +91,11 @@ const inspectorConfig: AlertPreviewConfig = {
 
 const customStylingConfig: AlertPreviewConfig = {
   className: 'grid w-full max-w-2xl gap-4',
-  style: `--frame-alert-root-bg: color-mix(in srgb, var(--frame-primary) 9%, var(--frame-surface));
---frame-alert-root-border: color-mix(in srgb, var(--frame-primary) 24%, transparent);
---frame-alert-root-radius: var(--frame-radius-lg);
---frame-alert-root-padding-y: 1.125rem;
---frame-alert-root-padding-x: 1.125rem;
---frame-alert-root-gap: 0.875rem;
---frame-alert-root-icon-size: 1.25rem;
---frame-alert-title-font-size: 1rem;
---frame-alert-description-color: color-mix(in srgb, var(--frame-primary) 44%, var(--frame-muted-foreground));`,
+  style: `--frame-alert-bg: color-mix(in srgb, var(--frame-primary) 9%, var(--frame-surface));
+--frame-alert-border: color-mix(in srgb, var(--frame-primary) 24%, transparent);
+--frame-alert-radius: var(--frame-radius-lg);
+--frame-alert-padding: 1.125rem;
+--frame-alert-icon-size: 1.25rem;`,
   items: [
     {
       icon: 'tablerInfoCircle',
@@ -164,8 +160,7 @@ export const ALERT_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the icon, container, title, or description to inspect which alert tokens define spacing, type, and semantic surfaces. Click a region to pin the inspector while you review the current values.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsAlertPreviewComponent,
       containerClass: 'block',
@@ -177,47 +172,20 @@ export const ALERT_DOC: ComponentDoc = {
           id: 'container',
           label: 'Alert container',
           selector: '[data-token-target="container"]',
-          description:
-            'The alert shell controls layout, radius, padding, and the semantic variant surfaces used for status messaging.',
           tokens: [
-            '--frame-alert-root-bg',
-            '--frame-alert-root-border',
-            '--frame-alert-root-color',
-            '--frame-alert-root-radius',
-            '--frame-alert-root-padding-y',
-            '--frame-alert-root-padding-x',
-            '--frame-alert-root-gap',
-            '--frame-alert-root-danger-bg',
-            '--frame-alert-root-danger-border',
-            '--frame-alert-root-danger-color',
+            '--frame-alert-bg',
+            '--frame-alert-border',
+            '--frame-alert-color',
+            '--frame-alert-radius',
+            '--frame-alert-padding',
           ],
         },
         {
           id: 'icon',
           label: 'Leading icon',
           selector: '[data-token-target="icon"]',
-          description:
-            'The optional FrAlertIcon primitive is sized through the alert icon token and aligned to the title row.',
-          tokens: ['--frame-alert-root-icon-size'],
-        },
-        {
-          id: 'title',
-          label: 'Alert title',
-          selector: '[data-token-target="title"]',
-          description:
-            'Titles carry the strongest emphasis in the alert and use dedicated typography tokens.',
-          tokens: ['--frame-alert-title-font-size', '--frame-alert-title-font-weight'],
-        },
-        {
-          id: 'description',
-          label: 'Alert description',
-          selector: '[data-token-target="description"]',
-          description:
-            'Description text uses its own color and reading rhythm so supporting context stays legible without overpowering the title.',
           tokens: [
-            '--frame-alert-description-color',
-            '--frame-alert-description-font-size',
-            '--frame-alert-description-line-height',
+            '--frame-alert-icon-size',
           ],
         },
       ],
@@ -225,13 +193,11 @@ export const ALERT_DOC: ComponentDoc = {
   },
 
   styling: {
-    description:
-      'Override alert tokens on a wrapper when a specific workflow needs a branded surface or denser spacing, while leaving the base component API unchanged.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description:
-        'This preview applies local token overrides to adjust the alert surface, spacing, icon size, and supporting text color.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsAlertPreviewComponent,
         inputs: {
@@ -372,35 +338,13 @@ ${customStylingConfig.style}
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune alert surfaces, spacing, icon sizing, semantic variants, and text styles without changing the markup structure.',
   tokens: `
-  --frame-alert-root-bg: var(--frame-surface);
-  --frame-alert-root-border: var(--frame-border);
-  --frame-alert-root-color: var(--frame-surface-foreground);
-  --frame-alert-root-radius: var(--frame-radius-md);
-  --frame-alert-root-padding-y: 1rem;
-  --frame-alert-root-padding-x: 1rem;
-  --frame-alert-root-gap: 0.75rem;
-  --frame-alert-root-icon-size: 1rem;
-  --frame-alert-root-shadow: none;
-  --frame-alert-root-destructive-bg: color-mix(in srgb, var(--frame-destructive) 10%, var(--frame-surface));
-  --frame-alert-root-destructive-border: color-mix(in srgb, var(--frame-destructive) 28%, var(--frame-border));
-  --frame-alert-root-destructive-color: var(--frame-surface-foreground);
-  --frame-alert-root-success-bg: color-mix(in srgb, var(--frame-success) 10%, var(--frame-surface));
-  --frame-alert-root-success-border: color-mix(in srgb, var(--frame-success) 28%, var(--frame-border));
-  --frame-alert-root-success-color: var(--frame-surface-foreground);
-  --frame-alert-root-danger-bg: color-mix(in srgb, var(--frame-warning) 10%, var(--frame-surface));
-  --frame-alert-root-danger-border: color-mix(in srgb, var(--frame-warning) 30%, var(--frame-border));
-  --frame-alert-root-danger-color: var(--frame-surface-foreground);
-  --frame-alert-root-info-bg: color-mix(in srgb, var(--frame-info) 10%, var(--frame-surface));
-  --frame-alert-root-info-border: color-mix(in srgb, var(--frame-info) 28%, var(--frame-border));
-  --frame-alert-root-info-color: var(--frame-surface-foreground);
-  --frame-alert-title-font-size: 0.9375rem;
-  --frame-alert-title-font-weight: 600;
-  --frame-alert-description-color: var(--frame-muted-foreground);
-  --frame-alert-description-font-size: 0.875rem;
-  --frame-alert-description-line-height: 1.5;
+  --frame-alert-bg: var(--frame-surface);
+  --frame-alert-border: var(--frame-border);
+  --frame-alert-color: var(--frame-surface-foreground);
+  --frame-alert-radius: var(--frame-radius-md);
+  --frame-alert-padding: var(--frame-density-panel-padding-md);
+  --frame-alert-icon-size: 1rem;
   `,
 };
 

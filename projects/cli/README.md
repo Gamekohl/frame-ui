@@ -31,6 +31,7 @@ frame init --dry-run         # only show the changes
 
 Copies ready-made screens into the app. The code is yours to change. Without a name it lists all
 blocks; previews are on [frame-ui.com/blocks](https://frame-ui.com/blocks). Blocks use Tailwind CSS.
+`analytics` also installs `@frame-ui-ng/charts`.
 
 ```sh
 frame add login signup two-factor
@@ -81,7 +82,8 @@ frame info date-picker
 ### `frame doctor`
 
 Checks versions, provider, and styles, and finds templates that use a FrameUI directive without
-importing it. Angular does not report those: `<button frButton>` just stays unstyled. `--fix` solves
-missing setup and imports. It exits with an error when it finds a problem, so it can run in CI.
+importing it. Angular does not report those: `<button frButton>` just stays unstyled. It also finds
+CSS variables from FrameUI 1 that were renamed or removed. `--fix` solves missing setup and imports
+and renames the variables. It exits with an error when it finds a problem, so it can run in CI.
 
 Run `npx @frame-ui-ng/cli help` for all options.

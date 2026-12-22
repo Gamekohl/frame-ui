@@ -22,9 +22,9 @@ describe('FrChart sparkline charts', () => {
 
     expect(host.getAttribute('data-type')).toBe('area-sparkline');
     expect(host.getAttribute('data-sparkline')).toBe('');
-    expect(host.style.getPropertyValue('--frame-chart-height')).toBe('80px');
+    expect(fixture.nativeElement.querySelector('.frame-chart__surface').getAttribute('viewBox')).toBe('0 0 640 80');
     expect(fixture.nativeElement.querySelector('.frame-chart__area')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('.frame-chart__axis')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.frame-chart__axis text')).toBeNull();
     expect(fixture.nativeElement.querySelector('.frame-chart__legend')).toBeNull();
   });
 
@@ -49,14 +49,14 @@ describe('FrChart sparkline charts', () => {
     fixture.detectChanges();
 
     expect(host.getAttribute('data-sparkline')).toBe('');
-    expect(fixture.nativeElement.querySelector('.frame-chart__sparkline-dot')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.frame-chart__dot')).not.toBeNull();
   });
 
   it('renders a zero baseline for mixed positive and negative area sparklines', () => {
     const fixture = TestBed.createComponent(MixedAreaSparklineChartHost);
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('.frame-chart__sparkline-zero-line')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.frame-chart__zero-line')).not.toBeNull();
   });
 
   it('renders a line sparkline as a compact line path', () => {
@@ -83,7 +83,7 @@ describe('FrChart sparkline charts', () => {
     const fixture = TestBed.createComponent(MixedColumnSparklineChartHost);
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('.frame-chart__sparkline-zero-line')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.frame-chart__zero-line')).not.toBeNull();
   });
 
   it('renders a bar sparkline with horizontal bars', () => {

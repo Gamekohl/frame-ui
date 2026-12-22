@@ -1,9 +1,9 @@
 .frame-confirm-popover-overlay {
-  --frame-popover-content-width: var(--frame-confirm-popover-content-width, 19rem);
+  --frame-popover-width: var(--frame-confirm-popover-width, 19rem);
 }
 
 .frame-confirm-popover__content {
-  gap: var(--frame-confirm-popover-gap, var(--frame-popover-content-gap));
+  gap: var(--frame-confirm-popover-gap, var(--frame-density-gap-lg));
 }
 
 .frame-confirm-popover__title {

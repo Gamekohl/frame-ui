@@ -1,20 +1,18 @@
-@import './_vars.css';
-
 .frame-table-container {
   box-sizing: border-box;
   display: block;
   max-inline-size: 100%;
   overflow: auto;
-  border-radius: var(--frame-table-radius);
+  border-radius: var(--frame-table-radius, var(--frame-radius-lg));
 }
 
 .frame-table-container:has(> .frame-table[data-variant='outline'], > .frame-table[data-variant='outline']) {
-  border: 1px solid var(--frame-table-border);
+  border: 1px solid var(--frame-table-border, var(--frame-border));
 }
 
 .frame-table-container:has(> .frame-table[data-variant='card'], > .frame-table[data-variant='card']) {
-  border: 1px solid var(--frame-table-border);
-  box-shadow: var(--frame-table-shadow);
+  border: 1px solid var(--frame-table-border, var(--frame-border));
+  box-shadow: var(--frame-shadow-sm);
 }
 
 .frame-table-container > .frame-table[data-variant='outline'],
@@ -29,56 +27,56 @@
   min-inline-size: max-content;
   border-collapse: separate;
   border-spacing: 0;
-  background: var(--frame-table-bg);
-  color: var(--frame-table-color);
-  font-size: var(--frame-table-cell-font-size);
-  line-height: var(--frame-table-cell-line-height);
+  background: var(--frame-table-bg, var(--frame-surface));
+  color: var(--frame-table-color, var(--frame-foreground));
+  font-size: var(--frame-table-font-size, 0.875rem);
+  line-height: 1.45;
   text-align: start;
 }
 
 .frame-table[data-variant='outline'] {
-  border: 1px solid var(--frame-table-border);
-  border-radius: var(--frame-table-radius);
+  border: 1px solid var(--frame-table-border, var(--frame-border));
+  border-radius: var(--frame-table-radius, var(--frame-radius-lg));
 }
 
 .frame-table[data-variant='card'] {
-  border: 1px solid var(--frame-table-border);
-  border-radius: var(--frame-table-radius);
-  box-shadow: var(--frame-table-shadow);
+  border: 1px solid var(--frame-table-border, var(--frame-border));
+  border-radius: var(--frame-table-radius, var(--frame-radius-lg));
+  box-shadow: var(--frame-shadow-sm);
 }
 
 .frame-table__caption,
 caption.frame-table__caption {
   caption-side: bottom;
-  padding-block: var(--frame-table-caption-padding-block);
-  color: var(--frame-table-caption-color);
-  font-size: var(--frame-table-caption-font-size);
+  padding-block: var(--frame-density-gap-lg);
+  color: var(--frame-muted-foreground);
+  font-size: 0.875rem;
   text-align: start;
 }
 
 .frame-table__header,
 thead.frame-table__header {
-  background: var(--frame-table-header-bg);
+  background: var(--frame-table-header-bg, color-mix(in srgb, var(--frame-muted) 70%, var(--frame-table-bg, var(--frame-surface))));
 }
 
 .frame-table__footer,
 tfoot.frame-table__footer {
-  background: var(--frame-table-footer-bg);
-  font-weight: var(--frame-table-footer-font-weight);
+  background: color-mix(in srgb, var(--frame-muted) 50%, var(--frame-table-bg, var(--frame-surface)));
+  font-weight: 650;
 }
 
 tr[frHeaderRow],
 tr[frRow],
 tr[frFooterRow],
 .frame-table__row {
-  transition: background-color var(--frame-table-transition-duration) ease;
+  transition: background-color 150ms ease;
 }
 
 tr[frHeaderRow] > *,
 tr[frRow] > *,
 tr[frFooterRow] > *,
 .frame-table__row > * {
-  border-block-end: 1px solid var(--frame-table-row-border);
+  border-block-end: 1px solid color-mix(in srgb, var(--frame-table-border, var(--frame-border)) 78%, var(--frame-table-bg, var(--frame-surface)));
 }
 
 tbody.frame-table__body tr:last-child > *,
@@ -89,18 +87,18 @@ tbody.frame-table__body tr:last-child > *,
 .frame-table[data-hover='true'] tr[frRow]:hover,
 .frame-table[data-hover='true'] frame-row:hover,
 .frame-table[data-hover='true'] .frame-table__row:hover {
-  background: var(--frame-table-row-hover-bg);
+  background: var(--frame-table-hover-bg, color-mix(in srgb, var(--frame-accent) 72%, var(--frame-table-bg, var(--frame-surface))));
 }
 
 .frame-table[data-striped='true'] tbody tr:nth-child(even),
 .frame-table[data-striped='true'] frame-row:nth-child(even),
 .frame-table[data-striped='true'] .frame-table__body .frame-table__row:nth-child(even) {
-  background: var(--frame-table-row-striped-bg);
+  background: var(--frame-table-striped-bg, color-mix(in srgb, var(--frame-muted) 36%, var(--frame-table-bg, var(--frame-surface))));
 }
 
 tr[frRow][data-selected='true'],
 .frame-table__row[data-selected='true'] {
-  background: var(--frame-table-row-selected-bg);
+  background: var(--frame-table-selected-bg, color-mix(in srgb, var(--frame-primary) 10%, var(--frame-table-bg, var(--frame-surface))));
 }
 
 th.frame-table__head,
@@ -108,17 +106,17 @@ td[frCell],
 td[frFooterCell],
 .frame-table__head,
 .frame-table__cell {
-  padding-block: var(--frame-table-cell-padding-block);
-  padding-inline: var(--frame-table-cell-padding-inline);
+  padding-block: var(--frame-table-cell-padding-y, var(--frame-density-gap-lg));
+  padding-inline: var(--frame-table-cell-padding-x, var(--frame-density-gap-xl));
   vertical-align: middle;
   white-space: nowrap;
 }
 
 th.frame-table__head,
 .frame-table__head {
-  color: var(--frame-table-header-color);
-  font-size: var(--frame-table-header-font-size);
-  font-weight: var(--frame-table-header-font-weight);
+  color: var(--frame-muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 650;
   text-align: start;
   text-transform: none;
 }
@@ -126,19 +124,19 @@ th.frame-table__head,
 td[frFooterCell],
 frame-footer-cell,
 .frame-table__footer-cell {
-  font-weight: var(--frame-table-footer-font-weight);
+  font-weight: 650;
 }
 
-.frame-table[data-density='sm'] {
-  --frame-table-cell-padding-block: var(--frame-density-table-cell-padding-block-sm);
-  --frame-table-cell-padding-inline: var(--frame-density-table-cell-padding-inline-sm);
-  --frame-table-cell-font-size: 0.8125rem;
+.frame-table:where([data-density='sm']) {
+  --frame-table-cell-padding-y: var(--frame-density-gap-md);
+  --frame-table-cell-padding-x: var(--frame-density-gap-lg);
+  --frame-table-font-size: 0.8125rem;
 }
 
-.frame-table[data-density='lg'] {
-  --frame-table-cell-padding-block: var(--frame-density-table-cell-padding-block-lg);
-  --frame-table-cell-padding-inline: var(--frame-density-table-cell-padding-inline-lg);
-  --frame-table-cell-font-size: 0.9375rem;
+.frame-table:where([data-density='lg']) {
+  --frame-table-cell-padding-y: var(--frame-density-gap-xl);
+  --frame-table-cell-padding-x: calc(var(--frame-density-gap-xl) + 0.125rem);
+  --frame-table-font-size: 0.9375rem;
 }
 
 /* Doubled to win over the alignment of header cells. */
@@ -154,9 +152,9 @@ frame-footer-cell,
 .frame-table__sticky,
 .cdk-table-sticky {
   z-index: 2;
-  background: var(--frame-table-bg);
+  background: var(--frame-table-bg, var(--frame-surface));
   background-clip: padding-box;
-  box-shadow: var(--frame-table-sticky-shadow);
+  box-shadow: 0 0 0 1px var(--frame-table-border, var(--frame-border));
 }
 
 thead .cdk-table-sticky,
@@ -166,7 +164,7 @@ tr[frFooterRow].cdk-table-sticky,
 .frame-table__header-row .cdk-table-sticky,
 .frame-table__footer-row .cdk-table-sticky {
   z-index: 3;
-  background: var(--frame-table-header-bg);
+  background: var(--frame-table-header-bg, color-mix(in srgb, var(--frame-muted) 70%, var(--frame-table-bg, var(--frame-surface))));
 }
 
 thead .cdk-table-sticky.cdk-table-sticky-border-elem-left,
@@ -177,21 +175,21 @@ thead .cdk-table-sticky.cdk-table-sticky-border-elem-right {
 tfoot .cdk-table-sticky,
 tr[frFooterRow].cdk-table-sticky,
 .frame-table__footer-row .cdk-table-sticky {
-  background: var(--frame-table-footer-bg);
+  background: color-mix(in srgb, var(--frame-muted) 50%, var(--frame-table-bg, var(--frame-surface)));
 }
 
 .frame-table[data-hover='true'] tr[frRow]:hover .cdk-table-sticky,
 .frame-table[data-hover='true'] .frame-table__row:hover .cdk-table-sticky {
-  background: var(--frame-table-row-hover-bg);
+  background: var(--frame-table-hover-bg, color-mix(in srgb, var(--frame-accent) 72%, var(--frame-table-bg, var(--frame-surface))));
 }
 
 .frame-table-virtual {
   display: grid;
   min-inline-size: 100%;
-  border: 1px solid var(--frame-table-border);
-  border-radius: var(--frame-table-radius);
-  background: var(--frame-table-bg);
-  color: var(--frame-table-color);
+  border: 1px solid var(--frame-table-border, var(--frame-border));
+  border-radius: var(--frame-table-radius, var(--frame-radius-lg));
+  background: var(--frame-table-bg, var(--frame-surface));
+  color: var(--frame-table-color, var(--frame-foreground));
   overflow: hidden;
 }
 
@@ -204,25 +202,25 @@ tr[frFooterRow].cdk-table-sticky,
 }
 
 .frame-table-virtual__header {
-  background: var(--frame-table-header-bg);
-  color: var(--frame-table-header-color);
-  font-size: var(--frame-table-header-font-size);
-  font-weight: var(--frame-table-header-font-weight);
+  background: var(--frame-table-header-bg, color-mix(in srgb, var(--frame-muted) 70%, var(--frame-table-bg, var(--frame-surface))));
+  color: var(--frame-muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 650;
 }
 
 .frame-table-virtual__row {
-  border-block-end: 1px solid var(--frame-table-row-border);
-  transition: background-color var(--frame-table-transition-duration) ease;
+  border-block-end: 1px solid color-mix(in srgb, var(--frame-table-border, var(--frame-border)) 78%, var(--frame-table-bg, var(--frame-surface)));
+  transition: background-color 150ms ease;
 }
 
 .frame-table-virtual__row:hover {
-  background: var(--frame-table-row-hover-bg);
+  background: var(--frame-table-hover-bg, color-mix(in srgb, var(--frame-accent) 72%, var(--frame-table-bg, var(--frame-surface))));
 }
 
 .frame-table-virtual__cell {
   min-inline-size: 0;
-  padding-block: var(--frame-table-cell-padding-block);
-  padding-inline: var(--frame-table-cell-padding-inline);
+  padding-block: var(--frame-table-cell-padding-y, var(--frame-density-gap-lg));
+  padding-inline: var(--frame-table-cell-padding-x, var(--frame-density-gap-xl));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

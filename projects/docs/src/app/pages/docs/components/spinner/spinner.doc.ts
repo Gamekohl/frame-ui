@@ -61,7 +61,7 @@ const customCss = `.refresh-spinner {
   --frame-spinner-size: 2.25rem;
   --frame-spinner-stroke: 3px;
   --frame-spinner-track-color: color-mix(in srgb, var(--frame-primary) 18%, transparent);
-  --frame-spinner-indicator-color: var(--frame-primary);
+  --frame-spinner-color: var(--frame-primary);
   --frame-spinner-duration: 560ms;
   filter: drop-shadow(0 0 18px color-mix(in srgb, var(--frame-primary) 30%, transparent));
 }`;
@@ -69,8 +69,7 @@ const customCss = `.refresh-spinner {
 const tokens = `--frame-spinner-size: 1rem;
 --frame-spinner-stroke: 2px;
 --frame-spinner-track-color: color-mix(in srgb, currentColor 24%, transparent);
---frame-spinner-indicator-color: currentColor;
---frame-spinner-radius: var(--frame-radius-full);
+--frame-spinner-color: currentColor;
 --frame-spinner-duration: 700ms;`;
 
 export const SPINNER_DOC: ComponentDoc = {
@@ -120,8 +119,7 @@ export const SPINNER_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the spinner or supporting label to inspect the tokens that control loading size, stroke, color, radius, and motion.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsSpinnerPreviewComponent,
       containerClass: 'block',
@@ -133,36 +131,24 @@ export const SPINNER_DOC: ComponentDoc = {
           id: 'root',
           label: 'Spinner',
           selector: '[data-token-target="spinner-root"]',
-          description:
-            'The spinner token set is intentionally portable so it can be reused inside buttons, badges, inputs, empty states, and custom loading regions.',
           tokens: [
             '--frame-spinner-size',
             '--frame-spinner-stroke',
             '--frame-spinner-track-color',
-            '--frame-spinner-indicator-color',
-            '--frame-spinner-radius',
+            '--frame-spinner-color',
             '--frame-spinner-duration',
           ],
-        },
-        {
-          id: 'label',
-          label: 'Nearby label',
-          selector: '[data-token-target="spinner-label"]',
-          description:
-            'Spinner labels usually inherit text treatment from their host pattern; use an explicit aria-label when the spinner communicates status by itself.',
-          tokens: ['--frame-foreground', '--frame-muted-foreground'],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override spinner tokens directly on the element or on a local wrapper when a loading state needs a stronger product-specific treatment.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview tunes the spinner size, stroke, speed, and glow without changing the markup.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsSpinnerPreviewComponent,
         inputs: {
@@ -347,7 +333,5 @@ export const SPINNER_DOC: ComponentDoc = {
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune spinner dimensions, stroke width, track and indicator color, radius, and animation speed across every component that composes Spinner.',
   tokens,
 };

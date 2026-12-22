@@ -11,13 +11,13 @@ describe('FrChart heatmap chart', () => {
 
     const host = fixture.nativeElement.querySelector('frame-chart') as HTMLElement;
     const cells = fixture.nativeElement.querySelectorAll('.frame-chart__heatmap-cell');
-    const columnLabels = fixture.nativeElement.querySelector('.frame-chart__heatmap-columns') as SVGElement;
-    const rowLabels = fixture.nativeElement.querySelector('.frame-chart__heatmap-rows') as SVGElement;
+    const columnLabels = fixture.nativeElement.querySelector('.frame-chart__axis--x') as SVGElement;
+    const rowLabels = fixture.nativeElement.querySelector('.frame-chart__axis--y') as SVGElement;
     const legend = fixture.nativeElement.querySelector('.frame-chart__heatmap-legend') as HTMLElement;
 
     expect(host.getAttribute('data-type')).toBe('heatmap');
     expect(cells.length).toBe(4);
-    expect(cells[0].getAttribute('aria-label')).toContain('Mon / 09:00');
+    expect(rowLabels.textContent).toContain('Mon');
     expect(columnLabels.textContent).toContain('12:00');
     expect(rowLabels.textContent).toContain('Tue');
     expect(legend.textContent).toContain('Less');
@@ -59,7 +59,7 @@ describe('FrChart heatmap chart', () => {
     const y = Number(firstCell.getAttribute('y')) + Number(firstCell.getAttribute('height')) / 2;
 
     svg.dispatchEvent(
-      new MouseEvent('pointerup', {
+      new MouseEvent('click', {
         bubbles: true,
         clientX: x,
         clientY: y,

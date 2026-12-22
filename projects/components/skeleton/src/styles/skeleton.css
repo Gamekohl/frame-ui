@@ -1,13 +1,11 @@
-@import './_vars.css';
-
 .frame-skeleton {
   position: relative;
   display: block;
-  inline-size: var(--frame-skeleton-width);
-  block-size: var(--frame-skeleton-height);
+  inline-size: var(--frame-skeleton-width, 100%);
+  block-size: var(--frame-skeleton-height, 1rem);
   overflow: hidden;
-  border-radius: var(--frame-skeleton-radius);
-  background: var(--frame-skeleton-bg);
+  border-radius: var(--frame-skeleton-radius, var(--frame-radius-md));
+  background: var(--frame-skeleton-bg, color-mix(in srgb, var(--frame-muted) 84%, var(--frame-foreground) 8%));
 }
 
 .frame-skeleton[data-animated='true']::after {
@@ -16,12 +14,12 @@
   background: linear-gradient(
     90deg,
     transparent,
-    var(--frame-skeleton-highlight),
+    var(--frame-skeleton-highlight, color-mix(in srgb, var(--frame-background) 64%, transparent)),
     transparent
   );
   content: '';
   transform: translateX(-100%);
-  animation: frame-skeleton-shimmer var(--frame-skeleton-animation-duration) ease-in-out infinite;
+  animation: frame-skeleton-shimmer 1.4s ease-in-out infinite;
 }
 
 @keyframes frame-skeleton-shimmer {

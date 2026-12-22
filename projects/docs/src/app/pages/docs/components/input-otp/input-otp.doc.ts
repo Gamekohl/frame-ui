@@ -204,7 +204,7 @@ export const INPUT_OTP_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description: 'Inspect the root, slot, active slot, group, and separator tokens.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsInputOtpPreviewComponent,
       inputs: {
@@ -216,44 +216,17 @@ export const INPUT_OTP_DOC: ComponentDoc = {
           id: 'root',
           label: 'Root',
           selector: '[data-token-target="input-otp-root"]',
-          description: 'The root controls the spacing between groups and separators.',
-          tokens: ['--frame-input-otp-gap'],
-        },
-        {
-          id: 'group',
-          label: 'Group',
-          selector: '[data-token-target="input-otp-group"]',
-          description: 'Groups collapse adjacent slots into a segmented input surface.',
-          tokens: ['--frame-input-otp-group-gap'],
+          tokens: [
+            '--frame-input-otp-gap',
+          ],
         },
         {
           id: 'slot',
           label: 'Slot',
           selector: '[data-token-target="input-otp-slot"]',
-          description: 'Slots inherit the base input surface while exposing OTP-specific sizing and typography.',
           tokens: [
             '--frame-input-otp-slot-size',
-            '--frame-input-otp-slot-radius',
-            '--frame-input-otp-slot-bg',
-            '--frame-input-otp-slot-color',
-            '--frame-input-otp-slot-border',
-            '--frame-input-otp-slot-font-size',
-            '--frame-input-otp-slot-font-weight',
           ],
-        },
-        {
-          id: 'active-slot',
-          label: 'Active slot',
-          selector: '[data-token-target="input-otp-active-slot"]',
-          description: 'The active slot uses the same focus treatment as FrInput.',
-          tokens: ['--frame-input-otp-slot-focus-border', '--frame-input-otp-slot-focus-shadow'],
-        },
-        {
-          id: 'separator',
-          label: 'Separator',
-          selector: '[data-token-target="input-otp-separator"]',
-          description: 'Separators create visual grouping for longer codes.',
-          tokens: ['--frame-input-otp-separator-color', '--frame-input-otp-separator-size'],
         },
       ],
     },
@@ -371,25 +344,14 @@ readonly pin = new FormControl("");` },
   tokensDescription:
     'Input OTP builds its visible slots on top of the same surface decisions as FrInput, then adds slot, group, and separator tokens for segmented code entry.',
   tokens: `
-  --frame-input-otp-gap: 0.5rem;
-  --frame-input-otp-group-gap: 0;
-  --frame-input-otp-slot-size: 2.5rem;
-  --frame-input-otp-slot-radius: var(--frame-input-root-radius);
-  --frame-input-otp-slot-bg: var(--frame-input-root-bg);
-  --frame-input-otp-slot-color: var(--frame-input-root-color);
-  --frame-input-otp-slot-border: var(--frame-input-root-border);
-  --frame-input-otp-slot-font-size: 1rem;
-  --frame-input-otp-slot-font-weight: 500;
-  --frame-input-otp-slot-focus-border: var(--frame-input-root-focus-border);
-  --frame-input-otp-slot-focus-shadow: var(--frame-input-root-focus-shadow);
-  --frame-input-otp-slot-invalid-border: var(--frame-input-root-invalid-border);
-  --frame-input-otp-slot-invalid-shadow: var(--frame-input-root-invalid-shadow);
-  --frame-input-otp-slot-disabled-bg: var(--frame-input-root-disabled-bg);
-  --frame-input-otp-slot-disabled-color: var(--frame-input-root-disabled-color);
-  --frame-input-otp-slot-disabled-opacity: var(--frame-input-root-disabled-opacity);
-  --frame-input-otp-slot-placeholder-color: var(--frame-input-root-placeholder-color);
-  --frame-input-otp-separator-color: var(--frame-muted-foreground);
-  --frame-input-otp-separator-size: 0.375rem;
+  --frame-input-otp-slot-size: var(--frame-density-control-height-lg);
+  --frame-input-otp-gap: var(--frame-density-gap-md);
+  --frame-input-height: var(--frame-density-control-height-lg);
+  --frame-input-radius: var(--frame-radius-md);
+  --frame-input-bg: var(--frame-surface);
+  --frame-input-color: var(--frame-surface-foreground);
+  --frame-input-border: var(--frame-border);
+  --frame-input-padding-x: var(--frame-density-control-padding-x-md);
   `,
 };
 

@@ -135,38 +135,19 @@ import type { ChartCategoryId } from './chart-examples.data';
                   <p>{{ example.description }}</p>
                 </div>
               </div>
-              @if (example.barLabel) {
-                <div class="docs-chart-example__bar-label-shell">
-                  <frame-chart
-                    [type]="example.type"
-                    [barLayout]="example.barLayout ?? 'grouped'"
-                    [barOrientation]="example.barOrientation ?? 'vertical'"
-                    [curve]="example.curve ?? 'smooth'"
-                    [xKey]="example.xKey ?? 'month'"
-                    [yKey]="example.yKey ?? null"
-                    [data]="example.data"
-                    [series]="example.series"
-                    [legendToggle]="example.legendToggle ?? false"
-                    [valueFormatter]="example.valueFormatter ?? null"
-                    [showYAxis]="example.type === 'bar' && example.barOrientation === 'horizontal'"
-                  />
-                  <span class="docs-chart-example__bar-label">{{ example.barLabel }}</span>
-                </div>
-              } @else {
-                <frame-chart
-                  [type]="example.type"
-                  [barLayout]="example.barLayout ?? 'grouped'"
-                  [barOrientation]="example.barOrientation ?? 'vertical'"
-                  [curve]="example.curve ?? 'smooth'"
-                  [xKey]="example.xKey ?? 'month'"
-                  [yKey]="example.yKey ?? null"
-                  [data]="example.data"
-                  [series]="example.series"
-                  [legendToggle]="example.legendToggle ?? false"
-                  [valueFormatter]="example.valueFormatter ?? null"
-                  [showYAxis]="example.type === 'bar' && example.barOrientation === 'horizontal'"
-                />
-              }
+              <frame-chart
+                [type]="example.type"
+                [barLayout]="example.barLayout ?? 'grouped'"
+                [barOrientation]="example.barOrientation ?? 'vertical'"
+                [curve]="example.curve ?? 'smooth'"
+                [xKey]="example.xKey ?? 'month'"
+                [yKey]="example.yKey ?? null"
+                [data]="example.data"
+                [series]="example.series"
+                [legendToggle]="example.legendToggle ?? false"
+                [valueFormatter]="example.valueFormatter ?? null"
+                [max]="example.max ?? null"
+              />
             </div>
           </article>
         }
@@ -232,14 +213,14 @@ import type { ChartCategoryId } from './chart-examples.data';
                     Token Inspector
                   </h3>
                   <p class="mt-1 text-sm leading-6 text-muted-foreground">
-                    Hover or click a chart region to inspect the tokens that shape the selected
-                    example.
+                    Hover a part of the chart to see the variables that style it.
                   </p>
                 </div>
 
                 <docs-token-inspector
                   [component]="chartComponent"
                   [inputs]="chartInspectorInputs()"
+                  [defaults]="chartTokens"
                   [targets]="chartInspectorTargets"
                   [containerClass]="'flex min-h-85 items-center justify-center px-4 py-6'"
                   layout="side-panel"
@@ -253,8 +234,8 @@ import type { ChartCategoryId } from './chart-examples.data';
                   Design Tokens
                 </h3>
                 <p class="mt-1 text-sm leading-6 text-muted-foreground">
-                  Chart tokens control height, the seed palette, grid and axis treatment, and
-                  tooltip presentation.
+                  The variables with their defaults. Set one on the chart or on any element around
+                  it.
                 </p>
               </div>
 
@@ -293,7 +274,7 @@ import type { ChartCategoryId } from './chart-examples.data';
       gap: 1rem;
       overflow: hidden;
       border: 1px solid var(--frame-border);
-      border-radius: var(--frame-radius-xl);
+      border-radius: var(--frame-radius-lg);
       background: color-mix(in srgb, var(--frame-surface) 96%, var(--frame-primary));
       box-shadow: var(--frame-shadow-sm);
     }
@@ -335,29 +316,6 @@ import type { ChartCategoryId } from './chart-examples.data';
 
     .docs-chart-example [data-sparkline] {
       --frame-chart-height: 7.5rem;
-    }
-
-    .docs-chart-example__bar-label-shell {
-      position: relative;
-      min-width: 0;
-      padding: 0 1.25rem 1.25rem;
-    }
-
-    .docs-chart-example__bar-label-shell frame-chart {
-      padding: 0;
-    }
-
-    .docs-chart-example__bar-label {
-      position: absolute;
-      top: calc((100% - 1.25rem) / 2);
-      right: 2rem;
-      color: var(--frame-primary-foreground);
-      font-size: 0.75rem;
-      font-weight: 650;
-      letter-spacing: -0.01em;
-      line-height: 1;
-      pointer-events: none;
-      transform: translateY(-50%);
     }
   `,
   viewProviders: [provideIcons({ tablerChartAreaLine, tablerCode })],
@@ -402,7 +360,7 @@ export class ChartExamplesComponent {
       series: example.series,
       legendToggle: example.legendToggle ?? false,
       valueFormatter: example.valueFormatter ?? null,
-      showYAxis: !(example.type === 'pie' || example.type === 'donut' || example.type === 'radial'),
+      max: example.max ?? null,
       height: 260,
       ariaLabel: example.title,
     };

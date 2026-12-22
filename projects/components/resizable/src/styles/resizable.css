@@ -1,15 +1,13 @@
-@import './_vars.css';
-
 .frame-resizable {
   box-sizing: border-box;
   display: flex;
   overflow: hidden;
-  min-inline-size: var(--frame-resizable-panel-min-size);
-  min-block-size: var(--frame-resizable-panel-min-size);
-  border: 1px solid var(--frame-resizable-border);
-  border-radius: var(--frame-resizable-radius);
-  background: var(--frame-resizable-bg);
-  color: var(--frame-resizable-color);
+  min-inline-size: 0;
+  min-block-size: 0;
+  border: 1px solid var(--frame-resizable-border, var(--frame-border));
+  border-radius: var(--frame-resizable-radius, var(--frame-radius-lg));
+  background: var(--frame-resizable-bg, var(--frame-surface));
+  color: var(--frame-foreground);
 }
 
 .frame-resizable[data-orientation='vertical'] {
@@ -20,12 +18,12 @@
   box-sizing: border-box;
   position: relative;
   overflow: auto;
-  min-inline-size: var(--frame-resizable-panel-min-size);
-  min-block-size: var(--frame-resizable-panel-min-size);
+  min-inline-size: 0;
+  min-block-size: 0;
 }
 
 .frame-resizable__panel:not([data-no-padding]) {
-  padding: var(--frame-resizable-panel-padding);
+  padding: var(--frame-density-panel-padding-md);
 }
 
 .frame-resizable__panel[data-collapsed] {
@@ -40,55 +38,55 @@
   position: relative;
   display: grid;
   place-items: center;
-  flex: 0 0 var(--frame-resizable-handle-size);
+  flex: 0 0 var(--frame-resizable-handle-size, 0.625rem);
   align-self: stretch;
   border: 0;
-  background: var(--frame-resizable-handle-bg);
+  background: transparent;
   cursor: col-resize;
   outline: none;
   touch-action: none;
   transition:
-    background-color var(--frame-resizable-transition-duration) var(--frame-resizable-transition-easing),
-    box-shadow var(--frame-resizable-transition-duration) var(--frame-resizable-transition-easing);
+    background-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .frame-resizable__handle::before {
   content: '';
   position: absolute;
   inset-block: 0;
-  inline-size: var(--frame-resizable-handle-hit-size);
+  inline-size: 1rem;
 }
 
 .frame-resizable__handle[data-orientation='vertical'] {
-  flex-basis: var(--frame-resizable-handle-size);
+  flex-basis: var(--frame-resizable-handle-size, 0.625rem);
   inline-size: auto;
-  block-size: var(--frame-resizable-handle-size);
+  block-size: var(--frame-resizable-handle-size, 0.625rem);
   cursor: row-resize;
 }
 
 .frame-resizable__handle[data-orientation='vertical']::before {
   inset-inline: 0;
   inset-block: auto;
-  block-size: var(--frame-resizable-handle-hit-size);
+  block-size: 1rem;
   inline-size: auto;
 }
 
 .frame-resizable__handle::after {
   content: '';
   display: block;
-  inline-size: var(--frame-resizable-handle-indicator-thickness);
-  block-size: var(--frame-resizable-handle-indicator-size);
+  inline-size: 0.25rem;
+  block-size: 2rem;
   border-radius: var(--frame-radius-full);
-  background: var(--frame-resizable-handle-indicator-bg);
+  background: var(--frame-border);
   opacity: 0;
   transition:
-    opacity var(--frame-resizable-transition-duration) var(--frame-resizable-transition-easing),
-    background-color var(--frame-resizable-transition-duration) var(--frame-resizable-transition-easing);
+    opacity 150ms ease,
+    background-color 150ms ease;
 }
 
 .frame-resizable__handle[data-orientation='vertical']::after {
-  inline-size: var(--frame-resizable-handle-indicator-size);
-  block-size: var(--frame-resizable-handle-indicator-thickness);
+  inline-size: 2rem;
+  block-size: 0.25rem;
 }
 
 .frame-resizable__handle[data-handle]::after {
@@ -96,15 +94,11 @@
 }
 
 .frame-resizable__handle:where(:hover, [data-dragging]) {
-  background: var(--frame-resizable-handle-hover-bg);
+  background: color-mix(in srgb, var(--frame-primary) 16%, transparent);
 }
 
 .frame-resizable__handle[data-dragging] {
-  background: var(--frame-resizable-handle-active-bg);
-}
-
-.frame-resizable__handle:focus-visible {
-  box-shadow: var(--frame-resizable-handle-focus-shadow);
+  background: var(--frame-resizable-handle-active-bg, color-mix(in srgb, var(--frame-primary) 24%, transparent));
 }
 
 .frame-resizable__handle[data-disabled] {

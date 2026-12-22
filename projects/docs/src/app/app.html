@@ -1,4 +1,6 @@
 <div class="min-h-screen text-foreground">
-  <app-docs-header />
+  @if (!isBlockPreview) {
+    <app-docs-header />
+  }
   <router-outlet />
 </div>

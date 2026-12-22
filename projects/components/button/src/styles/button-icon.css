@@ -8,11 +8,11 @@
 }
 
 .frame-button[data-size='sm'] .frame-button__icon {
-    inline-size: var(--frame-button-icon-size, 0.875rem);
-    block-size: var(--frame-button-icon-size, 0.875rem);
+    inline-size: var(--frame-button-icon-size, 1rem);
+    block-size: var(--frame-button-icon-size, 1rem);
 }
 
 .frame-button[data-size='lg'] .frame-button__icon {
-    inline-size: var(--frame-button-icon-size, 1.125rem);
-    block-size: var(--frame-button-icon-size, 1.125rem);
+    inline-size: var(--frame-button-icon-size, 1rem);
+    block-size: var(--frame-button-icon-size, 1rem);
 }

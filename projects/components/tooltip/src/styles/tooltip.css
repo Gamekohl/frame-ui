@@ -1,5 +1,3 @@
-@import './_vars.css';
-
 .frame-tooltip__disabled-trigger {
   display: inline-flex;
   max-width: 100%;
@@ -8,19 +6,18 @@
 
 .frame-tooltip__content {
   position: relative;
-  max-width: min(var(--frame-tooltip-content-max-width), calc(100vw - 1rem));
-  border: 1px solid var(--frame-tooltip-content-border);
-  border-radius: var(--frame-tooltip-content-radius);
-  background: var(--frame-tooltip-content-bg);
-  box-shadow: var(--frame-tooltip-content-shadow);
-  color: var(--frame-tooltip-content-color);
-  font-size: var(--frame-tooltip-content-font-size);
-  font-weight: var(--frame-tooltip-content-font-weight);
-  line-height: var(--frame-tooltip-content-line-height);
-  padding: var(--frame-tooltip-content-padding);
+  max-width: min(var(--frame-tooltip-max-width, 18rem), calc(100vw - 1rem));
+  border: 1px solid var(--frame-tooltip-border, var(--frame-frame-line-muted, var(--frame-border)));
+  border-radius: var(--frame-tooltip-radius, var(--frame-radius-md));
+  background: var(--frame-tooltip-bg, var(--frame-surface));
+  box-shadow: var(--frame-tooltip-shadow, var(--frame-shadow-md));
+  color: var(--frame-tooltip-color, var(--frame-foreground));
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  padding: var(--frame-tooltip-padding, calc(var(--frame-density-gap-md) * 0.75) calc(var(--frame-density-gap-md) * 1.25));
   transform-origin: var(--frame-tooltip-transform-origin, center);
-  animation: frame-tooltip-in var(--frame-tooltip-motion-duration)
-    var(--frame-tooltip-motion-easing);
+  animation: frame-tooltip-in 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .frame-tooltip-overlay--top .frame-tooltip__content {
@@ -42,57 +39,57 @@
 .frame-tooltip__content[data-arrow]::after {
   content: '';
   position: absolute;
-  inline-size: var(--frame-tooltip-arrow-size);
-  block-size: var(--frame-tooltip-arrow-size);
-  border: 1px solid var(--frame-tooltip-content-border);
-  background: var(--frame-tooltip-content-bg);
+  inline-size: var(--frame-tooltip-arrow-size, 0.5rem);
+  block-size: var(--frame-tooltip-arrow-size, 0.5rem);
+  border: 1px solid var(--frame-tooltip-border, var(--frame-frame-line-muted, var(--frame-border)));
+  background: var(--frame-tooltip-bg, var(--frame-surface));
   transform: rotate(45deg);
 }
 
 .frame-tooltip__content[data-arrow][data-side='top']::after {
-  inset-block-end: calc(var(--frame-tooltip-arrow-size) / -2);
-  inset-inline-start: var(--frame-tooltip-arrow-x, calc(50% - var(--frame-tooltip-arrow-size) / 2));
+  inset-block-end: calc(var(--frame-tooltip-arrow-size, 0.5rem) / -2);
+  inset-inline-start: var(--frame-tooltip-arrow-x, calc(50% - var(--frame-tooltip-arrow-size, 0.5rem) / 2));
   border-block-start: 0;
   border-inline-start: 0;
 }
 
 .frame-tooltip__content[data-arrow][data-side='bottom']::after {
-  inset-block-start: calc(var(--frame-tooltip-arrow-size) / -2);
-  inset-inline-start: var(--frame-tooltip-arrow-x, calc(50% - var(--frame-tooltip-arrow-size) / 2));
+  inset-block-start: calc(var(--frame-tooltip-arrow-size, 0.5rem) / -2);
+  inset-inline-start: var(--frame-tooltip-arrow-x, calc(50% - var(--frame-tooltip-arrow-size, 0.5rem) / 2));
   border-block-end: 0;
   border-inline-end: 0;
 }
 
 .frame-tooltip__content[data-arrow][data-side='left']::after {
-  inset-block-start: var(--frame-tooltip-arrow-y, calc(50% - var(--frame-tooltip-arrow-size) / 2));
-  inset-inline-end: calc(var(--frame-tooltip-arrow-size) / -2);
+  inset-block-start: var(--frame-tooltip-arrow-y, calc(50% - var(--frame-tooltip-arrow-size, 0.5rem) / 2));
+  inset-inline-end: calc(var(--frame-tooltip-arrow-size, 0.5rem) / -2);
   border-block-end: 0;
   border-inline-start: 0;
 }
 
 .frame-tooltip__content[data-arrow][data-side='right']::after {
-  inset-block-start: var(--frame-tooltip-arrow-y, calc(50% - var(--frame-tooltip-arrow-size) / 2));
-  inset-inline-start: calc(var(--frame-tooltip-arrow-size) / -2);
+  inset-block-start: var(--frame-tooltip-arrow-y, calc(50% - var(--frame-tooltip-arrow-size, 0.5rem) / 2));
+  inset-inline-start: calc(var(--frame-tooltip-arrow-size, 0.5rem) / -2);
   border-block-start: 0;
   border-inline-end: 0;
 }
 
 .frame-tooltip__shortcut {
   border: 1px solid var(--frame-frame-line-muted, var(--frame-border));
-  border-radius: var(--frame-tooltip-shortcut-radius);
-  background: var(--frame-tooltip-shortcut-bg);
+  border-radius: var(--frame-radius-sm);
+  background: color-mix(in srgb, currentColor 14%, transparent);
   font: inherit;
-  font-size: var(--frame-tooltip-shortcut-font-size);
+  font-size: 0.75rem;
   line-height: 1;
-  padding: var(--frame-tooltip-shortcut-padding);
+  padding: 0.0625rem 0.3125rem;
   white-space: nowrap;
 }
 
 @keyframes frame-tooltip-in {
   from {
     opacity: 0;
-    transform: translateY(var(--frame-tooltip-motion-distance))
-      scale(var(--frame-tooltip-motion-scale));
+    transform: translateY(0.25rem)
+      scale(0.96);
   }
 
   to {

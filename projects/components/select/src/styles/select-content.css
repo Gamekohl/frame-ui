@@ -1,15 +1,15 @@
 .frame-select__content {
-  min-width: var(--frame-select-content-min-width);
-  max-height: var(--frame-select-content-max-height);
+  min-width: 12rem;
+  max-height: var(--frame-select-panel-max-height, min(18rem, 50vh));
   overflow: auto;
 }
 
 .frame-select__content[data-position='item-aligned'] {
-  min-width: var(--frame-select-content-min-width);
+  min-width: 12rem;
 }
 
 .frame-select__content[data-position='popper'] {
-  box-shadow: var(--frame-select-content-popper-shadow);
+  box-shadow: var(--frame-shadow-md);
 }
 
 .frame-select__content:has(.frame-calendar) {

@@ -5,7 +5,6 @@ export interface Options {
   cwd: string;
   project?: string;
   packageManager?: PackageManager;
-  theme?: Theme;
   tokens: boolean;
   charts: boolean;
   fields?: string;
@@ -17,7 +16,6 @@ export interface Options {
   yes: boolean;
 }
 
-export type Theme = 'class' | 'data-theme';
 export type PackageManager = 'npm' | 'pnpm' | 'yarn' | 'bun';
 
 export interface ParsedArgs {
@@ -43,7 +41,6 @@ export function parseArgs(argv: string[]): ParsedArgs {
       path: { type: 'string' },
       project: { type: 'string' },
       'skip-install': { type: 'boolean', default: false },
-      theme: { type: 'string' },
       tokens: { type: 'boolean', default: true },
       yes: { type: 'boolean', short: 'y', default: false },
     },
@@ -62,7 +59,6 @@ export function parseArgs(argv: string[]): ParsedArgs {
         'yarn',
         'bun',
       ]),
-      theme: oneOf('--theme', values.theme, ['class', 'data-theme']),
       tokens: values.tokens,
       charts: values.charts,
       fields: values.fields,

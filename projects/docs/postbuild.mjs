@@ -17,6 +17,8 @@ const pages = readdirSync(root, { recursive: true })
     path: '/' + file.replace(/\/?index\.html$/, ''),
     html: readFileSync(join(root, file), 'utf8'),
   }))
+  // Shown in iframes on the blocks pages, never on their own.
+  .filter(({ path }) => !path.startsWith('/block-preview/'))
   // Client redirects, vercel.json answers these with a real 308.
   .filter(({ html }) => !/http-equiv="refresh"/i.test(html))
   .sort((a, b) => (a.path < b.path ? -1 : 1));

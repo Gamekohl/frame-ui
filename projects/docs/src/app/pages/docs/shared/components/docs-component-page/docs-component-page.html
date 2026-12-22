@@ -133,6 +133,7 @@
               [containerClass]="preview.containerClass"
               [targets]="preview.inspectorTargets!"
               [layout]="preview.inspectorLayout ?? 'popover'"
+              [defaults]="doc().tokens ?? ''"
             />
           }
         </section>
@@ -151,6 +152,10 @@
           }
 
           @if (doc().tokens) {
+            <p class="max-w-3xl text-md leading-8 text-muted-foreground">
+              Set these variables on the component, on a wrapper, or on <code>:root</code>. Style
+              everything else with plain CSS on the <code>.frame-*</code> classes.
+            </p>
             <docs-code-block [code]="doc().tokens!" language="scss" rounded />
           }
         </section>

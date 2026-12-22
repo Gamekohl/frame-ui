@@ -6,6 +6,7 @@ import ts from 'typescript';
 import type { Options } from '../args.js';
 import { readCatalog, type Entry } from '../catalog.js';
 import { applyPlan, type Change, type Plan } from '../changes.js';
+import { RENAMED_VARIABLES } from '../renamed-variables.js';
 import { addNamedImport, addToArrayProperty, findNode, findProperty, parseSource } from '../source.js';
 import { COMPONENT_STYLES, usesTailwind } from '../styles.js';
 import {
@@ -23,6 +24,7 @@ import { ANGULAR_MAJOR, hasStyles, planSetup } from './init.js';
 import { localStyles, missingStyles, updateStyles } from './styles.js';
 
 const FOUNDATION = '@frame-ui-ng/foundation';
+const VARIABLE = /--frame-[\w-]+/g;
 
 interface MissingImport {
   /** Where the selector is used: the component or its HTML file. */
@@ -60,12 +62,16 @@ export function runDoctor(options: Options): void {
     hints.push(`${FOUNDATION} is part of @frame-ui-ng/components now. Remove it with "npm uninstall ${FOUNDATION}".`);
   }
 
-  const outdated = planFoundation(app);
+  const outdated = planMigration(app);
   problems.push(
     ...outdated.map(
-      ({ file }) => `${path.relative(options.cwd, file)} still imports ${FOUNDATION}, which is @frame-ui-ng/components/theme now.`,
+      ({ file }) => `${path.relative(options.cwd, file)} still uses names from FrameUI 1. "npx @frame-ui-ng/cli doctor --fix" replaces them.`,
     ),
   );
+
+  for (const [name, file] of components ? removedVariables(workspace.cwd, app) : []) {
+    hints.push(`${path.relative(options.cwd, file)}: ${name} no longer exists. Style the .frame-* class instead.`);
+  }
 
   for (const name of ['@angular/core', '@angular/cdk', '@angular/forms']) {
     const major = majorVersion(version(name));
@@ -112,7 +118,7 @@ export function runDoctor(options: Options): void {
     console.log('');
     // One after the other, because two fixes can touch the same file.
     const fixes: Array<() => Plan> = [
-      () => ({ changes: planFoundation(app), notes: [] }),
+      () => ({ changes: planMigration(app), notes: [] }),
       () => planSetup(workspace, app, options),
       () => ({ changes: planImports(missing), notes: [] }),
     ];
@@ -202,17 +208,42 @@ function planImports(missing: MissingImport[]): Change[] {
   return [...byFile.values()];
 }
 
-/** FrameUI 1 shipped the theme as a package of its own. */
-function planFoundation(app: App): Change[] {
-  const stylesheets = app.styles.filter((file) => path.isAbsolute(file) && file.endsWith('.css'));
+/** Component variables the app sets although the installed styles do not read them. */
+function removedVariables(cwd: string, app: App): Map<string, string> {
+  const folder = path.join(packageFolder(cwd, '@frame-ui-ng/components')!, 'styles');
+  const sheets = fs.existsSync(folder) ? fs.readdirSync(folder).filter((file) => file.endsWith('.css')) : [];
+  const css = sheets.map((file) => fs.readFileSync(path.join(folder, file), 'utf8')).join('');
+  const known = new Set(css.match(VARIABLE));
+  const removed = new Map<string, string>();
 
-  return [...sourceFiles(app.sourceRoot), ...stylesheets].flatMap((file) => {
+  for (const file of codeFiles(app)) {
+    for (const name of fs.readFileSync(file, 'utf8').match(VARIABLE) ?? []) {
+      const ofComponent = sheets.some((sheet) => name.startsWith(`--frame-${path.basename(sheet, '.css')}-`));
+      if (ofComponent && !known.has(name) && !RENAMED_VARIABLES[name.slice(8)]) removed.set(name, file);
+    }
+  }
+
+  return removed;
+}
+
+function codeFiles(app: App): string[] {
+  const stylesheets = app.styles.filter((file) => path.isAbsolute(file) && fs.existsSync(file));
+
+  return [...new Set([...sourceFiles(app.sourceRoot, /\.(ts|html|css|scss)$/), ...stylesheets])];
+}
+
+/** FrameUI 1 had a package for the theme, asked who controls it, and used longer variable names. */
+function planMigration(app: App): Change[] {
+  return codeFiles(app).flatMap((file) => {
     const before = fs.readFileSync(file, 'utf8');
     const after = before
       .replace(new RegExp(`(['"])${FOUNDATION}\\1`, 'g'), '$1@frame-ui-ng/components/theme$1')
-      .replace(new RegExp(`^@import ['"]${FOUNDATION}/styles\\.css['"][^;]*;\\r?\\n?`, 'm'), '');
+      .replace(new RegExp(`^@import ['"]${FOUNDATION}/styles\\.css['"][^;]*;\\r?\\n?`, 'm'), '')
+      .replace(/theme:\s*\{\s*(?:controlledBy|using)\b[^}]*\},?\s*/, '')
+      .replace(/provideFrameUI\(\{\s*\}\)/, 'provideFrameUI()')
+      .replace(VARIABLE, (name) => (RENAMED_VARIABLES[name.slice(8)] ? `--frame-${RENAMED_VARIABLES[name.slice(8)]}` : name));
 
-    return after === before ? [] : [{ file, before, after, summary: `replace ${FOUNDATION}` }];
+    return after === before ? [] : [{ file, before, after, summary: 'move to the FrameUI 2 setup' }];
   });
 }
 

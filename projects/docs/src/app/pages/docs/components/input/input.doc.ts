@@ -125,16 +125,9 @@ const inspectorConfig: InputPreviewConfig = {
 };
 
 const customStylingConfig: InputPreviewConfig = {
-  style: `--frame-input-field-gap: 0.625rem;
---frame-input-root-height: 2.75rem;
---frame-input-root-radius: var(--frame-radius-lg);
---frame-input-root-border: color-mix(in srgb, var(--frame-primary) 24%, var(--frame-border));
---frame-input-root-focus-border: color-mix(in srgb, var(--frame-primary) 60%, var(--frame-border));
---frame-input-root-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-primary) 18%, transparent);
---frame-input-badge-bg: yellow;
---frame-input-badge-border: color-mix(in srgb, var(--frame-primary) 32%, transparent);
---frame-input-group-addon-bg: green;
---frame-input-group-addon-color: color-mix(in srgb, var(--frame-primary) 42%, var(--frame-foreground));`,
+  style: `--frame-input-height: 2.75rem;
+--frame-input-radius: var(--frame-radius-lg);
+--frame-input-border: color-mix(in srgb, var(--frame-primary) 24%, var(--frame-border));`,
   items: [
     {
       id: 'custom-owner',
@@ -210,8 +203,7 @@ emailControl = new FormControl('team@northwind.dev');`,
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the field shell, label, badge, group surface, addon, description, or error text to inspect how the input primitives distribute spacing and state styling.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsInputPreviewComponent,
       containerClass: 'block',
@@ -220,109 +212,28 @@ emailControl = new FormControl('team@northwind.dev');`,
       },
       inspectorTargets: [
         {
-          id: 'field',
-          label: 'Field shell',
-          selector: '[data-token-target="input-field"]',
-          description: 'Field tokens control the spacing between the header, control surface, description, and error copy.',
-          tokens: ['--frame-input-field-gap', '--frame-input-field-group-gap'],
-        },
-        {
-          id: 'label',
-          label: 'Label',
-          selector: '[data-token-target="input-label"]',
-          description: 'Labels use a shared type scale that stays distinct from body copy.',
-          tokens: ['--frame-input-label-font-size', '--frame-input-label-font-weight'],
-        },
-        {
-          id: 'badge',
-          label: 'Badge',
-          selector: '[data-token-target="input-badge"]',
-          description: 'Badges can annotate status or rollout stage without introducing a second layout system.',
-          tokens: [
-            '--frame-input-badge-height',
-            '--frame-input-badge-padding-inline',
-            '--frame-input-badge-radius',
-            '--frame-input-badge-border',
-            '--frame-input-badge-bg',
-            '--frame-input-badge-color',
-          ],
-        },
-        {
-          id: 'group',
-          label: 'Input group',
-          selector: '[data-token-target="input-group"]',
-          description: 'Input-group tokens define the shared shell for grouped addons and the inner input control.',
-          tokens: [
-            '--frame-input-group-height',
-            '--frame-input-group-radius',
-            '--frame-input-group-bg',
-            '--frame-input-group-border',
-            '--frame-input-group-focus-border',
-            '--frame-input-group-focus-shadow',
-          ],
-        },
-        {
-          id: 'addon',
-          label: 'Addon surface',
-          selector: '[data-token-target="input-addon"]',
-          description: 'Addon tokens tune the icon or text surfaces that sit before or after a grouped input.',
-          tokens: [
-            '--frame-input-group-addon-min-width',
-            '--frame-input-group-addon-bg',
-            '--frame-input-group-addon-color',
-            '--frame-input-group-addon-padding-inline',
-            '--frame-input-group-addon-border',
-            '--frame-input-group-text-font-size',
-            '--frame-input-group-text-font-weight',
-          ],
-        },
-        {
           id: 'control',
           label: 'Input control',
           selector: '[data-token-target="input-control"]',
-          description: 'Root input tokens define height, border, radius, focus treatment, and invalid styling.',
           tokens: [
-            '--frame-input-root-height',
-            '--frame-input-root-radius',
-            '--frame-input-root-bg',
-            '--frame-input-root-color',
-            '--frame-input-root-border',
-            '--frame-input-root-font-size',
-            '--frame-input-root-padding-inline',
-            '--frame-input-root-placeholder-color',
-            '--frame-input-root-hover-border',
-            '--frame-input-root-focus-border',
-            '--frame-input-root-focus-shadow',
-            '--frame-input-root-invalid-border',
-            '--frame-input-root-invalid-shadow',
+            '--frame-input-height',
+            '--frame-input-radius',
+            '--frame-input-bg',
+            '--frame-input-color',
+            '--frame-input-border',
+            '--frame-input-padding-x',
           ],
-        },
-        {
-          id: 'description',
-          label: 'Description',
-          selector: '[data-token-target="input-description"]',
-          description: 'Descriptions use a quieter type scale to support the control without overpowering it.',
-          tokens: ['--frame-input-description-color', '--frame-input-description-font-size'],
-        },
-        {
-          id: 'error',
-          label: 'Error text',
-          selector: '[data-token-target="input-error"]',
-          description: 'Error tokens define the color and type scale for validation messaging.',
-          tokens: ['--frame-input-error-color', '--frame-input-error-font-size'],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override input tokens on a local wrapper when a form section needs a different radius, focus ring, badge treatment, or addon surface without changing the primitive structure.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description:
-        'This preview applies local overrides to the control height, focus ring, badge, and grouped addon treatment.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsInputPreviewComponent,
         inputs: {
@@ -550,66 +461,13 @@ disabledPasswordControl = new FormControl({ value: 'password', disabled: true })
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune input spacing, label and helper typography, root control states, grouped addons, and badges without changing the primitive structure.',
   tokens: `
-  --frame-input-field-gap: 0.5rem;
-  --frame-input-header-gap: 0.75rem;
-  --frame-input-field-group-gap: 1rem;
-  --frame-input-label-font-size: 0.875rem;
-  --frame-input-label-font-weight: 600;
-  --frame-input-description-color: var(--frame-muted-foreground);
-  --frame-input-description-font-size: 0.8125rem;
-  --frame-input-error-color: var(--frame-destructive);
-  --frame-input-error-font-size: 0.8125rem;
-  --frame-input-root-height: 2.5rem;
-  --frame-input-root-radius: var(--frame-radius-md);
-  --frame-input-root-bg: var(--frame-surface);
-  --frame-input-root-color: var(--frame-surface-foreground);
-  --frame-input-root-border: var(--frame-border);
-  --frame-input-root-font-size: 0.875rem;
-  --frame-input-root-padding-inline: 0.875rem;
-  --frame-input-root-placeholder-color: var(--frame-muted-foreground);
-  --frame-input-root-hover-border: color-mix(in srgb, var(--frame-border) 80%, var(--frame-foreground));
-  --frame-input-root-focus-border: color-mix(in srgb, var(--frame-ring) 70%, var(--frame-border));
-  --frame-input-root-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-ring) 22%, transparent);
-  --frame-input-root-invalid-border: color-mix(in srgb, var(--frame-destructive) 65%, var(--frame-border));
-  --frame-input-root-invalid-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-destructive) 14%, transparent);
-  --frame-input-root-disabled-opacity: 0.55;
-  --frame-input-root-readonly-bg: color-mix(in srgb, var(--frame-surface) 80%, var(--frame-muted));
-  --frame-input-root-transition-duration: 150ms;
-  --frame-input-file-padding-block: 0.375rem;
-  --frame-input-file-button-radius: var(--frame-radius-sm);
-  --frame-input-file-button-bg: color-mix(in srgb, var(--frame-surface) 80%, var(--frame-muted));
-  --frame-input-file-button-hover-bg: color-mix(in srgb, var(--frame-surface) 65%, var(--frame-muted));
-  --frame-input-file-button-font-size: 0.8125rem;
-  --frame-input-file-button-font-weight: 600;
-  --frame-input-file-button-margin-inline-end: 0.75rem;
-  --frame-input-file-button-padding: 0.45rem 0.75rem;
-  --frame-input-file-button-transition-duration: var(--frame-input-root-transition-duration);
-  --frame-input-badge-height: 1.5rem;
-  --frame-input-badge-padding-inline: 0.5rem;
-  --frame-input-badge-radius: var(--frame-radius-sm);
-  --frame-input-badge-border: color-mix(in srgb, var(--frame-primary) 24%, transparent);
-  --frame-input-badge-bg: color-mix(in srgb, var(--frame-primary) 12%, transparent);
-  --frame-input-badge-color: var(--frame-primary);
-  --frame-input-badge-font-size: 0.6875rem;
-  --frame-input-badge-font-weight: 700;
-  --frame-input-group-height: var(--frame-input-root-height);
-  --frame-input-group-radius: var(--frame-input-root-radius);
-  --frame-input-group-bg: var(--frame-input-root-bg);
-  --frame-input-group-border: var(--frame-input-root-border);
-  --frame-input-group-focus-border: var(--frame-input-root-focus-border);
-  --frame-input-group-focus-shadow: var(--frame-input-root-focus-shadow);
-  --frame-input-group-transition-duration: var(--frame-input-root-transition-duration);
-  --frame-input-group-input-padding-inline: var(--frame-input-root-padding-inline);
-  --frame-input-group-addon-min-width: 2.5rem;
-  --frame-input-group-addon-bg: color-mix(in srgb, var(--frame-surface) 80%, var(--frame-muted));
-  --frame-input-group-addon-color: var(--frame-muted-foreground);
-  --frame-input-group-addon-padding-inline: 0.75rem;
-  --frame-input-group-addon-border: var(--frame-border);
-  --frame-input-group-text-font-size: 0.8125rem;
-  --frame-input-group-text-font-weight: 600;
+  --frame-input-height: var(--frame-density-control-height-lg);
+  --frame-input-radius: var(--frame-radius-md);
+  --frame-input-bg: var(--frame-surface);
+  --frame-input-color: var(--frame-surface-foreground);
+  --frame-input-border: var(--frame-border);
+  --frame-input-padding-x: var(--frame-density-control-padding-x-md);
   `,
 };
 

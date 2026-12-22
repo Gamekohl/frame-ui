@@ -73,7 +73,7 @@ export type EmptyPreviewConfig = {
           <div
             frEmpty
             variant="soft"
-            style="--frame-empty-soft-bg: linear-gradient(135deg, color-mix(in srgb, var(--frame-primary) 10%, transparent), var(--frame-muted));"
+            style="--frame-empty-bg: linear-gradient(135deg, color-mix(in srgb, var(--frame-primary) 10%, transparent), var(--frame-muted));"
           >
             <div frEmptyHeader>
               <div frEmptyMedia variant="icon">

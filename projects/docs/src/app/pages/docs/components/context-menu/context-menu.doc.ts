@@ -121,7 +121,7 @@ const destructiveHtml = `<button frContextMenuItem variant="destructive" type="b
 
 const customStylingHtml = `<div
   frContextMenu
-  style="--frame-dropdown-menu-panel-radius: var(--frame-radius-lg); --frame-dropdown-menu-item-hover-bg: color-mix(in srgb, var(--frame-primary) 12%, transparent);"
+  style="--frame-dropdown-menu-radius: var(--frame-radius-lg); --frame-dropdown-menu-active-bg: color-mix(in srgb, var(--frame-primary) 12%, transparent);"
 >
   <div [frContextMenuTrigger]="menu">Right click here</div>
 
@@ -134,10 +134,10 @@ const customStylingHtml = `<div
 </div>`;
 
 const customStylingCss = `[frContextMenu] {
-  --frame-dropdown-menu-panel-radius: var(--frame-radius-lg);
-  --frame-dropdown-menu-panel-shadow: 0 24px 60px color-mix(in srgb, var(--frame-primary) 16%, transparent);
-  --frame-dropdown-menu-item-hover-bg: color-mix(in srgb, var(--frame-primary) 12%, transparent);
-  --frame-dropdown-menu-item-hover-color: var(--frame-primary);
+  --frame-dropdown-menu-radius: var(--frame-radius-lg);
+  --frame-dropdown-menu-shadow: 0 24px 60px color-mix(in srgb, var(--frame-primary) 16%, transparent);
+  --frame-dropdown-menu-active-bg: color-mix(in srgb, var(--frame-primary) 12%, transparent);
+  --frame-dropdown-menu-active-color: var(--frame-primary);
 }`;
 
 const rtlHtml = `<div frContextMenu dir="rtl">
@@ -223,11 +223,10 @@ const tokenInspectorConfig: ContextMenuPreviewConfig = {
 };
 
 const customStylingConfig: ContextMenuPreviewConfig = {
-  style: `--frame-dropdown-menu-panel-radius: var(--frame-radius-lg);
---frame-dropdown-menu-panel-shadow: 0 24px 60px color-mix(in srgb, var(--frame-primary) 16%, transparent);
---frame-dropdown-menu-item-hover-bg: color-mix(in srgb, var(--frame-primary) 12%, transparent);
---frame-dropdown-menu-item-hover-color: var(--frame-primary);
---frame-dropdown-menu-label-color: color-mix(in srgb, var(--frame-primary) 55%, var(--frame-muted-foreground));`,
+  style: `--frame-dropdown-menu-radius: var(--frame-radius-lg);
+--frame-dropdown-menu-shadow: 0 24px 60px color-mix(in srgb, var(--frame-primary) 16%, transparent);
+--frame-dropdown-menu-active-bg: color-mix(in srgb, var(--frame-primary) 12%, transparent);
+--frame-dropdown-menu-active-color: var(--frame-primary);`,
   items: groupedItems,
 };
 
@@ -287,7 +286,7 @@ export const CONTEXT_MENU_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'context-menu-tokens',
     title: 'Token Inspector',
-    description: 'Inspect the shared dropdown-menu tokens used by context menus.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsContextMenuPreviewComponent,
       inputs: {
@@ -299,81 +298,24 @@ export const CONTEXT_MENU_DOC: ComponentDoc = {
           id: 'context-menu-panel',
           label: 'Panel',
           selector: '[data-token-target="context-menu-panel-preview"]',
-          description:
-            'The context menu panel uses the shared dropdown-menu surface tokens for width, radius, border, background, shadow, padding, and open motion.',
           tokens: [
-            '--frame-dropdown-menu-panel-min-width',
-            '--frame-dropdown-menu-panel-bg',
-            '--frame-dropdown-menu-panel-color',
-            '--frame-dropdown-menu-panel-border',
-            '--frame-dropdown-menu-panel-radius',
-            '--frame-dropdown-menu-panel-shadow',
-            '--frame-dropdown-menu-panel-padding',
-            '--frame-dropdown-menu-motion-duration',
-            '--frame-dropdown-menu-motion-easing',
-            '--frame-dropdown-menu-motion-distance',
-            '--frame-dropdown-menu-motion-scale',
-          ],
-        },
-        {
-          id: 'context-menu-label',
-          label: 'Label',
-          selector: '[data-token-target="context-menu-label-preview"]',
-          description:
-            'Labels provide quiet section headings inside contextual action groups without competing with the menu rows.',
-          tokens: [
-            '--frame-dropdown-menu-label-color',
-            '--frame-dropdown-menu-label-font-size',
-            '--frame-dropdown-menu-label-font-weight',
-          ],
-        },
-        {
-          id: 'context-menu-separator',
-          label: 'Separator',
-          selector: '[data-token-target="context-menu-separator-preview"]',
-          description:
-            'Separators divide adjacent action groups and inherit their spacing and color from the shared dropdown-menu token surface.',
-          tokens: ['--frame-dropdown-menu-separator-margin', '--frame-dropdown-menu-separator-bg'],
-        },
-        {
-          id: 'context-menu-indicator',
-          label: 'Selection indicator',
-          selector: '[data-token-target="context-menu-indicator-preview"]',
-          description:
-            'Checkbox and radio rows reserve indicator space so selection state appears without shifting item text.',
-          tokens: ['--frame-dropdown-menu-indicator-size'],
-        },
-        {
-          id: 'context-menu-shortcut',
-          label: 'Shortcut',
-          selector: '[data-token-target="context-menu-shortcut-preview"]',
-          description:
-            'Shortcut tokens keep keyboard hints aligned at the far edge of the item while using a quieter secondary text treatment.',
-          tokens: [
-            '--frame-dropdown-menu-shortcut-gap',
-            '--frame-dropdown-menu-shortcut-color',
-            '--frame-dropdown-menu-shortcut-font-size',
+            '--frame-dropdown-menu-min-width',
+            '--frame-dropdown-menu-bg',
+            '--frame-dropdown-menu-color',
+            '--frame-dropdown-menu-border',
+            '--frame-dropdown-menu-radius',
+            '--frame-dropdown-menu-shadow',
+            '--frame-dropdown-menu-padding',
           ],
         },
         {
           id: 'context-menu-item',
           label: 'Item',
           selector: '[data-token-target="context-menu-item-preview"]',
-          description:
-            'Item tokens control row height, spacing, typography, hover treatment, disabled opacity, destructive states, and inset alignment.',
           tokens: [
-            '--frame-dropdown-menu-item-gap',
             '--frame-dropdown-menu-item-height',
-            '--frame-dropdown-menu-item-radius',
-            '--frame-dropdown-menu-item-padding',
-            '--frame-dropdown-menu-item-font-size',
-            '--frame-dropdown-menu-item-hover-bg',
-            '--frame-dropdown-menu-item-hover-color',
-            '--frame-dropdown-menu-item-disabled-opacity',
-            '--frame-dropdown-menu-item-destructive-color',
-            '--frame-dropdown-menu-item-destructive-hover-bg',
-            '--frame-dropdown-menu-item-destructive-hover-color',
-            '--frame-dropdown-menu-item-inset-padding',
+            '--frame-dropdown-menu-active-bg',
+            '--frame-dropdown-menu-active-color',
           ],
         },
       ],
@@ -547,38 +489,16 @@ export const CONTEXT_MENU_DOC: ComponentDoc = {
   tokensDescription:
     'Context menu is built on the same menu primitives as Dropdown Menu, so it intentionally inherits the shared `--frame-dropdown-menu-*` token contract instead of defining a duplicate context-menu token namespace.',
   tokens: `
-  --frame-dropdown-menu-panel-min-width: 13rem;
-  --frame-dropdown-menu-panel-radius: var(--frame-radius-md);
-  --frame-dropdown-menu-panel-bg: var(--frame-surface);
-  --frame-dropdown-menu-panel-color: var(--frame-surface-foreground);
-  --frame-dropdown-menu-panel-border: var(--frame-border);
-  --frame-dropdown-menu-panel-shadow: var(--frame-shadow-md);
-  --frame-dropdown-menu-panel-padding: 0.25rem;
-  --frame-dropdown-menu-label-color: var(--frame-muted-foreground);
-  --frame-dropdown-menu-label-font-size: 0.75rem;
-  --frame-dropdown-menu-label-font-weight: 600;
-  --frame-dropdown-menu-separator-margin: 0.25rem -0.25rem;
-  --frame-dropdown-menu-separator-bg: var(--frame-border);
-  --frame-dropdown-menu-item-gap: 0.5rem;
-  --frame-dropdown-menu-item-height: 2rem;
-  --frame-dropdown-menu-item-radius: var(--frame-radius-sm);
-  --frame-dropdown-menu-item-padding: 0.375rem 0.5rem;
-  --frame-dropdown-menu-item-font-size: 0.875rem;
-  --frame-dropdown-menu-item-hover-bg: var(--frame-accent);
-  --frame-dropdown-menu-item-hover-color: var(--frame-accent-foreground);
-  --frame-dropdown-menu-item-disabled-opacity: 0.5;
-  --frame-dropdown-menu-item-destructive-color: var(--frame-destructive);
-  --frame-dropdown-menu-item-destructive-hover-bg: color-mix(in srgb, var(--frame-destructive) 12%, var(--frame-surface));
-  --frame-dropdown-menu-item-destructive-hover-color: var(--frame-destructive);
-  --frame-dropdown-menu-item-inset-padding: 2rem;
-  --frame-dropdown-menu-shortcut-gap: 0.75rem;
-  --frame-dropdown-menu-shortcut-color: var(--frame-muted-foreground);
-  --frame-dropdown-menu-shortcut-font-size: 0.75rem;
-  --frame-dropdown-menu-indicator-size: 1rem;
-  --frame-dropdown-menu-motion-duration: 140ms;
-  --frame-dropdown-menu-motion-easing: cubic-bezier(0.16, 1, 0.3, 1);
-  --frame-dropdown-menu-motion-distance: 0.2rem;
-  --frame-dropdown-menu-motion-scale: 0.98;
+  --frame-dropdown-menu-bg: var(--frame-surface);
+  --frame-dropdown-menu-color: var(--frame-surface-foreground);
+  --frame-dropdown-menu-border: var(--frame-border);
+  --frame-dropdown-menu-radius: var(--frame-radius-md);
+  --frame-dropdown-menu-shadow: var(--frame-shadow-md);
+  --frame-dropdown-menu-padding: var(--frame-density-panel-padding-sm);
+  --frame-dropdown-menu-min-width: 13rem;
+  --frame-dropdown-menu-item-height: var(--frame-density-control-height-sm);
+  --frame-dropdown-menu-active-bg: var(--frame-accent);
+  --frame-dropdown-menu-active-color: var(--frame-accent-foreground);
   `,
 };
 

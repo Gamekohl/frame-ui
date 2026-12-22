@@ -268,7 +268,7 @@ export type CollapsiblePreviewConfig = {
     .docs-collapsible-settings,
     .docs-collapsible-surface {
       border: 1px solid var(--frame-border);
-      border-radius: var(--frame-radius-xl);
+      border-radius: var(--frame-radius-lg);
       background: var(--frame-surface);
       padding-inline: 1rem;
     }

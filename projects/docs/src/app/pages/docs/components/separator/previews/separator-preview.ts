@@ -227,9 +227,6 @@ export type SeparatorPreviewConfig = {
     .docs-separator-card--custom {
       --frame-separator-color: linear-gradient(90deg, transparent, var(--frame-primary), transparent);
       --frame-separator-thickness: 2px;
-      --frame-separator-horizontal-margin-block: 0.25rem;
-      --frame-separator-vertical-height: 1.5rem;
-      --frame-separator-vertical-margin-inline: 0.25rem;
       background:
         radial-gradient(circle at top right, color-mix(in srgb, var(--frame-primary) 16%, transparent), transparent 35%),
         var(--frame-surface);

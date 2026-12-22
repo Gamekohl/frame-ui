@@ -253,6 +253,11 @@
               {
                 "glob": "**/*",
                 "input": "projects/docs/public"
+              },
+              {
+                "glob": "{authentication,dashboard}/*.ts",
+                "input": "projects/docs/src/app/pages/blocks",
+                "output": "content/blocks"
               }
             ],
             "styles": [

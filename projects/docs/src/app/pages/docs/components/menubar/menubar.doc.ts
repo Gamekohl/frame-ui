@@ -138,9 +138,9 @@ const customStylingCss = `.project-menubar {
   --frame-menubar-radius: var(--frame-radius-full);
   --frame-menubar-bg: color-mix(in srgb, var(--frame-primary) 8%, var(--frame-surface));
   --frame-menubar-border: color-mix(in srgb, var(--frame-primary) 20%, var(--frame-border));
-  --frame-menubar-trigger-open-bg: var(--frame-primary);
-  --frame-menubar-trigger-open-color: var(--frame-primary-foreground);
-  --frame-dropdown-menu-panel-radius: var(--frame-radius-lg);
+  --frame-menubar-active-bg: var(--frame-primary);
+  --frame-menubar-active-color: var(--frame-primary-foreground);
+  --frame-dropdown-menu-radius: var(--frame-radius-lg);
 }`;
 
 const rtlHtml = `<div dir="rtl">
@@ -215,8 +215,7 @@ export const MENUBAR_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'menubar-tokens',
     title: 'Token Inspector',
-    description:
-      'Inspect the menubar shell and trigger tokens alongside the inherited dropdown-menu panel and item tokens.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsMenubarPreviewComponent,
       containerClass: 'w-full',
@@ -230,121 +229,58 @@ export const MENUBAR_DOC: ComponentDoc = {
           id: 'menubar-root',
           label: 'Menubar',
           selector: '[data-token-target="menubar-root"]',
-          description:
-            'The menubar root controls the persistent horizontal shell, border, radius, padding, gap, color, and shadow.',
           tokens: [
             '--frame-menubar-bg',
             '--frame-menubar-color',
             '--frame-menubar-border',
             '--frame-menubar-radius',
             '--frame-menubar-padding',
-            '--frame-menubar-gap',
-            '--frame-menubar-shadow',
           ],
         },
         {
           id: 'menubar-trigger',
           label: 'Trigger',
           selector: '[data-token-target="menubar-trigger"]',
-          description:
-            'Trigger tokens control the top-level menu labels and their hover, focus, and open states.',
           tokens: [
-            '--frame-menubar-trigger-height',
-            '--frame-menubar-trigger-padding-x',
-            '--frame-menubar-trigger-gap',
-            '--frame-menubar-trigger-radius',
-            '--frame-menubar-trigger-font-size',
-            '--frame-menubar-trigger-font-weight',
-            '--frame-menubar-trigger-bg',
-            '--frame-menubar-trigger-color',
-            '--frame-menubar-trigger-hover-bg',
-            '--frame-menubar-trigger-hover-color',
-            '--frame-menubar-trigger-open-bg',
-            '--frame-menubar-trigger-open-color',
-            '--frame-menubar-trigger-focus-shadow',
+            '--frame-menubar-height',
+            '--frame-menubar-active-bg',
+            '--frame-menubar-active-color',
           ],
         },
         {
           id: 'menubar-panel',
           label: 'Menu panel',
           selector: '[data-token-target="menubar-panel"]',
-          description:
-            'Menubar panels reuse the dropdown-menu panel token contract for overlay surfaces.',
           tokens: [
-            '--frame-dropdown-menu-panel-min-width',
-            '--frame-dropdown-menu-panel-radius',
-            '--frame-dropdown-menu-panel-bg',
-            '--frame-dropdown-menu-panel-color',
-            '--frame-dropdown-menu-panel-border',
-            '--frame-dropdown-menu-panel-shadow',
-            '--frame-dropdown-menu-panel-padding',
+            '--frame-dropdown-menu-min-width',
+            '--frame-dropdown-menu-radius',
+            '--frame-dropdown-menu-bg',
+            '--frame-dropdown-menu-color',
+            '--frame-dropdown-menu-border',
+            '--frame-dropdown-menu-shadow',
+            '--frame-dropdown-menu-padding',
           ],
         },
         {
           id: 'menubar-item',
           label: 'Item',
           selector: '[data-token-target="menubar-item"]',
-          description:
-            'Menu rows reuse dropdown-menu item tokens for spacing, radius, typography, hover, disabled, and destructive states.',
           tokens: [
-            '--frame-dropdown-menu-item-gap',
             '--frame-dropdown-menu-item-height',
-            '--frame-dropdown-menu-item-radius',
-            '--frame-dropdown-menu-item-padding',
-            '--frame-dropdown-menu-item-font-size',
-            '--frame-dropdown-menu-item-hover-bg',
-            '--frame-dropdown-menu-item-hover-color',
-            '--frame-dropdown-menu-item-disabled-opacity',
-            '--frame-dropdown-menu-item-destructive-color',
+            '--frame-dropdown-menu-active-bg',
+            '--frame-dropdown-menu-active-color',
           ],
-        },
-        {
-          id: 'menubar-label',
-          label: 'Label',
-          selector: '[data-token-target="menubar-label"]',
-          description: 'Labels use the inherited dropdown-menu section heading tokens.',
-          tokens: [
-            '--frame-dropdown-menu-label-color',
-            '--frame-dropdown-menu-label-font-size',
-            '--frame-dropdown-menu-label-font-weight',
-          ],
-        },
-        {
-          id: 'menubar-separator',
-          label: 'Separator',
-          selector: '[data-token-target="menubar-separator"]',
-          description: 'Separators divide menubar content groups using dropdown-menu separator tokens.',
-          tokens: ['--frame-dropdown-menu-separator-margin', '--frame-dropdown-menu-separator-bg'],
-        },
-        {
-          id: 'menubar-shortcut',
-          label: 'Shortcut',
-          selector: '[data-token-target="menubar-shortcut"]',
-          description: 'Shortcut copy inherits the dropdown-menu keyboard hint treatment.',
-          tokens: [
-            '--frame-dropdown-menu-shortcut-gap',
-            '--frame-dropdown-menu-shortcut-color',
-            '--frame-dropdown-menu-shortcut-font-size',
-          ],
-        },
-        {
-          id: 'menubar-indicator',
-          label: 'Indicator',
-          selector: '[data-token-target="menubar-indicator"]',
-          description: 'Checkbox and radio items reserve indicator space through the shared token.',
-          tokens: ['--frame-dropdown-menu-indicator-size'],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override menubar tokens for the persistent shell and trigger state, and dropdown-menu tokens for the opened panels.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview customizes the menubar shell, trigger open state, and panel radius.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsMenubarPreviewComponent,
         inputs: {
@@ -353,9 +289,9 @@ export const MENUBAR_DOC: ComponentDoc = {
             style: `--frame-menubar-radius: var(--frame-radius-full);
 --frame-menubar-bg: color-mix(in srgb, var(--frame-primary) 8%, var(--frame-surface));
 --frame-menubar-border: color-mix(in srgb, var(--frame-primary) 20%, var(--frame-border));
---frame-menubar-trigger-open-bg: var(--frame-primary);
---frame-menubar-trigger-open-color: var(--frame-primary-foreground);
---frame-dropdown-menu-panel-radius: var(--frame-radius-lg);`,
+--frame-menubar-active-bg: var(--frame-primary);
+--frame-menubar-active-color: var(--frame-primary-foreground);
+--frame-dropdown-menu-radius: var(--frame-radius-lg);`,
           },
         },
       },
@@ -465,22 +401,10 @@ ${basicHtml}
   --frame-menubar-color: var(--frame-surface-foreground);
   --frame-menubar-border: var(--frame-border);
   --frame-menubar-radius: var(--frame-radius-md);
-  --frame-menubar-padding: 0.25rem;
-  --frame-menubar-gap: 0.25rem;
-  --frame-menubar-shadow: var(--frame-shadow-sm);
-  --frame-menubar-trigger-height: 2rem;
-  --frame-menubar-trigger-padding-x: 0.75rem;
-  --frame-menubar-trigger-gap: 0.375rem;
-  --frame-menubar-trigger-radius: var(--frame-radius-sm);
-  --frame-menubar-trigger-font-size: 0.875rem;
-  --frame-menubar-trigger-font-weight: 500;
-  --frame-menubar-trigger-bg: transparent;
-  --frame-menubar-trigger-color: var(--frame-menubar-color);
-  --frame-menubar-trigger-hover-bg: color-mix(in srgb, var(--frame-accent) 48%, transparent);
-  --frame-menubar-trigger-hover-color: var(--frame-menubar-color);
-  --frame-menubar-trigger-open-bg: var(--frame-accent);
-  --frame-menubar-trigger-open-color: var(--frame-accent-foreground);
-  --frame-menubar-trigger-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-ring) 24%, transparent);
+  --frame-menubar-padding: var(--frame-density-panel-padding-sm);
+  --frame-menubar-height: var(--frame-density-control-height-sm);
+  --frame-menubar-active-bg: var(--frame-accent);
+  --frame-menubar-active-color: var(--frame-accent-foreground);
   `,
 };
 

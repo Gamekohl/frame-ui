@@ -1,22 +1,20 @@
-@import './_vars.css';
-
 .frame-separator {
   display: block;
   flex-shrink: 0;
   border: 0;
-  border-radius: var(--frame-separator-radius);
-  background: var(--frame-separator-color);
+  border-radius: var(--frame-radius-sm);
+  background: var(--frame-separator-color, var(--frame-border));
 }
 
 .frame-separator[data-orientation='horizontal'] {
-  inline-size: var(--frame-separator-horizontal-width);
-  block-size: var(--frame-separator-thickness);
-  margin-block: var(--frame-separator-horizontal-margin-block);
+  inline-size: 100%;
+  block-size: var(--frame-separator-thickness, 1px);
+  margin-block: 0;
 }
 
 .frame-separator[data-orientation='vertical'] {
-  inline-size: var(--frame-separator-thickness);
-  block-size: var(--frame-separator-vertical-height);
+  inline-size: var(--frame-separator-thickness, 1px);
+  block-size: 100%;
   min-block-size: 1em;
-  margin-inline: var(--frame-separator-vertical-margin-inline);
+  margin-inline: 0;
 }

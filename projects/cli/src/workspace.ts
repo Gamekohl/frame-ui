@@ -128,10 +128,10 @@ export function editBuildStyles(
   };
 }
 
-export function sourceFiles(folder: string): string[] {
+export function sourceFiles(folder: string, extension = /\.ts$/): string[] {
   return fs
     .readdirSync(folder, { recursive: true, encoding: 'utf8' })
-    .filter((file) => file.endsWith('.ts') && !/\.(spec|d)\.ts$/.test(file) && !file.includes('node_modules'))
+    .filter((file) => extension.test(file) && !/\.(spec|d)\.ts$/.test(file) && !file.includes('node_modules'))
     .map((file) => path.join(folder, file));
 }
 

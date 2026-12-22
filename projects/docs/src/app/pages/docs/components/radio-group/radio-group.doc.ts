@@ -104,42 +104,19 @@ const invalidHtml = `<fieldset frFieldSet>
 
 const customCss = `.accent-radios {
   --frame-radio-group-gap: 0.875rem;
-  --frame-radio-group-item-size: 1.125rem;
-  --frame-radio-group-item-dot-size: 0.5625rem;
-  --frame-radio-group-item-border: color-mix(in srgb, var(--frame-primary) 28%, var(--frame-border));
-  --frame-radio-group-item-hover-border: color-mix(in srgb, var(--frame-primary) 68%, var(--frame-border));
-  --frame-radio-group-item-checked-border: var(--frame-primary);
-  --frame-radio-group-item-color: var(--frame-primary);
-  --frame-radio-group-item-focus-shadow: 0 0 0 4px color-mix(in srgb, var(--frame-primary) 18%, transparent);
+  --frame-radio-group-size: 1.125rem;
+  --frame-radio-group-border: color-mix(in srgb, var(--frame-primary) 28%, var(--frame-border));
+  --frame-radio-group-checked-color: var(--frame-primary);
 }`;
 
-const tokens = `--frame-radio-group-gap: 0.75rem;
---frame-radio-group-horizontal-gap: 1rem;
---frame-radio-group-card-gap: 0.75rem;
---frame-radio-group-card-padding: 1rem;
+const tokens = `--frame-radio-group-gap: var(--frame-density-gap-lg);
+--frame-radio-group-size: 1rem;
+--frame-radio-group-bg: var(--frame-surface);
+--frame-radio-group-border: var(--frame-border);
+--frame-radio-group-checked-color: var(--frame-primary);
+--frame-radio-group-card-padding: var(--frame-density-panel-padding-md);
 --frame-radio-group-card-radius: var(--frame-radius-lg);
---frame-radio-group-card-bg: var(--frame-surface);
---frame-radio-group-card-border: var(--frame-border);
---frame-radio-group-card-hover-border: color-mix(in srgb, var(--frame-border) 70%, var(--frame-foreground));
---frame-radio-group-card-checked-border: var(--frame-primary);
---frame-radio-group-card-checked-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-primary) 14%, transparent);
---frame-radio-group-card-disabled-opacity: 0.55;
---frame-radio-group-card-meta-color: var(--frame-muted-foreground);
---frame-radio-group-card-meta-font-size: 0.875rem;
---frame-radio-group-card-meta-font-weight: 600;
---frame-radio-group-item-size: 1rem;
---frame-radio-group-item-bg: var(--frame-surface);
---frame-radio-group-item-border: var(--frame-border);
---frame-radio-group-item-color: var(--frame-primary);
---frame-radio-group-item-hover-border: color-mix(in srgb, var(--frame-border) 72%, var(--frame-foreground));
---frame-radio-group-item-checked-border: var(--frame-primary);
---frame-radio-group-item-checked-bg: var(--frame-surface);
---frame-radio-group-item-dot-size: 0.5rem;
---frame-radio-group-item-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-ring) 32%, transparent);
---frame-radio-group-item-invalid-border: var(--frame-destructive);
---frame-radio-group-item-disabled-opacity: 0.5;
---frame-radio-group-transition-duration: 150ms;
---frame-radio-group-transition-easing: ease;`;
+--frame-radio-group-card-bg: var(--frame-surface);`;
 
 export const RADIO_GROUP_DOC: ComponentDoc = {
   slug: 'radio-group',
@@ -194,8 +171,7 @@ export const RADIO_GROUP_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the group, field, radio item, content, label, description, or disabled item to inspect the tokens that shape the radio group pattern.',
+    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsRadioGroupPreviewComponent,
       containerClass: 'block',
@@ -207,102 +183,50 @@ export const RADIO_GROUP_DOC: ComponentDoc = {
           id: 'group',
           label: 'Radio group',
           selector: '[data-token-target="radio-group"]',
-          description: 'The group controls vertical or horizontal spacing between radio rows.',
-          tokens: ['--frame-radio-group-gap', '--frame-radio-group-horizontal-gap'],
+          tokens: [
+            '--frame-radio-group-gap',
+          ],
         },
         {
           id: 'card',
           label: 'Choice card',
           selector: '[data-token-target="radio-card"]',
-          description: 'Card tokens style the first-class choice card option for card-based radio groups.',
           tokens: [
-            '--frame-radio-group-card-gap',
             '--frame-radio-group-card-padding',
             '--frame-radio-group-card-radius',
             '--frame-radio-group-card-bg',
-            '--frame-radio-group-card-border',
-            '--frame-radio-group-card-hover-border',
-            '--frame-radio-group-card-checked-border',
-            '--frame-radio-group-card-checked-shadow',
-            '--frame-radio-group-card-disabled-opacity',
-          ],
-        },
-        {
-          id: 'card-meta',
-          label: 'Card meta',
-          selector: '[data-token-target="radio-card-meta"]',
-          description: 'Card meta tokens style trailing values, prices, or short status copy inside choice cards.',
-          tokens: [
-            '--frame-radio-group-card-meta-color',
-            '--frame-radio-group-card-meta-font-size',
-            '--frame-radio-group-card-meta-font-weight',
+            '--frame-radio-group-checked-color',
           ],
         },
         {
           id: 'field',
           label: 'Field row',
           selector: '[data-token-target="radio-field"]',
-          description: 'Field row spacing and text rhythm come from the shared Field primitives paired with each radio.',
-          tokens: ['--frame-field-gap', '--frame-field-content-gap'],
+          tokens: [
+            '--frame-field-gap',
+          ],
         },
         {
           id: 'item',
           label: 'Radio item',
           selector: '[data-token-target="radio-item"]',
-          description: 'The item tokens control size, track surface, border, checked state, dot size, focus ring, invalid treatment, and disabled opacity.',
           tokens: [
-            '--frame-radio-group-item-size',
-            '--frame-radio-group-item-bg',
-            '--frame-radio-group-item-border',
-            '--frame-radio-group-item-color',
-            '--frame-radio-group-item-hover-border',
-            '--frame-radio-group-item-checked-border',
-            '--frame-radio-group-item-checked-bg',
-            '--frame-radio-group-item-dot-size',
-            '--frame-radio-group-item-focus-shadow',
-            '--frame-radio-group-item-invalid-border',
-            '--frame-radio-group-item-disabled-opacity',
+            '--frame-radio-group-size',
+            '--frame-radio-group-bg',
+            '--frame-radio-group-border',
+            '--frame-radio-group-checked-color',
           ],
-        },
-        {
-          id: 'content',
-          label: 'Content stack',
-          selector: '[data-token-target="radio-content"]',
-          description: 'The content stack sets the gap between labels and supporting descriptions.',
-          tokens: ['--frame-field-content-gap'],
-        },
-        {
-          id: 'label',
-          label: 'Label',
-          selector: '[data-token-target="radio-label"]',
-          description: 'Radio labels use Field label tokens for type size, weight, and color.',
-          tokens: ['--frame-field-label-font-size', '--frame-field-label-font-weight', '--frame-field-label-color'],
-        },
-        {
-          id: 'description',
-          label: 'Description',
-          selector: '[data-token-target="radio-description"]',
-          description: 'Descriptions use Field description tokens for secondary copy.',
-          tokens: ['--frame-field-description-color', '--frame-field-description-font-size'],
-        },
-        {
-          id: 'disabled',
-          label: 'Disabled item',
-          selector: '[data-token-target="radio-disabled-item"]',
-          description: 'Disabled item opacity is controlled by the radio item disabled token.',
-          tokens: ['--frame-radio-group-item-disabled-opacity'],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Scope radio group token overrides to a wrapper when a form section needs a stronger selected state, larger target, or different focus treatment.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview increases the radio size and gives the selected indicator a stronger accent.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsRadioGroupPreviewComponent,
         inputs: {
@@ -503,8 +427,6 @@ export const RADIO_GROUP_DOC: ComponentDoc = {
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune radio group spacing, radio item sizing, checked state, focus ring, invalid state, and disabled opacity.',
   tokens,
 };
 

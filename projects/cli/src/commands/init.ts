@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import type { Options, Theme } from '../args.js';
+import type { Options } from '../args.js';
 import { printPlan, type Change, type Plan } from '../changes.js';
 import { planInstall } from '../package-manager.js';
 import { PromptSession } from '../prompt.js';
@@ -16,7 +16,6 @@ import {
   addTheme,
   CHART_STYLES,
   COMPONENT_STYLES,
-  detectTheme,
   importsStyles,
 } from '../styles.js';
 import {
@@ -34,7 +33,7 @@ import {
 import { localStyles } from './styles.js';
 
 /** The CLI and the libraries share their major version. */
-const FRAME_VERSION = readJson<{ version: string }>(
+export const FRAME_VERSION = readJson<{ version: string }>(
   path.join(import.meta.dirname, '../../package.json'),
 ).version.split('.')[0];
 export const ANGULAR_MAJOR = 22;
@@ -87,11 +86,10 @@ export async function runInit(options: Options): Promise<Plan | null> {
 export function planSetup(workspace: Workspace, app: App, options: Options): Plan {
   const css = findStylesheet(app);
   const cssText = css && fs.existsSync(css) ? fs.readFileSync(css, 'utf8') : '';
-  const theme = options.theme ?? detectTheme(cssText);
   const notes: string[] = [];
   const changes = [
-    planProvider(app, theme, notes),
-    css ? planStylesheet(app, css, cssText, theme, options) : planAngularJson(workspace, app, options),
+    planProvider(app, notes),
+    css ? planStylesheet(app, css, cssText, options) : planAngularJson(workspace, app, options),
   ].filter((change) => change !== undefined);
 
   return {
@@ -116,7 +114,7 @@ export function hasStyles(app: App, styles: string): boolean {
   );
 }
 
-function planProvider(app: App, theme: Theme, notes: string[]): Change | undefined {
+function planProvider(app: App, notes: string[]): Change | undefined {
   const file = findProvidersFile(app);
 
   if (!file) {
@@ -130,8 +128,7 @@ function planProvider(app: App, theme: Theme, notes: string[]): Change | undefin
     return undefined;
   }
 
-  const provider =
-    theme === 'class' ? "provideFrameUI({ theme: { using: 'class' } })" : 'provideFrameUI()';
+  const provider = 'provideFrameUI()';
   const withImport = addNamedImport(before, 'provideFrameUI', '@frame-ui-ng/components/theme');
   const object = findProvidersObject(parseSource(withImport));
 
@@ -152,14 +149,13 @@ function planStylesheet(
   app: App,
   file: string,
   text: string,
-  theme: Theme,
   options: Options,
 ): Change | undefined {
   const styles = neededStyles(app, options);
   const imported = addStyleImports(text, styles);
   // Only on first setup: an app that already runs FrameUI has made its choice about colors.
   const after =
-    options.tokens && styles.includes(COMPONENT_STYLES) ? addTheme(imported, theme) : imported;
+    options.tokens && styles.includes(COMPONENT_STYLES) ? addTheme(imported) : imported;
 
   return after === text
     ? undefined

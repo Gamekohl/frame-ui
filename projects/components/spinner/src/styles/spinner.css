@@ -1,36 +1,34 @@
-@import './_vars.css';
-
 .frame-spinner {
   box-sizing: border-box;
   display: inline-flex;
-  inline-size: var(--frame-spinner-size);
-  block-size: var(--frame-spinner-size);
+  inline-size: var(--frame-spinner-size, 1rem);
+  block-size: var(--frame-spinner-size, 1rem);
   flex: 0 0 auto;
-  border: var(--frame-spinner-stroke) solid var(--frame-spinner-track-color);
-  border-block-start-color: var(--frame-spinner-indicator-color);
-  border-radius: var(--frame-spinner-radius);
+  border: var(--frame-spinner-stroke, 2px) solid var(--frame-spinner-track-color, color-mix(in srgb, currentColor 24%, transparent));
+  border-block-start-color: var(--frame-spinner-color, currentColor);
+  border-radius: var(--frame-radius-full);
   color: currentColor;
-  animation: frame-spinner-spin var(--frame-spinner-duration) linear infinite;
+  animation: frame-spinner-spin var(--frame-spinner-duration, 700ms) linear infinite;
 }
 
-.frame-spinner[data-size='xs'] {
+.frame-spinner:where([data-size='xs']) {
   --frame-spinner-size: 0.75rem;
   --frame-spinner-stroke: 1.5px;
 }
 
-.frame-spinner[data-size='sm'] {
+.frame-spinner:where([data-size='sm']) {
   --frame-spinner-size: 0.875rem;
 }
 
-.frame-spinner[data-size='md'] {
+.frame-spinner:where([data-size='md']) {
   --frame-spinner-size: 1rem;
 }
 
-.frame-spinner[data-size='lg'] {
+.frame-spinner:where([data-size='lg']) {
   --frame-spinner-size: 1.25rem;
 }
 
-.frame-spinner[data-size='xl'] {
+.frame-spinner:where([data-size='xl']) {
   --frame-spinner-size: 1.75rem;
   --frame-spinner-stroke: 2.5px;
 }

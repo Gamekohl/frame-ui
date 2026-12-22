@@ -14,11 +14,6 @@ export const appConfig: ApplicationConfig = {
       }),
       withViewTransitions(),
     ),
-    provideFrameUI({
-      theme: {
-        controlledBy: 'app',
-        using: 'class',
-      },
-    }),
+    provideFrameUI(),
   ],
 };

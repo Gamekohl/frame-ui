@@ -18,7 +18,7 @@ import { chartCategories } from './chart-examples.data';
   imports: [RouterLink, RouterLinkActive, RouterOutlet, FrTooltipDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <main class="mx-auto flex max-w-350 flex-col gap-10 px-4 py-8 sm:px-6 xl:px-0">
+    <main class="mx-auto flex max-w-350 flex-col gap-10 px-4 py-8 sm:px-6 min-[90.5rem]:px-0">
       <section class="grid min-w-0 gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start">
         <nav
           class="docs-mobile-nav docs-blueprint-sheet lg:hidden"

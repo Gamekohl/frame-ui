@@ -57,6 +57,8 @@ export class BarChartLongLabelsHost {
   readonly data = [
     { service: 'checkout-orchestration-worker', latency: 242 },
     { service: 'customer-profile-enrichment-api', latency: 186 },
+    { service: 'invoice-rendering-pipeline', latency: 152 },
+    { service: 'inventory-reconciliation-job', latency: 131 },
   ];
   readonly series: FrChartSeries[] = [{ key: 'latency', label: 'Latency' }];
 }
