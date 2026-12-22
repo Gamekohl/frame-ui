@@ -1,5 +1,5 @@
 import { computed, signal } from '@angular/core';
-import { ThemeService } from '@frame-ui-ng/foundation';
+import { ThemeService } from '@frame-ui-ng/components/theme';
 
 import {
   DOCS_CUSTOM_COLOR_DEFAULTS,

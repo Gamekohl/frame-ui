@@ -52,7 +52,7 @@ describe('FrHoverCard', () => {
     fixture.detectChanges();
 
     expect(document.querySelector('.frame-hover-card__content')?.textContent).toContain('Content');
-    expect(trigger.getAttribute('data-state')).toBe('open');
+    expect(trigger.getAttribute('data-hover-card-state')).toBe('open');
 
     trigger.dispatchEvent(new MouseEvent('mouseleave'));
     fixture.detectChanges();
@@ -60,7 +60,7 @@ describe('FrHoverCard', () => {
     fixture.detectChanges();
 
     expect(document.querySelector('.frame-hover-card__content')).toBeNull();
-    expect(trigger.getAttribute('data-state')).toBe('closed');
+    expect(trigger.getAttribute('data-hover-card-state')).toBe('closed');
   });
 
   it('respects open delay', async () => {

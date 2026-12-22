@@ -1,22 +1,19 @@
 @import './_vars.css';
 
-[frInputField],
-frame-input-field {
+.frame-input-field {
   display: grid;
   gap: var(--frame-input-field-gap);
   width: 100%;
 }
 
-[frInputHeader],
-frame-input-header {
+.frame-input-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--frame-input-header-gap);
 }
 
-[frInputControl],
-frame-input-control {
+.frame-input-control {
   --frame-input-frame-color: var(--frame-frame-line-muted);
   position: relative;
   display: flex;
@@ -24,36 +21,32 @@ frame-input-control {
   width: 100%;
 }
 
-[frInputFieldGroup],
-frame-input-field-group {
+.frame-input-field-group {
   display: grid;
   gap: var(--frame-input-field-group-gap);
 }
 
-[frInputLabel],
-frame-input-label {
+.frame-input-label {
   font-size: var(--frame-input-label-font-size);
   font-weight: var(--frame-input-label-font-weight);
   line-height: 1.3;
 }
 
-[frInputDescription],
-frame-input-description {
+.frame-input-description {
   color: var(--frame-input-description-color);
   font-size: var(--frame-input-description-font-size);
   line-height: 1.45;
   margin: 0;
 }
 
-[frInputError],
-frame-input-error {
+.frame-input-error {
   color: var(--frame-input-error-color);
   font-size: var(--frame-input-error-font-size);
   line-height: 1.45;
   margin: 0;
 }
 
-[frInput] {
+.frame-input {
   box-sizing: border-box;
   appearance: none;
   -webkit-appearance: none;
@@ -85,29 +78,29 @@ frame-input-error {
     opacity var(--frame-input-root-transition-duration) ease;
 }
 
-[frInput]::placeholder {
+.frame-input::placeholder {
   color: var(--frame-input-root-placeholder-color);
 }
 
-[frInput]:where(:not(:disabled)):hover {
+.frame-input:where(:not(:disabled)):hover {
   border-color: var(--frame-input-root-hover-border);
 }
 
-[frInput]:focus-visible {
+.frame-input:focus-visible {
   border-color: var(--frame-input-root-focus-border);
   box-shadow: none;
   outline: 1px solid var(--frame-ring);
   outline-offset: 2px;
 }
 
-[frInput][aria-invalid='true'],
-[frInput].ng-invalid.ng-touched,
-[frInput].ng-invalid.ng-dirty {
+.frame-input[aria-invalid='true'],
+.frame-input.ng-invalid.ng-touched,
+.frame-input.ng-invalid.ng-dirty {
   border-color: var(--frame-input-root-invalid-border);
   box-shadow: none;
 }
 
-[frInput]:disabled {
+.frame-input:disabled {
   cursor: not-allowed;
   background: var(--frame-input-root-disabled-bg);
   border-color: var(--frame-input-root-disabled-border);
@@ -115,20 +108,20 @@ frame-input-error {
   opacity: var(--frame-input-root-disabled-opacity);
 }
 
-[frInput]:disabled::placeholder {
+.frame-input:disabled::placeholder {
   color: var(--frame-input-root-disabled-color);
 }
 
-[frInput]:read-only {
+.frame-input:read-only {
   background: var(--frame-input-root-readonly-bg);
 }
 
-[frInput][type='file'] {
+.frame-input[type='file'] {
   cursor: pointer;
   padding-block: var(--frame-input-file-padding-block);
 }
 
-[frInput][type='file']::file-selector-button {
+.frame-input[type='file']::file-selector-button {
   border: 1px solid var(--frame-border);
   border-radius: var(--frame-input-file-button-radius);
   background: var(--frame-input-file-button-bg);
@@ -145,13 +138,12 @@ frame-input-error {
     color var(--frame-input-file-button-transition-duration) ease;
 }
 
-[frInput][type='file']:where(:not(:disabled))::file-selector-button:hover {
+.frame-input[type='file']:where(:not(:disabled))::file-selector-button:hover {
   background: var(--frame-input-file-button-hover-bg);
   border-color: var(--frame-input-root-hover-border);
 }
 
-[frInputBadge],
-frame-input-badge {
+.frame-input-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;

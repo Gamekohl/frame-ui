@@ -1,6 +1,6 @@
 @import './_vars.css';
 
-[frAlert] {
+.frame-alert {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: var(--frame-alert-root-gap, 0.75rem);
@@ -14,7 +14,7 @@
   padding-inline: var(--frame-alert-root-padding-x, 1rem);
 }
 
-[frAlertIcon] {
+.frame-alert__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -27,51 +27,51 @@
   margin-right: 0.125rem;
 }
 
-[frAlert] > :not([frAlertIcon]) {
+.frame-alert > :not(.frame-alert__icon) {
   grid-column: 2;
   min-width: 0;
 }
 
-[frAlert][data-variant='destructive'] {
+.frame-alert[data-variant='destructive'] {
   background: var(--frame-alert-root-destructive-bg, color-mix(in srgb, var(--frame-destructive) 10%, var(--frame-surface)));
   border-color: var(--frame-alert-root-destructive-border, color-mix(in srgb, var(--frame-destructive) 28%, var(--frame-border)));
   color: var(--frame-alert-root-destructive-color, var(--frame-surface-foreground));
 }
 
-[frAlert][data-variant='success'] {
+.frame-alert[data-variant='success'] {
   background: var(--frame-alert-root-success-bg, color-mix(in srgb, var(--frame-success) 10%, var(--frame-surface)));
   border-color: var(--frame-alert-root-success-border, color-mix(in srgb, var(--frame-success) 28%, var(--frame-border)));
   color: var(--frame-alert-root-success-color, var(--frame-surface-foreground));
 }
 
-[frAlert][data-variant='danger'] {
+.frame-alert[data-variant='danger'] {
   background: var(--frame-alert-root-danger-bg, color-mix(in srgb, var(--frame-warning) 10%, var(--frame-surface)));
   border-color: var(--frame-alert-root-danger-border, color-mix(in srgb, var(--frame-warning) 30%, var(--frame-border)));
   color: var(--frame-alert-root-danger-color, var(--frame-surface-foreground));
 }
 
-[frAlert][data-variant='info'] {
+.frame-alert[data-variant='info'] {
   background: var(--frame-alert-root-info-bg, color-mix(in srgb, var(--frame-info) 10%, var(--frame-surface)));
   border-color: var(--frame-alert-root-info-border, color-mix(in srgb, var(--frame-info) 28%, var(--frame-border)));
   color: var(--frame-alert-root-info-color, var(--frame-surface-foreground));
 }
 
-[frAlertTitle] {
+.frame-alert__title {
   margin: 0;
   font-size: var(--frame-alert-title-font-size, 0.9375rem);
   font-weight: var(--frame-alert-title-font-weight, 600);
   line-height: 1.2;
 }
 
-[frAlertDescription] {
+.frame-alert__description {
   color: var(--frame-alert-description-color, var(--frame-muted-foreground));
   font-size: var(--frame-alert-description-font-size, 0.875rem);
   line-height: var(--frame-alert-description-line-height, 1.5);
 }
 
-[frAlert][data-variant='destructive'] [frAlertDescription],
-[frAlert][data-variant='success'] [frAlertDescription],
-[frAlert][data-variant='danger'] [frAlertDescription],
-[frAlert][data-variant='info'] [frAlertDescription] {
+.frame-alert[data-variant='destructive'] .frame-alert__description,
+.frame-alert[data-variant='success'] .frame-alert__description,
+.frame-alert[data-variant='danger'] .frame-alert__description,
+.frame-alert[data-variant='info'] .frame-alert__description {
   color: color-mix(in srgb, currentColor 72%, var(--frame-muted-foreground));
 }

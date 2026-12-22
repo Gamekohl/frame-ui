@@ -1,3 +1,2 @@
-@import './foundation/src/styles/foundation.css';
-@import './components/src/styles/components.css';
-@import './charts/src/styles/chart.css';
+@import './components/styles.css';
+@import './charts/styles.css';

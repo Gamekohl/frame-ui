@@ -1,6 +1,6 @@
 @import './_vars.css';
 
-frame-popover {
+.frame-popover {
   display: inline-block;
 }
 
@@ -8,7 +8,7 @@ frame-popover {
   display: inline-flex;
 }
 
-[frPopoverTrigger] {
+.frame-popover__trigger {
   cursor: pointer;
 }
 
@@ -48,13 +48,11 @@ frame-popover {
   --frame-popover-transform-origin: right;
 }
 
-[frPopoverHeader],
 .frame-popover__header {
   display: grid;
   gap: var(--frame-popover-header-gap);
 }
 
-[frPopoverTitle],
 .frame-popover__title {
   margin: 0;
   color: var(--frame-popover-title-color);
@@ -63,7 +61,6 @@ frame-popover {
   line-height: 1.2;
 }
 
-[frPopoverDescription],
 .frame-popover__description {
   margin: 0;
   color: var(--frame-popover-description-color);
@@ -71,13 +68,11 @@ frame-popover {
   line-height: 1.45;
 }
 
-[frPopoverBody],
 .frame-popover__body {
   display: grid;
   gap: var(--frame-popover-body-gap);
 }
 
-[frPopoverFooter],
 .frame-popover__footer {
   display: flex;
   flex-wrap: wrap;
@@ -85,11 +80,11 @@ frame-popover {
   gap: var(--frame-popover-footer-gap);
 }
 
-[frPopoverClose] {
+.frame-popover__close {
   border-radius: var(--frame-popover-close-radius);
 }
 
-[frPopoverClose]:where(:hover, :focus-visible) {
+.frame-popover__close:where(:hover, :focus-visible) {
   background: var(--frame-popover-close-hover-bg);
 }
 

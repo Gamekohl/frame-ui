@@ -1,7 +1,7 @@
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideFrameUI } from '@frame-ui-ng/foundation';
+import { provideFrameUI } from '@frame-ui-ng/components/theme';
 import { App } from './app';
 
 describe('App', () => {

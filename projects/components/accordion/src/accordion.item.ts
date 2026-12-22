@@ -67,7 +67,7 @@ export class FrAccordionItem {
 
   readonly open = computed(() => this.expanded());
   readonly contentHeight = signal('0px');
-  readonly triggerId = computed(() => `frame-accordion-trigger-${this.cdkItem.id}`);
+  readonly triggerId = signal(`frame-accordion-trigger-${this.cdkItem.id}`);
   readonly contentId = computed(() => `frame-accordion-content-${this.cdkItem.id}`);
 
   constructor() {

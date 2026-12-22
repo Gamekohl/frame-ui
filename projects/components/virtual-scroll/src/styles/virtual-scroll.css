@@ -1,12 +1,10 @@
-[frVirtualViewport],
-frame-virtual-viewport {
+.frame-virtual-scroll__viewport {
   display: block;
   overflow: auto;
   position: relative;
 }
 
-[frVirtualList],
-frame-virtual-list {
+.frame-virtual-scroll__list {
   display: block;
   border: 1px solid var(--frame-border);
   border-radius: var(--frame-virtual-list-radius, var(--frame-radius-lg));
@@ -14,20 +12,17 @@ frame-virtual-list {
   overflow: hidden;
 }
 
-[frVirtualPanel],
-frame-virtual-panel {
+.frame-virtual-scroll__panel {
   overflow: hidden;
 }
 
-[frVirtualContent],
-frame-virtual-content {
+.frame-virtual-scroll__content {
   display: block;
   min-width: 100%;
   box-sizing: border-box;
 }
 
-[frVirtualItem],
-frame-virtual-item {
+.frame-virtual-scroll__item {
   display: flex;
   align-items: center;
   gap: 0.875rem;
@@ -42,13 +37,11 @@ frame-virtual-item {
   box-sizing: border-box;
 }
 
-[frVirtualItem]:hover,
-frame-virtual-item:hover {
+.frame-virtual-scroll__item:hover {
   background: color-mix(in srgb, var(--frame-accent) 80%, transparent);
 }
 
-[frVirtualItemMeta],
-frame-virtual-item-meta {
+.frame-virtual-scroll__item-meta {
   color: var(--frame-muted-foreground);
   font-size: 0.75rem;
 }

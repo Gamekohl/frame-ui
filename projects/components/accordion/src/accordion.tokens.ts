@@ -1,4 +1,4 @@
-import { InjectionToken, Signal } from '@angular/core';
+import { InjectionToken, Signal, WritableSignal } from '@angular/core';
 
 import { FrAccordionType } from './accordion.types';
 
@@ -14,7 +14,7 @@ export interface FrAccordionItemContext {
   readonly contentId: Signal<string>;
   readonly disabled: Signal<boolean>;
   readonly open: Signal<boolean>;
-  readonly triggerId: Signal<string>;
+  readonly triggerId: WritableSignal<string>;
   toggle(): void;
 }
 

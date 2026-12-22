@@ -6,32 +6,6 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "foundation": {
-      "projectType": "library",
-      "root": "projects/foundation",
-      "sourceRoot": "projects/foundation/src",
-      "prefix": "frame",
-      "architect": {
-        "build": {
-          "builder": "@angular/build:ng-packagr",
-          "configurations": {
-            "production": {
-              "tsConfig": "projects/foundation/tsconfig.lib.prod.json"
-            },
-            "development": {
-              "tsConfig": "projects/foundation/tsconfig.lib.json"
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "test": {
-          "builder": "@angular/build:unit-test",
-          "options": {
-            "tsConfig": "projects/foundation/tsconfig.spec.json"
-          }
-        }
-      }
-    },
     "playground": {
       "projectType": "application",
       "schematics": {},
@@ -50,7 +24,10 @@
                 "input": "projects/playground/public"
               }
             ],
-            "styles": ["projects/frame-ui-local.css", "projects/playground/src/styles.css"]
+            "styles": [
+              "projects/frame-ui-local.css",
+              "projects/playground/src/styles.css"
+            ]
           },
           "configurations": {
             "production": {
@@ -157,7 +134,10 @@
             "browser": "projects/templates/store/main.ts",
             "index": "projects/templates/store/index.html",
             "tsConfig": "projects/templates/store/tsconfig.monorepo.json",
-            "styles": ["projects/frame-ui-local.css", "projects/templates/store/styles.css"]
+            "styles": [
+              "projects/frame-ui-local.css",
+              "projects/templates/store/styles.css"
+            ]
           },
           "configurations": {
             "production": {
@@ -275,11 +255,18 @@
                 "input": "projects/docs/public"
               }
             ],
-            "styles": ["projects/frame-ui-local.css", "projects/docs/src/styles.css"],
+            "styles": [
+              "projects/frame-ui-local.css",
+              "projects/docs/src/styles.css"
+            ],
             "server": "projects/docs/src/main.server.ts",
             "outputMode": "server",
             "security": {
-              "allowedHosts": ["localhost", "frame-ui.com", "*.frame-ui.com"]
+              "allowedHosts": [
+                "localhost",
+                "frame-ui.com",
+                "*.frame-ui.com"
+              ]
             },
             "ssr": {
               "entry": "projects/docs/src/server.ts"
@@ -369,7 +356,10 @@
                 "input": "projects/ai-composer-eval/public"
               }
             ],
-            "styles": ["projects/frame-ui-local.css", "projects/ai-composer-eval/src/styles.css"]
+            "styles": [
+              "projects/frame-ui-local.css",
+              "projects/ai-composer-eval/src/styles.css"
+            ]
           },
           "configurations": {
             "production": {

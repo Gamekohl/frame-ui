@@ -1,8 +1,6 @@
 @import './_vars.css';
 
-.frame-input-group,
-[frInputGroup],
-frame-input-group {
+.frame-input-group {
   display: flex;
   align-items: stretch;
   width: 100%;
@@ -17,9 +15,7 @@ frame-input-group {
     background-color var(--frame-input-group-transition-duration) ease;
 }
 
-.frame-input-group:where(:focus-within),
-[frInputGroup]:where(:focus-within),
-frame-input-group:where(:focus-within) {
+.frame-input-group:where(:focus-within) {
   border-color: var(--frame-input-group-focus-border);
   box-shadow: var(--frame-input-group-focus-shadow);
   outline: 1px solid var(--frame-ring);
@@ -32,16 +28,13 @@ frame-input-group:where(:focus-within) {
   border-color: var(--frame-input-root-invalid-border);
 }
 
-.frame-input-group:has([frInputGroupInput]:disabled),
-[frInputGroup]:has([frInputGroupInput]:disabled),
-frame-input-group:has([frInputGroupInput]:disabled) {
+.frame-input-group:has(.frame-input-group__input:disabled) {
   background: var(--frame-input-group-disabled-bg);
   border-color: var(--frame-input-group-disabled-border);
   opacity: var(--frame-input-root-disabled-opacity);
 }
 
-.frame-input-group__input,
-[frInputGroupInput] {
+.frame-input-group__input {
   box-sizing: border-box;
   flex: 1 1 0%;
   width: auto;
@@ -56,26 +49,27 @@ frame-input-group:has([frInputGroupInput]:disabled) {
   outline: none;
 }
 
-.frame-input-group__input:disabled,
-[frInputGroupInput]:disabled {
+.frame-input-group__input:is(:disabled, :read-only) {
+  background: transparent;
+}
+
+.frame-input-group__input:disabled {
   cursor: not-allowed;
+  opacity: 1;
   color: var(--frame-input-group-disabled-color);
 }
 
-.frame-input-group__input:disabled::placeholder,
-[frInputGroupInput]:disabled::placeholder {
+.frame-input-group__input:disabled::placeholder {
   color: var(--frame-input-group-disabled-color);
 }
 
-.frame-input-group__input:focus-visible,
-[frInputGroupInput]:focus-visible {
+.frame-input-group__input:focus-visible {
   border: 0;
   box-shadow: none;
+  outline: none;
 }
 
-.frame-input-group__addon,
-[frInputGroupAddon],
-frame-input-group-addon {
+.frame-input-group__addon {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -89,16 +83,12 @@ frame-input-group-addon {
   white-space: nowrap;
 }
 
-.frame-input-group__addon:has(> .frame-button),
-[frInputGroupAddon]:has(> .frame-button),
-frame-input-group-addon:has(> .frame-button) {
+.frame-input-group__addon:has(> .frame-button) {
   align-items: stretch;
   padding-inline: 0;
 }
 
-.frame-input-group__addon > .frame-button,
-[frInputGroupAddon] > .frame-button,
-frame-input-group-addon > .frame-button {
+.frame-input-group__addon > .frame-button {
   block-size: 100%;
   min-block-size: 100%;
   border: 0;
@@ -106,56 +96,37 @@ frame-input-group-addon > .frame-button {
   box-shadow: none;
 }
 
-.frame-input-group__addon > .frame-button:focus-visible,
-[frInputGroupAddon] > .frame-button:focus-visible,
-frame-input-group-addon > .frame-button:focus-visible {
+.frame-input-group__addon > .frame-button:focus-visible {
   outline-offset: -2px;
 }
 
-.frame-input-group:has([frInputGroupInput]:disabled) .frame-input-group__addon,
-.frame-input-group:has([frInputGroupInput]:disabled) [frInputGroupAddon],
-[frInputGroup]:has([frInputGroupInput]:disabled) .frame-input-group__addon,
-[frInputGroup]:has([frInputGroupInput]:disabled) [frInputGroupAddon],
-frame-input-group:has([frInputGroupInput]:disabled) .frame-input-group__addon,
-frame-input-group:has([frInputGroupInput]:disabled) [frInputGroupAddon] {
+.frame-input-group:has(.frame-input-group__input:disabled) .frame-input-group__addon {
   color: var(--frame-input-group-disabled-color);
 }
 
-.frame-input-group__addon[data-align='inline-start'],
-[frInputGroupAddon][data-align='inline-start'],
-frame-input-group-addon[data-align='inline-start'] {
+.frame-input-group__addon[data-align='inline-start'] {
   border-inline-end: 1px solid var(--frame-input-group-addon-border);
 }
 
-.frame-input-group__addon[data-align='inline-end'],
-[frInputGroupAddon][data-align='inline-end'],
-frame-input-group-addon[data-align='inline-end'] {
+.frame-input-group__addon[data-align='inline-end'] {
   border-inline-start: 1px solid var(--frame-input-group-addon-border);
 }
 
-.frame-input-group__addon[data-variant='ghost'],
-[frInputGroupAddon][data-variant='ghost'],
-frame-input-group-addon[data-variant='ghost'] {
+.frame-input-group__addon[data-variant='ghost'] {
   min-inline-size: auto;
   border-inline: 0;
   background: transparent;
 }
 
-.frame-input-group__addon[data-align='inline-start'][data-variant='ghost'],
-[frInputGroupAddon][data-align='inline-start'][data-variant='ghost'],
-frame-input-group-addon[data-align='inline-start'][data-variant='ghost'] {
+.frame-input-group__addon[data-align='inline-start'][data-variant='ghost'] {
   padding-inline-end: 0;
 }
 
-.frame-input-group__addon[data-align='inline-end'][data-variant='ghost'],
-[frInputGroupAddon][data-align='inline-end'][data-variant='ghost'],
-frame-input-group-addon[data-align='inline-end'][data-variant='ghost'] {
+.frame-input-group__addon[data-align='inline-end'][data-variant='ghost'] {
   padding-inline-start: 0.25rem;
 }
 
-.frame-input-group__text,
-[frInputGroupText],
-frame-input-group-text {
+.frame-input-group__text {
   font-size: var(--frame-input-group-text-font-size);
   font-weight: var(--frame-input-group-text-font-weight);
   line-height: 1;

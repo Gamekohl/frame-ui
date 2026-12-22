@@ -493,6 +493,7 @@ export class FrSidebarMenuItem {}
     '[attr.data-size]': 'size()',
     '[attr.data-variant]': 'variant()',
     '[attr.aria-disabled]': 'disabled() ? "true" : null',
+    '[attr.disabled]': 'disabled() ? "" : null',
     '[attr.tabindex]': 'disabled() ? -1 : null',
     '(click)': 'handleClick($event)',
   },
@@ -578,6 +579,7 @@ export class FrSidebarMenuSubItem {}
     '[attr.data-active]': 'active() ? "" : null',
     '[attr.data-disabled]': 'disabled() ? "" : null',
     '[attr.aria-disabled]': 'disabled() ? "true" : null',
+    '[attr.disabled]': 'disabled() ? "" : null',
     '(click)': 'handleClick($event)',
   },
 })

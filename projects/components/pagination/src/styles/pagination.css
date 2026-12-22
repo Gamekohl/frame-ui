@@ -1,13 +1,13 @@
 @import './_vars.css';
 
-[frPagination],
-nav[frPagination] {
+.frame-pagination,
+nav.frame-pagination {
   display: flex;
   justify-content: center;
   color: var(--frame-pagination-color);
 }
 
-[frPaginationContent] {
+.frame-pagination__content {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -18,14 +18,11 @@ nav[frPagination] {
   list-style: none;
 }
 
-[frPaginationItem] {
+.frame-pagination__item {
   display: inline-flex;
   align-items: center;
 }
 
-[frPaginationLink],
-[frPaginationPrevious],
-[frPaginationNext],
 .frame-pagination__link {
   box-sizing: border-box;
   position: relative;
@@ -63,9 +60,6 @@ nav[frPagination] {
   padding-block: 0;
 }
 
-[frPaginationLink]:where(:not([data-disabled])):hover,
-[frPaginationPrevious]:where(:not([data-disabled])):hover,
-[frPaginationNext]:where(:not([data-disabled])):hover,
 .frame-pagination__link:where(:not([data-disabled])):hover {
   background: var(--frame-pagination-link-hover-bg);
   border-color: var(--frame-frame-accent, var(--frame-primary));
@@ -74,9 +68,6 @@ nav[frPagination] {
   box-shadow: 2px 2px 0 color-mix(in srgb, var(--frame-frame-line-muted, var(--frame-border)) 82%, transparent);
 }
 
-[frPaginationLink]:focus-visible,
-[frPaginationPrevious]:focus-visible,
-[frPaginationNext]:focus-visible,
 .frame-pagination__link:focus-visible {
   outline: none;
   border-color: var(--frame-frame-accent, var(--frame-ring));
@@ -84,14 +75,12 @@ nav[frPagination] {
   transform: translate(-1px, -1px);
 }
 
-[frPaginationLink][data-active],
 .frame-pagination__link[data-active] {
   border-color: var(--frame-pagination-link-active-border);
   background: var(--frame-pagination-link-active-bg);
   color: var(--frame-pagination-link-active-color);
 }
 
-[frPaginationLink][data-active]::before,
 .frame-pagination__link[data-active]::before {
   --frame-pagination-link-corner-size: clamp(
     0px,
@@ -114,9 +103,6 @@ nav[frPagination] {
   pointer-events: none;
 }
 
-[frPaginationLink][data-disabled],
-[frPaginationPrevious][data-disabled],
-[frPaginationNext][data-disabled],
 .frame-pagination__link[data-disabled] {
   cursor: not-allowed;
   opacity: var(--frame-pagination-link-disabled-opacity);
@@ -147,8 +133,7 @@ nav[frPagination] {
   transform: scaleX(-1);
 }
 
-[frPaginationEllipsis],
-frame-pagination-ellipsis {
+.frame-pagination__ellipsis {
   display: inline-flex;
   min-inline-size: var(--frame-pagination-link-size);
   min-block-size: var(--frame-pagination-link-size);

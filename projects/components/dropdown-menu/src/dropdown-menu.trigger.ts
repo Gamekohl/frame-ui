@@ -181,6 +181,22 @@ abstract class FrDropdownMenuTriggerBase implements DoCheck, OnDestroy {
 @Directive({
   selector: '[frDropdownMenuTrigger]',
   exportAs: 'frDropdownMenuTrigger',
+  // The `frDropdownMenu` wrapper is only needed for its options.
+  providers: [
+    {
+      provide: FrDropdownMenuTree,
+      useFactory: () =>
+        inject(FrDropdownMenuTree, { optional: true, skipSelf: true }) ?? new FrDropdownMenuTree(),
+    },
+    {
+      provide: FR_DROPDOWN_MENU_PARENT,
+      useFactory: () =>
+        inject(FR_DROPDOWN_MENU_PARENT, { optional: true, skipSelf: true }) ?? {
+          closeDelay: () => 140,
+          triggerMode: () => 'click',
+        },
+    },
+  ],
   hostDirectives: [
     { directive: CdkMenuTrigger, outputs: ['cdkMenuOpened: opened', 'cdkMenuClosed: closed'] },
   ],

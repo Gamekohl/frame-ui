@@ -13,7 +13,6 @@ import {
   signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { FrSelectModule } from '@frame-ui-ng/components/select';
 
 export type FrCalendarMode = 'single' | 'range';
 export type FrCalendarCaptionLayout = 'label' | 'dropdown';
@@ -59,7 +58,7 @@ const VALUE_ACCESSOR = {
 /** Calendar control for single-date and range selection. */
 @Component({
   selector: 'frame-calendar',
-  imports: [NgTemplateOutlet, FrSelectModule],
+  imports: [NgTemplateOutlet],
   providers: [VALUE_ACCESSOR],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -100,83 +99,28 @@ const VALUE_ACCESSOR = {
 
       @if (captionLayout() === 'dropdown') {
         <div class="frame-calendar__caption-controls">
-          <button
+          <select
+            #monthSelect
             class="frame-calendar__select"
-            [frSelect]="monthMenu"
-            [disabled]="isDisabled()"
-            [value]="currentMonthValue()"
-            (valueChange)="setMonth($event)"
-            indicatorPosition="end"
             aria-label="Month"
-            type="button"
-          >
-            <frame-select-value></frame-select-value>
-            <span frSelectIcon>
-              <svg
-                class="frame-calendar__select-icon"
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="m6 9 6 6 6-6"></path>
-              </svg>
-            </span>
-          </button>
-
-          <ng-template #monthMenu="frSelectContent" frSelectContent>
-            <frame-select-panel>
-              <frame-select-group>
-              @for (month of monthOptions(); track month.value) {
-                <button frSelectItem [value]="month.value" [label]="month.label" type="button">
-                  {{ month.label }}
-                </button>
-              }
-              </frame-select-group>
-            </frame-select-panel>
-          </ng-template>
-
-          <button
-            class="frame-calendar__select"
-            [frSelect]="yearMenu"
             [disabled]="isDisabled()"
-            [value]="currentYearValue()"
-            (valueChange)="setYear($event)"
-            indicatorPosition="end"
-            aria-label="Year"
-            type="button"
+            (change)="setMonth(monthSelect.value)"
           >
-            <frame-select-value></frame-select-value>
-            <span frSelectIcon>
-              <svg
-                class="frame-calendar__select-icon"
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="m6 9 6 6 6-6"></path>
-              </svg>
-            </span>
-          </button>
-
-          <ng-template #yearMenu="frSelectContent" frSelectContent>
-            <frame-select-panel>
-              <frame-select-group>
-              @for (year of yearOptions(); track year) {
-                <button frSelectItem [value]="year" [label]="year" type="button">
-                  {{ year }}
-                </button>
-              }
-              </frame-select-group>
-            </frame-select-panel>
-          </ng-template>
+            @for (month of monthOptions(); track month.value) {
+              <option [value]="month.value" [selected]="month.value === currentMonthValue()">{{ month.label }}</option>
+            }
+          </select>
+          <select
+            #yearSelect
+            class="frame-calendar__select"
+            aria-label="Year"
+            [disabled]="isDisabled()"
+            (change)="setYear(yearSelect.value)"
+          >
+            @for (year of yearOptions(); track year) {
+              <option [value]="year" [selected]="year === currentYearValue()">{{ year }}</option>
+            }
+          </select>
         </div>
       } @else {
         <div class="frame-calendar__caption" aria-live="polite">
@@ -392,20 +336,12 @@ export class FrCalendar implements ControlValueAccessor {
     this.updateMonth(addMonths(this.currentMonth(), 1));
   }
 
-  setMonth(value: string | null): void {
-    if (value === null) {
-      return;
-    }
-
+  setMonth(value: string): void {
     const month = new Date(this.currentMonth().getFullYear(), Number(value), 1);
     this.updateMonth(month);
   }
 
-  setYear(value: string | null): void {
-    if (value === null) {
-      return;
-    }
-
+  setYear(value: string): void {
     const month = new Date(Number(value), this.currentMonth().getMonth(), 1);
     this.updateMonth(month);
   }

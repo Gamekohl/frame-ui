@@ -4,6 +4,7 @@ import path from 'node:path';
 import ts from 'typescript';
 
 import type { Options } from './args.js';
+import type { Change } from './changes.js';
 
 type StyleEntry = string | { input?: string };
 interface Target {
@@ -97,6 +98,41 @@ export function resolveApp(workspace: Workspace, options: Options): App {
         return fs.existsSync(file) ? file : style;
       }),
   };
+}
+
+/** Edits the global stylesheets of the app in angular.json. */
+export function editBuildStyles(
+  workspace: Workspace,
+  app: App,
+  summary: string,
+  edit: (styles: StyleEntry[]) => StyleEntry[],
+): Change {
+  const file = path.join(workspace.cwd, 'angular.json');
+  const before = fs.readFileSync(file, 'utf8');
+  const json = readJson<{ projects: Record<string, AngularProject> }>(file);
+  const project = json.projects[app.name];
+  const build = (project.architect ?? project.targets)?.['build'];
+
+  if (!build) {
+    throw new Error(`Project "${app.name}" has no build target in angular.json.`);
+  }
+
+  build.options ??= {};
+  build.options.styles = edit(build.options.styles ?? []);
+
+  return {
+    file,
+    before,
+    after: `${JSON.stringify(json, null, before.match(/^[ \t]+/m)?.[0] ?? 2)}\n`,
+    summary,
+  };
+}
+
+export function sourceFiles(folder: string): string[] {
+  return fs
+    .readdirSync(folder, { recursive: true, encoding: 'utf8' })
+    .filter((file) => file.endsWith('.ts') && !/\.(spec|d)\.ts$/.test(file) && !file.includes('node_modules'))
+    .map((file) => path.join(folder, file));
 }
 
 /** The file whose `providers` configure the application, standalone or NgModule based. */

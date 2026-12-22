@@ -59,6 +59,17 @@ Fields are written as `name:type` and are required unless `:optional` follows. T
 (default), `email`, `password`, `url`, `tel`, `number`, `textarea`, `select` (options separated by
 `/`), `checkbox`, `switch`, and `date`.
 
+### `frame styles`
+
+Replaces the full stylesheet with a `frame-ui.css` that loads only the components the app imports.
+`add`, `generate`, and `doctor --fix` keep it up to date; for everything else, run it before builds:
+
+```json
+"prebuild": "npx @frame-ui-ng/cli styles"
+```
+
+It reads the app and the libraries listed in `angular.json`.
+
 ### `frame info`
 
 Shows the import, selectors, inputs, and outputs of a component, read from the installed version.

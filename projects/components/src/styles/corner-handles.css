@@ -102,19 +102,11 @@
 }
 
 .frame-button-group > .frame-button.frame-corner-handles,
-.frame-button-group > [frButton].frame-corner-handles,
-[frButtonGroup] > .frame-button.frame-corner-handles,
-[frButtonGroup] > [frButton].frame-corner-handles,
-frame-button-group > .frame-button.frame-corner-handles,
-frame-button-group > [frButton].frame-corner-handles,
-.frame-input-group__addon > .frame-button.frame-corner-handles,
-[frInputGroupAddon] > .frame-button.frame-corner-handles,
-frame-input-group-addon > .frame-button.frame-corner-handles {
+.frame-input-group__addon > .frame-button.frame-corner-handles {
   --frame-corner-handle-size: 0;
 }
 
-[frInputControl].frame-corner-handles,
-frame-input-control.frame-corner-handles {
+.frame-input-control.frame-corner-handles {
   --frame-corner-handle-color: var(--frame-input-frame-color);
   --frame-corner-handle-inset: var(--frame-frame-tick-inset, 0.25rem);
   --frame-corner-handle-radius: var(--frame-input-root-radius);

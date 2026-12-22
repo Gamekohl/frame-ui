@@ -74,14 +74,14 @@ export type FrTableVariant = (typeof FR_TABLE_VARIANTS)[number];
     }
 
     @if (_isNativeHtmlTable) {
-      <thead role="rowgroup" frTableHeader>
+      <thead role="rowgroup" class="frame-table__header">
         <ng-container headerRowOutlet />
       </thead>
-      <tbody role="rowgroup" frTableBody>
+      <tbody role="rowgroup" class="frame-table__body">
         <ng-container rowOutlet />
         <ng-container noDataRowOutlet />
       </tbody>
-      <tfoot role="rowgroup" frTableFooter>
+      <tfoot role="rowgroup" class="frame-table__footer">
         <ng-container footerRowOutlet />
       </tfoot>
     } @else {

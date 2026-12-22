@@ -5,11 +5,24 @@ import ts from 'typescript';
 
 import type { Options } from '../args.js';
 import { readCatalog, type Entry } from '../catalog.js';
-import { applyPlan, type Change } from '../changes.js';
+import { applyPlan, type Change, type Plan } from '../changes.js';
 import { addNamedImport, addToArrayProperty, findNode, findProperty, parseSource } from '../source.js';
 import { COMPONENT_STYLES, usesTailwind } from '../styles.js';
-import { findProvidersFile, majorVersion, packageFolder, readJson, readWorkspace, resolveApp } from '../workspace.js';
+import {
+  dependencyRange,
+  findProvidersFile,
+  majorVersion,
+  packageFolder,
+  readJson,
+  readWorkspace,
+  resolveApp,
+  sourceFiles,
+  type App,
+} from '../workspace.js';
 import { ANGULAR_MAJOR, hasStyles, planSetup } from './init.js';
+import { localStyles, missingStyles, updateStyles } from './styles.js';
+
+const FOUNDATION = '@frame-ui-ng/foundation';
 
 interface MissingImport {
   /** Where the selector is used: the component or its HTML file. */
@@ -34,23 +47,37 @@ export function runDoctor(options: Options): void {
 
   const components = version('@frame-ui-ng/components');
 
-  for (const name of ['@frame-ui-ng/components', '@frame-ui-ng/foundation', '@angular/cdk', '@angular/forms']) {
+  for (const name of ['@frame-ui-ng/components', '@angular/cdk', '@angular/forms']) {
     if (!version(name)) problems.push(`${name} is not installed. Run "npx @frame-ui-ng/cli init".`);
   }
 
-  for (const name of ['@frame-ui-ng/foundation', '@frame-ui-ng/charts']) {
-    const other = version(name);
-    if (components && other && other !== components) {
-      problems.push(`${name} ${other} does not match @frame-ui-ng/components ${components}. Install the same version.`);
-    }
+  const charts = version('@frame-ui-ng/charts');
+  if (components && charts && charts !== components) {
+    problems.push(`@frame-ui-ng/charts ${charts} does not match @frame-ui-ng/components ${components}. Install the same version.`);
   }
+
+  if (dependencyRange(workspace, FOUNDATION)) {
+    hints.push(`${FOUNDATION} is part of @frame-ui-ng/components now. Remove it with "npm uninstall ${FOUNDATION}".`);
+  }
+
+  const outdated = planFoundation(app);
+  problems.push(
+    ...outdated.map(
+      ({ file }) => `${path.relative(options.cwd, file)} still imports ${FOUNDATION}, which is @frame-ui-ng/components/theme now.`,
+    ),
+  );
 
   for (const name of ['@angular/core', '@angular/cdk', '@angular/forms']) {
     const major = majorVersion(version(name));
     if (major && major !== ANGULAR_MAJOR) problems.push(`${name} is version ${major}, FrameUI needs ${ANGULAR_MAJOR}.`);
   }
 
-  if (!hasStyles(app, COMPONENT_STYLES)) {
+  const unstyled = components ? missingStyles(workspace, app) : [];
+  if (unstyled.length > 0) {
+    problems.push(`The generated stylesheet lacks ${unstyled.join(', ')}. Run "npx @frame-ui-ng/cli styles".`);
+  }
+
+  if (!localStyles(app) && !hasStyles(app, COMPONENT_STYLES)) {
     problems.push(`The global styles do not load ${COMPONENT_STYLES}, so components look unstyled.`);
   }
 
@@ -61,9 +88,9 @@ export function runDoctor(options: Options): void {
 
   for (const file of app.styles.filter((style) => fs.existsSync(style))) {
     const css = fs.readFileSync(file, 'utf8');
-    if (usesTailwind(css) && new RegExp(`['"]${COMPONENT_STYLES}['"]\\s*;`).test(css)) {
+    if (usesTailwind(css) && /['"](@frame-ui-ng\/components\/styles\.css|\.\/frame-ui\.css)['"]\s*;/.test(css)) {
       hints.push(
-        `${path.relative(options.cwd, file)}: import ${COMPONENT_STYLES} with "layer(components)" after tailwindcss, or utilities such as w-full cannot override components.`,
+        `${path.relative(options.cwd, file)}: import the FrameUI styles with "layer(components)" after tailwindcss, or utilities such as w-full cannot override components.`,
       );
     }
   }
@@ -82,9 +109,18 @@ export function runDoctor(options: Options): void {
   if (problems.length === 0) {
     console.log(`✓ No problems found in ${app.name}.`);
   } else if (options.fix) {
-    const setup = planSetup(workspace, app, options);
     console.log('');
-    applyPlan({ ...setup, changes: mergeChanges(setup.changes, planImports(missing)) }, options);
+    // One after the other, because two fixes can touch the same file.
+    const fixes: Array<() => Plan> = [
+      () => ({ changes: planFoundation(app), notes: [] }),
+      () => planSetup(workspace, app, options),
+      () => ({ changes: planImports(missing), notes: [] }),
+    ];
+    for (const fix of fixes) {
+      const plan = fix();
+      if (plan.changes.length > 0 || plan.install || plan.notes.length > 0) applyPlan(plan, options);
+    }
+    updateStyles(options);
   } else {
     console.log(`\n${problems.length} problem(s). "npx @frame-ui-ng/cli doctor --fix" solves missing setup and imports.`);
     process.exitCode = 1;
@@ -166,16 +202,18 @@ function planImports(missing: MissingImport[]): Change[] {
   return [...byFile.values()];
 }
 
-/** A component in main.ts can need both a provider and an import. */
-function mergeChanges(setup: Change[], imports: Change[]): Change[] {
-  const files = new Set(setup.map((change) => change.file));
-  const clash = imports.find((change) => files.has(change.file));
+/** FrameUI 1 shipped the theme as a package of its own. */
+function planFoundation(app: App): Change[] {
+  const stylesheets = app.styles.filter((file) => path.isAbsolute(file) && file.endsWith('.css'));
 
-  if (clash) {
-    console.log(`Run "npx @frame-ui-ng/cli doctor --fix" once more for the imports in ${path.basename(clash.file)}.`);
-  }
+  return [...sourceFiles(app.sourceRoot), ...stylesheets].flatMap((file) => {
+    const before = fs.readFileSync(file, 'utf8');
+    const after = before
+      .replace(new RegExp(`(['"])${FOUNDATION}\\1`, 'g'), '$1@frame-ui-ng/components/theme$1')
+      .replace(new RegExp(`^@import ['"]${FOUNDATION}/styles\\.css['"][^;]*;\\r?\\n?`, 'm'), '');
 
-  return [...setup, ...imports.filter((change) => !files.has(change.file))];
+    return after === before ? [] : [{ file, before, after, summary: `replace ${FOUNDATION}` }];
+  });
 }
 
 function componentMetadata(node: ts.ClassDeclaration): ts.ObjectLiteralExpression | undefined {
@@ -281,11 +319,4 @@ export function templateTokens(html: string, firstLine: number): Array<{ token: 
 function selectorTokens(selector: string): string[] {
   const plain = selector.replace(/:not\([^)]*\)/g, '');
   return [...plain.matchAll(/\[((?:fr|frame)[A-Z]\w*)|(?:^|[\s,])(frame-[\w-]+)/g)].map((match) => match[1] ?? match[2]);
-}
-
-function sourceFiles(folder: string): string[] {
-  return fs
-    .readdirSync(folder, { recursive: true, encoding: 'utf8' })
-    .filter((file) => file.endsWith('.ts') && !/\.(spec|d)\.ts$/.test(file) && !file.includes('node_modules'))
-    .map((file) => path.join(folder, file));
 }

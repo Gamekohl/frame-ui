@@ -230,7 +230,7 @@ export function buildAppearanceExportTsCode(
 ): string {
   return [
     "import { ApplicationConfig } from '@angular/core';",
-    "import { provideFrameUI } from '@frame-ui-ng/foundation';",
+    "import { provideFrameUI } from '@frame-ui-ng/components/theme';",
     '',
     'export const appConfig: ApplicationConfig = {',
     '  providers: [',

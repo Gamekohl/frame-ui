@@ -1,20 +1,17 @@
 @import './_vars.css';
 
-[frDragDropGroup],
-frame-drag-drop-group {
+.frame-drag-drop-group {
   display: flex;
   flex-wrap: wrap;
   gap: var(--frame-drag-drop-group-gap);
   align-items: flex-start;
 }
 
-[frDragDropGroup][data-disabled],
-frame-drag-drop-group[data-disabled] {
+.frame-drag-drop-group[data-disabled] {
   opacity: var(--frame-drop-list-disabled-opacity);
 }
 
-[frDropList],
-frame-drop-list {
+.frame-drop-list {
   box-sizing: border-box;
   display: grid;
   gap: var(--frame-drag-drop-gap);
@@ -30,26 +27,22 @@ frame-drop-list {
     opacity 140ms ease;
 }
 
-[frDropList][data-orientation='horizontal'],
-frame-drop-list[data-orientation='horizontal'] {
+.frame-drop-list[data-orientation='horizontal'] {
   display: flex;
   flex-direction: row;
   align-items: stretch;
   overflow-x: auto;
 }
 
-[frDropList].cdk-drop-list-dragging,
-frame-drop-list.cdk-drop-list-dragging {
+.frame-drop-list.cdk-drop-list-dragging {
   border-color: var(--frame-drop-list-hover-border);
 }
 
-[frDropList][data-disabled],
-frame-drop-list[data-disabled] {
+.frame-drop-list[data-disabled] {
   opacity: var(--frame-drop-list-disabled-opacity);
 }
 
-[frDrag],
-frame-drag {
+.frame-drag {
   box-sizing: border-box;
   display: flex;
   align-items: flex-start;
@@ -70,32 +63,27 @@ frame-drag {
     opacity 140ms ease;
 }
 
-[frDrag]:where(:not([data-disabled])):hover,
-frame-drag:where(:not([data-disabled])):hover {
+.frame-drag:where(:not([data-disabled])):hover {
   background: var(--frame-drag-hover-bg);
 }
 
-[frDrag].cdk-drag-dragging,
-frame-drag.cdk-drag-dragging {
+.frame-drag.cdk-drag-dragging {
   cursor: grabbing;
   transition: none;
 }
 
-[frDrag][data-disabled],
-frame-drag[data-disabled] {
+.frame-drag[data-disabled] {
   cursor: not-allowed;
   opacity: var(--frame-drop-list-disabled-opacity);
 }
 
-[frDrag].cdk-drag-preview,
-frame-drag.cdk-drag-preview {
+.frame-drag.cdk-drag-preview {
   box-sizing: border-box;
   background: var(--frame-drag-preview-bg);
   box-shadow: var(--frame-drag-preview-shadow);
 }
 
-.cdk-drag-placeholder.frame-drag,
-.cdk-drag-placeholder[frDrag] {
+.cdk-drag-placeholder.frame-drag {
   opacity: var(--frame-drag-placeholder-opacity);
   border-style: dashed;
   border-color: var(--frame-drag-placeholder-border);
@@ -103,13 +91,11 @@ frame-drag.cdk-drag-preview {
   box-shadow: none;
 }
 
-[frDropList].cdk-drop-list-dragging [frDrag]:not(.cdk-drag-placeholder),
-frame-drop-list.cdk-drop-list-dragging frame-drag:not(.cdk-drag-placeholder) {
+.frame-drop-list.cdk-drop-list-dragging .frame-drag:not(.cdk-drag-placeholder) {
   transition: transform var(--frame-drag-sort-duration) var(--frame-drag-sort-easing);
 }
 
-[frDragHandle],
-frame-drag-handle {
+.frame-drag-handle {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -120,13 +106,11 @@ frame-drag-handle {
   transition: color 140ms ease;
 }
 
-[frDragHandle]:where(:not([data-disabled])):hover,
-frame-drag-handle:where(:not([data-disabled])):hover {
+.frame-drag-handle:where(:not([data-disabled])):hover {
   color: var(--frame-drag-handle-hover-color);
 }
 
-[frDragHandle][data-disabled],
-frame-drag-handle[data-disabled] {
+.frame-drag-handle[data-disabled] {
   cursor: not-allowed;
   opacity: var(--frame-drop-list-disabled-opacity);
 }

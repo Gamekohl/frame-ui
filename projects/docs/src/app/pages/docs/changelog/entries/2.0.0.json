@@ -10,7 +10,31 @@
         {
           "title": "Upgrade",
           "language": "bash",
-          "code": "ng update @angular/core@22 @angular/cli@22 @angular/cdk@22\nnpm install @frame-ui-ng/foundation@2 @frame-ui-ng/components@2 @frame-ui-ng/charts@2"
+          "code": "ng update @angular/core@22 @angular/cli@22 @angular/cdk@22\nnpm install @frame-ui-ng/components@2 @frame-ui-ng/charts@2"
+        }
+      ]
+    },
+    {
+      "title": "No foundation package",
+      "kind": "Breaking",
+      "description": "Tokens and theme service are part of @frame-ui-ng/components, so there is one package and one version to keep. The unused cx and withClassOverrides helpers are gone. The CLI rewrites the imports.",
+      "code": [
+        {
+          "title": "Move to the new import",
+          "language": "bash",
+          "code": "npm uninstall @frame-ui-ng/foundation\nnpx @frame-ui-ng/cli doctor --fix\n\n# provideFrameUI and ThemeService now come from\n# @frame-ui-ng/components/theme"
+        }
+      ]
+    },
+    {
+      "title": "Load only the styles you use",
+      "kind": "Added",
+      "description": "Every component has its own stylesheet, and the CLI writes a file with just the ones your app needs. An app with a single button loads 26 kB of CSS instead of 270 kB.",
+      "code": [
+        {
+          "title": "Terminal",
+          "language": "bash",
+          "code": "npx @frame-ui-ng/cli styles"
         }
       ]
     },
@@ -61,7 +85,7 @@
     {
       "title": "Renamed and stricter APIs",
       "kind": "Breaking",
-      "description": "OTP pattern is now charPattern, and its ariaLabel is the regular aria-label. FrModalService.open(Component, value) always reads the second argument as configuration: pass { data: value }. Tooltip hosts use data-tooltip-state instead of data-state. Select has the combobox and listbox roles, so tests that look for a button or menu items need an update."
+      "description": "OTP pattern is now charPattern, and its ariaLabel is the regular aria-label. FrModalService.open(Component, value) always reads the second argument as configuration: pass { data: value }. Tooltip hosts use data-tooltip-state instead of data-state. Select has the combobox and listbox roles, so tests that look for a button or menu items need an update. Hover card triggers use data-hover-card-state and no longer set aria-expanded. Component CSS targets the frame-* classes only, so custom CSS should too."
     }
   ],
   "sections": [
@@ -74,7 +98,10 @@
         "Select accepts values of any type, and dropdown triggers offer opened and closed outputs.",
         "Menu items have a disabled input that also works on links, and checkbox items can stay open with [closeOnSelect]=\"false\".",
         "The sheet service accepts inputs like the modal service; bodyInputs and bodyData are deprecated.",
-        "Virtual scroll keeps rows with their record when trackBy is set."
+        "Virtual scroll keeps rows with their record when trackBy is set.",
+        "The components package is about half as large to install, and charts too.",
+        "The month and year choice in calendars is a native select, so calendars no longer need Angular CDK.",
+        "Dropdown menus work without the frDropdownMenu wrapper, which is only needed for its options."
       ]
     },
     {
@@ -93,7 +120,12 @@
         "Dialogs are named after their title for screen readers.",
         "Tooltips no longer stay wrapped around a button that was enabled again, and no longer open when focus returns after a click.",
         "Numeric table headers are aligned with their column.",
-        "Importing from @frame-ui-ng/components and from a component path now yields the same classes, and the root path exports every component."
+        "Importing from @frame-ui-ng/components and from a component path now yields the same classes, and the root path exports every component.",
+        "Tooltips add to aria-describedby instead of replacing the link to a hint or error.",
+        "Collapsible and accordion triggers keep an id and disabled state you set yourself.",
+        "Items and sidebar buttons disable the native button and stop disabled links.",
+        "Tab panels have unique ids when several groups use the same values.",
+        "The stylesheet @frame-ui-ng/components/styles/components.css pointed outside the package and was removed."
       ]
     }
   ]

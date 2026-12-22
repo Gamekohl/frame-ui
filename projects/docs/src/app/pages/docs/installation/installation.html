@@ -28,8 +28,8 @@
       <div class="space-y-3">
         <h2 class="text-2xl font-semibold tracking-tight text-foreground">Install packages</h2>
         <p class="text-base leading-8 text-foreground">
-          Install the component package and the foundation package together. The foundation layer
-          provides the shared token contract and base styles.
+          One package holds all components, the design tokens, and the theme service. Your build only
+          contains the components you import.
         </p>
       </div>
 
@@ -53,6 +53,30 @@
       </p>
 
       <docs-code-block [code]="tailwindCode" language="css" title="styles.css with Tailwind" rounded />
+    </section>
+
+    <section frCornerHandles id="local-styles" class="scroll-mt-24 space-y-5">
+      <div class="space-y-3">
+        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Load only the styles you use</h2>
+        <p class="text-base leading-8 text-foreground">
+          The full stylesheet covers every component. This command writes a
+          <code>frame-ui.css</code> with just the components your app imports, including the ones they
+          depend on, and loads it instead. An app with a single button drops from about 270 kB of CSS
+          to 26 kB.
+        </p>
+      </div>
+
+      <docs-code-block [code]="localStylesCode" language="bash" title="Terminal" rounded />
+
+      <p class="text-base leading-8 text-foreground">
+        Run it again when you import a new component. The <code>add</code>, <code>generate</code>, and
+        <code>doctor --fix</code> commands do that for you, and an npm script covers every build. It
+        reads the app and the libraries in <code>angular.json</code>; styles that only other code
+        needs can be imported in <code>styles.css</code>.
+      </p>
+
+      <docs-code-block [code]="prebuildCode" language="json" title="package.json" rounded />
+      <docs-code-block [code]="singleStylesCode" language="css" title="By hand" rounded />
     </section>
 
     <section frCornerHandles animate.enter="slide-in-enter" style="--docs-enter-delay: 290ms" id="imports" class="scroll-mt-24 space-y-5">

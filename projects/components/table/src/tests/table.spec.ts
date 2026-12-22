@@ -178,6 +178,11 @@ describe('FrTable', () => {
     const fixture = TestBed.createComponent(CdkTableHostComponent);
     fixture.detectChanges();
 
+    // The stylesheet targets these classes, and FrTable renders the sections itself.
+    for (const [section, name] of [['thead', 'header'], ['tbody', 'body'], ['tfoot', 'footer']]) {
+      expect(fixture.nativeElement.querySelector(section).className).toBe(`frame-table__${name}`);
+    }
+
     const rows = Array.from(
       fixture.nativeElement.querySelectorAll('tbody tr'),
     ) as HTMLTableRowElement[];

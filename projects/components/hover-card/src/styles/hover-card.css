@@ -1,6 +1,6 @@
 @import "./_vars.css";
 
-frame-hover-card {
+.frame-hover-card {
   display: inline-block;
 }
 
@@ -8,7 +8,8 @@ frame-hover-card {
   display: inline-flex;
 }
 
-[frHoverCardTrigger] {
+/* `:where` keeps the pointer of a button or link that is also a trigger. */
+:where(.frame-hover-card__trigger) {
   cursor: default;
 }
 

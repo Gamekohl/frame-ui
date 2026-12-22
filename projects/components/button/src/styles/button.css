@@ -178,7 +178,7 @@
   font-size: 0.9375rem;
 }
 
-[frButtonLoading] {
+.frame-button__loading {
   position: absolute;
   inset-block-start: 50%;
   inset-inline-start: 50%;
@@ -190,8 +190,7 @@
   transform: translate(-50%, -50%);
 }
 
-.frame-button > [frSpinner],
-.frame-button > frame-spinner {
+.frame-button > .frame-spinner {
   position: absolute;
   inset: 0;
   margin: auto;
@@ -199,23 +198,21 @@
   pointer-events: none;
 }
 
-.frame-button[data-loading] [frButtonLoading] {
+.frame-button[data-loading] .frame-button__loading {
   opacity: 1;
 }
 
-.frame-button[data-loading] > [frSpinner],
-.frame-button[data-loading] > frame-spinner {
+.frame-button[data-loading] > .frame-spinner {
   opacity: 1;
 }
 
-.frame-button[data-loading][data-loading-display='inline'] [frButtonLoading] {
+.frame-button[data-loading][data-loading-display='inline'] .frame-button__loading {
   position: static;
   flex: 0 0 auto;
   transform: none;
 }
 
-.frame-button[data-loading][data-loading-display='inline'] > [frSpinner],
-.frame-button[data-loading][data-loading-display='inline'] > frame-spinner {
+.frame-button[data-loading][data-loading-display='inline'] > .frame-spinner {
   position: static;
   margin: 0;
 }

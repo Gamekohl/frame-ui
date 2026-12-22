@@ -1,5 +1,5 @@
-@import '@frame-ui-ng/foundation/styles.css';
-
+/* The order decides ties between equally specific rules. */
+@import './theme/src/styles/theme.css';
 @import './accordion/src/styles/accordion.css';
 @import './alert/src/styles/alert.css';
 @import './avatar/src/styles/avatar.css';
@@ -13,7 +13,7 @@
 @import './collapsible/src/styles/collapsible.css';
 @import './command/src/styles/command.css';
 @import './combobox/src/styles/combobox.css';
-@import './context-menu/src/styles/context-menu.css';
+@import './dropdown-menu/src/styles/dropdown-menu.css';
 @import './date-picker/src/styles/date-picker.css';
 @import './drag-drop/src/styles/drag-drop.css';
 @import './empty/src/styles/empty.css';

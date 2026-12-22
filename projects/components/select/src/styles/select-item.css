@@ -1,6 +1,4 @@
-.frame-select__group,
-[frSelectGroup],
-frame-select-group {
+.frame-select__group {
   display: grid;
   gap: var(--frame-select-group-gap);
 }

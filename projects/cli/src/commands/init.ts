@@ -22,15 +22,16 @@ import {
 import {
   applicationNames,
   dependencyRange,
+  editBuildStyles,
   findProvidersFile,
   majorVersion,
   readJson,
   readWorkspace,
   resolveApp,
-  type AngularProject,
   type App,
   type Workspace,
 } from '../workspace.js';
+import { localStyles } from './styles.js';
 
 /** The CLI and the libraries share their major version. */
 const FRAME_VERSION = readJson<{ version: string }>(
@@ -97,7 +98,6 @@ export function planSetup(workspace: Workspace, app: App, options: Options): Pla
     changes,
     notes,
     install: planInstall(workspace, options, {
-      '@frame-ui-ng/foundation': FRAME_VERSION,
       '@frame-ui-ng/components': FRAME_VERSION,
       ...(options.charts ? { '@frame-ui-ng/charts': FRAME_VERSION } : {}),
       // Peer dependencies, which not every package manager installs by itself.
@@ -132,7 +132,7 @@ function planProvider(app: App, theme: Theme, notes: string[]): Change | undefin
 
   const provider =
     theme === 'class' ? "provideFrameUI({ theme: { using: 'class' } })" : 'provideFrameUI()';
-  const withImport = addNamedImport(before, 'provideFrameUI', '@frame-ui-ng/foundation');
+  const withImport = addNamedImport(before, 'provideFrameUI', '@frame-ui-ng/components/theme');
   const object = findProvidersObject(parseSource(withImport));
 
   if (!object) {
@@ -155,9 +155,7 @@ function planStylesheet(
   theme: Theme,
   options: Options,
 ): Change | undefined {
-  const styles = [COMPONENT_STYLES, ...(options.charts ? [CHART_STYLES] : [])].filter(
-    (style) => !hasStyles(app, style),
-  );
+  const styles = neededStyles(app, options);
   const imported = addStyleImports(text, styles);
   // Only on first setup: an app that already runs FrameUI has made its choice about colors.
   const after =
@@ -170,33 +168,21 @@ function planStylesheet(
 
 /** Sass and Less stylesheets stay untouched; the build loads the CSS next to them. */
 function planAngularJson(workspace: Workspace, app: App, options: Options): Change | undefined {
-  const styles = [COMPONENT_STYLES, ...(options.charts ? [CHART_STYLES] : [])].filter(
-    (style) => !hasStyles(app, style),
-  );
+  const styles = neededStyles(app, options);
 
   if (styles.length === 0) {
     return undefined;
   }
 
-  const file = path.join(workspace.cwd, 'angular.json');
-  const before = fs.readFileSync(file, 'utf8');
-  const json = readJson<{ projects: Record<string, AngularProject> }>(file);
-  const project = json.projects[app.name];
-  const build = (project.architect ?? project.targets)?.['build'];
+  return editBuildStyles(workspace, app, 'load the FrameUI styles', (existing) => [...styles, ...existing]);
+}
 
-  if (!build) {
-    throw new Error(`Project "${app.name}" has no build target in angular.json.`);
-  }
-
-  build.options ??= {};
-  build.options.styles = [...styles, ...(build.options.styles ?? [])];
-
-  return {
-    file,
-    before,
-    after: `${JSON.stringify(json, null, before.match(/^[ \t]+/m)?.[0] ?? 2)}\n`,
-    summary: 'load the FrameUI styles',
-  };
+/** FrameUI stylesheets the app does not load yet. */
+function neededStyles(app: App, options: Options): string[] {
+  return [
+    ...(localStyles(app) ? [] : [COMPONENT_STYLES]),
+    ...(options.charts ? [CHART_STYLES] : []),
+  ].filter((style) => !hasStyles(app, style));
 }
 
 function findStylesheet(app: App): string | undefined {

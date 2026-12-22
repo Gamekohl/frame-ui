@@ -31,6 +31,13 @@ function coerceListVariant(value: unknown): FrTabsListVariant {
   return value === 'line' ? 'line' : 'default';
 }
 
+let nextTabsId = 0;
+
+/** Two groups on one page may use the same values. */
+function tabContentId(root: FrTabs | null, value: string | null): string | null {
+  return value ? `frame-tabs-content-${root ? `${root.id}-` : ''}${value}` : null;
+}
+
 /** Tabs root that coordinates selected value state. */
 @Directive({
   selector: '[frTabs], frame-tabs',
@@ -47,6 +54,8 @@ function coerceListVariant(value: unknown): FrTabsListVariant {
   },
 })
 export class FrTabs {
+  /** @internal */
+  readonly id = nextTabsId++;
   readonly defaultValue = input<string | null>(null);
   readonly orientation = input<FrTabsOrientation, unknown>('horizontal', {
     transform: coerceOrientation,
@@ -172,9 +181,7 @@ export class FrTabsTrigger {
   protected readonly isActive = computed(
     () => this.active() || !!this.root?.isSelected(this.value()),
   );
-  protected readonly contentId = computed(() =>
-    this.value() ? `frame-tabs-content-${this.value()}` : null,
-  );
+  protected readonly contentId = computed(() => tabContentId(this.root, this.value()));
 
   protected handleClick(event: Event): void {
     if (this.disabled()) {
@@ -216,5 +223,5 @@ export class FrTabsContent {
   protected readonly isActive = computed(
     () => this.active() || !!this.root?.isSelected(this.value()),
   );
-  protected readonly contentId = computed(() => `frame-tabs-content-${this.value()}`);
+  protected readonly contentId = computed(() => tabContentId(this.root, this.value()));
 }

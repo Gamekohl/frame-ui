@@ -20,7 +20,7 @@ Visit [https://frame-ui.com](https://frame-ui.com) for documentation.
 npx @frame-ui-ng/cli init
 ```
 
-See the [CLI README](projects/cli/README.md) for blocks, generators, and `doctor`.
+See the [CLI README](projects/cli/README.md) for blocks, generators, smaller stylesheets, and `doctor`.
 
 ---
 

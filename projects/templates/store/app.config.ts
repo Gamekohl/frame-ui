@@ -1,6 +1,6 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, withInMemoryScrolling, withViewTransitions } from '@angular/router';
-import { provideFrameUI } from '@frame-ui-ng/foundation';
+import { provideFrameUI } from '@frame-ui-ng/components/theme';
 
 import { routes } from './app.routes';
 

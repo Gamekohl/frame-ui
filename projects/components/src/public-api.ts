@@ -45,6 +45,7 @@ export * from '@frame-ui-ng/components/spinner';
 export * from '@frame-ui-ng/components/tabs';
 export * from '@frame-ui-ng/components/table';
 export * from '@frame-ui-ng/components/textarea';
+export * from '@frame-ui-ng/components/theme';
 export * from '@frame-ui-ng/components/toggle';
 export * from '@frame-ui-ng/components/tooltip';
 export * from '@frame-ui-ng/components/toast';

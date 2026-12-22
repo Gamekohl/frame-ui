@@ -6,7 +6,7 @@ import {
   FRAME_UI_CONFIG,
   provideFrameUI,
   ThemeService,
-} from './frame-ui';
+} from '../theme';
 
 describe('FrameUI', () => {
   afterEach(() => {

@@ -1,7 +1,6 @@
 @import './_vars.css';
 
-[frSkeleton],
-frame-skeleton {
+.frame-skeleton {
   position: relative;
   display: block;
   inline-size: var(--frame-skeleton-width);
@@ -11,8 +10,7 @@ frame-skeleton {
   background: var(--frame-skeleton-bg);
 }
 
-[frSkeleton][data-animated='true']::after,
-frame-skeleton[data-animated='true']::after {
+.frame-skeleton[data-animated='true']::after {
   position: absolute;
   inset: 0;
   background: linear-gradient(
@@ -33,8 +31,7 @@ frame-skeleton[data-animated='true']::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [frSkeleton]::after,
-  frame-skeleton::after {
+  .frame-skeleton::after {
     animation: none;
   }
 }

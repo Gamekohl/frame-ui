@@ -1,6 +1,6 @@
 @import './_vars.css';
 
-[frToggle] {
+.frame-toggle {
   appearance: none;
   display: inline-flex;
   min-block-size: var(--frame-toggle-height);
@@ -31,59 +31,58 @@
   white-space: nowrap;
 }
 
-[frToggle]:where(:not(:disabled, [data-disabled])):hover {
+.frame-toggle:where(:not(:disabled, [data-disabled])):hover {
   background: var(--frame-toggle-hover-bg);
   color: var(--frame-toggle-hover-color);
 }
 
-[frToggle]:where(:not(:disabled, [data-disabled])):active {
+.frame-toggle:where(:not(:disabled, [data-disabled])):active {
   transform: translateY(1px);
 }
 
-[frToggle]:where(:not(:disabled, [data-disabled])):focus-visible {
+.frame-toggle:where(:not(:disabled, [data-disabled])):focus-visible {
   outline: 2px solid transparent;
   outline-offset: 2px;
   box-shadow: var(--frame-toggle-focus-shadow);
 }
 
-[frToggle][data-state='on'] {
+.frame-toggle[data-state='on'] {
   background: var(--frame-toggle-pressed-bg);
   color: var(--frame-toggle-pressed-color);
   box-shadow: var(--frame-toggle-pressed-shadow);
 }
 
-[frToggle][data-variant='outline'] {
+.frame-toggle[data-variant='outline'] {
   --frame-toggle-bg: var(--frame-toggle-outline-bg);
   --frame-toggle-border: var(--frame-toggle-outline-border);
   --frame-toggle-hover-bg: var(--frame-toggle-outline-hover-bg);
   --frame-toggle-pressed-bg: var(--frame-toggle-outline-pressed-bg);
 }
 
-[frToggle][data-size='sm'] {
+.frame-toggle[data-size='sm'] {
   --frame-toggle-height: var(--frame-density-control-height-sm);
   --frame-toggle-padding-x: 0.625rem;
   --frame-toggle-font-size: 0.8125rem;
   --frame-toggle-icon-size: 0.9375rem;
 }
 
-[frToggle][data-size='lg'] {
+.frame-toggle[data-size='lg'] {
   --frame-toggle-height: var(--frame-density-control-height-xl);
   --frame-toggle-padding-x: 1rem;
   --frame-toggle-font-size: 0.9375rem;
   --frame-toggle-icon-size: 1.125rem;
 }
 
-[frToggle]:where(:disabled, [data-disabled]) {
+.frame-toggle:where(:disabled, [data-disabled]) {
   cursor: not-allowed;
   opacity: var(--frame-toggle-disabled-opacity);
 }
 
-[frToggle]:where(:disabled, [data-disabled]):where(:hover, :focus-visible, :active) {
+.frame-toggle:where(:disabled, [data-disabled]):where(:hover, :focus-visible, :active) {
   transform: none;
   box-shadow: none;
 }
 
-[frToggleIcon],
 .frame-toggle__icon {
   display: inline-flex;
   inline-size: var(--frame-toggle-icon-size);
@@ -93,23 +92,21 @@
   flex: 0 0 auto;
 }
 
-[frToggleIcon] ng-icon,
 .frame-toggle__icon ng-icon {
   inline-size: var(--frame-toggle-icon-size);
   block-size: var(--frame-toggle-icon-size);
 }
 
-[frToggleLabel],
 .frame-toggle__label {
   min-inline-size: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [frToggle] {
+  .frame-toggle {
     transition: none;
   }
 
-  [frToggle]:where(:not(:disabled, [data-disabled])):active {
+  .frame-toggle:where(:not(:disabled, [data-disabled])):active {
     transform: none;
   }
 }

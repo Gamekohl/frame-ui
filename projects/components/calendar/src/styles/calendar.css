@@ -52,21 +52,21 @@
 }
 
 .frame-calendar__select {
-  --frame-select-trigger-height: var(--frame-calendar-select-height);
-  --frame-select-trigger-min-width: auto;
-  --frame-select-trigger-radius: var(--frame-calendar-select-radius);
-  --frame-select-trigger-padding-inline: var(--frame-calendar-select-padding-inline);
-  --frame-select-trigger-font-size: 0.8125rem;
-  --frame-select-trigger-font-weight: 400;
-  --frame-select-content-min-width: 100%;
-
   min-width: var(--frame-calendar-select-min-width);
+  min-height: var(--frame-calendar-select-height);
+  border: 1px solid var(--frame-calendar-select-border);
+  border-radius: var(--frame-calendar-select-radius);
+  background: var(--frame-calendar-select-bg);
+  color: var(--frame-calendar-color);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8125rem;
+  padding-inline: var(--frame-calendar-select-padding-inline);
 }
 
-.frame-calendar__select-icon {
-  display: block;
-  inline-size: 1rem;
-  block-size: 1rem;
+.frame-calendar__select:focus-visible {
+  outline: 1px solid var(--frame-ring);
+  outline-offset: 2px;
 }
 
 .frame-calendar__nav-button:focus-visible,
@@ -114,7 +114,7 @@
 }
 
 .frame-calendar__nav-button:disabled,
-.frame-calendar__select[data-disabled] {
+.frame-calendar__select:disabled {
   cursor: not-allowed;
   opacity: var(--frame-calendar-day-disabled-opacity);
 }

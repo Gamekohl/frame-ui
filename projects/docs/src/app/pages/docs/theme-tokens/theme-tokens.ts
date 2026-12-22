@@ -95,7 +95,7 @@ export class ThemeTokens {
   --frame-radius-lg: 0.75rem;
 }`;
 
-  protected readonly densityConfigCode = `import { provideFrameUI } from '@frame-ui-ng/foundation';
+  protected readonly densityConfigCode = `import { provideFrameUI } from '@frame-ui-ng/components/theme';
 
 export const appConfig = {
   providers: [
@@ -131,7 +131,7 @@ export const appConfig = {
   --frame-density-table-cell-padding-block-lg: 0.75rem;
 }`;
 
-  protected readonly shadowConfigCode = `import { provideFrameUI } from '@frame-ui-ng/foundation';
+  protected readonly shadowConfigCode = `import { provideFrameUI } from '@frame-ui-ng/components/theme';
 
 export const appConfig = {
   providers: [

@@ -1,7 +1,6 @@
 @import './_vars.css';
 
-[frCombobox],
-frame-combobox,
+.frame-combobox,
 .frame-combobox__anchor{
   display: inline-block;
   width: 100%;
@@ -29,17 +28,13 @@ frame-combobox,
     transform var(--frame-combobox-control-transition-duration) ease;
 }
 
-[frCombobox][data-disabled],
-frame-combobox[data-disabled] {
+.frame-combobox[data-disabled] {
   cursor: not-allowed;
 }
 
-[frCombobox][data-disabled] .frame-combobox__input,
-[frCombobox][data-disabled] .frame-combobox__trigger,
-[frCombobox][data-disabled] .frame-combobox__chips,
-frame-combobox[data-disabled] .frame-combobox__input,
-frame-combobox[data-disabled] .frame-combobox__trigger,
-frame-combobox[data-disabled] .frame-combobox__chips {
+.frame-combobox[data-disabled] .frame-combobox__input,
+.frame-combobox[data-disabled] .frame-combobox__trigger,
+.frame-combobox[data-disabled] .frame-combobox__chips {
   background: var(--frame-combobox-control-disabled-bg);
   color: var(--frame-combobox-control-disabled-color);
   cursor: not-allowed;
@@ -51,8 +46,7 @@ frame-combobox[data-disabled] .frame-combobox__chips {
   padding-inline: var(--frame-combobox-control-padding-inline);
 }
 
-[frCombobox][data-show-clear] .frame-combobox__input,
-frame-combobox[data-show-clear] .frame-combobox__input {
+.frame-combobox[data-show-clear] .frame-combobox__input {
   padding-inline-end: calc(var(--frame-combobox-control-padding-inline) + 1.25rem);
 }
 
@@ -73,7 +67,7 @@ frame-combobox[data-show-clear] .frame-combobox__input {
 
 .frame-combobox__input[aria-invalid='true'],
 .frame-combobox__chips[data-invalid],
-[frCombobox][data-invalid] .frame-combobox__trigger {
+.frame-combobox[data-invalid] .frame-combobox__trigger {
   border-color: var(--frame-combobox-control-invalid-border);
   box-shadow: var(--frame-combobox-control-invalid-shadow);
 }
@@ -125,7 +119,7 @@ frame-combobox[data-show-clear] .frame-combobox__input {
   block-size: 100%;
 }
 
-[frComboboxInput][data-has-value='false'] ~ .frame-combobox__clear {
+.frame-combobox__input[data-has-value='false'] ~ .frame-combobox__clear {
   opacity: 0;
 }
 
@@ -198,7 +192,7 @@ frame-combobox[data-show-clear] .frame-combobox__input {
   opacity: var(--frame-combobox-item-disabled-opacity);
 }
 
-.frame-combobox__item:not(:has([frComboboxItemIndicator], .frame-combobox__item-indicator))::before {
+.frame-combobox__item:not(:has(.frame-combobox__item-indicator, .frame-combobox__item-indicator))::before {
   content: '';
   position: absolute;
   inset-inline-start: var(--frame-combobox-item-indicator-offset);
@@ -210,7 +204,7 @@ frame-combobox[data-show-clear] .frame-combobox__input {
   opacity: 0;
 }
 
-.frame-combobox__item:not(:has([frComboboxItemIndicator], .frame-combobox__item-indicator))[data-selected]::before {
+.frame-combobox__item:not(:has(.frame-combobox__item-indicator, .frame-combobox__item-indicator))[data-selected]::before {
   opacity: 1;
 }
 

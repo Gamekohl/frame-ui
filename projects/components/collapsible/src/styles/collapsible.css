@@ -1,12 +1,11 @@
 @import './_vars.css';
 
-[frCollapsible],
-frame-collapsible {
+.frame-collapsible {
   display: block;
   background: transparent;
 }
 
-[frCollapsibleTrigger] {
+.frame-collapsible__trigger {
   gap: var(--frame-collapsible-trigger-gap, 0.5rem);
   color: var(--frame-collapsible-trigger-color, var(--frame-foreground));
   transition:
@@ -14,21 +13,21 @@ frame-collapsible {
     box-shadow 160ms ease;
 }
 
-[frCollapsibleTrigger][data-state='open'] {
+.frame-collapsible__trigger[data-state='open'] {
   color: var(--frame-collapsible-trigger-open-color, var(--frame-collapsible-trigger-color, var(--frame-foreground)));
 }
 
-[frCollapsibleTrigger]:focus-visible {
+.frame-collapsible__trigger:focus-visible {
   outline: 1px solid var(--frame-ring);
   outline-offset: 2px;
 }
 
-[frCollapsibleTrigger]:where(:disabled, [data-disabled]) {
+.frame-collapsible__trigger:where(:disabled, [data-disabled]) {
   cursor: not-allowed;
   opacity: var(--frame-collapsible-trigger-disabled-opacity, 0.55);
 }
 
-[frCollapsibleContent] {
+.frame-collapsible__content {
   box-sizing: border-box;
   color: var(--frame-collapsible-content-color, var(--frame-muted-foreground));
   display: flow-root;
@@ -44,16 +43,16 @@ frame-collapsible {
   will-change: height, opacity;
 }
 
-[frCollapsibleContent]::after {
+.frame-collapsible__content::after {
   content: '';
   display: block;
   height: var(--frame-collapsible-content-padding-block-start, 0.75rem);
 }
 
-[frCollapsibleContent][data-state='closed'] {
+.frame-collapsible__content[data-state='closed'] {
   opacity: var(--frame-collapsible-content-opacity-closed, 0);
 }
 
-[frCollapsibleContent][data-state='open'] {
+.frame-collapsible__content[data-state='open'] {
   opacity: var(--frame-collapsible-content-opacity-open, 1);
 }

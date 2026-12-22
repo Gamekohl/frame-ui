@@ -1,6 +1,6 @@
 @import './_vars.css';
 
-frame-accordion {
+.frame-accordion {
   display: block;
   inline-size: 100%;
   width: 100%;
@@ -12,11 +12,11 @@ frame-accordion {
   overflow: hidden;
 }
 
-frame-accordion[data-border='true'] {
+.frame-accordion[data-border='true'] {
   border: 1px solid var(--frame-border);
 }
 
-frame-accordion-item {
+.frame-accordion__item {
   display: block;
   inline-size: 100%;
   width: 100%;
@@ -26,7 +26,7 @@ frame-accordion-item {
   border-radius: var(--frame-accordion-item-radius, 0px);
 }
 
-frame-accordion-item:last-child {
+.frame-accordion__item:last-child {
   border-bottom: 0;
 }
 

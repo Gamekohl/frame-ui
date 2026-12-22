@@ -1,31 +1,27 @@
 @import './_vars.css';
 
-[frRadioGroup],
-frame-radio-group {
+.frame-radio-group {
   display: grid;
   gap: var(--frame-radio-group-gap);
   min-width: 0;
 }
 
-[frRadioGroup][data-orientation='horizontal'],
-frame-radio-group[data-orientation='horizontal'] {
+.frame-radio-group[data-orientation='horizontal'] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--frame-radio-group-horizontal-gap);
 }
 
-[frRadioGroup][data-disabled],
-frame-radio-group[data-disabled] {
+.frame-radio-group[data-disabled] {
   cursor: not-allowed;
 }
 
-[frRadioGroup][data-variant='cards'],
-frame-radio-group[data-variant='cards'] {
+.frame-radio-group[data-variant='cards'] {
   gap: var(--frame-radio-group-card-gap);
 }
 
-[frRadioGroupItem] {
+.frame-radio-group__item {
   appearance: none;
   -webkit-appearance: none;
   display: inline-grid;
@@ -49,7 +45,7 @@ frame-radio-group[data-variant='cards'] {
     transform var(--frame-radio-group-transition-duration) var(--frame-radio-group-transition-easing);
 }
 
-[frRadioGroupItem]::before {
+.frame-radio-group__item::before {
   content: '';
   inline-size: var(--frame-radio-group-item-dot-size);
   block-size: var(--frame-radio-group-item-dot-size);
@@ -61,45 +57,45 @@ frame-radio-group[data-variant='cards'] {
   transition: transform 120ms ease;
 }
 
-[frRadioGroupItem]:where(:not(:disabled)):hover {
+.frame-radio-group__item:where(:not(:disabled)):hover {
   border-color: var(--frame-radio-group-item-hover-border);
   transform: translate(-1px, -1px);
   box-shadow: 2px 2px 0 color-mix(in srgb, var(--frame-frame-line-muted, var(--frame-border)) 82%, transparent);
 }
 
-[frRadioGroupItem]:focus-visible {
+.frame-radio-group__item:focus-visible {
   box-shadow: var(--frame-radio-group-item-focus-shadow);
   transform: translate(-1px, -1px);
 }
 
-[frRadioGroupItem]:checked {
+.frame-radio-group__item:checked {
   border-color: var(--frame-radio-group-item-checked-border);
   background: var(--frame-radio-group-item-checked-bg);
 }
 
-[frRadioGroupItem]:checked::before {
+.frame-radio-group__item:checked::before {
   transform: scale(1);
 }
 
-[frRadioGroupItem]:disabled {
+.frame-radio-group__item:disabled {
   cursor: not-allowed;
   opacity: var(--frame-radio-group-item-disabled-opacity);
 }
 
-[frRadioGroupField] {
+.frame-radio-group__field {
   display: flex;
   align-items: flex-start;
-  gap: var(--frame-field-gap);
+  gap: var(--frame-field-gap, var(--frame-density-gap-md));
   min-width: 0;
 }
 
-[frRadioGroupItem][aria-invalid='true'],
-[frRadioGroupItem].ng-invalid.ng-touched,
-[frRadioGroupItem].ng-invalid.ng-dirty {
+.frame-radio-group__item[aria-invalid='true'],
+.frame-radio-group__item.ng-invalid.ng-touched,
+.frame-radio-group__item.ng-invalid.ng-dirty {
   border-color: var(--frame-radio-group-item-invalid-border);
 }
 
-[frRadioGroupCard] {
+.frame-radio-group__card {
   display: flex;
   align-items: flex-start;
   gap: var(--frame-radio-group-card-gap);
@@ -116,29 +112,29 @@ frame-radio-group[data-variant='cards'] {
     transform var(--frame-radio-group-transition-duration) var(--frame-radio-group-transition-easing);
 }
 
-[frRadioGroupCard]:has([frRadioGroupCardMeta]) {
-  [frFieldContent] {
+.frame-radio-group__card:has(.frame-radio-group__card-meta) {
+  .frame-field-content {
     flex-grow: 1;
   }
 }
 
-[frRadioGroupCard]:has([frRadioGroupItem]:where(:not(:disabled)):hover) {
+.frame-radio-group__card:has(.frame-radio-group__item:where(:not(:disabled)):hover) {
   border-color: var(--frame-radio-group-card-hover-border);
   transform: translate(-1px, -1px);
   box-shadow: 2px 2px 0 color-mix(in srgb, var(--frame-frame-line-muted, var(--frame-border)) 82%, transparent);
 }
 
-[frRadioGroupCard]:has([frRadioGroupItem]:checked) {
+.frame-radio-group__card:has(.frame-radio-group__item:checked) {
   border-color: var(--frame-radio-group-card-checked-border);
   box-shadow: var(--frame-radio-group-card-checked-shadow);
 }
 
-[frRadioGroupCard]:has([frRadioGroupItem]:disabled) {
+.frame-radio-group__card:has(.frame-radio-group__item:disabled) {
   cursor: not-allowed;
   opacity: var(--frame-radio-group-card-disabled-opacity);
 }
 
-[frRadioGroupCardMeta] {
+.frame-radio-group__card-meta {
   color: var(--frame-radio-group-card-meta-color);
   font-size: var(--frame-radio-group-card-meta-font-size);
   font-weight: var(--frame-radio-group-card-meta-font-weight);

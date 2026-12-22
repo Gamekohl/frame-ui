@@ -103,11 +103,11 @@ describe('FrDatePicker', () => {
     const overlay = document.querySelector('.frame-date-picker__content') as HTMLElement;
     const selects = Array.from(
       overlay.querySelectorAll('.frame-calendar__select'),
-    ) as HTMLButtonElement[];
+    ) as HTMLSelectElement[];
 
     expect(selects.length).toBe(2);
-    expect(selects[0].textContent?.trim()).toContain('Jun');
-    expect(selects[1].textContent?.trim()).toContain('2026');
+    expect(selects[0].selectedOptions[0].text).toBe('Jun');
+    expect(selects[1].selectedOptions[0].text).toBe('2026');
   });
 
   it('focuses the calendar day grid when opened for arrow key navigation', async () => {

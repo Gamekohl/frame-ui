@@ -1,4 +1,4 @@
-[frButtonIcon] {
+.frame-button__icon {
     display: inline-flex;
     inline-size: var(--frame-button-icon-size, 1rem);
     block-size: var(--frame-button-icon-size, 1rem);
@@ -7,12 +7,12 @@
     flex: 0 0 auto;
 }
 
-.frame-button[data-size='sm'] [frButtonIcon] {
+.frame-button[data-size='sm'] .frame-button__icon {
     inline-size: var(--frame-button-icon-size, 0.875rem);
     block-size: var(--frame-button-icon-size, 0.875rem);
 }
 
-.frame-button[data-size='lg'] [frButtonIcon] {
+.frame-button[data-size='lg'] .frame-button__icon {
     inline-size: var(--frame-button-icon-size, 1.125rem);
     block-size: var(--frame-button-icon-size, 1.125rem);
 }

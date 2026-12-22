@@ -6,6 +6,7 @@ import { runDoctor } from './commands/doctor.js';
 import { runGenerate } from './commands/generate.js';
 import { runInfo } from './commands/info.js';
 import { runInit } from './commands/init.js';
+import { runStyles, updateStyles } from './commands/styles.js';
 
 const HELP = `FrameUI CLI. Run it with "npx @frame-ui-ng/cli <command>".
 
@@ -13,6 +14,7 @@ const HELP = `FrameUI CLI. Run it with "npx @frame-ui-ng/cli <command>".
   add [block...]                    Copy ready-made screens into the app, e.g. login signup
   generate form|table|modal <name> --fields <list>
                                     Write a typed form, table, or form modal
+  styles                            Load only the CSS of the components in use
   info [component]                  Show imports, selectors, inputs, and outputs
   doctor [--fix]                    Find setup mistakes and missing component imports
 
@@ -46,10 +48,14 @@ async function main(): Promise<void> {
       return plan ? applyPlan(plan, options) : console.log('Cancelled. Nothing was changed.');
     }
     case 'add':
-      return runAdd(args, options);
+      runAdd(args, options);
+      return args.length > 0 && !options.dryRun ? updateStyles(options) : undefined;
     case 'generate':
     case 'g':
-      return applyPlan(runGenerate(args, options), options);
+      applyPlan(runGenerate(args, options), options);
+      return options.dryRun ? undefined : updateStyles(options);
+    case 'styles':
+      return runStyles(options);
     case 'info':
       return runInfo(args[0], options);
     case 'doctor':

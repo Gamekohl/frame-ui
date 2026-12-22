@@ -1,7 +1,6 @@
 @import './_vars.css';
 
-[frProgress],
-frame-progress {
+.frame-progress {
   position: relative;
   display: block;
   overflow: hidden;
@@ -13,8 +12,7 @@ frame-progress {
   box-shadow: var(--frame-progress-shadow);
 }
 
-[frProgressIndicator],
-frame-progress-indicator {
+.frame-progress__indicator {
   display: block;
   inline-size: var(--frame-progress-percent, 0%);
   block-size: 100%;
@@ -28,13 +26,11 @@ frame-progress-indicator {
     background-color var(--frame-progress-transition-duration) ease;
 }
 
-[frProgress][data-state='complete'] [frProgressIndicator],
-frame-progress[data-state='complete'] frame-progress-indicator {
+.frame-progress[data-state='complete'] .frame-progress__indicator {
   inline-size: 100%;
 }
 
-[frProgress][data-state='indeterminate'] [frProgressIndicator],
-frame-progress[data-state='indeterminate'] frame-progress-indicator {
+.frame-progress[data-state='indeterminate'] .frame-progress__indicator {
   position: absolute;
   inset-block: 0;
   inline-size: var(--frame-progress-indeterminate-size);
@@ -52,13 +48,11 @@ frame-progress[data-state='indeterminate'] frame-progress-indicator {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [frProgressIndicator],
-  frame-progress-indicator {
+  .frame-progress__indicator {
     transition-duration: 1ms;
   }
 
-  [frProgress][data-state='indeterminate'] [frProgressIndicator],
-  frame-progress[data-state='indeterminate'] frame-progress-indicator {
+  .frame-progress[data-state='indeterminate'] .frame-progress__indicator {
     animation-duration: 3s;
   }
 }

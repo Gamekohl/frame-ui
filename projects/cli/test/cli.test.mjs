@@ -48,6 +48,12 @@ function workspace({ files = {}, angular = '^22.0.0', installed = true, styles =
       ? {
           [`${library}/package.json`]: '{ "name": "@frame-ui-ng/components", "version": "2.0.0" }',
           [`${library}/types/frame-ui-ng-components-button.d.ts`]: TYPES,
+          [`${library}/types/frame-ui-ng-components-modal.d.ts`]: 'declare class A {}\nexport { A as FrModalService };',
+          [`${library}/styles.css`]: ['theme', 'button', 'spinner', 'modal', 'table', 'corner-handles']
+            .map((name) => `@import './styles/${name}.css';`)
+            .join('\n'),
+          [`${library}/styles/entries.json`]:
+            '{ "theme": ["theme"], "button": ["button", "spinner"], "modal": ["button", "spinner", "modal"], "table": ["table"] }',
         }
       : {}),
     ...files,
@@ -59,6 +65,7 @@ function workspace({ files = {}, angular = '^22.0.0', installed = true, styles =
   }
 
   return {
+    write: (file, content) => fs.writeFileSync(path.join(cwd, file), content),
     read: (file) => fs.readFileSync(path.join(cwd, file), 'utf8'),
     exists: (file) => fs.existsSync(path.join(cwd, file)),
     run: (...args) => {
@@ -79,7 +86,7 @@ test('init connects provider, styles, and Tailwind once', () => {
 
   const config = app.read('src/app/app.config.ts');
   assertParses(config);
-  assert.match(config, /import \{ provideFrameUI \} from '@frame-ui-ng\/foundation';/);
+  assert.match(config, /import \{ provideFrameUI \} from '@frame-ui-ng\/components\/theme';/);
   assert.match(config, /provideRouter\(\[\]\),\n    provideFrameUI\(\{ theme: \{ using: 'class' \} \}\),/);
 
   const css = app.read('src/styles.css');
@@ -116,7 +123,7 @@ test('init handles NgModule apps and Sass', () => {
 
   const module = app.read('src/app/app.module.ts');
   assertParses(module);
-  assert.match(module, /from "@frame-ui-ng\/foundation"/);
+  assert.match(module, /from "@frame-ui-ng\/components\/theme"/);
   assert.match(module, /declarations: \[App\],\n  providers: \[provideFrameUI\(\)\]/);
   assert.equal(app.read('src/styles.scss'), "@use 'theme';\n");
   assert.deepEqual(JSON.parse(app.read('angular.json')).projects.shop.architect.build.options.styles, [
@@ -210,4 +217,70 @@ test('doctor finds and fixes missing imports', () => {
     assert.match(text, /imports: \[FrButtonModule\]/);
   }
   assert.doesNotMatch(app.run('doctor').output, /without importing/);
+});
+
+test('styles loads only what the app uses and stays current', () => {
+  const app = workspace({
+    files: {
+      'src/app/a.ts': "import {\n  FrModalService as Modals,\n} from '@frame-ui-ng/components';\n",
+      'src/app/b.spec.ts': "import { FrTable } from '@frame-ui-ng/components/table';\n",
+    },
+  });
+  assert.match(app.run('styles').output, /cli init/);
+  app.run('init', '--yes');
+  assert.equal(app.run('styles').code, 0);
+
+  const names = () => [...app.read('src/frame-ui.css').matchAll(/styles\/([\w-]+)\.css/g)].map((match) => match[1]);
+  assert.deepEqual(names(), ['theme', 'button', 'spinner', 'modal', 'corner-handles']);
+  assert.match(app.read('src/styles.css'), /@import '\.\/frame-ui\.css' layer\(components\);/);
+  assert.doesNotMatch(app.read('src/styles.css'), /components\/styles\.css/);
+  assert.match(app.run('init', '--yes').output, /Nothing to change/);
+
+  app.write('src/app/c.ts', "import { FrTable } from '@frame-ui-ng/components/table';\nimport '@frame-ui-ng/charts';\n");
+  assert.match(app.run('doctor').output, /lacks table\. Run/);
+  app.run('doctor', '--fix');
+  assert.ok(names().includes('table'));
+  assert.match(app.read('src/frame-ui.css'), /charts\/styles\.css/);
+  assert.match(app.run('styles').output, /Nothing to change/);
+});
+
+test('styles works with Sass and reads workspace libraries', () => {
+  const app = workspace({
+    styles: 'src/styles.scss',
+    files: {
+      'src/styles.scss': '',
+      'angular.json': JSON.stringify({
+        projects: {
+          shop: { projectType: 'application', sourceRoot: 'src', architect: { build: { options: { styles: ['src/styles.scss'] } } } },
+          ui: { projectType: 'library', sourceRoot: 'libs/ui' },
+        },
+      }),
+      'libs/ui/x.ts': "export * from '@frame-ui-ng/components/table';",
+    },
+  });
+  app.run('init', '--yes');
+  app.run('styles');
+
+  assert.deepEqual(JSON.parse(app.read('angular.json')).projects.shop.architect.build.options.styles, [
+    'src/frame-ui.css',
+    'src/styles.scss',
+  ]);
+  assert.match(app.read('src/frame-ui.css'), /styles\/table\.css/);
+  assert.match(app.run('styles').output, /Nothing to change/);
+});
+
+test('doctor moves apps from the foundation package', () => {
+  const app = workspace({
+    files: {
+      'src/app/app.config.ts': CONFIG.replace('providers: [', 'providers: [\n    provideFrameUI(),').replace(
+        /^/,
+        "import { provideFrameUI } from '@frame-ui-ng/foundation';\n",
+      ),
+      'src/styles.css': "@import '@frame-ui-ng/foundation/styles.css';\n@import '@frame-ui-ng/components/styles.css';\n",
+    },
+  });
+  assert.match(app.run('doctor').output, /app\.config\.ts still imports @frame-ui-ng\/foundation/);
+  app.run('doctor', '--fix');
+  assert.match(app.read('src/app/app.config.ts'), /from '@frame-ui-ng\/components\/theme'/);
+  assert.doesNotMatch(app.read('src/styles.css'), /foundation/);
 });

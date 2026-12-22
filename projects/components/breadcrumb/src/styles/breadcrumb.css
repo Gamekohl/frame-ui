@@ -1,14 +1,14 @@
 @import './_vars.css';
 
-[frBreadcrumb],
-nav[frBreadcrumb] {
+.frame-breadcrumb,
+nav.frame-breadcrumb {
   display: block;
   color: var(--frame-breadcrumb-root-color);
   font-size: var(--frame-breadcrumb-root-font-size);
   line-height: var(--frame-breadcrumb-root-line-height);
 }
 
-[frBreadcrumbList] {
+.frame-breadcrumb__list {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -18,14 +18,14 @@ nav[frBreadcrumb] {
   list-style: none;
 }
 
-[frBreadcrumbItem] {
+.frame-breadcrumb__item {
   display: inline-flex;
   min-width: 0;
   align-items: center;
   gap: var(--frame-breadcrumb-list-gap);
 }
 
-[frBreadcrumbLink] {
+.frame-breadcrumb__link {
   min-width: 0;
   border: 1px solid transparent;
   border-radius: var(--frame-breadcrumb-link-radius);
@@ -40,7 +40,7 @@ nav[frBreadcrumb] {
     transform var(--frame-breadcrumb-transition-duration) ease;
 }
 
-[frBreadcrumbLink]:hover {
+.frame-breadcrumb__link:hover {
   border-color: var(--frame-frame-line-muted, var(--frame-border));
   color: var(--frame-breadcrumb-link-hover-color);
   text-decoration: none;
@@ -48,14 +48,14 @@ nav[frBreadcrumb] {
   box-shadow: 2px 2px 0 color-mix(in srgb, var(--frame-frame-line-muted, var(--frame-border)) 82%, transparent);
 }
 
-[frBreadcrumbLink]:focus-visible {
+.frame-breadcrumb__link:focus-visible {
   outline: none;
   border-color: var(--frame-frame-accent, var(--frame-ring));
   box-shadow: var(--frame-breadcrumb-link-focus-shadow);
   transform: translate(-1px, -1px);
 }
 
-[frBreadcrumbPage] {
+.frame-breadcrumb__page {
   min-width: 0;
   border-block-end: 1px solid var(--frame-frame-accent, var(--frame-primary));
   color: var(--frame-breadcrumb-page-color);
@@ -63,7 +63,7 @@ nav[frBreadcrumb] {
   padding: 0.1875rem 0.375rem;
 }
 
-[frBreadcrumbSeparator] {
+.frame-breadcrumb__separator {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -74,7 +74,7 @@ nav[frBreadcrumb] {
   user-select: none;
 }
 
-[frBreadcrumbSeparator]:empty::before {
+.frame-breadcrumb__separator:empty::before {
   inline-size: var(--frame-breadcrumb-separator-size);
   block-size: var(--frame-breadcrumb-separator-size);
   background: var(--frame-frame-accent, var(--frame-primary));
@@ -83,8 +83,7 @@ nav[frBreadcrumb] {
   -webkit-mask: url("data:image/svg+xml,%3Csvg%20viewBox%3D%270%200%2024%2024%27%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M16%203%208%2021%27/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-[frBreadcrumbEllipsis],
-frame-breadcrumb-ellipsis {
+.frame-breadcrumb__ellipsis {
   display: inline-flex;
   inline-size: var(--frame-breadcrumb-ellipsis-size);
   block-size: var(--frame-breadcrumb-ellipsis-size);
@@ -96,13 +95,11 @@ frame-breadcrumb-ellipsis {
   transition: background-color var(--frame-breadcrumb-transition-duration) ease;
 }
 
-[frBreadcrumbEllipsis]:hover,
-frame-breadcrumb-ellipsis:hover {
+.frame-breadcrumb__ellipsis:hover {
   background: var(--frame-breadcrumb-ellipsis-hover-bg);
 }
 
-[frBreadcrumbEllipsis] svg,
-frame-breadcrumb-ellipsis svg {
+.frame-breadcrumb__ellipsis svg {
   inline-size: 1rem;
   block-size: 1rem;
 }

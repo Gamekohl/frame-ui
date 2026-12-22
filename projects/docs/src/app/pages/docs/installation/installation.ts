@@ -18,6 +18,7 @@ export class Installation {
     { id: 'cli', title: 'Set up with the CLI' },
     { id: 'packages', title: 'Install packages' },
     { id: 'styles', title: 'Add styles' },
+    { id: 'local-styles', title: 'Load only the styles you use' },
     { id: 'imports', title: 'Import primitives' },
     { id: 'generate', title: 'Blocks and generators' },
     { id: 'what-next', title: 'What next' },
@@ -39,10 +40,22 @@ npx @frame-ui-ng/cli doctor --fix`;
 @import 'tailwindcss';
 @import '@frame-ui-ng/components/styles.css' layer(components);`;
 
-  protected readonly installCode = `npm install @frame-ui-ng/components @frame-ui-ng/foundation`;
+  protected readonly installCode = `npm install @frame-ui-ng/components @angular/cdk @angular/forms`;
 
   protected readonly stylesCode = `/* styles.css */
 @import '@frame-ui-ng/components/styles.css';`;
+
+  protected readonly localStylesCode = `npx @frame-ui-ng/cli styles`;
+
+  protected readonly prebuildCode = `"scripts": {
+  "prebuild": "npx @frame-ui-ng/cli styles"
+}`;
+
+  protected readonly singleStylesCode = `/* tokens first, corner handles last */
+@import '@frame-ui-ng/components/styles/theme.css';
+@import '@frame-ui-ng/components/styles/button.css';
+@import '@frame-ui-ng/components/styles/spinner.css';
+@import '@frame-ui-ng/components/styles/corner-handles.css';`;
 
   readonly codeImportSnippet = `import { FrSidebarModule } from '@frame-ui-ng/components/sidebar';`;
 

@@ -19,7 +19,7 @@ import { FrSliderModule } from '@frame-ui-ng/components/slider';
 import { FrSwitchModule } from '@frame-ui-ng/components/switch';
 import { FrTooltipModule } from '@frame-ui-ng/components/tooltip';
 import { FrSeparator } from '@frame-ui-ng/components/separator';
-import { ThemeService } from '@frame-ui-ng/foundation';
+import { ThemeService } from '@frame-ui-ng/components/theme';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
   tablerArrowRight,

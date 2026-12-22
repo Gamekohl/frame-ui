@@ -1,6 +1,6 @@
 import { ApplicationConfig } from '@angular/core';
 import { provideRouter, withInMemoryScrolling, withViewTransitions } from '@angular/router';
-import { provideFrameUI } from '@frame-ui-ng/foundation';
+import { provideFrameUI } from '@frame-ui-ng/components/theme';
 import { provideHttpClient } from '@angular/common/http';
 
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';

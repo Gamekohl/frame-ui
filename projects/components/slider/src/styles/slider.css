@@ -1,6 +1,6 @@
 @import './_vars.css';
 
-frame-slider {
+.frame-slider {
   position: relative;
   display: grid;
   align-items: center;
@@ -10,12 +10,12 @@ frame-slider {
   user-select: none;
 }
 
-frame-slider[data-disabled] {
+.frame-slider[data-disabled] {
   cursor: not-allowed;
   opacity: var(--frame-slider-disabled-opacity);
 }
 
-frame-slider[data-orientation='vertical'] {
+.frame-slider[data-orientation='vertical'] {
   inline-size: var(--frame-slider-vertical-width);
   block-size: var(--frame-slider-vertical-height);
   justify-items: center;
@@ -28,14 +28,14 @@ frame-slider[data-orientation='vertical'] {
   pointer-events: none;
 }
 
-frame-slider[data-orientation='horizontal'] .frame-slider__track {
+.frame-slider[data-orientation='horizontal'] .frame-slider__track {
   inset-inline: 0;
   inset-block-start: 50%;
   block-size: var(--frame-slider-track-size);
   transform: translateY(-50%);
 }
 
-frame-slider[data-orientation='vertical'] .frame-slider__track {
+.frame-slider[data-orientation='vertical'] .frame-slider__track {
   inset-block: 0;
   inset-inline-start: 50%;
   inline-size: var(--frame-slider-track-size);
@@ -48,24 +48,24 @@ frame-slider[data-orientation='vertical'] .frame-slider__track {
   background: var(--frame-slider-range-bg);
 }
 
-frame-slider[data-orientation='horizontal'] .frame-slider__range {
+.frame-slider[data-orientation='horizontal'] .frame-slider__range {
   inset-block: 0;
   inset-inline-start: var(--frame-slider-start-percent);
   inline-size: calc(var(--frame-slider-end-percent) - var(--frame-slider-start-percent));
 }
 
-frame-slider[data-orientation='horizontal'][data-inverted='true'] .frame-slider__range {
+.frame-slider[data-orientation='horizontal'][data-inverted='true'] .frame-slider__range {
   inset-inline-start: auto;
   inset-inline-end: var(--frame-slider-start-percent);
 }
 
-frame-slider[data-orientation='vertical'] .frame-slider__range {
+.frame-slider[data-orientation='vertical'] .frame-slider__range {
   inset-inline: 0;
   inset-block-end: var(--frame-slider-start-percent);
   block-size: calc(var(--frame-slider-end-percent) - var(--frame-slider-start-percent));
 }
 
-frame-slider[data-orientation='vertical'][data-inverted='true'] .frame-slider__range {
+.frame-slider[data-orientation='vertical'][data-inverted='true'] .frame-slider__range {
   inset-block-start: var(--frame-slider-start-percent);
   inset-block-end: auto;
 }
@@ -84,7 +84,7 @@ frame-slider[data-orientation='vertical'][data-inverted='true'] .frame-slider__r
   cursor: not-allowed;
 }
 
-frame-slider[data-orientation='vertical'] .frame-slider__native {
+.frame-slider[data-orientation='vertical'] .frame-slider__native {
   writing-mode: vertical-lr;
 }
 
@@ -101,7 +101,7 @@ frame-slider[data-orientation='vertical'] .frame-slider__native {
   cursor: grab;
 }
 
-frame-slider[data-disabled] .frame-slider__thumb {
+.frame-slider[data-disabled] .frame-slider__thumb {
   cursor: not-allowed;
 }
 
@@ -109,28 +109,28 @@ frame-slider[data-disabled] .frame-slider__thumb {
   cursor: grabbing;
 }
 
-frame-slider[data-orientation='horizontal'] .frame-slider__thumb {
+.frame-slider[data-orientation='horizontal'] .frame-slider__thumb {
   inset-inline-start: var(--frame-slider-thumb-percent);
   inset-block-start: 50%;
   transform: translate(-50%, -50%);
 }
 
-frame-slider[data-orientation='horizontal']:dir(rtl) .frame-slider__thumb {
+.frame-slider[data-orientation='horizontal']:dir(rtl) .frame-slider__thumb {
   transform: translate(50%, -50%);
 }
 
-frame-slider[data-orientation='vertical'] .frame-slider__thumb {
+.frame-slider[data-orientation='vertical'] .frame-slider__thumb {
   inset-inline-start: 50%;
   inset-block-end: var(--frame-slider-thumb-percent);
   transform: translate(-50%, 50%);
 }
 
-frame-slider[data-orientation='horizontal'][data-inverted='true'] .frame-slider__thumb {
+.frame-slider[data-orientation='horizontal'][data-inverted='true'] .frame-slider__thumb {
   inset-inline-start: auto;
   inset-inline-end: var(--frame-slider-thumb-percent);
 }
 
-frame-slider[data-orientation='vertical'][data-inverted='true'] .frame-slider__thumb {
+.frame-slider[data-orientation='vertical'][data-inverted='true'] .frame-slider__thumb {
   inset-block-start: var(--frame-slider-thumb-percent);
   inset-block-end: auto;
   transform: translate(-50%, -50%);
@@ -141,7 +141,7 @@ frame-slider[data-orientation='vertical'][data-inverted='true'] .frame-slider__t
   box-shadow: var(--frame-slider-thumb-shadow), var(--frame-slider-thumb-focus-shadow);
 }
 
-frame-slider[data-invalid] {
+.frame-slider[data-invalid] {
   --frame-slider-range-bg: var(--frame-destructive);
   --frame-slider-thumb-border: var(--frame-destructive);
 }

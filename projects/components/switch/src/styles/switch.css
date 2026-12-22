@@ -1,7 +1,6 @@
 @import './_vars.css';
 
-[frSwitchField],
-frame-switch-field {
+.frame-switch-field {
   display: flex;
   align-items: flex-start;
   gap: var(--frame-switch-field-gap);
@@ -9,42 +8,37 @@ frame-switch-field {
   color: var(--frame-switch-field-color);
 }
 
-[frSwitchField]:has([frSwitch]:disabled),
-frame-switch-field:has([frSwitch]:disabled) {
+.frame-switch-field:has(.frame-switch:disabled) {
   color: var(--frame-switch-field-disabled-color);
 }
 
-[frSwitchContent],
-frame-switch-content {
+.frame-switch-content {
   display: grid;
   gap: var(--frame-switch-content-gap);
   min-width: 0;
 }
 
-[frSwitchLabel],
-frame-switch-label {
+.frame-switch-label {
   font-size: var(--frame-switch-label-font-size);
   font-weight: var(--frame-switch-label-font-weight);
   line-height: 1.3;
 }
 
-[frSwitchDescription],
-frame-switch-description {
+.frame-switch-description {
   color: var(--frame-switch-description-color);
   font-size: var(--frame-switch-description-font-size);
   line-height: 1.45;
   margin: 0;
 }
 
-[frSwitchError],
-frame-switch-error {
+.frame-switch-error {
   color: var(--frame-switch-error-color);
   font-size: var(--frame-switch-error-font-size);
   line-height: 1.45;
   margin: 0;
 }
 
-[frSwitch] {
+.frame-switch {
   appearance: none;
   -webkit-appearance: none;
   position: relative;
@@ -67,13 +61,13 @@ frame-switch-error {
     opacity var(--frame-switch-transition-duration) ease;
 }
 
-[frSwitch][data-size='sm'] {
+.frame-switch[data-size='sm'] {
   --frame-switch-width: var(--frame-switch-sm-width);
   --frame-switch-height: var(--frame-switch-sm-height);
   --frame-switch-thumb-size: var(--frame-switch-sm-thumb-size);
 }
 
-[frSwitch]::before {
+.frame-switch::before {
   content: '';
   position: absolute;
   inset-block-start: 50%;
@@ -89,42 +83,42 @@ frame-switch-error {
     transform var(--frame-switch-transition-duration) var(--frame-switch-transition-easing);
 }
 
-[frSwitch]:checked {
+.frame-switch:checked {
   border-color: color-mix(in srgb, var(--frame-primary) 72%, var(--frame-border));
   background: var(--frame-switch-checked-bg);
   box-shadow: var(--frame-switch-checked-border-shadow);
 }
 
-[frSwitch]:checked::before {
+.frame-switch:checked::before {
   inset-inline-start: calc(100% - var(--frame-switch-thumb-size) - var(--frame-switch-padding));
 }
 
-[frSwitch]:where(:not(:disabled)):hover {
+.frame-switch:where(:not(:disabled)):hover {
   background: var(--frame-switch-hover-bg);
 }
 
-[frSwitch]:where(:not(:disabled)):checked:hover {
+.frame-switch:where(:not(:disabled)):checked:hover {
   background: var(--frame-switch-checked-hover-bg);
 }
 
-[frSwitch]:focus-visible {
+.frame-switch:focus-visible {
   outline: 1px solid var(--frame-ring);
   outline-offset: 2px;
   box-shadow: none;
 }
 
-[frSwitch]:checked:focus-visible {
+.frame-switch:checked:focus-visible {
   box-shadow: none;
 }
 
-[frSwitch]:disabled {
+.frame-switch:disabled {
   cursor: not-allowed;
   opacity: var(--frame-switch-disabled-opacity);
 }
 
-[frSwitch][aria-invalid='true'],
-[frSwitch].ng-invalid.ng-touched,
-[frSwitch].ng-invalid.ng-dirty {
+.frame-switch[aria-invalid='true'],
+.frame-switch.ng-invalid.ng-touched,
+.frame-switch.ng-invalid.ng-dirty {
   border-color: var(--frame-switch-invalid-border);
   box-shadow: none;
 }

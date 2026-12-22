@@ -46,8 +46,8 @@ import { DocsCodeBlockComponent } from '../docs/shared/components/docs-code-bloc
           ></docs-code-block>
           <p class="text-xs leading-6 text-muted-foreground">
             New project? Install
-            <code class="font-mono text-foreground">&#64;frame-ui-ng/foundation</code> as well for
-            the base tokens and theme styles.
+            <code class="font-mono text-foreground">&#64;frame-ui-ng/components</code> as well and
+            load its <code class="font-mono text-foreground">styles/theme.css</code> for the colors.
           </p>
         </div>
       </section>

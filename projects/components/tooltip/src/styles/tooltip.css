@@ -77,7 +77,6 @@
   border-inline-end: 0;
 }
 
-[frTooltipShortcut],
 .frame-tooltip__shortcut {
   border: 1px solid var(--frame-frame-line-muted, var(--frame-border));
   border-radius: var(--frame-tooltip-shortcut-radius);

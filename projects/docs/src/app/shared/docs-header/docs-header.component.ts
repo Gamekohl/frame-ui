@@ -27,7 +27,7 @@ import { FrNavigationMenuModule } from '@frame-ui-ng/components/navigation-menu'
 import { FrSeparator } from '@frame-ui-ng/components/separator';
 import { FrSheetService } from '@frame-ui-ng/components/sheet';
 import { FrTooltipModule } from '@frame-ui-ng/components/tooltip';
-import { ThemeService } from '@frame-ui-ng/foundation';
+import { ThemeService } from '@frame-ui-ng/components/theme';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 
 import { ComponentCatalogEntry } from '../../pages/docs/shared/models/component-catalog-entry.model';

@@ -193,20 +193,14 @@ describe('FrCalendar', () => {
 
     const selects = Array.from(
       fixture.nativeElement.querySelectorAll('.frame-calendar__select'),
-    ) as HTMLButtonElement[];
+    ) as HTMLSelectElement[];
 
     expect(selects.length).toBe(2);
-    expect(selects[0].textContent?.trim()).toContain('Jun');
-    expect(selects[1].textContent?.trim()).toContain('2026');
+    expect(selects[0].selectedOptions[0].text).toBe('Jun');
+    expect(selects[1].selectedOptions[0].text).toBe('2026');
 
-    selects[0].click();
-    fixture.detectChanges();
-    await fixture.whenStable();
-
-    const july = Array.from(document.body.querySelectorAll('.frame-select__item')).find(
-      (item) => item.textContent?.trim() === 'Jul',
-    ) as HTMLButtonElement;
-    july.click();
+    selects[0].value = '6';
+    selects[0].dispatchEvent(new Event('change'));
     fixture.detectChanges();
     await fixture.whenStable();
 

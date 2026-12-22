@@ -1,6 +1,6 @@
 @import './_vars.css';
 
-frame-input-otp {
+.frame-input-otp {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -80,13 +80,13 @@ frame-input-otp {
 }
 
 .frame-input-otp__slot[data-invalid],
-frame-input-otp[data-invalid] .frame-input-otp__slot {
+.frame-input-otp[data-invalid] .frame-input-otp__slot {
   border-color: var(--frame-input-otp-slot-invalid-border);
   box-shadow: var(--frame-input-otp-slot-invalid-shadow);
 }
 
 .frame-input-otp__slot[data-disabled],
-frame-input-otp[data-disabled] .frame-input-otp__slot {
+.frame-input-otp[data-disabled] .frame-input-otp__slot {
   background: var(--frame-input-otp-slot-disabled-bg);
   color: var(--frame-input-otp-slot-disabled-color);
   opacity: var(--frame-input-otp-slot-disabled-opacity);

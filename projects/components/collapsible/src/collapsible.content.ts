@@ -1,4 +1,4 @@
-import { AfterViewInit, Directive, ElementRef, OnDestroy, effect, inject } from '@angular/core';
+import { AfterViewInit, Directive, ElementRef, OnDestroy, effect, inject, input } from '@angular/core';
 
 import { FR_COLLAPSIBLE } from './collapsible.tokens';
 
@@ -26,7 +26,13 @@ export class FrCollapsibleContent implements AfterViewInit, OnDestroy {
   private resizeFrameId = -1;
   private resizeObserver?: ResizeObserver;
 
+  readonly id = input<string>();
+
   constructor() {
+    effect(() => {
+      const id = this.id();
+      if (id) this.collapsible.contentId.set(id);
+    });
     effect(() => {
       const open = this.collapsible.open();
 

@@ -48,7 +48,7 @@ export class Theming {
     { id: 'local-overrides', title: 'Local overrides' },
   ];
 
-  protected readonly frameControlsDataThemeCode = `import { provideFrameUI } from '@frame-ui-ng/foundation';
+  protected readonly frameControlsDataThemeCode = `import { provideFrameUI } from '@frame-ui-ng/components/theme';
 
 export const appConfig = {
   providers: [
@@ -62,7 +62,7 @@ export const appConfig = {
   ],
 };`;
 
-  protected readonly frameControlsClassCode = `import { provideFrameUI } from '@frame-ui-ng/foundation';
+  protected readonly frameControlsClassCode = `import { provideFrameUI } from '@frame-ui-ng/components/theme';
 
 export const appConfig = {
   providers: [
@@ -75,7 +75,7 @@ export const appConfig = {
   ],
 };`;
 
-  protected readonly appControlsClassCode = `import { provideFrameUI } from '@frame-ui-ng/foundation';
+  protected readonly appControlsClassCode = `import { provideFrameUI } from '@frame-ui-ng/components/theme';
 
 export const appConfig = {
   providers: [
@@ -88,7 +88,7 @@ export const appConfig = {
   ],
 };`;
 
-  protected readonly appControlsDataThemeCode = `import { provideFrameUI } from '@frame-ui-ng/foundation';
+  protected readonly appControlsDataThemeCode = `import { provideFrameUI } from '@frame-ui-ng/components/theme';
 
 export const appConfig = {
   providers: [
@@ -101,7 +101,7 @@ export const appConfig = {
   ],
 };`;
 
-  protected readonly globalAppearanceCode = `import { provideFrameUI } from '@frame-ui-ng/foundation';
+  protected readonly globalAppearanceCode = `import { provideFrameUI } from '@frame-ui-ng/components/theme';
 
 export const appConfig = {
   providers: [

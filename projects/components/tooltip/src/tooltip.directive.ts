@@ -14,6 +14,7 @@ import {
   TemplateRef,
   booleanAttribute,
   computed,
+  effect,
   inject,
   input,
   signal,
@@ -32,7 +33,6 @@ let nextInlineTooltipId = 0;
   selector: '[frTooltip]',
   host: {
     class: 'frame-tooltip__trigger',
-    '[attr.aria-describedby]': 'isOpen() ? tooltipId : null',
     // Not `data-state`: toggles, accordions and menu triggers use that for themselves.
     '[attr.data-tooltip-state]': 'isOpen() ? "open" : "closed"',
   },
@@ -71,6 +71,26 @@ export class FrTooltipDirective implements AfterViewInit, DoCheck {
   private lastPanelInputKey = '';
 
   constructor() {
+    // Added to what the element or its field already refers to, and taken out again.
+    effect((onCleanup) => {
+      if (this.isOpen()) {
+        const element = this.elementRef.nativeElement;
+        const others = () =>
+          (element.getAttribute('aria-describedby') ?? '')
+            .split(/\s+/)
+            .filter((id) => id && id !== this.tooltipId);
+
+        element.setAttribute('aria-describedby', [...others(), this.tooltipId].join(' '));
+        onCleanup(() => {
+          const rest = others().join(' ');
+          if (rest) {
+            element.setAttribute('aria-describedby', rest);
+          } else {
+            element.removeAttribute('aria-describedby');
+          }
+        });
+      }
+    });
     this.destroyRef.onDestroy(() => this.destroy());
   }
 

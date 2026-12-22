@@ -1,7 +1,5 @@
 @import './_vars.css';
 
-[frSpinner],
-frame-spinner,
 .frame-spinner {
   box-sizing: border-box;
   display: inline-flex;
@@ -15,33 +13,23 @@ frame-spinner,
   animation: frame-spinner-spin var(--frame-spinner-duration) linear infinite;
 }
 
-[frSpinner][data-size='xs'],
-frame-spinner[data-size='xs'],
 .frame-spinner[data-size='xs'] {
   --frame-spinner-size: 0.75rem;
   --frame-spinner-stroke: 1.5px;
 }
 
-[frSpinner][data-size='sm'],
-frame-spinner[data-size='sm'],
 .frame-spinner[data-size='sm'] {
   --frame-spinner-size: 0.875rem;
 }
 
-[frSpinner][data-size='md'],
-frame-spinner[data-size='md'],
 .frame-spinner[data-size='md'] {
   --frame-spinner-size: 1rem;
 }
 
-[frSpinner][data-size='lg'],
-frame-spinner[data-size='lg'],
 .frame-spinner[data-size='lg'] {
   --frame-spinner-size: 1.25rem;
 }
 
-[frSpinner][data-size='xl'],
-frame-spinner[data-size='xl'],
 .frame-spinner[data-size='xl'] {
   --frame-spinner-size: 1.75rem;
   --frame-spinner-stroke: 2.5px;
@@ -54,8 +42,6 @@ frame-spinner[data-size='xl'],
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [frSpinner],
-  frame-spinner,
   .frame-spinner {
     animation-duration: 1.4s;
   }
