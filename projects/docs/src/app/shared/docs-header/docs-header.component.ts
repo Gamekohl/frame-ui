@@ -22,7 +22,7 @@ import {
 } from '@frame-ui-ng/components';
 import { FrCommandModule } from '@frame-ui-ng/components/command';
 import { FrDropdownMenuModule } from '@frame-ui-ng/components/dropdown-menu';
-import { FrModalService } from '@frame-ui-ng/components/modal';
+import { FrModalRef, FrModalService } from '@frame-ui-ng/components/modal';
 import { FrNavigationMenuModule } from '@frame-ui-ng/components/navigation-menu';
 import { FrSheetService } from '@frame-ui-ng/components/sheet';
 import { FrTooltipModule } from '@frame-ui-ng/components/tooltip';
@@ -34,8 +34,6 @@ import { ComponentCatalogEntry } from '../../pages/docs/shared/models/component-
 import { ComponentsCatalogService } from '../../pages/docs/shared/services/components-catalog.service';
 import { ADMINISTRATION_TEMPLATE_PAGES } from '../../../../../templates/administration/shared/commerce-admin-template.registry';
 import { STORE_TEMPLATE_PAGES } from '../../../../../templates/store/shared/commerce-admin-template.registry';
-import { DocsAppearanceExportModalComponent } from '../docs-appearance-export-modal/docs-appearance-export-modal.component';
-import { DocsCustomPaletteSheetComponent } from '../docs-custom-palette-sheet/docs-custom-palette-sheet.component';
 import { isFrontPage, pageArea } from '../page-area';
 import { runViewTransition } from '../view-transition';
 import { DocsHeaderAppearanceState } from './docs-header-appearance-state';
@@ -85,6 +83,7 @@ export class DocsHeaderComponent {
   private readonly viewContainerRef = inject(ViewContainerRef);
   private readonly searchDialog = viewChild.required<FrCommandDialog>('searchDialog');
   private searchDialogRef: FrCommandDialogRef | null = null;
+  private exportModalRef?: Pick<FrModalRef, 'close'>;
 
   private readonly url = toSignal(
     this.router.events.pipe(
@@ -137,9 +136,12 @@ export class DocsHeaderComponent {
     this.appearance.setPalette(palette);
   }
 
-  openCustomPaletteSheet(event: Event): void {
+  async openCustomPaletteSheet(event: Event): Promise<void> {
     event.preventDefault();
     this.appearance.setPalette('custom');
+    // Loaded on demand, because every page starts with the header.
+    const { DocsCustomPaletteSheetComponent } =
+      await import('../docs-custom-palette-sheet/docs-custom-palette-sheet.component');
     this.sheetService.closeAll();
     this.sheetService.open(DocsCustomPaletteSheetComponent, {
       ariaLabel: 'Custom colors',
@@ -281,8 +283,12 @@ export class DocsHeaderComponent {
     root.setAttribute('data-frame-corner-handles', 'false');
   }
 
-  private openAppearanceExportModal(): void {
-    this.modalService.open(
+  private async openAppearanceExportModal(): Promise<void> {
+    const { DocsAppearanceExportModalComponent } =
+      await import('../docs-appearance-export-modal/docs-appearance-export-modal.component');
+    // A second click while it loads must not open it twice.
+    this.exportModalRef?.close();
+    this.exportModalRef = this.modalService.open(
       DocsAppearanceExportModalComponent,
       {
         cssCode: this.appearance.appearanceExportCssCode(),
