@@ -431,12 +431,9 @@ type NestedCard = Task & {
 
     .docs-dnd-child-list {
       margin-top: 0.5rem;
-      --frame-drag-drop-gap: 0.375rem;
-      --frame-drop-list-min-height: 2rem;
       --frame-drop-list-padding: 0.375rem;
       --frame-drop-list-bg: var(--frame-muted);
       --frame-drag-padding: 0.5rem;
-      --frame-drag-shadow: none;
     }
 
     .docs-dnd-child-row {

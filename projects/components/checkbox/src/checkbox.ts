@@ -1,8 +1,10 @@
 import { Directive, booleanAttribute, input } from '@angular/core';
+import { FrInvalidState } from '@frame-ui-ng/components/forms';
 
 /** Checkbox input styled as a FrameUI control. */
 @Directive({
   selector: 'input[type=checkbox][frCheckbox]',
+  hostDirectives: [FrInvalidState],
   host: {
     class: 'frame-checkbox',
     '[attr.aria-checked]': 'indeterminate() ? "mixed" : null',

@@ -1,12 +1,10 @@
-@import "./_vars.css";
-
 .cdk-overlay-backdrop.frame-sheet__backdrop {
-  backdrop-filter: blur(var(--frame-sheet-backdrop-blur));
-  background: var(--frame-sheet-backdrop-bg);
+  backdrop-filter: blur(2px);
+  background: var(--frame-sheet-backdrop, rgb(0 0 0 / 0.5));
 }
 
 .cdk-global-overlay-wrapper:has(.frame-sheet__overlay-pane) {
-  z-index: var(--frame-sheet-z-index);
+  z-index: 1000;
 }
 
 .frame-sheet__overlay-pane {
@@ -24,24 +22,24 @@
 
 .frame-sheet__panel {
   position: relative;
-  z-index: var(--frame-sheet-z-index);
+  z-index: 1000;
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 100%;
-  gap: var(--frame-sheet-gap);
+  gap: var(--frame-sheet-gap, var(--frame-density-gap-xl));
   overflow: hidden;
-  border: 1px solid var(--frame-sheet-border);
-  border-radius: var(--frame-sheet-radius);
-  background: var(--frame-sheet-bg);
-  box-shadow: var(--frame-sheet-shadow);
-  color: var(--frame-sheet-color);
+  border: 1px solid var(--frame-sheet-border, var(--frame-border));
+  border-radius: var(--frame-sheet-radius, 0px);
+  background: var(--frame-sheet-bg, var(--frame-background));
+  box-shadow: var(--frame-sheet-shadow, var(--frame-shadow-lg));
+  color: var(--frame-sheet-color, var(--frame-foreground));
   pointer-events: auto;
 }
 
 .frame-sheet__overlay-pane--right,
 .frame-sheet__overlay-pane--left {
-  width: var(--frame-sheet-inline-size);
+  width: var(--frame-sheet-width, min(100vw, 28rem));
   height: 100dvh;
   max-inline-size: 100vw;
 }
@@ -49,7 +47,7 @@
 .frame-sheet__overlay-pane--top,
 .frame-sheet__overlay-pane--bottom {
   width: 100vw;
-  height: var(--frame-sheet-block-size);
+  height: var(--frame-sheet-height, min(100dvh, 28rem));
   max-block-size: 100dvh;
 }
 
@@ -96,7 +94,7 @@
 .frame-sheet__header,
 .frame-sheet__body,
 .frame-sheet__footer {
-  padding-inline: var(--frame-sheet-padding);
+  padding-inline: var(--frame-sheet-padding, var(--frame-density-panel-padding-lg));
 }
 
 .frame-sheet__header {
@@ -104,9 +102,9 @@
   flex: 0 0 auto;
   gap: 0.375rem;
   border-block-end: 1px solid var(--frame-frame-line-muted);
-  padding-block-start: var(--frame-sheet-padding);
+  padding-block-start: var(--frame-sheet-padding, var(--frame-density-panel-padding-lg));
   padding-block-end: 1rem;
-  padding-inline-end: calc(var(--frame-sheet-padding) + 2rem);
+  padding-inline-end: calc(var(--frame-sheet-padding, var(--frame-density-panel-padding-lg)) + 2rem);
 }
 
 .frame-sheet__body {
@@ -119,7 +117,7 @@
 .frame-sheet__panel[data-scrollable] .frame-sheet__body {
   overflow: auto;
   overscroll-behavior: contain;
-  padding-block-end: var(--frame-sheet-padding);
+  padding-block-end: var(--frame-sheet-padding, var(--frame-density-panel-padding-lg));
 }
 
 .frame-sheet__footer {
@@ -130,21 +128,21 @@
   gap: 0.625rem;
   border-block-start: 1px solid var(--frame-frame-line-muted);
   padding-block-start: 1rem;
-  padding-block-end: var(--frame-sheet-padding);
+  padding-block-end: var(--frame-sheet-padding, var(--frame-density-panel-padding-lg));
 }
 
 .frame-sheet__title {
   margin: 0;
-  color: var(--frame-sheet-color);
+  color: var(--frame-sheet-color, var(--frame-foreground));
   font-size: 1.125rem;
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0;
 }
 
 .frame-sheet__description {
   margin: 0;
-  color: var(--frame-sheet-muted-color);
+  color: var(--frame-muted-foreground);
   font-size: 0.875rem;
   line-height: 1.5;
 }
@@ -158,9 +156,9 @@
   height: 2rem;
   place-items: center;
   border: 1px solid var(--frame-frame-line-muted);
-  border-radius: var(--frame-sheet-close-radius);
-  background: var(--frame-sheet-close-bg);
-  color: var(--frame-sheet-close-color);
+  border-radius: var(--frame-radius-sm);
+  background: transparent;
+  color: var(--frame-muted-foreground);
   cursor: pointer;
   font: inherit;
   line-height: 1;
@@ -171,8 +169,8 @@
 }
 
 .frame-sheet__close:hover {
-  background: var(--frame-sheet-close-hover-bg);
-  color: var(--frame-sheet-close-hover-color);
+  background: var(--frame-muted);
+  color: var(--frame-foreground);
 }
 
 .frame-sheet__close:active {
@@ -198,7 +196,7 @@
 
   .frame-sheet__overlay-pane--right,
   .frame-sheet__overlay-pane--left {
-    width: min(100vw, var(--frame-sheet-inline-size));
+    width: min(100vw, var(--frame-sheet-width, min(100vw, 28rem)));
   }
 
   .frame-sheet__footer {

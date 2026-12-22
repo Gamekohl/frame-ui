@@ -1,4 +1,6 @@
-import { Directive, booleanAttribute, computed, inject, input } from '@angular/core';
+import { Directive, computed, inject, input } from '@angular/core';
+
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
 
 import { FrSelect } from './select.root';
 
@@ -17,7 +19,7 @@ export type FrSelectIconPosition = (typeof FR_SELECT_ICON_POSITIONS)[number];
 export class FrSelectValue {
   private readonly select = inject(FrSelect);
 
-  readonly placeholder = input('Select an option');
+  readonly placeholder = input(inject(FRAME_UI_CONFIG).labels.selectPlaceholder);
 
   protected readonly isPlaceholder = computed(() => this.select.displayValue() === null);
   protected readonly displayText = computed(() => this.select.displayValue() ?? this.placeholder());

@@ -73,16 +73,12 @@ const inspectorConfig: BadgePreviewConfig = {
 
 const customStylingConfig: BadgePreviewConfig = {
   className: 'flex flex-wrap items-center gap-3',
-  style: `--frame-badge-root-gap: 0.375rem;
---frame-badge-root-min-height: 1.5rem;
---frame-badge-root-radius: var(--frame-radius-lg);
---frame-badge-root-font-size: 0.8125rem;
---frame-badge-root-bg: green;
---frame-badge-root-color: white;
---frame-badge-root-padding-inline: 0.75rem;
---frame-badge-icon-size: 0.625rem;
---frame-spinner-size: 0.625rem;
---frame-badge-root-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-primary) 24%, transparent);`,
+  style: `--frame-badge-height: 1.5rem;
+--frame-badge-radius: var(--frame-radius-lg);
+--frame-badge-bg: green;
+--frame-badge-color: white;
+--frame-badge-padding-x: 0.75rem;
+--frame-spinner-size: 0.625rem;`,
   items: [
     { label: 'Team owned', icon: 'tablerPoint', iconPosition: 'inline-start' },
     { label: 'Shipped', icon: 'tablerArrowRight', iconPosition: 'inline-end' },
@@ -107,7 +103,7 @@ export const BADGE_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add badge',
+      code: 'npx @frame-ui-ng/cli info badge',
     },
     manual: {
       steps: [
@@ -140,11 +136,8 @@ export const BADGE_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the badge shell, icon, label, or spinner to inspect the tokens that control spacing, sizing, focus treatment, and loading affordances. Click a region to pin the inspector while you review the current values.',
     preview: {
       component: DocsBadgePreviewComponent,
-      containerClass: 'block',
       inputs: {
         config: inspectorConfig,
       },
@@ -153,52 +146,23 @@ export const BADGE_DOC: ComponentDoc = {
           id: 'root',
           label: 'Badge shell',
           selector: '[data-token-target="badge-root"]',
-          description:
-            'The root badge tokens define spacing, height, radius, typography, and focus treatment across all variants.',
           tokens: [
-            '--frame-badge-root-gap',
-            '--frame-badge-root-min-height',
-            '--frame-badge-root-radius',
-            '--frame-badge-root-font-size',
-            '--frame-badge-root-font-weight',
-            '--frame-badge-root-bg',
-            '--frame-badge-root-color',
-            '--frame-badge-success-bg',
-            '--frame-badge-success-border',
-            '--frame-badge-success-color',
-            '--frame-badge-root-padding-block',
-            '--frame-badge-root-padding-inline',
-            '--frame-badge-root-focus-shadow',
-            '--frame-badge-root-transition-duration',
+            '--frame-badge-height',
+            '--frame-badge-radius',
+            '--frame-badge-bg',
+            '--frame-badge-color',
+            '--frame-badge-padding-x',
           ],
-        },
-        {
-          id: 'icon',
-          label: 'Leading icon',
-          selector: '[data-token-target="badge-icon"]',
-          description:
-            'Icons use their own size token plus an offset token to stay visually aligned with the pill padding.',
-          tokens: ['--frame-badge-icon-size', '--frame-badge-icon-offset'],
-        },
-        {
-          id: 'label',
-          label: 'Badge label',
-          selector: '[data-token-target="badge-label"]',
-          description:
-            'The label inherits the root typography and flexes with the badge content width.',
-          tokens: ['--frame-badge-root-font-size', '--frame-badge-root-font-weight'],
         },
         {
           id: 'spinner',
           label: 'Spinner',
           selector: '[data-token-target="badge-spinner"]',
-          description:
-            'Badge spinners compose FrSpinner, so shared spinner tokens control size, stroke, color, and animation speed for inline loading states.',
           tokens: [
             '--frame-spinner-size',
             '--frame-spinner-stroke',
             '--frame-spinner-track-color',
-            '--frame-spinner-indicator-color',
+            '--frame-spinner-color',
             '--frame-spinner-duration',
           ],
         },
@@ -207,13 +171,11 @@ export const BADGE_DOC: ComponentDoc = {
   },
 
   styling: {
-    description:
-      'Override badge tokens on a local wrapper when a product area needs denser spacing, a different radius, or adjusted icon sizing while keeping the same badge markup.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description:
-        'This preview applies local token overrides to adjust the badge shape, horizontal rhythm, and icon sizing.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsBadgePreviewComponent,
         inputs: {
@@ -387,31 +349,12 @@ ${customStylingConfig.style}
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune badge spacing, pill sizing, focus treatment, icon offsets, and the shared spinner behavior without changing the component structure.',
   tokens: `
-  --frame-badge-root-gap: 0.25rem;
-  --frame-badge-root-min-height: 1.375rem;
-  --frame-badge-root-radius: var(--frame-radius-sm);
-  --frame-badge-root-font-size: 0.75rem;
-  --frame-badge-root-font-weight: 600;
-  --frame-badge-root-bg: var(--frame-primary);
-  --frame-badge-root-color: var(--frame-primary-foreground);
-  --frame-badge-success-bg: color-mix(in srgb, var(--frame-success) 16%, var(--frame-surface));
-  --frame-badge-success-border: color-mix(in srgb, var(--frame-success) 32%, transparent);
-  --frame-badge-success-color: color-mix(in srgb, var(--frame-success) 78%, var(--frame-foreground));
-  --frame-badge-root-padding-block: 0.1875rem;
-  --frame-badge-root-padding-inline: 0.625rem;
-  --frame-badge-root-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-ring) 24%, transparent);
-  --frame-badge-root-transition-duration: 150ms;
-  --frame-badge-link-underline-offset: 0.1875rem;
-  --frame-badge-icon-size: 0.475rem;
-  --frame-badge-icon-offset: -0.125rem;
-  --frame-spinner-size: var(--frame-badge-icon-size);
-  --frame-spinner-stroke: 0.125rem;
-  --frame-spinner-track-color: color-mix(in srgb, currentColor 24%, transparent);
-  --frame-spinner-indicator-color: currentColor;
-  --frame-spinner-duration: 700ms;
+  --frame-badge-bg: var(--frame-primary);
+  --frame-badge-color: var(--frame-primary-foreground);
+  --frame-badge-radius: var(--frame-radius-sm);
+  --frame-badge-height: calc(1.125rem + var(--frame-density-gap-sm));
+  --frame-badge-padding-x: calc(var(--frame-density-gap-md) * 1.25);
   `,
 };
 

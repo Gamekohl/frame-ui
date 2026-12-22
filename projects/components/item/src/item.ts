@@ -1,4 +1,5 @@
 import { Directive, booleanAttribute, input } from '@angular/core';
+import { blockUnavailableLink } from '@frame-ui-ng/components/utils';
 
 export const FR_ITEM_VARIANTS = ['default', 'outline', 'muted'] as const;
 export const FR_ITEM_SIZES = ['default', 'sm', 'xs'] as const;
@@ -12,8 +13,10 @@ export type FrItemMediaVariant = (typeof FR_ITEM_MEDIA_VARIANTS)[number];
 @Directive({
   selector: '[frItem], frame-item',
   host: {
-    class: 'frame-item frame-corner-handles',
+    class: 'frame-item',
+    '[attr.aria-disabled]': 'disabled() ? "true" : null',
     '[attr.data-disabled]': 'disabled() ? "" : null',
+    '[attr.disabled]': 'disabled() ? "" : null',
     '[attr.data-interactive]': 'interactive() ? "" : null',
     '[attr.data-size]': 'size()',
     '[attr.data-variant]': 'variant()',
@@ -24,6 +27,10 @@ export class FrItem {
   readonly interactive = input(false, { transform: booleanAttribute });
   readonly size = input<FrItemSize>('default');
   readonly variant = input<FrItemVariant>('default');
+
+  constructor() {
+    blockUnavailableLink(this.disabled);
+  }
 }
 
 /** Group slot for item. */

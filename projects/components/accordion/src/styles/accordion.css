@@ -1,6 +1,4 @@
-@import './_vars.css';
-
-frame-accordion {
+.frame-accordion {
   display: block;
   inline-size: 100%;
   width: 100%;
@@ -12,21 +10,21 @@ frame-accordion {
   overflow: hidden;
 }
 
-frame-accordion[data-border='true'] {
+.frame-accordion[data-border='true'] {
   border: 1px solid var(--frame-border);
 }
 
-frame-accordion-item {
+.frame-accordion__item {
   display: block;
   inline-size: 100%;
   width: 100%;
   max-inline-size: 100%;
   min-inline-size: 0;
-  border-bottom: 1px solid var(--frame-accordion-item-border, var(--frame-border));
-  border-radius: var(--frame-accordion-item-radius, 0px);
+  border-bottom: 1px solid var(--frame-accordion-border, var(--frame-border));
+  border-radius: 0px;
 }
 
-frame-accordion-item:last-child {
+.frame-accordion__item:last-child {
   border-bottom: 0;
 }
 
@@ -35,21 +33,21 @@ button[frameAccordionTrigger] {
   width: 100%;
   max-inline-size: 100%;
   min-inline-size: 0;
-  min-block-size: var(--frame-accordion-trigger-min-height, 3.25rem);
+  min-block-size: calc(var(--frame-density-control-height-lg) + var(--frame-density-gap-lg));
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--frame-accordion-trigger-gap, 1rem);
+  gap: var(--frame-density-gap-xl);
   border: 0;
   background: transparent;
-  color: var(--frame-accordion-trigger-color, var(--frame-foreground));
+  color: var(--frame-foreground);
   cursor: pointer;
   font: inherit;
-  font-size: var(--frame-accordion-trigger-font-size, 0.9375rem);
-  font-weight: var(--frame-accordion-trigger-font-weight, 500);
+  font-size: 0.9375rem;
+  font-weight: 600;
   line-height: 1.4;
-  padding-block: var(--frame-accordion-trigger-padding-y, 1rem);
-  padding-inline: var(--frame-accordion-trigger-padding-x, 1rem);
+  padding-block: var(--frame-accordion-padding, var(--frame-density-panel-padding-md));
+  padding-inline: var(--frame-accordion-padding, var(--frame-density-panel-padding-md));
   text-align: start;
   transition:
     color 160ms ease,
@@ -57,7 +55,7 @@ button[frameAccordionTrigger] {
 }
 
 button[frameAccordionTrigger]:where(:not([data-disabled])):hover {
-  color: var(--frame-accordion-trigger-hover-color, var(--frame-foreground));
+  color: var(--frame-foreground);
   background: color-mix(in srgb, var(--frame-muted) 42%, transparent);
 }
 
@@ -66,13 +64,9 @@ button[frameAccordionTrigger]:focus-visible {
   outline-offset: -1px;
 }
 
-button[frameAccordionTrigger][data-state='open'] {
-  color: var(--frame-frame-accent, var(--frame-primary));
-}
-
 button[frameAccordionTrigger]:where(:disabled, [data-disabled]) {
   cursor: not-allowed;
-  opacity: var(--frame-accordion-trigger-disabled-opacity, 0.55);
+  opacity: 0.55;
 }
 
 .frame-accordion__content {
@@ -83,14 +77,12 @@ button[frameAccordionTrigger]:where(:disabled, [data-disabled]) {
   min-inline-size: 0;
   overflow: hidden;
   opacity: 0;
-  color: var(--frame-accordion-content-color, var(--frame-muted-foreground));
-  font-size: var(--frame-accordion-content-font-size, 0.875rem);
-  line-height: var(--frame-accordion-content-line-height, 1.6);
+  color: var(--frame-muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.6;
   transition:
-    height var(--frame-accordion-content-motion-duration, 220ms)
-      var(--frame-accordion-content-motion-timing, cubic-bezier(0.2, 0, 0, 1)),
-    opacity var(--frame-accordion-content-motion-duration, 220ms)
-      var(--frame-accordion-content-motion-timing, cubic-bezier(0.2, 0, 0, 1));
+    height 220ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 220ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .frame-accordion__content[data-state='open'] {
@@ -100,13 +92,13 @@ button[frameAccordionTrigger]:where(:disabled, [data-disabled]) {
 .frame-accordion__content-inner {
   max-inline-size: 100%;
   min-inline-size: 0;
-  padding-block: var(--frame-accordion-content-padding-bottom, 1rem);
-  padding-inline: var(--frame-accordion-content-padding-inline, 1rem);
+  padding-block: var(--frame-accordion-padding, var(--frame-density-panel-padding-md));
+  padding-inline: var(--frame-accordion-padding, var(--frame-density-panel-padding-md));
 }
 
 [frameAccordionIcon] {
-  inline-size: var(--frame-accordion-icon-size, 1rem);
-  block-size: var(--frame-accordion-icon-size, 1rem);
+  inline-size: 1rem;
+  block-size: 1rem;
   flex: 0 0 auto;
   color: var(--frame-muted-foreground);
   transition:
@@ -116,5 +108,5 @@ button[frameAccordionTrigger]:where(:disabled, [data-disabled]) {
 
 button[frameAccordionTrigger][data-state='open'] [frameAccordionIcon] {
   color: var(--frame-frame-accent, var(--frame-primary));
-  transform: rotate(var(--frame-accordion-icon-rotation, 180deg));
+  transform: rotate(180deg);
 }

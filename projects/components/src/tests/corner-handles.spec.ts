@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { FrCornerHandles } from '../corner-handles';
@@ -6,6 +6,7 @@ import { FrCornerHandles } from '../corner-handles';
 @Component({
   imports: [FrCornerHandles],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <section frCornerHandles></section>
     <article [frCornerHandles]="enabled()"></article>

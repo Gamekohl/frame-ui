@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import {
@@ -11,14 +11,9 @@ import {
 } from '../accordion';
 
 @Component({
-  imports: [
-    FrAccordion,
-    FrAccordionItem,
-    FrAccordionTrigger,
-    FrAccordionContent,
-    FrAccordionIcon,
-  ],
+  imports: [FrAccordion, FrAccordionItem, FrAccordionTrigger, FrAccordionContent, FrAccordionIcon],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-accordion
       [type]="type()"
@@ -55,6 +50,7 @@ class TestHostComponent {
 @Component({
   imports: [FrAccordion],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<frame-accordion></frame-accordion>`,
 })
 class DefaultAccordionHostComponent {}
@@ -104,7 +100,9 @@ describe('FrAccordion', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    const firstTrigger = fixture.nativeElement.querySelector('[frameAccordionTrigger]') as HTMLButtonElement;
+    const firstTrigger = fixture.nativeElement.querySelector(
+      '[frameAccordionTrigger]',
+    ) as HTMLButtonElement;
     firstTrigger.click();
     fixture.detectChanges();
 
@@ -133,7 +131,9 @@ describe('FrAccordion', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    const triggers = fixture.nativeElement.querySelectorAll('[frameAccordionTrigger]') as NodeListOf<HTMLButtonElement>;
+    const triggers = fixture.nativeElement.querySelectorAll(
+      '[frameAccordionTrigger]',
+    ) as NodeListOf<HTMLButtonElement>;
     triggers[1].click();
     fixture.detectChanges();
 
@@ -151,7 +151,9 @@ describe('FrAccordion', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    const triggers = fixture.nativeElement.querySelectorAll('[frameAccordionTrigger]') as NodeListOf<HTMLButtonElement>;
+    const triggers = fixture.nativeElement.querySelectorAll(
+      '[frameAccordionTrigger]',
+    ) as NodeListOf<HTMLButtonElement>;
     triggers[1].click();
     fixture.detectChanges();
 

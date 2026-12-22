@@ -7,7 +7,7 @@
   <ng-template #eventDetailsSheet frSheetContent width="28rem" aria-label="Audit event details">
     <div frSheetPanel scrollable>
       <div frSheetHeader>
-        <span class="font-mono text-xs font-bold uppercase text-primary">Recorded event</span>
+        <span class="text-xs font-bold text-primary">Recorded event</span>
         <h2 frSheetTitle class="text-current">{{ selectedEvent().action }}</h2>
         <p frSheetDescription>{{ selectedEvent().target }}</p>
       </div>
@@ -96,7 +96,6 @@
   <section class="mx-auto grid max-w-350 gap-4">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="grid gap-1">
-        <p class="m-0 font-mono text-xs font-bold uppercase text-primary">Template preview</p>
         <h1 class="m-0 text-2xl font-semibold leading-tight text-foreground">Audit log</h1>
         <p class="m-0 max-w-3xl text-sm leading-6 text-muted-foreground">
           Review immutable catalog, inventory, order, access, and settings changes from one place.
@@ -234,7 +233,7 @@
               <div class="grid items-stretch gap-2 sm:grid-cols-3">
                 @for (metric of metrics(); track metric.label) {
                   <div class="flex min-h-36 flex-col rounded-lg border border-border bg-muted p-4">
-                    <span class="text-xs uppercase leading-5 text-muted-foreground">{{
+                    <span class="text-xs leading-5 text-muted-foreground">{{
                       metric.label
                     }}</span>
                     <strong class="block text-xl text-foreground">{{ metric.value }}</strong>

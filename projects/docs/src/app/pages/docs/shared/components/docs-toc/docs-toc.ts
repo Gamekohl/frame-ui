@@ -9,14 +9,14 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { DOCUMENT, isPlatformBrowser, NgClass } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
 import { DocsTocItem } from './docs-toc.types';
 
 @Component({
   selector: 'docs-toc',
-  imports: [RouterLink, NgClass],
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -27,47 +27,31 @@ import { DocsTocItem } from './docs-toc.types';
       :host {
         display: block;
         position: sticky;
-        top: 5rem;
+        inset-block-start: calc(var(--docs-header-height) + 2rem);
         align-self: start;
+        max-block-size: calc(100dvh - var(--docs-header-height) - 4rem);
+        overflow-y: auto;
+        font-size: 0.9375rem;
+        scrollbar-width: none;
       }
     }
   `,
   template: `
-    <aside>
-      <p class="mb-4 text-sm font-semibold text-muted-foreground">On This Page</p>
-
-      <nav class="grid gap-1 border-l border-border text-sm text-muted-foreground">
-        @for (item of items(); track item.id) {
+    <nav class="docs-nav docs-toc docs-marker" aria-label="On this page">
+      <div>
+        <h2>On this page</h2>
+        @for (item of flattenedItems(); track item.id) {
           <a
             [routerLink]="[]"
             [fragment]="item.id"
-            class="-ml-px border-l border-transparent py-1.5 pl-4 transition hover:text-foreground"
-            [ngClass]="{
-              'border-foreground font-medium text-foreground': activeId() === item.id,
-            }"
+            [class.is-active]="activeId() === item.id"
+            [class.pl-8!]="item.level === 2"
             (click)="setActive(item.id)"
+            >{{ item.title }}</a
           >
-            {{ item.title }}
-          </a>
-
-          @if (item.children?.length) {
-            @for (child of item.children; track child.id) {
-              <a
-                [routerLink]="[]"
-                [fragment]="child.id"
-                class="-ml-px border-l border-transparent py-1.5 pl-8 transition hover:text-foreground"
-                [ngClass]="{
-                  'border-foreground font-medium text-foreground': activeId() === child.id,
-                }"
-                (click)="setActive(child.id)"
-              >
-                {{ child.title }}
-              </a>
-            }
-          }
         }
-      </nav>
-    </aside>
+      </div>
+    </nav>
   `,
 })
 export class DocsTocComponent {

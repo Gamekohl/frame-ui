@@ -1,17 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { FrChart, FrChartSeries } from '../chart';
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <frame-chart
-      type="area"
-      xKey="month"
-      aria-label="Visitors"
-      [data]="data"
-      [series]="series"
-    />
+    <frame-chart type="area" xKey="month" aria-label="Visitors" [data]="data" [series]="series" />
   `,
 })
 export class AreaChartHost {
@@ -28,14 +23,9 @@ export class AreaChartHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <frame-chart
-      type="bar"
-      xKey="month"
-      aria-label="Incidents"
-      [data]="data"
-      [series]="series"
-    />
+    <frame-chart type="bar" xKey="month" aria-label="Incidents" [data]="data" [series]="series" />
   `,
 })
 export class BarChartHost {
@@ -52,6 +42,7 @@ export class BarChartHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="bar"
@@ -66,12 +57,15 @@ export class BarChartLongLabelsHost {
   readonly data = [
     { service: 'checkout-orchestration-worker', latency: 242 },
     { service: 'customer-profile-enrichment-api', latency: 186 },
+    { service: 'invoice-rendering-pipeline', latency: 152 },
+    { service: 'inventory-reconciliation-job', latency: 131 },
   ];
   readonly series: FrChartSeries[] = [{ key: 'latency', label: 'Latency' }];
 }
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="line"
@@ -99,6 +93,7 @@ export class LineChartNarrowDomainHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="pie"
@@ -120,6 +115,7 @@ export class PieChartHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="pie"
@@ -144,6 +140,7 @@ export class PieChartCustomColorsHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="pie"
@@ -164,6 +161,7 @@ export class PieChartZeroValuesHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="bar"
@@ -189,6 +187,7 @@ export class StackedBarChartHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="bar"
@@ -214,6 +213,7 @@ export class HorizontalBarChartHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="composed"
@@ -240,6 +240,7 @@ export class ComposedChartHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="donut"
@@ -261,6 +262,7 @@ export class DonutChartHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="donut"
@@ -281,6 +283,7 @@ export class DonutChartZeroValuesHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="radial"
@@ -302,6 +305,7 @@ export class RadialChartHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="radial"
@@ -322,6 +326,7 @@ export class RadialChartZeroValuesHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="calendar-heatmap"
@@ -343,6 +348,7 @@ export class CalendarHeatmapChartHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="calendar-heatmap"
@@ -360,6 +366,7 @@ export class CalendarHeatmapEmptyHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="heatmap"
@@ -383,6 +390,7 @@ export class HeatmapChartHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="heatmap"
@@ -401,6 +409,7 @@ export class HeatmapEmptyHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="area-sparkline"
@@ -424,6 +433,7 @@ export class AreaSparklineChartHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="area-sparkline"
@@ -448,6 +458,7 @@ export class SharpAreaSparklineChartHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="area-sparkline"
@@ -470,6 +481,7 @@ export class MixedAreaSparklineChartHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="column-sparkline"
@@ -491,6 +503,7 @@ export class MixedColumnSparklineChartHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="line-sparkline"
@@ -514,6 +527,7 @@ export class LineSparklineChartHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="column-sparkline"
@@ -537,6 +551,7 @@ export class ColumnSparklineChartHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       type="bar-sparkline"

@@ -1,0 +1,265 @@
+{
+  "version": "2.0.0",
+  "label": "Angular 22",
+  "highlights": [
+    {
+      "title": "Angular 22 required",
+      "kind": "Breaking",
+      "description": "All packages now require Angular 22. Applications on Angular 21 should stay on 1.1.0 until they upgrade.",
+      "code": [
+        {
+          "title": "Upgrade",
+          "language": "bash",
+          "code": "# --force, because FrameUI 1 does not allow Angular 22\nng update @angular/core@22 @angular/cli@22 @angular/cdk@22 --force\nnpx @frame-ui-ng/cli doctor --fix"
+        }
+      ]
+    },
+    {
+      "title": "No foundation package",
+      "kind": "Breaking",
+      "description": "Tokens and theme service are part of @frame-ui-ng/components, so there is one package and one version to keep. The unused cx and withClassOverrides helpers are gone. The CLI removes the package, rewrites the imports, and names the files that still use the helpers.",
+      "code": [
+        {
+          "title": "Move to the new import",
+          "language": "bash",
+          "code": "npx @frame-ui-ng/cli doctor --fix\n\n# provideFrameUI and ThemeService now come from\n# @frame-ui-ng/components/theme"
+        }
+      ]
+    },
+    {
+      "title": "A quarter of the CSS variables",
+      "kind": "Breaking",
+      "description": "Components now have 291 variables instead of 1,063, and all follow one pattern: --frame-button-bg, not --frame-button-root-bg. The theme needs 48 tokens instead of 70. Variables can be set on any element and reach the components inside it. The CLI renames yours and lists the ones that are gone.",
+      "code": [
+        {
+          "title": "Rename variables",
+          "language": "bash",
+          "code": "npx @frame-ui-ng/cli doctor --fix"
+        }
+      ]
+    },
+    {
+      "title": "No theme controller option",
+      "kind": "Breaking",
+      "description": "provideFrameUI({ theme }) is gone, because there is nothing left to choose. ThemeService takes over the theme your page already has, follows changes made elsewhere, and setTheme() always works. Components still react to both .dark and data-theme.",
+      "code": [
+        {
+          "title": "app.config.ts",
+          "language": "ts",
+          "code": "// before: provideFrameUI({ theme: { using: 'class' } })\nprovideFrameUI();"
+        }
+      ]
+    },
+    {
+      "title": "Navigation menu is a mega menu",
+      "kind": "Breaking",
+      "description": "Three directives replace fourteen: frNavigationMenu, frNavigationMenuTrigger, and frNavigationMenuLink. Each trigger points at a plain ng-template, and every section inside it becomes a column. The panel sets its own width, and triggers draw their own arrow. Remove the list, item, content, panel, grid, feature, title, description, separator, indicator, and viewport directives.",
+      "code": [
+        {
+          "title": "New markup",
+          "language": "html",
+          "code": "<nav frNavigationMenu aria-label=\"Main\">\n  <button [frNavigationMenuTrigger]=\"products\">Products</button>\n  <a frNavigationMenuLink routerLink=\"/pricing\">Pricing</a>\n\n  <ng-template #products>\n    <section>\n      <h3>Platform</h3>\n      <a frNavigationMenuLink routerLink=\"/hosting\">\n        Hosting <small>Fast and close to your users.</small>\n      </a>\n    </section>\n  </ng-template>\n</nav>"
+        }
+      ]
+    },
+    {
+      "title": "Tabs value is a plain model",
+      "kind": "Breaking",
+      "description": "[(value)] and (valueChange) keep working in templates. Code that subscribed to the valueChange class property should subscribe to value instead, and selecting the active tab again no longer emits."
+    },
+     {
+      "title": "Renamed and stricter APIs",
+      "kind": "Breaking",
+      "description": "OTP pattern is now charPattern, and its ariaLabel is the regular aria-label. FrModalService.open(Component, value) always reads the second argument as configuration: pass { data: value }. Tooltip hosts use data-tooltip-state instead of data-state. Select has the combobox and listbox roles, so tests that look for a button or menu items need an update. Hover card triggers use data-hover-card-state and no longer set aria-expanded. Component CSS targets the frame-* classes only, so custom CSS should too."
+    },
+    {
+      "title": "Load only the styles you use",
+      "kind": "Added",
+      "description": "Every component has its own stylesheet, and the CLI writes a file with just the ones your app needs. An app with a single button loads 14 kB of CSS instead of 178 kB.",
+      "code": [
+        {
+          "title": "Terminal",
+          "language": "bash",
+          "code": "npx @frame-ui-ng/cli styles"
+        }
+      ]
+    },
+    {
+      "title": "A CLI that writes real code",
+      "kind": "Added",
+      "description": "Set up FrameUI, copy ready-made screens, generate typed forms, tables, and modals, look up any component API, and find directives that were never imported.",
+      "code": [
+        {
+          "title": "CLI",
+          "language": "bash",
+          "code": "npx @frame-ui-ng/cli init\nnpx @frame-ui-ng/cli add login\nnpx @frame-ui-ng/cli generate form customer --fields \"name,email:email\"\nnpx @frame-ui-ng/cli doctor --fix"
+        }
+      ]
+    },
+    {
+      "title": "Tables sort, select, and resize",
+      "kind": "Added",
+      "description": "Small directives instead of a data grid: frTableSort with frSortHeader and frSortRows, frTableSelection with checkboxes for rows and for all of them, and frColumnResize for the column width. All of them work with the keyboard and with data from a server.",
+      "code": [
+        {
+          "title": "Sorting",
+          "language": "html",
+          "code": "<table frTable frTableSort [(sort)]=\"sort\" [dataSource]=\"sorted()\">\n  <ng-container frColumnDef=\"name\">\n    <th frHeaderCell frSortHeader=\"name\" *frHeaderCellDef>Name</th>\n    <td frCell *frCellDef=\"let row\">{{ row.name }}</td>\n  </ng-container>\n</table>"
+        }
+      ]
+    },
+    {
+      "title": "Six new components",
+      "kind": "Added",
+      "description": "File upload, number input, stepper, tree, chip, and kbd. File upload and number input work in reactive and signal forms."
+    },
+    {
+      "title": "Your language",
+      "kind": "Added",
+      "description": "Calendars and date pickers follow the LOCALE_ID of the app, including the first day of the week. All texts that components bring along can be translated in one place.",
+      "code": [
+        {
+          "title": "app.config.ts",
+          "language": "ts",
+          "code": "provideFrameUI({\n  labels: { cancel: 'Abbrechen', confirm: 'Bestätigen' },\n});"
+        }
+      ]
+    },
+    {
+      "title": "Combobox searches on your server",
+      "kind": "Added",
+      "description": "Set [filter]=\"false\" and load the items for (queryChange) yourself, or pass your own filter function."
+    },
+    {
+      "title": "AI tools know FrameUI",
+      "kind": "Added",
+      "description": "The CLI has an MCP server that gives tools such as Claude Code, Cursor, and VS Code the real component APIs, examples, and blocks.",
+      "code": [
+        {
+          "title": "Claude Code",
+          "language": "bash",
+          "code": "claude mcp add frame-ui -- npx -y @frame-ui-ng/cli mcp"
+        }
+      ]
+    },
+    {
+      "title": "Fields connect themselves",
+      "kind": "Added",
+      "description": "frField links its label, description, and errors to the control inside and shows invalid and disabled states on its own. IDs are no longer needed, and attributes you set yourself are kept."
+    },
+    {
+      "title": "A clearer look",
+      "kind": "Changed",
+      "description": "A red bar marks where you are, a filled row or button marks what is selected, and status is one strong color on a neutral background. Lines are thin and gray. Corner handles are larger and stay on cards, dialogs, sheets, and popovers; add frCornerHandles to put them on anything else. If you only set the active background of a component, set its active text color too, because the default text is now light on dark.",
+      "code": [
+        {
+          "title": "Keep the light highlight in menus",
+          "language": "css",
+          "code": ":root {\n  --frame-dropdown-menu-active-bg: var(--frame-accent);\n  --frame-dropdown-menu-active-color: var(--frame-accent-foreground);\n}"
+        }
+      ]
+    },
+    {
+      "title": "Charts rebuilt",
+      "kind": "Changed",
+      "description": "Charts draw large data sets several times faster, work with the keyboard, and announce values to screen readers. New inputs: min, max, labelFormatter, emptyText, and heatmapLegendLabels. Missing values are gaps now instead of zeros, numbers follow the app's LOCALE_ID, and chartClick fires on click. FrChartDatum was removed, use FrChartDataPoint."
+    },
+    {
+      "title": "Blocks you can ship",
+      "kind": "Changed",
+      "description": "Eight complete pages replace the old demos: login, signup, password-reset, two-factor, workspace-shell, analytics, team-members, and account-settings. Each is one component with typed inputs and outputs, validation, and loading and error states. The preview runs the same file the CLI installs.",
+      "code": [
+        {
+          "title": "Terminal",
+          "language": "bash",
+          "code": "npx @frame-ui-ng/cli add workspace-shell team-members"
+        }
+      ]
+    },
+    {
+      "title": "Typed dates follow the locale",
+      "kind": "Changed",
+      "description": "The editable date picker reads 03/04/2026 in the order of the locale and understands its month names. Before, the browser guessed, usually with the month first. Dates that do not exist, such as February 30, are rejected."
+    },
+    {
+      "title": "Overlays work inside each other",
+      "kind": "Changed",
+      "description": "Escape closes only the innermost select, menu, combobox, date picker, or popover instead of the modal around it. Menu items can open modals and sheets, popovers take and return focus, and toasts stay visible above modals."
+    },
+    {
+      "title": "Reactive and signal forms behave alike",
+      "kind": "Changed",
+      "description": "All form controls show errors after markAllAsTouched() and support [formField]. Native inputs, textareas, checkboxes, and switches set aria-invalid on their own. For their red border in signal forms, provide the Angular status classes.",
+      "code": [
+        {
+          "title": "Status classes for signal forms",
+          "language": "ts",
+          "code": "import { provideSignalFormsConfig } from '@angular/forms/signals';\nimport { NG_STATUS_CLASSES } from '@angular/forms/signals/compat';\n\nprovideSignalFormsConfig({ classes: NG_STATUS_CLASSES });"
+        }
+      ]
+    },
+    {
+      "title": "Faster lists",
+      "kind": "Changed",
+      "description": "Virtual scroll, combobox, and command no longer recompute their full item list on every change detection run."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Changed",
+      "items": [
+        "The switch has a new look: an even gap around the thumb, a pill shape as soon as the theme has rounded corners, and a filled track when it is off. --frame-switch-radius sets another shape.",
+        "Corner handles have a line width: --frame-frame-tick-width for the theme, --frame-corner-handle-width for one element. --frame-frame-tick-inset and --frame-corner-handle-radius are gone.",
+        "Tabs and the sidebar move one marker from item to item in browsers with CSS anchor positioning.",
+        "Charts and sliders use square ends that follow the radius of the theme.",
+        "The light and dark destructive colors changed to #d71920 and #ff4a4f.",
+        "Charts have 12 CSS variables instead of 24, and --frame-chart-height works without the height input.",
+        "Raised the Angular peer dependency range to >=22.0.0 <23.0.0.",
+        "Accordion, breadcrumb, combobox, field, modal, pagination, and sheet primitives now use OnPush change detection.",
+        "Updated the store and administration templates to Angular 22.",
+        "Select accepts values of any type, and dropdown triggers offer opened and closed outputs.",
+        "Menu items have a disabled input that also works on links, and checkbox items can stay open with [closeOnSelect]=\"false\".",
+        "The sheet service accepts inputs like the modal service; bodyInputs and bodyData are deprecated.",
+        "Virtual scroll keeps rows with their record when trackBy is set.",
+        "The components package is about half as large to install, and charts too.",
+        "The month and year choice in calendars is a native select, so calendars no longer need Angular CDK.",
+        "Dropdown menus work without the frDropdownMenu wrapper, which is only needed for its options.",
+        "Toasts wait while the pointer or the keyboard focus is on them, and toasts with an action have a close button.",
+        "The editable date picker and calendars use the LOCALE_ID instead of en-US. Set locale or firstDayOfWeek to keep the old format."
+      ]
+    },
+    {
+      "title": "Fixed",
+      "items": [
+        "Select shows its placeholder for an empty string, the usual start value of a form, unless an item has that value.",
+        "A select with virtual scroll stays open when the focused option scrolls out of view.",
+        "Slider, badge, checkbox, item, menubar, navigation menu, radio group, tabs, and toggle show a visible keyboard focus.",
+        "Icons in small and large icon buttons are no longer squeezed.",
+        "Charts no longer crash with very large data sets, highlight the right bar and heatmap cell, keep calendar days on their date in every time zone, and let the page scroll on touch.",
+        "Slider, sidebar, and resizable drags now end cleanly when the pointer is cancelled or the component is destroyed.",
+        "Hover card and context menu timers are cancelled on destroy, and tooltips remove their wrapper element.",
+        "Date picker emits openChange once per transition and accepts spaces in the editable input.",
+        "Confirm popover ignores Escape while it is closed.",
+        "Resizable panels and handles now work with element selectors.",
+        "Disabled and loading links no longer navigate.",
+        "The mobile sidebar has a backdrop, closes with Escape, and closes after following a link.",
+        "Themes scoped to a part of the page now reach the components inside it.",
+        "Select and combobox close when they are disabled while open and no longer take a selection. Date picker presets and the clear button of a combobox are disabled with the control.",
+        "Buttons find a custom loading indicator when no Angular linker runs, for example in unit tests. Before, importing the button could fail there.",
+        "Slider keeps its form value when min or max change, and a disabled radio group disables its items.",
+        "Calendars open in the month of the selected date.",
+        "Dialogs are named after their title for screen readers.",
+        "frConfirmModal and frConfirmPopover show their default title when they have no value.",
+        "Screen readers read the label of radio group fields, the state of calendar days, and the editable date picker correctly. The sidebar rail is a button, menubar triggers are menu items, and command lists have a name.",
+        "Tooltips no longer stay wrapped around a button that was enabled again, and no longer open when focus returns after a click.",
+        "Numeric table headers are aligned with their column.",
+        "Importing from @frame-ui-ng/components and from a component path now yields the same classes, and the root path exports every component.",
+        "Tooltips add to aria-describedby instead of replacing the link to a hint or error.",
+        "Collapsible and accordion triggers keep an id and disabled state you set yourself.",
+        "Items and sidebar buttons disable the native button and stop disabled links.",
+        "Tab panels have unique ids when several groups use the same values.",
+        "The stylesheet @frame-ui-ng/components/styles/components.css pointed outside the package and was removed."
+      ]
+    }
+  ]
+}

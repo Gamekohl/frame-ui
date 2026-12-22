@@ -3,7 +3,14 @@ import { inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
-import { canonicalPagePath, DEFAULT_IMAGE_PATH, getSeoForPath, normalizePath, SITE_NAME, SITE_URL } from './seo-data';
+import {
+  DEFAULT_IMAGE_PATH,
+  getSeoForPath,
+  LOGO_PATH,
+  normalizePath,
+  SITE_NAME,
+  SITE_URL,
+} from './seo-data';
 
 type JsonLdNode = Record<string, unknown>;
 
@@ -30,7 +37,7 @@ export class SeoService {
 
   private updateFromUrl(url: string): void {
     const seo = getSeoForPath(url);
-    const canonicalUrl = this.absoluteUrl(canonicalPagePath(seo.path));
+    const canonicalUrl = this.absoluteUrl(seo.path);
     const imageUrl = this.absoluteUrl(seo.imagePath ?? DEFAULT_IMAGE_PATH);
     const robots = seo.robots ?? 'index, follow';
 
@@ -99,6 +106,7 @@ export class SeoService {
         this.imageJsonLd(imageUrl),
         this.webPageJsonLd(title, description, canonicalUrl, imageUrl),
         this.breadcrumbJsonLd(path),
+        ...(path === '/' ? [this.softwareJsonLd(description)] : []),
       ],
     });
   }
@@ -109,7 +117,8 @@ export class SeoService {
       '@id': `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: `${SITE_URL}/`,
-      logo: this.absoluteUrl(DEFAULT_IMAGE_PATH),
+      logo: this.absoluteUrl(LOGO_PATH),
+      sameAs: ['https://github.com/gamekohl/frame-ui'],
     };
   }
 
@@ -121,6 +130,19 @@ export class SeoService {
       url: `${SITE_URL}/`,
       publisher: { '@id': `${SITE_URL}/#organization` },
       inLanguage: 'en',
+    };
+  }
+
+  private softwareJsonLd(description: string): JsonLdNode {
+    return {
+      '@type': 'SoftwareSourceCode',
+      '@id': `${SITE_URL}/#library`,
+      name: SITE_NAME,
+      description,
+      codeRepository: 'https://github.com/gamekohl/frame-ui',
+      programmingLanguage: 'TypeScript',
+      runtimePlatform: 'Angular',
+      license: 'https://opensource.org/license/mit',
     };
   }
 
@@ -177,6 +199,12 @@ export class SeoService {
 
     for (const segment of segments) {
       currentPath += `/${segment}`;
+
+      // Section paths such as /docs only redirect, so they are not part of the trail.
+      if (getSeoForPath(currentPath).path !== currentPath) {
+        continue;
+      }
+
       items.push({
         name: this.segmentLabel(segment),
         url: this.absoluteUrl(currentPath),
@@ -191,8 +219,8 @@ export class SeoService {
       return 'Docs';
     }
 
-    if (segment === 'mcp') {
-      return 'MCP';
+    if (segment === 'cli' || segment === 'mcp') {
+      return segment.toUpperCase();
     }
 
     return segment

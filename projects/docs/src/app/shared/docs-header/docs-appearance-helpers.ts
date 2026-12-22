@@ -230,16 +230,12 @@ export function buildAppearanceExportTsCode(
 ): string {
   return [
     "import { ApplicationConfig } from '@angular/core';",
-    "import { provideFrameUI } from '@frame-ui-ng/foundation';",
+    "import { provideFrameUI } from '@frame-ui-ng/components/theme';",
     '',
     'export const appConfig: ApplicationConfig = {',
     '  providers: [',
     '    // ...',
     '    provideFrameUI({',
-    '      theme: {',
-    "        controlledBy: 'app',",
-    "        using: 'class',",
-    '      },',
     `      density: '${density}',`,
     `      shadow: '${shadow}',`,
     `      disableCornerHandles: ${cornerHandles ? 'false' : 'true'},`,
@@ -282,7 +278,7 @@ export function applyRadius(root: HTMLElement, radiusId: DocsRadiusId): void {
   root.style.setProperty('--frame-radius-sm', preset.values.sm);
   root.style.setProperty('--frame-radius-md', preset.values.md);
   root.style.setProperty('--frame-radius-lg', preset.values.lg);
-  root.style.setProperty('--frame-button-root-radius', preset.values.md);
+  root.style.setProperty('--frame-button-radius', preset.values.md);
 }
 
 export function applyDensity(root: HTMLElement, density: DocsDensityId): void {

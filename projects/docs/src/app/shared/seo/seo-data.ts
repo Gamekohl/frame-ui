@@ -1,6 +1,10 @@
+import { ADMINISTRATION_TEMPLATE_PAGES } from '../../../../../templates/administration/shared/commerce-admin-template.registry';
+import { STORE_TEMPLATE_PAGES } from '../../../../../templates/store/shared/commerce-admin-template.registry';
+
 export const SITE_NAME = 'FrameUI';
 export const SITE_URL = 'https://frame-ui.com';
-export const DEFAULT_IMAGE_PATH = '/frame-ui-logo.png';
+export const DEFAULT_IMAGE_PATH = '/hero.jpg';
+export const LOGO_PATH = '/favicon.png';
 
 export interface SeoMetadata {
   readonly title: string;
@@ -16,54 +20,62 @@ interface ComponentSeoEntry {
 }
 
 export const DEFAULT_SEO: SeoMetadata = {
-  title: 'FrameUI - Angular component library',
+  title: 'FrameUI - Angular Component Library with Design Tokens',
   description:
-    'FrameUI is a polished Angular component library for building accessible, themeable interfaces with components, tokens, and production-ready examples.',
+    'Open source Angular component library with accessible, signal-based components, charts, blocks, and templates. Theme everything with CSS design tokens.',
   path: '/',
+};
+
+/** Unknown URLs must never claim to be another page, otherwise search engines treat them as duplicates. */
+const NOT_FOUND_SEO: SeoMetadata = {
+  title: `Page not found | ${SITE_NAME}`,
+  description: 'This page does not exist. Browse the FrameUI components, charts, and documentation instead.',
+  path: '/404',
+  robots: 'noindex, follow',
 };
 
 const STATIC_ROUTES = {
   '/': DEFAULT_SEO,
-  '/docs': {
-    title: `Overview | ${SITE_NAME}`,
-    description:
-      'Learn how FrameUI organizes Angular components, design tokens, accessibility, theming, and examples for production interfaces.',
-    path: '/docs/overview',
-  },
   '/docs/overview': {
-    title: `Overview | ${SITE_NAME}`,
+    title: `Angular UI Library Overview | ${SITE_NAME}`,
     description:
       'Learn how FrameUI organizes Angular components, design tokens, accessibility, theming, and examples for production interfaces.',
     path: '/docs/overview',
   },
   '/docs/installation': {
-    title: `Installation | ${SITE_NAME}`,
+    title: `Install FrameUI in an Angular App | ${SITE_NAME}`,
     description:
       'Install FrameUI packages and configure styles, providers, and imports in an Angular application.',
     path: '/docs/installation',
   },
+  '/docs/cli': {
+    title: `Angular CLI Tool for Setup, Blocks, and Forms | ${SITE_NAME}`,
+    description:
+      'Set up FrameUI in an Angular app, copy finished screens, generate typed forms, tables, and modals, and find missing imports from the command line.',
+    path: '/docs/cli',
+  },
   '/docs/theming': {
-    title: `Theming | ${SITE_NAME}`,
+    title: `Theming Angular Components with CSS Variables | ${SITE_NAME}`,
     description:
       'Customize FrameUI themes with design tokens, dark mode, CSS variables, and scoped component overrides.',
     path: '/docs/theming',
   },
   '/docs/components': {
-    title: `Components | ${SITE_NAME}`,
+    title: `Angular UI Components | ${SITE_NAME}`,
     description:
       'Browse the FrameUI Angular component catalog, including actions, forms, overlays, navigation, feedback, and data display primitives.',
     path: '/docs/components',
   },
   '/docs/theme-tokens': {
-    title: `Theme Tokens | ${SITE_NAME}`,
+    title: `Design Tokens Reference | ${SITE_NAME}`,
     description:
-      'Explore the FrameUI design token system for colors, typography, spacing, radii, shadows, motion, and component styling.',
+      'Look up the FrameUI design tokens for colors, density, radii, shadows, and component styling, with their default values.',
     path: '/docs/theme-tokens',
   },
   '/docs/mcp': {
-    title: `MCP | ${SITE_NAME}`,
+    title: `MCP Server for Angular Components | ${SITE_NAME}`,
     description:
-      'Use the FrameUI MCP workflow to generate Angular component snippets, inspect APIs, and compose UI patterns faster.',
+      'Connect Claude Code, Cursor, or VS Code to FrameUI, so AI tools read the real Angular component APIs and ready-made screens.',
     path: '/docs/mcp',
   },
   '/docs/roadmap': {
@@ -73,79 +85,85 @@ const STATIC_ROUTES = {
     path: '/docs/roadmap',
   },
   '/docs/changelog': {
-    title: `Changelog | ${SITE_NAME}`,
+    title: `Changelog and Releases | ${SITE_NAME}`,
     description:
-      'Read the main changes in each FrameUI beta release.',
+      'Read what changed in each FrameUI release: new Angular components, fixes, breaking changes, and upgrade steps.',
     path: '/docs/changelog',
   },
-  '/docs/utilities': {
-    title: `Corner Handles | ${SITE_NAME}`,
-    description:
-      'Add blueprint-style FrameUI corner handles to Angular components, custom containers, and documentation surfaces.',
-    path: '/docs/utilities/corner-handles',
-  },
   '/docs/utilities/corner-handles': {
-    title: `Corner Handles | ${SITE_NAME}`,
+    title: `Corner Handles Utility | ${SITE_NAME}`,
     description:
       'Add blueprint-style FrameUI corner handles to Angular components, custom containers, and documentation surfaces.',
     path: '/docs/utilities/corner-handles',
   },
-  '/charts': {
-    title: `Area Chart | ${SITE_NAME}`,
+  '/charts/introduction': {
+    title: `Angular Charts Library | ${SITE_NAME}`,
     description:
-      'Display volume, trends, and cumulative movement over time with FrameUI area chart examples.',
-    path: '/charts/area',
+      'Add area, bar, line, pie, donut, heatmap, sparkline, and radial charts to Angular apps with one component that follows your design tokens.',
+    path: '/charts/introduction',
+  },
+  '/blocks/authentication': {
+    title: `Angular Login and Signup Form Blocks | ${SITE_NAME}`,
+    description:
+      'Copy complete Angular authentication screens: login, signup, password reset, and two-factor verification with reactive forms.',
+    path: '/blocks/authentication',
+  },
+  '/blocks/dashboard': {
+    title: `Angular Dashboard Blocks | ${SITE_NAME}`,
+    description:
+      'Copy complete Angular dashboard pages: app shell with sidebar, analytics with charts, team members, and account settings.',
+    path: '/blocks/dashboard',
   },
   '/charts/area': {
-    title: `Area Chart | ${SITE_NAME}`,
+    title: `Angular Area Chart | ${SITE_NAME}`,
     description:
       'Display volume, trends, and cumulative movement over time with FrameUI area chart examples.',
     path: '/charts/area',
   },
   '/charts/bar': {
-    title: `Bar Chart | ${SITE_NAME}`,
+    title: `Angular Bar Chart | ${SITE_NAME}`,
     description:
       'Compare grouped or single-series values across categories with FrameUI bar chart examples.',
     path: '/charts/bar',
   },
   '/charts/composed': {
-    title: `Composed Chart | ${SITE_NAME}`,
+    title: `Angular Composed Chart | ${SITE_NAME}`,
     description:
       'Combine area, bar, and line series in one FrameUI composed chart for dashboards with related performance metrics.',
     path: '/charts/composed',
   },
   '/charts/line': {
-    title: `Line Chart | ${SITE_NAME}`,
+    title: `Angular Line Chart | ${SITE_NAME}`,
     description:
       'Show continuous trends and compare multiple series with FrameUI line chart examples.',
     path: '/charts/line',
   },
   '/charts/pie': {
-    title: `Pie Chart | ${SITE_NAME}`,
+    title: `Angular Pie Chart | ${SITE_NAME}`,
     description:
       'Represent part-to-whole relationships with token-aware FrameUI pie chart examples.',
     path: '/charts/pie',
   },
   '/charts/donut': {
-    title: `Donut Chart | ${SITE_NAME}`,
+    title: `Angular Donut Chart | ${SITE_NAME}`,
     description:
       'Show part-to-whole data with FrameUI donut chart examples, category legends, theme tokens, and compact dashboard layouts.',
     path: '/charts/donut',
   },
   '/charts/sparkline': {
-    title: `Sparkline Chart | ${SITE_NAME}`,
+    title: `Angular Sparkline Chart | ${SITE_NAME}`,
     description:
       'Use compact FrameUI sparkline charts for inline trends, KPI cards, small multiples, and dense operational dashboards.',
     path: '/charts/sparkline',
   },
   '/charts/heatmap': {
-    title: `Heatmap Chart | ${SITE_NAME}`,
+    title: `Angular Heatmap Chart | ${SITE_NAME}`,
     description:
       'Visualize activity, density, and calendar-style patterns with FrameUI heatmap and calendar heatmap chart examples.',
     path: '/charts/heatmap',
   },
   '/charts/radial': {
-    title: `Radial Chart | ${SITE_NAME}`,
+    title: `Angular Radial Chart | ${SITE_NAME}`,
     description:
       'Show progress, quota usage, and compact KPI completion with token-aware FrameUI radial chart examples.',
     path: '/charts/radial',
@@ -199,6 +217,11 @@ const COMPONENTS = {
   checkbox: {
     name: 'Checkbox',
     summary: 'Native form-compatible boolean input with token-based styling.',
+  },
+  chip: {
+    name: 'Chip',
+    summary:
+      'Compact entries for filters, tags, and selected values, with an optional remove button.',
   },
   collapsible: {
     name: 'Collapsible',
@@ -254,6 +277,11 @@ const COMPONENTS = {
     name: 'Field',
     summary: 'Layout composition primitives for labels, descriptions, and errors.',
   },
+  'file-upload': {
+    name: 'File Upload',
+    summary:
+      'Drop zone and file list with type, size, and count limits and Angular forms support.',
+  },
   input: {
     name: 'Input',
     summary: 'Native text input primitives with labeling and feedback patterns.',
@@ -267,6 +295,11 @@ const COMPONENTS = {
     name: 'Item',
     summary: 'Composable row primitive with media, content, descriptions, actions, grouping, links, sizing, and RTL support.',
   },
+  kbd: {
+    name: 'Kbd',
+    summary:
+      'Keys and key combinations for help texts and shortcut lists.',
+  },
   menubar: {
     name: 'Menubar',
     summary:
@@ -275,7 +308,12 @@ const COMPONENTS = {
   'navigation-menu': {
     name: 'Navigation Menu',
     summary:
-      'Website navigation primitive with dropdown-backed panels, rich links, indicators, viewport styling, direct links, and RTL support.',
+      'Mega menu for site navigation with links, multi-column panels that size themselves, hover, touch, keyboard, and RTL support.',
+  },
+  'number-input': {
+    name: 'Number Input',
+    summary:
+      'Number field with step buttons, limits, decimal steps, and Angular forms support.',
   },
   pagination: {
     name: 'Pagination',
@@ -325,6 +363,11 @@ const COMPONENTS = {
     summary:
       'Portable loading indicator primitive with accessible status, decorative mode, size presets, token styling, and composition examples.',
   },
+  stepper: {
+    name: 'Stepper',
+    summary:
+      'Processes in several steps with numbered progress, panels, linear mode, and vertical layout.',
+  },
   slider: {
     name: 'Slider',
     summary: 'Range input primitive with single, range, multiple thumb, vertical, controlled, RTL, and reactive forms support.',
@@ -362,6 +405,11 @@ const COMPONENTS = {
     name: 'Tooltip',
     summary: 'Hover and focus hints with side, alignment, delay, keyboard dismissal, arrow variants, and RTL support.',
   },
+  tree: {
+    name: 'Tree',
+    summary:
+      'Nested data such as folders, with selection, keyboard support, custom nodes, and loading on demand.',
+  },
   toast: {
     name: 'Toast',
     summary: 'Stackable notifications with variants, actions, loading states, dismissal controls, positions, and RTL support.',
@@ -376,9 +424,37 @@ const COMPONENT_ROUTES = Object.fromEntries(
   Object.entries(COMPONENTS).map(([slug, component]) => [
     `/docs/components/${slug}`,
     {
-      title: `${component.name} | ${SITE_NAME}`,
-      description: `${component.summary} Explore usage, examples, composition notes, and design tokens for the ${component.name} component in FrameUI.`,
+      title: `Angular ${component.name} Component | ${SITE_NAME}`,
+      description: `Angular ${component.name.toLowerCase()} component with live examples and code. ${component.summary}`,
       path: `/docs/components/${slug}`,
+    },
+  ]),
+) as Record<string, SeoMetadata>;
+
+// Only the entry page of each template is meant for search. The other screens are demo data.
+const TEMPLATE_ENTRY_ROUTES: Record<string, SeoMetadata> = {
+  '/templates/store/overview': {
+    title: `Angular E-Commerce Admin Template | ${SITE_NAME}`,
+    description:
+      'Free Angular store admin template with overview, product catalog, inventory, orders, and supplier screens. Runs as a standalone application.',
+    path: '/templates/store/overview',
+  },
+  '/templates/administration/user-management': {
+    title: `Angular Admin Template for Users and Roles | ${SITE_NAME}`,
+    description:
+      'Free Angular administration template with user management, roles and permissions, audit log, and settings. Runs as a standalone application.',
+    path: '/templates/administration/user-management',
+  },
+};
+
+const TEMPLATE_ROUTES = Object.fromEntries(
+  [...STORE_TEMPLATE_PAGES, ...ADMINISTRATION_TEMPLATE_PAGES].map((page) => [
+    page.path,
+    {
+      title: `${page.label} Template | ${SITE_NAME}`,
+      description: page.description,
+      path: page.path,
+      robots: 'noindex, follow',
     },
   ]),
 ) as Record<string, SeoMetadata>;
@@ -386,10 +462,12 @@ const COMPONENT_ROUTES = Object.fromEntries(
 const SEO_ROUTES: Record<string, SeoMetadata> = {
   ...STATIC_ROUTES,
   ...COMPONENT_ROUTES,
+  ...TEMPLATE_ROUTES,
+  ...TEMPLATE_ENTRY_ROUTES,
 };
 
 export function getSeoForPath(path: string): SeoMetadata {
-  return SEO_ROUTES[normalizePath(path)] ?? DEFAULT_SEO;
+  return SEO_ROUTES[normalizePath(path)] ?? NOT_FOUND_SEO;
 }
 
 export function normalizePath(path: string): string {
@@ -401,14 +479,4 @@ export function normalizePath(path: string): string {
   }
 
   return normalized;
-}
-
-export function canonicalPagePath(path: string): string {
-  const normalized = normalizePath(path);
-
-  if (normalized === '/') {
-    return normalized;
-  }
-
-  return `${normalized}/`;
 }

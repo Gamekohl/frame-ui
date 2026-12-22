@@ -1,169 +1,151 @@
-@import './_vars.css';
-
-[frInputField],
-frame-input-field {
+.frame-input-field {
   display: grid;
-  gap: var(--frame-input-field-gap);
+  gap: var(--frame-density-gap-md);
   width: 100%;
 }
 
-[frInputHeader],
-frame-input-header {
+.frame-input-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--frame-input-header-gap);
+  gap: var(--frame-density-gap-lg);
 }
 
-[frInputControl],
-frame-input-control {
-  --frame-input-frame-color: var(--frame-frame-line-muted);
+.frame-input-control {
   position: relative;
   display: flex;
   align-items: center;
   width: 100%;
 }
 
-[frInputFieldGroup],
-frame-input-field-group {
+.frame-input-field-group {
   display: grid;
-  gap: var(--frame-input-field-group-gap);
+  gap: var(--frame-density-gap-xl);
 }
 
-[frInputLabel],
-frame-input-label {
-  font-size: var(--frame-input-label-font-size);
-  font-weight: var(--frame-input-label-font-weight);
+.frame-input-label {
+  font-size: 0.875rem;
+  font-weight: 600;
   line-height: 1.3;
 }
 
-[frInputDescription],
-frame-input-description {
-  color: var(--frame-input-description-color);
-  font-size: var(--frame-input-description-font-size);
+.frame-input-description {
+  color: var(--frame-muted-foreground);
+  font-size: 0.8125rem;
   line-height: 1.45;
   margin: 0;
 }
 
-[frInputError],
-frame-input-error {
-  color: var(--frame-input-error-color);
-  font-size: var(--frame-input-error-font-size);
+.frame-input-error {
+  color: var(--frame-destructive);
+  font-size: 0.8125rem;
   line-height: 1.45;
   margin: 0;
 }
 
-[frInput] {
+.frame-input {
   box-sizing: border-box;
   appearance: none;
   -webkit-appearance: none;
   width: 100%;
   min-width: 0;
-  height: var(--frame-input-root-height);
-  border: 1px solid var(--frame-input-root-border);
-  border-radius: var(--frame-input-root-radius);
-  background:
-    linear-gradient(var(--frame-input-root-bg), var(--frame-input-root-bg)) padding-box,
-    linear-gradient(135deg, color-mix(in srgb, var(--frame-frame-line-muted) 70%, transparent), transparent 42%)
-      border-box;
-  color: var(--frame-input-root-color);
-  box-shadow: none;
+  height: var(--frame-input-height, var(--frame-density-control-height-lg));
+  border: 1px solid var(--frame-input-border, var(--frame-border-strong));
+  border-radius: var(--frame-input-radius, var(--frame-radius-md));
+  background: var(--frame-input-bg, var(--frame-surface));
+  color: var(--frame-input-color, var(--frame-surface-foreground));
   cursor: text;
   font: inherit;
-  font-size: var(--frame-input-root-font-size);
+  font-size: 0.875rem;
   line-height: 1.4;
   margin: 0;
   outline: none;
   padding-block: 0;
-  padding-inline: var(--frame-input-root-padding-inline);
+  padding-inline: var(--frame-input-padding-x, var(--frame-density-control-padding-x-md));
   text-overflow: ellipsis;
   transition:
-    background-color var(--frame-input-root-transition-duration) ease,
-    border-color var(--frame-input-root-transition-duration) ease,
-    box-shadow var(--frame-input-root-transition-duration) ease,
-    color var(--frame-input-root-transition-duration) ease,
-    opacity var(--frame-input-root-transition-duration) ease;
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    opacity 150ms ease;
 }
 
-[frInput]::placeholder {
-  color: var(--frame-input-root-placeholder-color);
+.frame-input::placeholder {
+  color: var(--frame-muted-foreground);
 }
 
-[frInput]:where(:not(:disabled)):hover {
-  border-color: var(--frame-input-root-hover-border);
+.frame-input:where(:not(:disabled)):hover {
+  border-color: var(--frame-muted-foreground);
 }
 
-[frInput]:focus-visible {
-  border-color: var(--frame-input-root-focus-border);
-  box-shadow: none;
+.frame-input:focus-visible {
+  border-color: color-mix(in srgb, var(--frame-ring) 70%, var(--frame-border));
   outline: 1px solid var(--frame-ring);
   outline-offset: 2px;
 }
 
-[frInput][aria-invalid='true'],
-[frInput].ng-invalid.ng-touched,
-[frInput].ng-invalid.ng-dirty {
-  border-color: var(--frame-input-root-invalid-border);
-  box-shadow: none;
+.frame-input[aria-invalid='true'],
+.frame-input.ng-invalid.ng-touched,
+.frame-input.ng-invalid.ng-dirty {
+  border-color: color-mix(in srgb, var(--frame-destructive) 65%, var(--frame-border));
 }
 
-[frInput]:disabled {
+.frame-input:disabled {
   cursor: not-allowed;
-  background: var(--frame-input-root-disabled-bg);
-  border-color: var(--frame-input-root-disabled-border);
-  color: var(--frame-input-root-disabled-color);
-  opacity: var(--frame-input-root-disabled-opacity);
+  background: color-mix(in srgb, var(--frame-surface) 55%, var(--frame-muted));
+  border-color: color-mix(in srgb, var(--frame-border) 82%, var(--frame-muted));
+  color: color-mix(in srgb, var(--frame-surface-foreground) 52%, var(--frame-muted-foreground));
+  opacity: 0.55;
 }
 
-[frInput]:disabled::placeholder {
-  color: var(--frame-input-root-disabled-color);
+.frame-input:disabled::placeholder {
+  color: color-mix(in srgb, var(--frame-surface-foreground) 52%, var(--frame-muted-foreground));
 }
 
-[frInput]:read-only {
-  background: var(--frame-input-root-readonly-bg);
+.frame-input:read-only {
+  background: color-mix(in srgb, var(--frame-surface) 80%, var(--frame-muted));
 }
 
-[frInput][type='file'] {
+.frame-input[type='file'] {
   cursor: pointer;
-  padding-block: var(--frame-input-file-padding-block);
+  padding-block: calc(var(--frame-density-gap-md) * 0.75);
 }
 
-[frInput][type='file']::file-selector-button {
-  border: 1px solid var(--frame-border);
-  border-radius: var(--frame-input-file-button-radius);
-  background: var(--frame-input-file-button-bg);
+.frame-input[type='file']::file-selector-button {
+  border: 1px solid var(--frame-border-strong);
+  border-radius: var(--frame-radius-sm);
+  background: color-mix(in srgb, var(--frame-surface) 80%, var(--frame-muted));
   color: var(--frame-foreground);
   cursor: pointer;
   font: inherit;
-  font-size: var(--frame-input-file-button-font-size);
-  font-weight: var(--frame-input-file-button-font-weight);
-  margin-inline-end: var(--frame-input-file-button-margin-inline-end);
-  padding: var(--frame-input-file-button-padding);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin-inline-end: var(--frame-density-gap-lg);
+  padding: calc(var(--frame-density-gap-md) * 0.75) var(--frame-density-gap-md);
   transition:
-    background-color var(--frame-input-file-button-transition-duration) ease,
-    border-color var(--frame-input-file-button-transition-duration) ease,
-    color var(--frame-input-file-button-transition-duration) ease;
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
 }
 
-[frInput][type='file']:where(:not(:disabled))::file-selector-button:hover {
-  background: var(--frame-input-file-button-hover-bg);
-  border-color: var(--frame-input-root-hover-border);
+.frame-input[type='file']:where(:not(:disabled))::file-selector-button:hover {
+  background: color-mix(in srgb, var(--frame-surface) 65%, var(--frame-muted));
+  border-color: var(--frame-muted-foreground);
 }
 
-[frInputBadge],
-frame-input-badge {
+.frame-input-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   /*min-inline-size: 2.5rem;*/
-  padding-inline: var(--frame-input-badge-padding-inline);
-  block-size: var(--frame-input-badge-height);
-  border-radius: var(--frame-input-badge-radius);
-  border: 1px solid var(--frame-input-badge-border);
-  background: var(--frame-input-badge-bg);
-  color: var(--frame-input-badge-color);
-  font-size: var(--frame-input-badge-font-size);
-  font-weight: var(--frame-input-badge-font-weight);
+  padding-inline: calc(var(--frame-density-gap-md) * 1.25);
+  block-size: calc(1.125rem + var(--frame-density-gap-sm));
+  border-radius: var(--frame-radius-sm);
+  border: 1px solid transparent;
+  background: color-mix(in srgb, var(--frame-foreground) 8%, transparent);
+  color: var(--frame-foreground);
+  font-size: 0.6875rem;
+  font-weight: 700;
   line-height: 1;
   white-space: nowrap;
 }

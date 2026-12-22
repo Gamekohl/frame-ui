@@ -1,27 +1,149 @@
 :host {
+  position: relative;
   display: block;
+  /* Unlike hidden, clip does not scroll when a field at the edge gets the focus. */
+  overflow: clip;
+  background: var(--color-muted);
+  color: var(--color-foreground);
 }
 
-:host [frSidebarProvider] {
-  border: 1px solid var(--frame-frame-line);
-  background: var(--docs-blueprint-sheet);
+/* Lies tilted behind the edges of the host, which cut it off. */
+.showcase__plane {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  display: grid;
+  grid-template-columns: repeat(4, 21rem);
+  gap: 1.75rem;
+  transform: translate(-53%, -50%) scale(var(--showcase-scale, 0.7)) rotateX(48deg) rotateZ(32deg);
 }
 
-:host [frCard] {
-  border-color: var(--frame-frame-line-muted);
-  background: color-mix(in srgb, var(--frame-surface) 88%, transparent);
-  transform: none;
-  transition: border-color 160ms ease, filter 160ms ease;
+@media (min-width: 64rem) {
+  .showcase__plane {
+    --showcase-scale: 1;
+  }
 }
 
-:host [frCard]:hover {
-  border-color: color-mix(in srgb, var(--docs-blueprint-red) 45%, var(--frame-frame-line-muted));
-  filter: brightness(1.01);
-  z-index: 2;
+@media (min-width: 110rem) {
+  .showcase__plane {
+    --showcase-scale: 1.4;
+  }
+}
+
+.showcase__column {
+  display: grid;
+  align-content: start;
+  gap: 1.75rem;
+  animation: showcase-drift 16s ease-in-out infinite alternate;
+}
+
+/* Neighbours run against each other. */
+.showcase__column:nth-child(even) {
+  animation-direction: alternate-reverse;
+}
+
+/* Nobody should have to click on a moving target. */
+:host(:is(:hover, :focus-within)) .showcase__column {
+  animation-play-state: paused;
+}
+
+@keyframes showcase-drift {
+  from {
+    transform: translateY(-3.5rem);
+  }
+
+  to {
+    transform: translateY(3.5rem);
+  }
+}
+
+/* The columns start at different heights, so the cards do not line up in rows. */
+.showcase__column:nth-child(2) {
+  margin-block-start: -5rem;
+}
+
+.showcase__column:nth-child(4) {
+  margin-block-start: 4rem;
+}
+
+/* Lets a face rise out of the tilted plane. */
+.showcase__plane,
+.showcase__column,
+.showcase__card {
+  transform-style: preserve-3d;
+}
+
+/* In one 3D plane, rounding decides which layer the pointer hits, and the hover would flicker. */
+.showcase__plane {
+  pointer-events: none;
+}
+
+.showcase__card {
+  pointer-events: auto;
+}
+
+/* Only the face lifts. The card keeps its place, so the pointer does not fall off it. */
+.showcase__face {
+  position: relative;
+  background: var(--color-background);
+  box-shadow: 0.75rem 0.75rem 2rem rgb(0 0 0 / 0.14);
+  padding: 1.75rem;
+  transform: translateZ(1px);
+  transition: transform 200ms var(--docs-ease);
+}
+
+/* The deeper shadow fades in, which is smoother than animating the shadow itself. */
+.showcase__face::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  box-shadow: 1.25rem 1.25rem 2rem rgb(0 0 0 / 0.14);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--docs-ease);
+}
+
+/* Lower than the gap is wide, so a lifted face never covers the next card. */
+.showcase__card:is(:hover, :has(:focus-visible)) .showcase__face {
+  transform: translateZ(0.625rem);
+}
+
+.showcase__card:is(:hover, :has(:focus-visible)) .showcase__face::before {
+  opacity: 1;
+}
+
+/* Cards that the pointer only passes over stay down. */
+.showcase__card:hover .showcase__face,
+.showcase__card:hover .showcase__face::before {
+  transition-delay: 70ms;
+}
+
+.showcase__face.docs-ink {
+  background: oklch(0.145 0 0);
+}
+
+/* The panel inside brings its own frame. */
+.showcase__face--bare {
+  --frame-popover-width: 100%;
+
+  padding: 0;
+}
+
+.showcase__face--bare > * {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  animation: none;
+  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :host [frCard] {
+  .showcase__column {
+    animation: none;
+  }
+
+  .showcase__face,
+  .showcase__face::before {
     transition: none;
   }
 }

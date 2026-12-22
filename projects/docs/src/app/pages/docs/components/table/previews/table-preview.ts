@@ -461,10 +461,7 @@ const DEPLOYMENTS: Deployment[] = [
     .docs-table-custom {
       --frame-table-radius: var(--frame-radius-lg);
       --frame-table-header-bg: color-mix(in srgb, var(--frame-primary) 12%, var(--frame-surface));
-      --frame-table-header-color: var(--frame-foreground);
-      --frame-table-row-hover-bg: color-mix(in srgb, var(--frame-primary) 10%, transparent);
-      --frame-table-row-border: color-mix(in srgb, var(--frame-primary) 20%, transparent);
-      --frame-table-shadow: 0 18px 45px rgb(0 0 0 / 0.08);
+      --frame-table-hover-bg: color-mix(in srgb, var(--frame-primary) 10%, transparent);
     }
   `,
 })

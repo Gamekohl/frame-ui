@@ -303,11 +303,9 @@ export type TabsPreviewConfig = {
     }
 
     .docs-tabs-demo--custom {
-      --frame-tabs-list-bg: color-mix(in srgb, var(--frame-primary) 10%, var(--frame-background));
-      --frame-tabs-trigger-active-bg: var(--frame-primary);
-      --frame-tabs-trigger-active-color: var(--frame-primary-foreground);
-      --frame-tabs-trigger-active-shadow: 0 10px 30px color-mix(in srgb, var(--frame-primary) 22%, transparent);
-      --frame-tabs-trigger-hover-bg: color-mix(in srgb, var(--frame-primary) 16%, var(--frame-background));
+      --frame-tabs-bg: color-mix(in srgb, var(--frame-primary) 10%, var(--frame-background));
+      --frame-tabs-active-bg: var(--frame-primary);
+      --frame-tabs-active-color: var(--frame-primary-foreground);
     }
   `,
 })

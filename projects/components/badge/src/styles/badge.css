@@ -1,132 +1,120 @@
-@import './_vars.css';
-
-[frBadge],
-frame-badge {
+.frame-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--frame-badge-root-gap);
+  gap: var(--frame-density-gap-sm);
   width: fit-content;
-  min-block-size: var(--frame-badge-root-min-height);
+  min-block-size: var(--frame-badge-height, calc(1.125rem + var(--frame-density-gap-sm)));
   border: 1px solid transparent;
-  border-radius: var(--frame-badge-root-radius);
-  background: var(--frame-badge-root-bg);
-  color: var(--frame-badge-root-color);
+  border-radius: var(--frame-badge-radius, var(--frame-radius-sm));
+  background: var(--frame-badge-bg, var(--frame-primary));
+  color: var(--frame-badge-color, var(--frame-primary-foreground));
   box-sizing: border-box;
-  font-size: var(--frame-badge-root-font-size);
-  font-weight: var(--frame-badge-root-font-weight);
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1;
-  padding-block: var(--frame-badge-root-padding-block);
-  padding-inline: var(--frame-badge-root-padding-inline);
+  padding-block: calc(var(--frame-density-gap-sm) * 0.75);
+  padding-inline: var(--frame-badge-padding-x, calc(var(--frame-density-gap-md) * 1.25));
   text-align: center;
   text-decoration: none;
   vertical-align: middle;
   white-space: nowrap;
   transition:
-    background-color var(--frame-badge-root-transition-duration) ease,
-    border-color var(--frame-badge-root-transition-duration) ease,
-    color var(--frame-badge-root-transition-duration) ease,
-    box-shadow var(--frame-badge-root-transition-duration) ease;
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
 }
 
-[frBadge][href],
-frame-badge[href] {
+.frame-badge[href] {
   cursor: pointer;
 }
 
-[frBadge][href]:hover,
-frame-badge[href]:hover {
+.frame-badge[href]:hover {
   text-decoration: none;
 }
 
-[frBadge]:focus-visible,
-frame-badge:focus-visible {
-  outline: none;
-  box-shadow: var(--frame-badge-root-focus-shadow);
+.frame-badge:focus-visible {
+  outline: 1px solid var(--frame-ring);
+  outline-offset: 2px;
 }
 
-[frBadge][data-variant='secondary'],
-frame-badge[data-variant='secondary'] {
-  background: var(--frame-muted);
-  color: var(--frame-foreground);
+.frame-badge[data-variant='secondary'] {
+  background: var(--frame-badge-bg, color-mix(in srgb, var(--frame-foreground) 8%, transparent));
+  color: var(--frame-badge-color, var(--frame-foreground));
 }
 
-[frBadge][data-variant='success'],
-frame-badge[data-variant='success'] {
-  border-color: var(--frame-badge-success-border);
-  background: var(--frame-badge-success-bg);
-  color: var(--frame-badge-success-color);
+.frame-badge[data-variant='success'] {
+  background: var(--frame-badge-bg, color-mix(in srgb, var(--frame-foreground) 8%, transparent));
+  color: var(--frame-badge-color, var(--frame-foreground));
 }
 
-[frBadge][data-variant='destructive'],
-frame-badge[data-variant='destructive'] {
-  background: var(--frame-destructive);
-  color: var(--frame-destructive-foreground);
+/* An icon or spinner takes the place of the status mark. */
+.frame-badge[data-variant='success']:not(:has(.frame-badge__icon, .frame-spinner))::before {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  flex: none;
+  border-radius: var(--frame-radius-sm);
+  background: var(--frame-success);
+  content: '';
 }
 
-[frBadge][data-variant='outline'],
-frame-badge[data-variant='outline'] {
-  border-color: var(--frame-border);
-  background: transparent;
-  color: var(--frame-foreground);
+.frame-badge[data-variant='destructive'] {
+  background: var(--frame-badge-bg, var(--frame-destructive));
+  color: var(--frame-badge-color, var(--frame-destructive-foreground));
 }
 
-[frBadge][data-variant='ghost'],
-frame-badge[data-variant='ghost'] {
-  background: transparent;
-  color: var(--frame-foreground);
+.frame-badge[data-variant='outline'] {
+  border-color: var(--frame-border-strong);
+  background: var(--frame-badge-bg, transparent);
+  color: var(--frame-badge-color, var(--frame-foreground));
 }
 
-[frBadge][data-variant='link'],
-frame-badge[data-variant='link'] {
-  background: transparent;
-  color: var(--frame-primary);
+.frame-badge[data-variant='ghost'] {
+  background: var(--frame-badge-bg, transparent);
+  color: var(--frame-badge-color, var(--frame-foreground));
+}
+
+.frame-badge[data-variant='link'] {
+  background: var(--frame-badge-bg, transparent);
+  color: var(--frame-badge-color, var(--frame-primary));
   padding-inline: 0;
 }
 
-[frBadge][data-variant='link'][href]:hover,
-frame-badge[data-variant='link'][href]:hover {
+.frame-badge[data-variant='link'][href]:hover {
   text-decoration: underline;
-  text-underline-offset: var(--frame-badge-link-underline-offset);
+  text-underline-offset: 0.1875rem;
 }
 
-[frBadgeIcon],
-[frBadgeSpinner],
-[frBadge] > [frSpinner],
-frame-badge > [frSpinner],
-frame-badge > .frame-spinner {
+.frame-badge__icon,
+.frame-badge__spinner,
+.frame-badge > .frame-spinner {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  inline-size: var(--frame-badge-icon-size);
-  block-size: var(--frame-badge-icon-size);
+  inline-size: 0.475rem;
+  block-size: 0.475rem;
 }
 
-[frBadgeIcon][data-icon='inline-start'],
-[frBadgeSpinner][data-icon='inline-start'],
-[frBadge] > [frSpinner]:first-child,
-frame-badge > [frSpinner]:first-child,
-frame-badge > .frame-spinner:first-child {
-  margin-inline-start: var(--frame-badge-icon-offset);
+.frame-badge__icon[data-icon='inline-start'],
+.frame-badge__spinner[data-icon='inline-start'],
+.frame-badge > .frame-spinner:first-child {
+  margin-inline-start: -0.125rem;
 }
 
-[frBadgeIcon][data-icon='inline-end'],
-[frBadgeSpinner][data-icon='inline-end'],
-[frBadge] > [frSpinner]:last-child,
-frame-badge > [frSpinner]:last-child,
-frame-badge > .frame-spinner:last-child {
-  margin-inline-end: var(--frame-badge-icon-offset);
+.frame-badge__icon[data-icon='inline-end'],
+.frame-badge__spinner[data-icon='inline-end'],
+.frame-badge > .frame-spinner:last-child {
+  margin-inline-end: -0.125rem;
 }
 
-[frBadgeSpinner],
-[frBadge] > [frSpinner],
-frame-badge > [frSpinner],
-frame-badge > .frame-spinner {
-  --frame-spinner-size: var(--frame-badge-icon-size);
+.frame-badge__spinner,
+.frame-badge > .frame-spinner {
+  --frame-spinner-size: 0.475rem;
   --frame-spinner-stroke: 0.125rem;
 }
 
-[frBadgeLabel] {
+.frame-badge__label {
   min-width: 0;
 }

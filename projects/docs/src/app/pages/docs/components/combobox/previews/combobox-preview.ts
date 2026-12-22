@@ -181,7 +181,11 @@ export type ComboboxPreviewConfig = {
             [disabled]="config().disabled ?? false"
             [(value)]="value"
           >
-            <button frComboboxTrigger type="button">
+            <button
+              frComboboxTrigger
+              type="button"
+              [attr.aria-label]="config().triggerLabel ?? 'Option'"
+            >
               <span>{{ triggerText() }}</span>
               <ng-icon name="tablerChevronDown" size="16" />
             </button>

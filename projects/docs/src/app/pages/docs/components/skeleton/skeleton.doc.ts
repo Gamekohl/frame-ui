@@ -5,15 +5,6 @@ const importsCode = `import { FrSkeletonModule } from '@frame-ui-ng/components/s
 const fieldImportsCode = `import { FrFieldModule } from '@frame-ui-ng/components/field';
 ${importsCode}`;
 
-const basicHtml = `<div class="loading-user">
-  <div frSkeleton width="3rem" height="3rem" radius="var(--frame-radius-full)"></div>
-
-  <div class="loading-user__content">
-    <div frSkeleton width="12rem" height="1rem"></div>
-    <div frSkeleton width="8rem" height="0.875rem"></div>
-  </div>
-</div>`;
-
 const avatarHtml = `<div class="profile-placeholder">
   <div frSkeleton width="4rem" height="4rem" radius="var(--frame-radius-full)"></div>
   <div>
@@ -52,9 +43,9 @@ const formHtml = `<form aria-label="Loading account settings">
   <div frSkeleton width="7rem" height="2.25rem" radius="var(--frame-radius-md)"></div>
 </form>`;
 
-const tableHtml = `<div role="table" aria-label="Loading deployment rows">
+const tableHtml = `<div role="status" aria-label="Loading deployment rows">
   @for (row of loadingRows; track row) {
-    <div role="row" class="loading-row">
+    <div class="loading-row">
       <div frSkeleton width="32%" height="0.875rem"></div>
       <div frSkeleton width="22%" height="0.875rem"></div>
       <div frSkeleton width="18%" height="0.875rem"></div>
@@ -67,7 +58,6 @@ const tableTs = `readonly loadingRows = Array.from({ length: 5 }, (_, index) => 
 const customCss = `.metric-card {
   --frame-skeleton-bg: color-mix(in srgb, var(--frame-primary) 16%, var(--frame-muted));
   --frame-skeleton-highlight: color-mix(in srgb, var(--frame-primary-foreground) 55%, transparent);
-  --frame-skeleton-animation-duration: 1s;
 }`;
 
 const rtlHtml = `<div class="profile-placeholder" dir="rtl" lang="ar">
@@ -83,8 +73,7 @@ const tokens = `--frame-skeleton-bg: color-mix(in srgb, var(--frame-muted) 84%, 
 --frame-skeleton-highlight: color-mix(in srgb, var(--frame-background) 64%, transparent);
 --frame-skeleton-radius: var(--frame-radius-md);
 --frame-skeleton-width: 100%;
---frame-skeleton-height: 1rem;
---frame-skeleton-animation-duration: 1.4s;`;
+--frame-skeleton-height: 1rem;`;
 
 export const SKELETON_DOC: ComponentDoc = {
   slug: 'skeleton',
@@ -104,7 +93,7 @@ export const SKELETON_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add skeleton',
+      code: 'npx @frame-ui-ng/cli info skeleton',
     },
     manual: {
       steps: [
@@ -133,8 +122,6 @@ export const SKELETON_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the skeleton surface or individual placeholders to inspect the tokens that control shape, color, size, and motion.',
     preview: {
       component: DocsSkeletonPreviewComponent,
       containerClass: 'block',
@@ -143,30 +130,25 @@ export const SKELETON_DOC: ComponentDoc = {
       },
       inspectorTargets: [
         {
-          id: 'surface',
-          label: 'Preview surface',
-          selector: '[data-token-target="skeleton-surface"]',
-          description: 'The surrounding card demonstrates how skeleton tokens can be inherited from a local loading region.',
-          tokens: ['--frame-surface', '--frame-border', '--frame-radius-lg'],
-        },
-        {
           id: 'avatar',
           label: 'Circular skeleton',
           selector: '[data-token-target="skeleton-avatar"]',
-          description: 'Circular placeholders use the same primitive with a pill radius and explicit sizing.',
-          tokens: ['--frame-skeleton-width', '--frame-skeleton-height', '--frame-skeleton-radius', '--frame-skeleton-bg'],
+          tokens: [
+            '--frame-skeleton-width',
+            '--frame-skeleton-height',
+            '--frame-skeleton-radius',
+            '--frame-skeleton-bg',
+          ],
         },
         {
           id: 'line',
           label: 'Text line',
           selector: '[data-token-target="skeleton-line"]',
-          description: 'Line placeholders use width and height tokens to match the rhythm of the future content.',
           tokens: [
             '--frame-skeleton-width',
             '--frame-skeleton-height',
             '--frame-skeleton-bg',
             '--frame-skeleton-highlight',
-            '--frame-skeleton-animation-duration',
           ],
         },
       ],
@@ -174,12 +156,11 @@ export const SKELETON_DOC: ComponentDoc = {
   },
 
   styling: {
-    description:
-      'Override skeleton tokens on a loading region or on an individual placeholder to tune color, radius, dimensions, and shimmer timing.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview uses local token overrides for a stronger branded loading state.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsSkeletonPreviewComponent,
         inputs: {
@@ -299,7 +280,5 @@ ${tableTs}` },
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune skeleton color, highlight, radius, default size, and animation speed.',
   tokens,
 };

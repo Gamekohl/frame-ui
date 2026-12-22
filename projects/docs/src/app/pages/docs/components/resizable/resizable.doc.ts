@@ -38,30 +38,14 @@ const customCss = `.review-resizable {
   --frame-resizable-border: color-mix(in srgb, var(--frame-primary) 22%, var(--frame-border));
   --frame-resizable-bg: linear-gradient(135deg, var(--frame-surface), color-mix(in srgb, var(--frame-primary) 8%, var(--frame-surface)));
   --frame-resizable-handle-size: 0.75rem;
-  --frame-resizable-handle-hover-bg: color-mix(in srgb, var(--frame-primary) 22%, transparent);
   --frame-resizable-handle-active-bg: color-mix(in srgb, var(--frame-primary) 34%, transparent);
-  --frame-resizable-handle-indicator-bg: var(--frame-primary);
-  --frame-resizable-handle-indicator-size: 2.5rem;
 }`;
 
-const tokens = `--frame-resizable-border: var(--frame-border);
+const tokens = `--frame-resizable-bg: var(--frame-surface);
+--frame-resizable-border: var(--frame-border);
 --frame-resizable-radius: var(--frame-radius-lg);
---frame-resizable-bg: var(--frame-surface);
---frame-resizable-color: var(--frame-foreground);
---frame-resizable-panel-padding: 1rem;
---frame-resizable-panel-min-size: 0;
 --frame-resizable-handle-size: 0.625rem;
---frame-resizable-handle-hit-size: 1rem;
---frame-resizable-handle-bg: transparent;
---frame-resizable-handle-hover-bg: color-mix(in srgb, var(--frame-primary) 16%, transparent);
---frame-resizable-handle-active-bg: color-mix(in srgb, var(--frame-primary) 24%, transparent);
---frame-resizable-handle-border: var(--frame-border);
---frame-resizable-handle-indicator-size: 2rem;
---frame-resizable-handle-indicator-thickness: 0.25rem;
---frame-resizable-handle-indicator-bg: var(--frame-border);
---frame-resizable-handle-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-ring) 28%, transparent);
---frame-resizable-transition-duration: 150ms;
---frame-resizable-transition-easing: ease;`;
+--frame-resizable-handle-active-bg: color-mix(in srgb, var(--frame-foreground) 14%, transparent);`;
 
 export const RESIZABLE_DOC: ComponentDoc = {
   slug: 'resizable',
@@ -81,7 +65,7 @@ export const RESIZABLE_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add resizable',
+      code: 'npx @frame-ui-ng/cli info resizable',
     },
     manual: {
       steps: [
@@ -115,8 +99,6 @@ export const RESIZABLE_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the resizable group, panel, or handle to inspect the tokens behind borders, surfaces, panel padding, handle affordances, and focus treatment.',
     preview: {
       component: DocsResizablePreviewComponent,
       containerClass: 'block',
@@ -128,38 +110,19 @@ export const RESIZABLE_DOC: ComponentDoc = {
           id: 'root',
           label: 'Panel group',
           selector: '[data-token-target="resizable-root"]',
-          description: 'The group tokens control the surrounding border, radius, surface, and text color.',
           tokens: [
             '--frame-resizable-border',
             '--frame-resizable-radius',
             '--frame-resizable-bg',
-            '--frame-resizable-color',
           ],
-        },
-        {
-          id: 'panel',
-          label: 'Panel',
-          selector: '[data-token-target="resizable-panel"]',
-          description: 'Panel tokens control the default padding and minimum rendered size.',
-          tokens: ['--frame-resizable-panel-padding', '--frame-resizable-panel-min-size'],
         },
         {
           id: 'handle',
           label: 'Resize handle',
           selector: '[data-token-target="resizable-handle"]',
-          description: 'Handle tokens define hit target size, visible indicator, hover/active states, focus ring, and transitions.',
           tokens: [
             '--frame-resizable-handle-size',
-            '--frame-resizable-handle-hit-size',
-            '--frame-resizable-handle-bg',
-            '--frame-resizable-handle-hover-bg',
             '--frame-resizable-handle-active-bg',
-            '--frame-resizable-handle-indicator-size',
-            '--frame-resizable-handle-indicator-thickness',
-            '--frame-resizable-handle-indicator-bg',
-            '--frame-resizable-handle-focus-shadow',
-            '--frame-resizable-transition-duration',
-            '--frame-resizable-transition-easing',
           ],
         },
       ],
@@ -167,12 +130,11 @@ export const RESIZABLE_DOC: ComponentDoc = {
   },
 
   styling: {
-    description:
-      'Scope resizable tokens to a panel group when a split view needs a stronger container treatment or more visible drag affordance.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview customizes the group border, surface, radius, and handle indicator.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsResizablePreviewComponent,
         inputs: {
@@ -348,8 +310,6 @@ export const RESIZABLE_DOC: ComponentDoc = {
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune the resizable container, panel padding, handle sizing, visible affordance, focus ring, and motion.',
   tokens,
 };
 

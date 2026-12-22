@@ -63,43 +63,18 @@ const customCss = `.branded-toasts {
   --frame-toast-border: color-mix(in srgb, var(--frame-primary) 38%, var(--frame-border));
   --frame-toast-radius: var(--frame-radius-lg);
   --frame-toast-shadow: 0 24px 70px color-mix(in srgb, var(--frame-primary) 22%, transparent);
-  --frame-toast-status-bg: var(--frame-primary);
-  --frame-toast-action-bg: var(--frame-foreground);
-  --frame-toast-action-color: var(--frame-background);
+  --frame-toast-status-color: var(--frame-primary);
 }`;
 
-const tokens = `--frame-toast-viewport-inset: 1rem;
---frame-toast-viewport-width: min(100vw - 2rem, 26rem);
---frame-toast-stack-offset: 0.875rem;
---frame-toast-stack-depth: 2.25rem;
---frame-toast-stack-scale-step: 0.025;
---frame-toast-stack-expanded-gap: 0.75rem;
---frame-toast-stack-expanded-depth: 28rem;
---frame-toast-padding: 0.875rem;
---frame-toast-gap: 0.75rem;
---frame-toast-radius: var(--frame-radius-lg);
---frame-toast-bg: var(--frame-surface);
+const tokens = `--frame-toast-bg: var(--frame-surface);
 --frame-toast-color: var(--frame-foreground);
 --frame-toast-border: var(--frame-border);
---frame-toast-shadow: 0 18px 45px rgb(0 0 0 / 0.14);
---frame-toast-title-font-size: 0.875rem;
---frame-toast-title-font-weight: 650;
---frame-toast-description-font-size: 0.8125rem;
---frame-toast-description-color: var(--frame-muted-foreground);
---frame-toast-status-size: 0.625rem;
---frame-toast-status-bg: var(--frame-muted-foreground);
---frame-toast-action-bg: var(--frame-primary);
---frame-toast-action-color: var(--frame-primary-foreground);
---frame-toast-action-hover-bg: color-mix(in srgb, var(--frame-primary) 88%, black);
---frame-toast-action-radius: var(--frame-radius-md);
---frame-toast-close-size: 1.75rem;
---frame-toast-close-icon-size: 1rem;
---frame-toast-close-color: var(--frame-muted-foreground);
---frame-toast-close-hover-bg: var(--frame-accent);
---frame-toast-motion-duration: 180ms;
---frame-toast-motion-easing: cubic-bezier(0.16, 1, 0.3, 1);
---frame-toast-stack-transition-duration: 220ms;
---frame-toast-stack-transition-easing: cubic-bezier(0.16, 1, 0.3, 1);`;
+--frame-toast-radius: var(--frame-radius-lg);
+--frame-toast-shadow: var(--frame-shadow-md);
+--frame-toast-padding: var(--frame-density-gap-lg) var(--frame-density-gap-md) var(--frame-density-gap-lg) var(--frame-density-gap-lg);
+--frame-toast-width: min(100vw - 2rem, 26rem);
+--frame-toast-inset: var(--frame-density-gap-xl);
+--frame-toast-status-color: var(--frame-muted-foreground);`;
 
 export const TOAST_DOC: ComponentDoc = {
   slug: 'toast',
@@ -119,7 +94,7 @@ export const TOAST_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add toast',
+      code: 'npx @frame-ui-ng/cli info toast',
     },
     manual: {
       steps: [
@@ -157,8 +132,6 @@ export const TOAST_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Inspect the toast surface, status marker, content stack, text, action, and close affordance. The preview renders persistent static toast markup instead of firing live page-level notifications.',
     preview: {
       component: DocsToastPreviewComponent,
       containerClass: 'block',
@@ -170,77 +143,29 @@ export const TOAST_DOC: ComponentDoc = {
           id: 'root',
           label: 'Toast root',
           selector: '[data-token-target="toast-root"]',
-          description:
-            'The root controls the notification surface, border, radius, shadow, padding, and stack spacing.',
           tokens: [
             '--frame-toast-padding',
-            '--frame-toast-gap',
             '--frame-toast-radius',
             '--frame-toast-bg',
             '--frame-toast-color',
             '--frame-toast-border',
             '--frame-toast-shadow',
-            '--frame-toast-stack-offset',
-            '--frame-toast-stack-depth',
-            '--frame-toast-stack-scale-step',
-            '--frame-toast-stack-expanded-gap',
-            '--frame-toast-stack-expanded-depth',
-            '--frame-toast-motion-duration',
-            '--frame-toast-motion-easing',
-            '--frame-toast-stack-transition-duration',
-            '--frame-toast-stack-transition-easing',
           ],
         },
         {
           id: 'status',
           label: 'Status marker',
           selector: '[data-token-target="toast-status"]',
-          description: 'The marker communicates variant state without relying only on the panel background.',
-          tokens: ['--frame-toast-status-size', '--frame-toast-status-bg'],
-        },
-        {
-          id: 'content',
-          label: 'Content',
-          selector: '[data-token-target="toast-content"]',
-          description: 'The content stack keeps title and description aligned inside the notification.',
-          tokens: ['--frame-toast-gap'],
+          tokens: [
+            '--frame-toast-status-color',
+          ],
         },
         {
           id: 'title',
           label: 'Title',
           selector: '[data-token-target="toast-title"]',
-          description: 'Title tokens control the primary notification message.',
-          tokens: ['--frame-toast-title-font-size', '--frame-toast-title-font-weight', '--frame-toast-color'],
-        },
-        {
-          id: 'description',
-          label: 'Description',
-          selector: '[data-token-target="toast-description"]',
-          description: 'Description tokens keep supporting copy quieter than the main title.',
-          tokens: ['--frame-toast-description-font-size', '--frame-toast-description-color'],
-        },
-        {
-          id: 'action',
-          label: 'Action',
-          selector: '[data-token-target="toast-action"]',
-          description: 'Action tokens style the optional inline recovery or follow-up button.',
           tokens: [
-            '--frame-toast-action-bg',
-            '--frame-toast-action-color',
-            '--frame-toast-action-hover-bg',
-            '--frame-toast-action-radius',
-          ],
-        },
-        {
-          id: 'close',
-          label: 'Close button',
-          selector: '[data-token-target="toast-close"]',
-          description: 'Close tokens style the dismiss affordance when a toast is dismissible.',
-          tokens: [
-            '--frame-toast-close-size',
-            '--frame-toast-close-icon-size',
-            '--frame-toast-close-color',
-            '--frame-toast-close-hover-bg',
+            '--frame-toast-color',
           ],
         },
       ],
@@ -248,12 +173,11 @@ export const TOAST_DOC: ComponentDoc = {
   },
 
   styling: {
-    description:
-      'Override toast tokens on the viewport or a wrapping element to brand one notification region without changing service calls.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview applies local surface, border, status, action, and shadow tokens.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsToastPreviewComponent,
         inputs: {
@@ -287,7 +211,7 @@ export const TOAST_DOC: ComponentDoc = {
     {
       id: 'basic',
       title: 'Basic',
-      description: 'Trigger a short notification from any component that can inject the service.',
+      description: 'Trigger a short notification from any component that can inject the service. It waits while the pointer or the keyboard focus is on it.',
       preview: {
         component: DocsToastPreviewComponent,
         inputs: {

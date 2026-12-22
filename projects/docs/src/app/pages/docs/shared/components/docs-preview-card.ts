@@ -1,24 +1,23 @@
 import { NgComponentOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
-import { FrButton, FrCornerHandles } from '@frame-ui-ng/components';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { DocsExample } from '../models/component-doc.model';
 import { DocsCodeBlockComponent } from './docs-code-block/docs-code-block';
 
 @Component({
   selector: 'docs-preview-card',
-  imports: [NgComponentOutlet, DocsCodeBlockComponent, FrButton, FrCornerHandles],
+  imports: [NgComponentOutlet, DocsCodeBlockComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div frCornerHandles class="docs-blueprint-sheet overflow-hidden">
-      <div class="flex items-center justify-between border-b border-border px-4 py-3">
-        <p class="docs-blueprint-meta">
-          {{ label() ?? 'Component Sheet' }}
-        </p>
-        <p class="docs-blueprint-meta">Grid: 8px · Scale: 1:1</p>
-      </div>
-
+    <div class="border border-(--frame-border-strong)">
       @if (example().preview; as preview) {
-        <div class="px-6 py-8">
+        <div class="docs-stage px-6 py-8" [class.docs-stage--shared]="shared()">
           <div [class]="preview.containerClass ?? 'flex min-h-75 items-center justify-center'">
             <ng-container
               [ngComponentOutlet]="preview.component"
@@ -29,34 +28,34 @@ import { DocsCodeBlockComponent } from './docs-code-block/docs-code-block';
       }
 
       @if (example().code?.length) {
-        <div class="border-t border-border bg-muted/30 px-6 py-4">
-          <button (click)="toggleCode()" frButton appearance="outline">
-            {{ codeOpen() ? 'Hide Code' : 'View Code' }}
+        <div class="border-t border-(--frame-border-strong) px-6 py-2">
+          <button
+            class="docs-link"
+            type="button"
+            [attr.aria-expanded]="codeOpen()"
+            (click)="toggleCode()"
+          >
+            {{ codeOpen() ? 'Hide code' : 'Show code' }}
           </button>
         </div>
 
         @if (codeOpen()) {
-          <div class="border-t border-border">
-            @for (codeBlock of example().code!; track codeBlock.code) {
-              <docs-code-block [code]="codeBlock.code" [language]="codeBlock.language" />
-            }
+          <div animate.enter="docs-unfold" animate.leave="docs-fold">
+            <div>
+              @for (codeBlock of example().code!; track codeBlock.code) {
+                <docs-code-block [code]="codeBlock.code" [language]="codeBlock.language" />
+              }
+            </div>
           </div>
         }
       }
-      <div
-        aria-hidden="true"
-        class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-t border-border px-4 py-3"
-      >
-        <span class="docs-blueprint-measure"></span>
-        <span class="docs-blueprint-meta">Blueprint Preview</span>
-        <span class="docs-blueprint-measure"></span>
-      </div>
     </div>
   `,
 })
-export class DocsPreviewCardComponent {
+export class DocsPreviewCardComponent implements OnInit {
   readonly example = input.required<DocsExample>();
-  readonly label = input<string | null>(null);
+  /** The preview the component index shows too. It moves over when the page opens. */
+  readonly shared = input(false, { transform: booleanAttribute });
   readonly initialCodeOpen = input(false);
 
   readonly codeOpen = signal(false);

@@ -31,13 +31,13 @@
       <div class="grid sm:grid-cols-3 gap-3 transition-all duration-200 ease-out">
         @if (!summaryCompact()) {
           <div class="grid gap-1">
-            <span class="text-xs uppercase text-muted-foreground">
+            <span class="text-xs text-muted-foreground">
               {{ isBulk ? 'Current total' : 'Current stock' }}
             </span>
             <strong class="text-xl text-foreground">{{ currentStock() }}</strong>
           </div>
           <div class="grid gap-1">
-            <span class="text-xs uppercase text-muted-foreground">Incoming</span>
+            <span class="text-xs text-muted-foreground">Incoming</span>
             <strong
               class="text-foreground transition-all duration-200 ease-out"
               [class.text-lg]="summaryCompact()"
@@ -47,7 +47,7 @@
             </strong>
           </div>
           <div class="grid gap-1">
-            <span class="text-xs uppercase text-muted-foreground">Projected</span>
+            <span class="text-xs text-muted-foreground">Projected</span>
             <strong
               class="text-foreground transition-all duration-200 ease-out"
               [class.text-lg]="summaryCompact()"
@@ -61,7 +61,7 @@
           class="grid gap-1 bg-background transition-all duration-200 ease-out col-span-4"
           [class.py-2]="summaryCompact()"
         >
-          <span class="text-xs font-semibold uppercase text-primary">Estimated order value</span>
+          <span class="text-xs font-semibold text-primary">Estimated order value</span>
           <strong
             class="text-foreground transition-all duration-200 ease-out"
             [class.text-xl]="summaryCompact()"
@@ -142,7 +142,7 @@
                   </span>
                 </div>
                 <div class="grid gap-1 text-left sm:text-right">
-                  <span class="text-xs font-semibold uppercase text-muted-foreground"
+                  <span class="text-xs font-semibold text-muted-foreground"
                     >Unit price</span
                   >
                   <strong class="text-sm text-foreground">{{
@@ -150,7 +150,7 @@
                   }}</strong>
                 </div>
                 <label class="grid gap-1">
-                  <span class="text-xs font-semibold uppercase text-muted-foreground"
+                  <span class="text-xs font-semibold text-muted-foreground"
                     >Order units</span
                   >
                   <input
@@ -164,7 +164,7 @@
                   />
                 </label>
                 <div class="grid gap-1 text-left sm:text-right">
-                  <span class="text-xs font-semibold uppercase text-muted-foreground"
+                  <span class="text-xs font-semibold text-muted-foreground"
                     >Line value</span
                   >
                   <strong class="text-sm text-foreground">{{ currency(line.value) }}</strong>

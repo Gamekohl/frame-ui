@@ -1,62 +1,56 @@
-@import './_vars.css';
-
-[frTextarea] {
+.frame-textarea {
   box-sizing: border-box;
   appearance: none;
   -webkit-appearance: none;
   display: block;
   width: 100%;
   min-width: 0;
-  min-height: var(--frame-textarea-root-min-height);
-  border: 1px solid var(--frame-textarea-root-border);
-  border-radius: var(--frame-textarea-root-radius);
-  background: var(--frame-textarea-root-bg);
-  color: var(--frame-textarea-root-color);
-  box-shadow: none;
+  min-height: var(--frame-textarea-min-height, calc(var(--frame-density-control-height-lg) + var(--frame-density-control-height-lg)));
+  border: 1px solid var(--frame-input-border, var(--frame-border-strong));
+  border-radius: var(--frame-input-radius, var(--frame-radius-md));
+  background: var(--frame-input-bg, var(--frame-surface));
+  color: var(--frame-input-color, var(--frame-surface-foreground));
   cursor: text;
   font: inherit;
-  font-size: var(--frame-textarea-root-font-size);
+  font-size: 0.875rem;
   line-height: 1.5;
   margin: 0;
   outline: none;
-  padding-block: var(--frame-textarea-root-padding-block);
-  padding-inline: var(--frame-textarea-root-padding-inline);
-  resize: var(--frame-textarea-root-resize);
+  padding-block: var(--frame-density-gap-md);
+  padding-inline: var(--frame-input-padding-x, var(--frame-density-control-padding-x-md));
+  resize: vertical;
   transition:
-    background-color var(--frame-textarea-root-transition-duration) ease,
-    border-color var(--frame-textarea-root-transition-duration) ease,
-    box-shadow var(--frame-textarea-root-transition-duration) ease,
-    color var(--frame-textarea-root-transition-duration) ease,
-    opacity var(--frame-textarea-root-transition-duration) ease;
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    opacity 150ms ease;
 }
 
-[frTextarea]::placeholder {
-  color: var(--frame-textarea-root-placeholder-color);
+.frame-textarea::placeholder {
+  color: var(--frame-muted-foreground);
 }
 
-[frTextarea]:where(:not(:disabled)):hover {
-  border-color: var(--frame-textarea-root-hover-border);
+.frame-textarea:where(:not(:disabled)):hover {
+  border-color: var(--frame-muted-foreground);
 }
 
-[frTextarea]:focus-visible {
-  border-color: var(--frame-textarea-root-focus-border);
-  box-shadow: var(--frame-textarea-root-focus-shadow);
+.frame-textarea:focus-visible {
+  border-color: color-mix(in srgb, var(--frame-ring) 70%, var(--frame-border));
   outline: 1px solid var(--frame-ring);
   outline-offset: 2px
 }
 
-[frTextarea][aria-invalid='true'],
-[frTextarea].ng-invalid.ng-touched,
-[frTextarea].ng-invalid.ng-dirty {
-  border-color: var(--frame-textarea-root-invalid-border);
-  box-shadow: var(--frame-textarea-root-invalid-shadow);
+.frame-textarea[aria-invalid='true'],
+.frame-textarea.ng-invalid.ng-touched,
+.frame-textarea.ng-invalid.ng-dirty {
+  border-color: color-mix(in srgb, var(--frame-destructive) 65%, var(--frame-border));
 }
 
-[frTextarea]:disabled {
+.frame-textarea:disabled {
   cursor: not-allowed;
-  opacity: var(--frame-textarea-root-disabled-opacity);
+  opacity: 0.55;
 }
 
-[frTextarea]:read-only {
-  background: var(--frame-textarea-root-readonly-bg);
+.frame-textarea:read-only {
+  background: color-mix(in srgb, var(--frame-surface) 80%, var(--frame-muted));
 }

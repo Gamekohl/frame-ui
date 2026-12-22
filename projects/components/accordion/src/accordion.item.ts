@@ -10,6 +10,7 @@ import {
   input,
   signal,
   viewChild,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { CdkAccordionItem } from '@angular/cdk/accordion';
@@ -30,6 +31,7 @@ import { FrAccordionContent } from './accordion.content';
     '[attr.data-disabled]': 'disabled() ? "" : null',
     '[attr.data-state]': 'open() ? "open" : "closed"',
   },
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ng-content select="button[frameAccordionTrigger]" />
 
@@ -65,7 +67,7 @@ export class FrAccordionItem {
 
   readonly open = computed(() => this.expanded());
   readonly contentHeight = signal('0px');
-  readonly triggerId = computed(() => `frame-accordion-trigger-${this.cdkItem.id}`);
+  readonly triggerId = signal(`frame-accordion-trigger-${this.cdkItem.id}`);
   readonly contentId = computed(() => `frame-accordion-content-${this.cdkItem.id}`);
 
   constructor() {

@@ -9,6 +9,7 @@ import {
   computed,
   inject,
   input,
+  model,
   numberAttribute,
   output,
   signal,
@@ -18,6 +19,7 @@ import {
 import { FrControlValueAccessor, provideDsValueAccessor } from '@frame-ui-ng/components/forms';
 import { FrInput } from '@frame-ui-ng/components/input';
 import { clampNumber } from '@frame-ui-ng/components/utils';
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
 
 export const FR_INPUT_OTP_PATTERN_DIGITS = /^[0-9]$/;
 export const FR_INPUT_OTP_PATTERN_DIGITS_AND_CHARS = /^[a-zA-Z0-9]$/;
@@ -48,7 +50,7 @@ const FR_INPUT_OTP_CONTROLLER = new InjectionToken<FrInputOtpController>('FrInpu
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'frame-input-otp frame-corner-handles',
+    class: 'frame-input-otp',
     role: 'group',
     '[attr.data-disabled]': 'disabled() ? "" : null',
     '[attr.data-invalid]': 'invalid() ? "" : null',
@@ -64,10 +66,13 @@ const FR_INPUT_OTP_CONTROLLER = new InjectionToken<FrInputOtpController>('FrInpu
       inputmode="numeric"
       autocomplete="one-time-code"
       [attr.aria-invalid]="invalid() ? 'true' : null"
-      [attr.aria-label]="ariaLabel()"
+      [attr.id]="inputId()"
+      [attr.aria-describedby]="ariaDescribedby()"
+      [attr.aria-label]="ariaLabelledby() ? null : ariaLabel()"
+      [attr.aria-labelledby]="ariaLabelledby()"
       [disabled]="disabled()"
       [maxLength]="maxLength()"
-      [value]="value()"
+      [value]="code()"
       (blur)="markTouched()"
       (focus)="syncActiveIndex()"
       (input)="handleNativeInput($any($event.target).value)"
@@ -84,19 +89,24 @@ export class FrInputOtp extends FrControlValueAccessor<string> {
   private readonly nativeInput = viewChild<ElementRef<HTMLInputElement>>('nativeInput');
 
   readonly maxLength = input(6, { transform: numberAttribute });
-  readonly pattern = input<FrInputOtpPattern>(FR_INPUT_OTP_PATTERN_DIGITS);
+  /** Characters accepted per slot. Not named `pattern`, because signal forms write their own rule there. */
+  readonly charPattern = input<FrInputOtpPattern>(FR_INPUT_OTP_PATTERN_DIGITS);
   readonly disabledInput = input(false, { alias: 'disabled', transform: booleanAttribute });
   readonly invalidInput = input(false, { alias: 'invalid', transform: booleanAttribute });
-  readonly ariaLabel = input('One-time password');
+  readonly inputId = input<string | null>(null);
+  readonly ariaLabel = input(inject(FRAME_UI_CONFIG).labels.oneTimePassword, { alias: 'aria-label' });
+  readonly ariaLabelledby = input<string | null>(null, { alias: 'aria-labelledby' });
+  readonly ariaDescribedby = input<string | null>(null, { alias: 'aria-describedby' });
+  readonly value = model<string | null>('');
 
-  readonly valueChange = output<string>();
   readonly complete = output<string>();
 
-  protected readonly value = signal('');
+  /** The value reduced to what the slots can show. */
+  protected readonly code = computed(() => this.sanitize(this.value() ?? ''));
   readonly activeIndex = signal(0);
   readonly disabled = computed(() => this.disabledInput() || this.formDisabled());
-  readonly invalid = computed(() => this.invalidInput() || this.formInvalid());
-  readonly isComplete = computed(() => this.value().length >= this.maxLength());
+  readonly invalid = computed(() => this.showInvalid(this.invalidInput()));
+  readonly isComplete = computed(() => this.code().length >= this.maxLength());
 
   focus(index = this.activeIndex()): void {
     if (this.disabled()) {
@@ -116,7 +126,7 @@ export class FrInputOtp extends FrControlValueAccessor<string> {
   }
 
   charAt(index: number): string {
-    return this.value().at(index) ?? '';
+    return this.code().at(index) ?? '';
   }
 
   handleNativeInput(rawValue: string): void {
@@ -147,7 +157,8 @@ export class FrInputOtp extends FrControlValueAccessor<string> {
       return;
     }
 
-    if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    // Browser autofill dispatches keydown events without a key.
+    if (event.key?.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
       event.preventDefault();
       this.insertAt(event.key, this.activeIndex());
     }
@@ -168,7 +179,7 @@ export class FrInputOtp extends FrControlValueAccessor<string> {
 
   syncActiveIndex(): void {
     const inputElement = this.nativeInput()?.nativeElement;
-    const index = inputElement?.selectionStart ?? this.value().length;
+    const index = inputElement?.selectionStart ?? this.code().length;
     this.activeIndex.set(clampNumber(index, 0, this.maxLength()));
   }
 
@@ -177,8 +188,8 @@ export class FrInputOtp extends FrControlValueAccessor<string> {
   }
 
   protected setViewValue(value: string | null): void {
-    this.value.set(this.sanitize(value ?? ''));
-    this.activeIndex.set(Math.min(this.value().length, this.maxLength()));
+    this.value.set(value);
+    this.activeIndex.set(this.code().length);
   }
 
   private insertAt(character: string, index: number): void {
@@ -194,7 +205,7 @@ export class FrInputOtp extends FrControlValueAccessor<string> {
   }
 
   private removeAt(index: number): void {
-    const value = this.value();
+    const value = this.code();
     const targetIndex = value.at(index) ? index : index - 1;
 
     if (targetIndex < 0) {
@@ -207,7 +218,7 @@ export class FrInputOtp extends FrControlValueAccessor<string> {
   }
 
   private replaceFrom(index: number, text: string): string {
-    const value = this.value();
+    const value = this.code();
     const start = clampNumber(index, 0, this.maxLength());
     // The hidden input is the source of truth; visual slots are projections of this string.
     const next = `${value.slice(0, start)}${text}${value.slice(start + text.length)}`;
@@ -219,7 +230,6 @@ export class FrInputOtp extends FrControlValueAccessor<string> {
     const next = this.sanitize(value);
     this.value.set(next);
     this.notifyValueChange(next);
-    this.valueChange.emit(next);
 
     if (next.length >= this.maxLength()) {
       this.complete.emit(next);
@@ -227,7 +237,7 @@ export class FrInputOtp extends FrControlValueAccessor<string> {
   }
 
   private sanitize(value: string): string {
-    const matcher = toMatcher(this.pattern());
+    const matcher = toMatcher(this.charPattern());
     const characters = Array.from(value).filter((character) => matcher(character));
 
     return characters.slice(0, this.maxLength()).join('');

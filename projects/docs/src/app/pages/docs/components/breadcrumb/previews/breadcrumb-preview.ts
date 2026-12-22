@@ -124,7 +124,7 @@ export type BreadcrumbPreviewConfig = {
         }
 
         @case ('responsive') {
-          <div class="docs-breadcrumb-responsive-demo rounded-2xl border bg-card p-5">
+          <div class="docs-breadcrumb-responsive-demo rounded-2xl border border-border bg-card p-5">
             <nav frBreadcrumb aria-label="Breadcrumb">
               <ol frBreadcrumbList class="docs-breadcrumb-responsive-demo__list">
                 <li frBreadcrumbItem class="docs-breadcrumb-responsive-demo__optional-sm">

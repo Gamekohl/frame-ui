@@ -11,9 +11,7 @@ const customStylingConfig = {
 --frame-modal-border: color-mix(in srgb, var(--frame-primary) 36%, var(--frame-border));
 --frame-modal-radius: var(--frame-radius-lg);
 --frame-modal-padding: 1.75rem;
---frame-modal-shadow: 0 32px 100px rgb(0 0 0 / 0.26), 0 0 0 1px color-mix(in srgb, var(--frame-primary) 16%, transparent);
---frame-modal-close-hover-bg: color-mix(in srgb, var(--frame-primary) 12%, transparent);
---frame-modal-close-hover-color: var(--frame-primary);`,
+--frame-modal-shadow: 0 32px 100px rgb(0 0 0 / 0.26), 0 0 0 1px color-mix(in srgb, var(--frame-primary) 16%, transparent);`,
 };
 
 export const MODAL_DOC: ComponentDoc = {
@@ -31,7 +29,7 @@ export const MODAL_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add modal',
+      code: 'npx @frame-ui-ng/cli info modal',
     },
     manual: {
       steps: [
@@ -114,8 +112,6 @@ openSettings(): void {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the modal surface, header, title, description, body, or footer to inspect the tokens that shape the dialog composition.',
     preview: {
       component: DocsModalPreviewComponent,
       inputs: {
@@ -130,8 +126,6 @@ openSettings(): void {
           id: 'panel',
           label: 'Panel',
           selector: '[data-token-target="modal-panel"]',
-          description:
-            'The panel controls the modal surface, radius, border, shadow, spacing, and animation target.',
           tokens: [
             '--frame-modal-bg',
             '--frame-modal-border',
@@ -146,44 +140,36 @@ openSettings(): void {
           id: 'title',
           label: 'Title',
           selector: '[data-token-target="modal-title"]',
-          description:
-            'Modal title text inherits the modal foreground color and establishes the dialog purpose.',
-          tokens: ['--frame-modal-color'],
-        },
-        {
-          id: 'description',
-          label: 'Description',
-          selector: '[data-token-target="modal-description"]',
-          description: 'Descriptions use a quieter modal text color for supporting context.',
-          tokens: ['--frame-modal-muted-color'],
+          tokens: [
+            '--frame-modal-color',
+          ],
         },
         {
           id: 'body',
           label: 'Body',
           selector: '[data-token-target="modal-body"]',
-          description: 'The body is the scroll container when the panel is marked scrollable.',
-          tokens: ['--frame-modal-padding', '--frame-modal-gap'],
+          tokens: [
+            '--frame-modal-padding',
+          ],
         },
         {
           id: 'footer',
           label: 'Footer',
           selector: '[data-token-target="modal-footer"]',
-          description:
-            'The footer inherits modal spacing and can become a persistent action area for long content.',
-          tokens: ['--frame-modal-padding', '--frame-modal-border', '--frame-modal-bg'],
+          tokens: [
+            '--frame-modal-padding',
+          ],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override modal tokens on a local wrapper when a product flow needs a branded surface, stronger radius, or more prominent elevation without replacing the CDK Dialog foundation.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description:
-        'This preview applies local modal overrides for surface color, border, radius, spacing, shadow, and close-button hover treatment.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsModalPreviewComponent,
         inputs: {
@@ -545,36 +531,20 @@ openScrollableSettings(): void {
   Open scrollable modal
 </button>`,
         },
-        {
-          language: 'css',
-          code: `.settings-modal {
-  --frame-modal-scrollable-height: min(calc(100dvh - 2rem), 28rem);
-}`,
-        },
       ],
     },
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune the modal surface, backdrop, spacing, radius, shadow, and close affordance.',
   tokens: `
-  --frame-modal-backdrop-blur: 3px;
-  --frame-modal-backdrop-bg: rgb(0 0 0 / 0.52);
   --frame-modal-bg: var(--frame-background);
-  --frame-modal-border: var(--frame-border);
   --frame-modal-color: var(--frame-foreground);
-  --frame-modal-muted-color: var(--frame-muted-foreground);
+  --frame-modal-border: var(--frame-border);
   --frame-modal-radius: var(--frame-radius-lg);
-  --frame-modal-shadow: 0 24px 80px rgb(0 0 0 / 0.18), 0 8px 24px rgb(0 0 0 / 0.12);
-  --frame-modal-padding: 1.5rem;
-  --frame-modal-gap: 1rem;
-  --frame-modal-scrollable-height: min(calc(100dvh - 2rem), 28rem);
-  --frame-modal-close-bg: transparent;
-  --frame-modal-close-color: var(--frame-muted-foreground);
-  --frame-modal-close-hover-bg: var(--frame-muted);
-  --frame-modal-close-hover-color: var(--frame-foreground);
-  --frame-modal-z-index: 1000;
+  --frame-modal-shadow: var(--frame-shadow-lg);
+  --frame-modal-padding: var(--frame-density-panel-padding-lg);
+  --frame-modal-gap: var(--frame-density-gap-xl);
+  --frame-modal-backdrop: rgb(0 0 0 / 0.52);
   `,
 };
 

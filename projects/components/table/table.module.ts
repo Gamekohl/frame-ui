@@ -29,9 +29,18 @@ import {
   FrTableVirtualHeader,
   FrTableVirtualRow,
 } from './src/table';
+import { FrColumnResize } from './src/table-resize';
+import { FrTableSelectAll, FrTableSelectRow, FrTableSelection } from './src/table-selection';
+import { FrSortHeader, FrTableSort } from './src/table-sort';
 
 const TABLE_PRIMITIVES = [
   CdkTableModule,
+  FrColumnResize,
+  FrSortHeader,
+  FrTableSelectAll,
+  FrTableSelectRow,
+  FrTableSelection,
+  FrTableSort,
   FrCell,
   FrCellDef,
   FrColumnDef,

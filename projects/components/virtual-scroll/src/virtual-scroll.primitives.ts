@@ -4,7 +4,7 @@ import { Directive } from '@angular/core';
 @Directive({
   selector: '[frVirtualList], frame-virtual-list',
   host: {
-    class: 'frame-virtual-scroll__list frame-corner-handles',
+    class: 'frame-virtual-scroll__list',
   },
 })
 export class FrVirtualList {}

@@ -77,6 +77,13 @@
     "category": "Forms"
   },
   {
+    "slug": "chip",
+    "name": "Chip",
+    "status": "Stable",
+    "summary": "Compact entries for filters, tags, and selected values, with an optional remove button.",
+    "category": "Data display"
+  },
+  {
     "slug": "collapsible",
     "name": "Collapsible",
     "status": "Stable",
@@ -154,11 +161,18 @@
     "category": "Forms"
   },
   {
+    "slug": "file-upload",
+    "name": "File Upload",
+    "status": "Stable",
+    "summary": "Drop zone and file list with type, size, and count limits and Angular forms support.",
+    "category": "Forms"
+  },
+  {
     "slug": "hover-card",
     "name": "Hover Card",
     "status": "Stable",
     "summary": "Delayed hover previews for links and actions with configurable timing, positioning, styling, and RTL support.",
-    "category": "Overlay"
+    "category": "Overlays"
   },
   {
     "slug": "input",
@@ -182,6 +196,13 @@
     "category": "Data display"
   },
   {
+    "slug": "kbd",
+    "name": "Kbd",
+    "status": "Stable",
+    "summary": "Keys and key combinations for help texts and shortcut lists.",
+    "category": "Data display"
+  },
+  {
     "slug": "menubar",
     "name": "Menubar",
     "status": "Stable",
@@ -199,8 +220,15 @@
     "slug": "navigation-menu",
     "name": "Navigation Menu",
     "status": "Stable",
-    "summary": "Website navigation primitive with dropdown-backed panels, rich links, indicators, viewport styling, direct links, and RTL support.",
+    "summary": "Mega menu for site navigation with links, multi-column panels that size themselves, hover, touch, keyboard, and RTL support.",
     "category": "Navigation"
+  },
+  {
+    "slug": "number-input",
+    "name": "Number Input",
+    "status": "Stable",
+    "summary": "Number field with step buttons, limits, decimal steps, and Angular forms support.",
+    "category": "Forms"
   },
   {
     "slug": "pagination",
@@ -287,6 +315,13 @@
     "category": "Feedback"
   },
   {
+    "slug": "stepper",
+    "name": "Stepper",
+    "status": "Stable",
+    "summary": "Processes in several steps with numbered progress, panels, linear mode, and vertical layout.",
+    "category": "Navigation"
+  },
+  {
     "slug": "switch",
     "name": "Switch",
     "status": "Stable",
@@ -336,9 +371,16 @@
     "category": "Overlays"
   },
   {
+    "slug": "tree",
+    "name": "Tree",
+    "status": "Stable",
+    "summary": "Nested data such as folders, with selection, keyboard support, custom nodes, and loading on demand.",
+    "category": "Data display"
+  },
+  {
     "slug": "virtual-scroll",
     "name": "Virtual Scroll",
-    "status": "Preview",
+    "status": "Stable",
     "summary": "Reusable fixed-row virtualization primitives for large data sets.",
     "category": "Data display"
   }

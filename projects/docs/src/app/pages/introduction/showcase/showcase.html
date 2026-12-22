@@ -1,344 +1,238 @@
-<div
-  frSidebarProvider
-  class="relative"
->
-  <aside
-    frSidebar
-    variant="floating"
-    [collapsible]="false"
-  >
-    <div frSidebarHeader>
-      <a frSidebarMenuButton size="lg" href="#">
-        <img [ngSrc]="themeService.isDark() ? '/logo/1024x1024_dark.webp' : '/logo/1024x1024.webp'" width="20" height="20"  alt="Logo"/>
-        <span>FrameUI</span>
-      </a>
-    </div>
-
-    <div frSidebarContent>
-      <div frSidebarGroup>
-        <div frSidebarGroupLabel>Workspace</div>
-        <button frSidebarGroupAction type="button" aria-label="Create project">
-          <ng-icon name="tablerPlus" size="15" />
-        </button>
-        <div frSidebarGroupContent>
-          <ul frSidebarMenu>
-            @for (item of navItems; track item.label) {
-              <li frSidebarMenuItem>
-                <a
-                  frSidebarMenuButton
-                  [active]="item.active"
-                  [href]="item.href"
-                >
-                  <ng-icon [name]="item.icon" size="17" />
-                  <span>{{ item.label }}</span>
-                </a>
-                @if (item.badge) {
-                  <span frSidebarMenuBadge>{{ item.badge }}</span>
-                }
-                @if (item.action) {
-                  <button frSidebarMenuAction showOnHover type="button" aria-label="More options">
-                    <ng-icon name="tablerDots" size="15" />
-                  </button>
-                }
-              </li>
-            }
-          </ul>
-        </div>
+<div class="showcase__plane">
+  <div class="showcase__column">
+    <div class="showcase__card">
+      <div class="showcase__face" inert>
+        <frame-number-input aria-label="Seats" [min]="1" [max]="50" [(value)]="seats" />
       </div>
     </div>
-
-    <div frSidebarFooter>
-      <a frSidebarMenuButton variant="outline" href="#">
-        <ng-icon name="tablerSettings" size="17" />
-        <span>Settings</span>
-      </a>
-    </div>
-
-    <div frSidebarRail></div>
-  </aside>
-
-  <main frSidebarInset class="relative m-2 columns-2 gap-4 overflow-hidden!">
-    <div
-      class="z-10 pointer-events-none absolute -bottom-2 inset-x-0 h-48 bg-linear-to-t from-background to-transparent"></div>
-
-    <section frCard class="[column-span:all] break-inside-avoid mb-4">
-      <div frCardHeader>
-        <span frCardTitle>Buttons</span>
-      </div>
-      <div frCardContent class="flex items-center gap-2">
-        <button frButton size="sm">Small</button>
-        <button frButton size="md">Medium</button>
-        <button frButton size="lg">Large</button>
-        <div frSeparator orientation="vertical"></div>
-        <button frButton size="lg" loading loadingDisplay="inline">
-          <span frButtonLabel>Loading</span>
-        </button>
-        <button frButton size="lg" loading></button>
-      </div>
-    </section>
-    <section frCard class="break-inside-avoid mb-4">
-      <div frCardHeader>
-        <span frCardTitle>Badges</span>
-      </div>
-      <div frCardContent class="flex items-center gap-2">
-        <span frBadge>Badge</span>
-        <span frBadge variant="secondary">Badge</span>
-        <span frBadge variant="success">Ready</span>
-        <span frBadge variant="destructive">Badge</span>
-        <span frBadge variant="outline">Badge</span>
-      </div>
-    </section>
-    <section frCard class="break-inside-avoid mb-4">
-      <div frCardHeader>
-        <span frCardTitle>Avatar</span>
-      </div>
-      <div frCardContent class="flex items-center gap-2">
-          <span frAvatar size="sm">
-            <img frAvatarImage src="/avatar.jpg" alt="Avatar Image" />
-            <span frAvatarFallback>AT</span>
-          </span>
-        <span frAvatar size="md">
-            <img frAvatarImage src="/avatar.jpg" alt="Avatar Image" />
-            <span frAvatarFallback>AT</span>
-          </span>
-        <span frAvatar size="lg">
-            <img frAvatarImage src="/avatar.jpg" alt="Avatar Image" />
-            <span frAvatarFallback>AT</span>
-          </span>
-        <div frSeparator orientation="vertical"></div>
-        <div frAvatarGroup>
-            <span frAvatar size="lg">
-              <img frAvatarImage src="/avatar.jpg" alt="Avatar Image" />
-              <span frAvatarFallback>AT</span>
-            </span>
-          <span frAvatar size="lg">
-              <img frAvatarImage src="/avatar.jpg" alt="Avatar Image" />
-              <span frAvatarFallback>AT</span>
-            </span>
-          <span frAvatar size="lg">
-              <img frAvatarImage src="/avatar.jpg" alt="Avatar Image" />
-              <span frAvatarFallback>AT</span>
-            </span>
-        </div>
-      </div>
-    </section>
-    <section frCard class="break-inside-avoid mb-4">
-      <div frCardHeader>
-        <span frCardTitle>Dropdown</span>
-      </div>
-      <div frCardContent>
-        <div frDropdownMenu>
-          <button frButton appearance="outline" class="w-full" type="button" [frDropdownMenuTrigger]="menu">
-            <ng-icon frButtonIcon name="tablerDots"></ng-icon>
-            <span frButtonLabel>Open actions</span>
-          </button>
-
-          <ng-template #menu="frDropdownMenuContent" frDropdownMenuContent>
-            <div frDropdownMenuPanel>
-              <span frDropdownMenuLabel>Actions</span>
-
-              <button frDropdownMenuItem type="button">
-                <ng-icon name="tablerUser" size="14" />
-                <span>Open profile</span>
-              </button>
-
-              <button frDropdownMenuCheckboxItem [checked]="true" type="button">
-                  <span frDropdownMenuItemIndicator>
-                    <ng-icon name="tablerPin" size="14" />
-                  </span>
-                <span>Pin in sidebar</span>
-                <span frDropdownMenuShortcut>Ctrl + P</span>
-              </button>
-            </div>
-          </ng-template>
-        </div>
-      </div>
-    </section>
-    <section frCard class="break-inside-avoid mb-4">
-      <div frCardHeader>
-        <span frCardTitle>Select/Combobox</span>
-      </div>
-      <div frCardContent class="flex flex-col gap-2">
-        <button [frSelect]="frameworkMenu" [formControl]="frameworkControl" indicatorPosition="end" type="button">
-          <frame-select-value placeholder="Choose a framework"></frame-select-value>
-          <span frSelectIcon>
-              <ng-icon name="tablerChevronDown" size="16" />
-            </span>
-        </button>
-
-        <ng-template #frameworkMenu="frSelectContent" frSelectContent>
-          <frame-select-panel>
-            <frame-select-group>
-              <button frSelectItem value="angular" label="Angular">
-                <span>Angular</span>
-              </button>
-              <button frSelectItem value="react" label="React">
-                <span>React</span>
-              </button>
-              <button frSelectItem value="vue" label="Vue">
-                <span>Vue</span>
-              </button>
-            </frame-select-group>
-          </frame-select-panel>
-        </ng-template>
-
-        <div frCombobox autoHighlight showClear>
-          <input frComboboxInput placeholder="Search frameworks" />
-          <button frComboboxClear aria-label="Clear selection">
-            <ng-icon name="tablerX" size="14" />
-          </button>
-
-          <ng-template frComboboxContent>
-            <div frComboboxPanel>
-              <p frComboboxEmpty>No frameworks found.</p>
-              <div frComboboxList>
-                <button frComboboxItem value="angular">Angular</button>
-                <button frComboboxItem value="next">Next.js</button>
-                <button frComboboxItem value="svelte">SvelteKit</button>
-              </div>
-            </div>
-          </ng-template>
-        </div>
-      </div>
-    </section>
-    <section frCard class="break-inside-avoid mb-4">
-      <div frCardHeader>
-        <span frCardTitle>Hover Card/Popover</span>
-      </div>
-      <div frCardContent class="flex justify-center items-center gap-2">
-        <frame-hover-card>
-          <button frButton appearance="ghost" [frHoverCardTrigger]="card" type="button">
-            Hover
-          </button>
-
-          <ng-template #card="frHoverCardContent" frHoverCardContent side="bottom" align="center">
-            <div frHoverCardPanel>
-              <div class="flex gap-3">
-                  <span frAvatar>
-                    <span frAvatarFallback>NG</span>
-                  </span>
-                <div>
-                  <p class="frame-hover-card__title">&#64;angular</p>
-                  <p class="frame-hover-card__description">
-                    The web development framework for building modern applications.
-                  </p>
-                  <p class="frame-hover-card__meta">Joined January 2010</p>
-                </div>
-              </div>
-            </div>
-          </ng-template>
-        </frame-hover-card>
-
-        <div frSeparator orientation="vertical"></div>
-
-        <frame-popover>
-          <button frButton appearance="ghost" [frPopoverTrigger]="panel" type="button">
-            Click
-          </button>
-
-          <ng-template #panel="frPopoverContent" frPopoverContent side="bottom" align="center">
-            <div frPopoverPanel>
-              <div frPopoverHeader>
-                <h3 frPopoverTitle>Review reminder</h3>
-                <p frPopoverDescription>
-                  Capture the next thing your team should check before publishing.
-                </p>
-              </div>
-              <div frPopoverFooter>
-                <button frButton appearance="outline" frPopoverClose type="button">Later</button>
-                <button frButton frPopoverClose type="button">Mark done</button>
-              </div>
-            </div>
-          </ng-template>
-        </frame-popover>
-      </div>
-    </section>
-    <section frCard class="break-inside-avoid mb-4">
-      <div frCardHeader>
-        <span frCardTitle>Radio Group</span>
-      </div>
-      <div frCardContent>
-        <div frRadioGroup aria-label="Review cadence">
-          <label frRadioGroupField>
-            <input frRadioGroupItem type="radio" name="cadence" value="daily" />
-            <span frFieldContent>
-                <span frFieldLabel>Daily review</span>
-                <span frFieldDescription>Check activity every morning before standup.</span>
-              </span>
-          </label>
-
-          <label frRadioGroupField>
-            <input frRadioGroupItem type="radio" name="cadence" value="weekly" checked />
-            <span frFieldContent>
-                <span frFieldLabel>Weekly review</span>
-                <span frFieldDescription>Bundle updates into one predictable team pass.</span>
-              </span>
-          </label>
-        </div>
-      </div>
-    </section>
-    <section frCard class="break-inside-avoid mb-4">
-      <div frCardHeader>
-        <span frCardTitle>Progress</span>
-      </div>
-      <div frCardContent>
-        <div frField>
-          <div frFieldContent>
-            <label frFieldLabel for="deploy-progress">Deployment progress</label>
-            <p frFieldDescription>Seven of ten release checks have completed.</p>
-          </div>
-
-          <div id="deploy-progress" frProgress aria-label="Deployment progress" [value]="70">
+    <div class="showcase__card">
+      <div class="showcase__face grid gap-6" inert>
+        <div>
+          <p class="mb-2 flex justify-between text-sm font-semibold">
+            <span>Release checks</span><span>7 of 10</span>
+          </p>
+          <div frProgress aria-label="Release checks" [value]="70">
             <div frProgressIndicator></div>
           </div>
-
-          <span>70%</span>
         </div>
+        <frame-slider aria-label="Budget" [defaultValue]="[24, 76]" />
       </div>
-    </section>
-    <section frCard class="break-inside-avoid mb-4">
-      <div frCardHeader>
-        <span frCardTitle>Slider</span>
-      </div>
-      <div frCardContent>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face" inert>
         <div frField>
-          <div frFieldContent>
-            <label frFieldLabel for="volume">Volume</label>
-            <p frFieldDescription>Set a comfortable playback level for preview audio.</p>
-          </div>
-
-          <frame-slider id="volume" [defaultValue]="42" aria-label="Volume" />
+          <label frFieldLabel>Workspace name</label>
+          <input frInput type="text" value="Northwind" />
         </div>
       </div>
-    </section>
-    <section frCard class="break-inside-avoid mb-4">
-      <div frCardHeader>
-        <span frCardTitle>Switch</span>
-      </div>
-      <div frCardContent>
-        <label frSwitchField>
-          <input frSwitch type="checkbox" [formControl]="notificationsControl" />
+    </div>
+  </div>
 
+  <div class="showcase__column">
+    <div class="showcase__card">
+      <div class="showcase__face" inert>
+        <div frAvatarGroup expandOnHover size="lg">
+          @for (initials of members; track initials) {
+            <span frAvatar size="lg"
+              ><span frAvatarFallback>{{ initials }}</span></span
+            >
+          }
+          <span frAvatarGroupCount>+5</span>
+        </div>
+      </div>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face docs-ink dark" inert>
+        <ul frSidebarMenu>
+          @for (entry of menu; track entry.label) {
+            <li frSidebarMenuItem>
+              <button
+                frSidebarMenuButton
+                type="button"
+                [active]="entry === current()"
+                (click)="current.set(entry)"
+              >
+                <ng-icon [name]="entry.icon" size="18" aria-hidden="true" />
+                <span>{{ entry.label }}</span>
+              </button>
+              @if (entry.badge) {
+                <span frSidebarMenuBadge>{{ entry.badge }}</span>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face grid grid-cols-2 gap-6" inert>
+        <div class="grid content-start gap-3">
+          <label frCheckboxField>
+            <input frCheckbox type="checkbox" checked />
+            <span frCheckboxLabel>Run tests</span>
+          </label>
+          <label frCheckboxField>
+            <input frCheckbox type="checkbox" />
+            <span frCheckboxLabel>Skip cache</span>
+          </label>
+        </div>
+        <div frRadioGroup aria-label="Notification channel">
+          <label frRadioGroupField>
+            <input frRadioGroupItem type="radio" name="showcase-channel" value="email" checked />
+            <span frFieldLabel>Email</span>
+          </label>
+          <label frRadioGroupField>
+            <input frRadioGroupItem type="radio" name="showcase-channel" value="slack" />
+            <span frFieldLabel>Slack</span>
+          </label>
+        </div>
+        <label class="col-span-2" frSwitchField>
+          <input frSwitch type="checkbox" checked />
           <span frSwitchContent>
-              <span frSwitchLabel>Enable release notifications</span>
-              <span frSwitchDescription>Notify workspace members when a rollout completes.</span>
-            </span>
+            <span frSwitchLabel>Release notifications</span>
+            <span frSwitchDescription>Tell the team when it is live.</span>
+          </span>
         </label>
       </div>
-    </section>
-    <section frCard class="break-inside-avoid mb-4">
-      <div frCardHeader>
-        <span frCardTitle>Tooltip</span>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face" inert>
+        <!-- Its menu would open flat above the tilted plane, so the select stays a picture. -->
+        <div frField inert>
+          <label frFieldLabel>Plan</label>
+          <button type="button" [frSelect]="planOptions" [formControl]="plan">
+            <frame-select-value />
+            <span frSelectIcon
+              ><ng-icon name="tablerChevronDown" size="16" aria-hidden="true"
+            /></span>
+          </button>
+          <ng-template #planOptions="frSelectContent" frSelectContent>
+            <frame-select-panel>
+              <button type="button" frSelectItem value="pro">Pro</button>
+            </frame-select-panel>
+          </ng-template>
+        </div>
       </div>
-      <div frCardContent class="flex items-center gap-2">
-        <button frButton frTooltip="Helpful details." type="button">
-          Tooltip
-        </button>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face" inert>
+        <div frItemGroup>
+          @for (project of projects; track project.name) {
+            <div frItem interactive>
+              <span frItemMedia variant="icon"
+                ><ng-icon [name]="project.icon" aria-hidden="true"
+              /></span>
+              <span frItemContent>
+                <span frItemTitle>{{ project.name }}</span>
+                <span frItemDescription>{{ project.detail }}</span>
+              </span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
 
-        <button frButton frTooltip="Helpful details." frTooltipArrow type="button">
-          With arrow
-        </button>
+  <div class="showcase__column">
+    <div class="showcase__card">
+      <div class="showcase__face" inert>
+        <frame-input-otp aria-label="Verification code" [maxLength]="6" [formControl]="code">
+          <div frInputOtpGroup>
+            @for (index of [0, 1, 2, 3, 4, 5]; track index) {
+              <div frInputOtpSlot [index]="index"></div>
+            }
+          </div>
+        </frame-input-otp>
       </div>
-    </section>
-  </main>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face showcase__face--bare" inert>
+        <div frModalPanel>
+          <div frModalHeader>
+            <p frModalTitle>Deploy to production?</p>
+            <p frModalDescription>Release 2.4 replaces the live version.</p>
+          </div>
+          <div frModalFooter>
+            <button frButton type="button" appearance="outline">Cancel</button>
+            <button frButton type="button">Deploy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face flex flex-wrap gap-3" inert>
+        <button frButton type="button" size="lg">
+          <ng-icon frButtonIcon name="tablerPlus" size="18" aria-hidden="true" />
+          <span frButtonLabel>New release</span>
+        </button>
+        <button frButton type="button" size="lg" appearance="outline">Preview</button>
+      </div>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face docs-ink dark grid gap-4" inert>
+        <div frAlert variant="success">
+          <ng-icon frAlertIcon name="tablerCircleCheck" aria-hidden="true" />
+          <p frAlertTitle>Release 2.4 is live</p>
+          <p frAlertDescription>All 10 checks passed.</p>
+        </div>
+        <div frAlert variant="destructive">
+          <ng-icon frAlertIcon name="tablerAlertTriangle" aria-hidden="true" />
+          <p frAlertTitle>Beacon API failed</p>
+          <p frAlertDescription>Open the log to see why.</p>
+        </div>
+      </div>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face" inert>
+        <frame-file-upload multiple aria-label="Attachments" [(value)]="files" />
+      </div>
+    </div>
+  </div>
+
+  <div class="showcase__column">
+    <div class="showcase__card">
+      <div class="showcase__face showcase__face--bare" inert>
+        <div class="frame-popover__content frame-corner-handles">
+          <div frPopoverHeader>
+            <p frPopoverTitle>Share this preview</p>
+            <p frPopoverDescription>Anyone with the link can open it for 7 days.</p>
+          </div>
+          <div frPopoverFooter>
+            <button frButton type="button">Copy link</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face showcase__face--bare" inert>
+        <div class="frame-dropdown-menu__content">
+          <div class="frame-dropdown-menu__item">Rename</div>
+          <div class="frame-dropdown-menu__item">Duplicate</div>
+          <div class="frame-dropdown-menu__separator"></div>
+          <div class="frame-dropdown-menu__item" data-variant="destructive">Delete</div>
+        </div>
+      </div>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face flex flex-wrap gap-3" inert>
+        <span frBadge>New</span>
+        <span frBadge variant="success">Ready</span>
+        <span frBadge variant="secondary">Queued</span>
+        <span frBadge variant="destructive">Failed</span>
+      </div>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face" inert>
+        <div frTabs defaultValue="day">
+          <div frTabsList aria-label="Period">
+            <button frTabsTrigger type="button" value="day">Day</button>
+            <button frTabsTrigger type="button" value="week">Week</button>
+            <button frTabsTrigger type="button" value="month">Month</button>
+          </div>
+          <p frTabsContent value="day">14 deployments today.</p>
+          <p frTabsContent value="week">86 deployments this week.</p>
+          <p frTabsContent value="month">341 deployments this month.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

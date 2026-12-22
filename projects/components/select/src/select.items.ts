@@ -1,4 +1,11 @@
-import { Directive, ElementRef, contentChild, inject, input } from '@angular/core';
+import {
+  AfterViewInit,
+  contentChild,
+  Directive,
+  ElementRef,
+  inject,
+  input,
+} from '@angular/core';
 
 import {
   FrDropdownMenuItem,
@@ -33,6 +40,8 @@ export class FrSelectLabel {}
   hostDirectives: [FrDropdownMenuSeparator],
   host: {
     class: 'frame-select__separator',
+    // A listbox may only hold options and groups, so the line is not announced.
+    role: 'none',
   },
 })
 export class FrSelectSeparator {}
@@ -40,22 +49,24 @@ export class FrSelectSeparator {}
 /** Item slot for select. */
 @Directive({
   selector: 'button[frSelectItem]',
-  hostDirectives: [FrDropdownMenuItem],
+  hostDirectives: [{ directive: FrDropdownMenuItem, inputs: ['disabled'] }],
   host: {
     class: 'frame-select__item',
+    '[attr.aria-selected]': 'isSelected()',
+    '[attr.role]': '"option"',
     '[attr.data-has-custom-indicator]': 'customIndicator() ? "" : null',
     '[attr.data-indicator-position]': 'indicatorPosition()',
     '[attr.data-state]': 'isSelected() ? "checked" : "unchecked"',
     '(click)': 'handleClick()',
   },
 })
-export class FrSelectItem {
+export class FrSelectItem implements AfterViewInit {
   private readonly elementRef = inject(ElementRef<HTMLElement>);
   private readonly content = inject(FrSelectContent);
   protected readonly customIndicator = contentChild(FrSelectItemIndicator);
 
   readonly itemLabel = input<string | null>(null, { alias: 'label' });
-  readonly value = input.required<string | null>();
+  readonly value = input.required<unknown>();
 
   protected indicatorPosition() {
     return this.content.select?.indicatorPosition() ?? 'start';
@@ -87,7 +98,7 @@ export class FrSelectItem {
       return parts.join(' ');
     }
 
-    return this.elementRef.nativeElement.textContent?.trim() ?? this.value();
+    return this.elementRef.nativeElement.textContent?.trim() ?? String(this.value());
   }
 }
 

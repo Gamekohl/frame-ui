@@ -216,11 +216,8 @@ export type SidebarPreviewConfig = {
 
     .docs-sidebar-shell--custom {
       --frame-sidebar-bg: color-mix(in srgb, var(--frame-primary) 8%, var(--frame-background));
-      --frame-sidebar-accent: color-mix(in srgb, var(--frame-primary) 14%, var(--frame-background));
-      --frame-sidebar-primary: var(--frame-primary);
+      --frame-sidebar-active-bg: color-mix(in srgb, var(--frame-primary) 14%, var(--frame-background));
       --frame-sidebar-border: color-mix(in srgb, var(--frame-primary) 28%, var(--frame-border));
-      --frame-sidebar-radius: var(--frame-radius-lg);
-      --frame-sidebar-shadow: 0 24px 80px color-mix(in srgb, var(--frame-primary) 20%, transparent);
     }
 
     .docs-sidebar-main {
@@ -271,8 +268,6 @@ export type SidebarPreviewConfig = {
       color: var(--frame-muted-foreground);
       font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
     }
   `,
 })

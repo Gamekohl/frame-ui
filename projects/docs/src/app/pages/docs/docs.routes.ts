@@ -1,10 +1,21 @@
 import { Routes } from '@angular/router';
 
 export default [
+  // A front page: it has no sidebar.
+  {
+    path: 'components',
+    pathMatch: 'full',
+    loadComponent: () => import('./all-components/all-components').then((m) => m.AllComponents),
+  },
   {
     path: '',
     loadComponent: () => import('./docs').then((m) => m.DocsComponent),
     children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        redirectTo: 'overview',
+      },
       {
         path: 'overview',
         loadComponent: () => import('./overview/overview').then((m) => m.Overview),
@@ -14,12 +25,12 @@ export default [
         loadComponent: () => import('./installation/installation').then((m) => m.Installation),
       },
       {
-        path: 'theming',
-        loadComponent: () => import('./theming/theming').then((m) => m.Theming),
+        path: 'cli',
+        loadComponent: () => import('./cli/cli').then((m) => m.CliPage),
       },
       {
-        path: 'components',
-        loadComponent: () => import('./all-components/all-components').then((m) => m.AllComponents),
+        path: 'theming',
+        loadComponent: () => import('./theming/theming').then((m) => m.Theming),
       },
       {
         path: 'utilities',
@@ -42,11 +53,7 @@ export default [
         path: 'changelog',
         loadComponent: () => import('./changelog/changelog').then((m) => m.Changelog),
       },
-      /*{
-        path: 'ai-composer',
-        loadComponent: () => import('./ai-composer/ai-composer').then((m) => m.AiComposer),
-      },*/
-      {
+     {
         path: 'components/accordion',
         loadComponent: () =>
           import('./components/accordion/accordion.page').then((m) => m.AccordionPageComponent),
@@ -60,24 +67,30 @@ export default [
       },
       {
         path: 'components/alert',
-        loadComponent: () => import('./components/alert/alert.page').then((m) => m.AlertPageComponent),
+        loadComponent: () =>
+          import('./components/alert/alert.page').then((m) => m.AlertPageComponent),
       },
       {
         path: 'components/avatar',
-        loadComponent: () => import('./components/avatar/avatar.page').then((m) => m.AvatarPageComponent),
+        loadComponent: () =>
+          import('./components/avatar/avatar.page').then((m) => m.AvatarPageComponent),
       },
       {
         path: 'components/badge',
-        loadComponent: () => import('./components/badge/badge.page').then((m) => m.BadgePageComponent),
+        loadComponent: () =>
+          import('./components/badge/badge.page').then((m) => m.BadgePageComponent),
       },
       {
         path: 'components/button',
-        loadComponent: () => import('./components/button/button.page').then((m) => m.ButtonPageComponent),
+        loadComponent: () =>
+          import('./components/button/button.page').then((m) => m.ButtonPageComponent),
       },
       {
         path: 'components/button-group',
         loadComponent: () =>
-          import('./components/button-group/button-group.page').then((m) => m.ButtonGroupPageComponent),
+          import('./components/button-group/button-group.page').then(
+            (m) => m.ButtonGroupPageComponent,
+          ),
       },
       {
         path: 'components/breadcrumb',
@@ -100,7 +113,13 @@ export default [
       },
       {
         path: 'components/checkbox',
-        loadComponent: () => import('./components/checkbox/checkbox.page').then((m) => m.CheckboxPageComponent),
+        loadComponent: () =>
+          import('./components/checkbox/checkbox.page').then((m) => m.CheckboxPageComponent),
+      },
+      {
+        path: 'components/chip',
+        loadComponent: () =>
+          import('./components/chip/chip.page').then((m) => m.ChipPageComponent),
       },
       {
         path: 'components/collapsible',
@@ -116,7 +135,8 @@ export default [
       },
       {
         path: 'components/combobox',
-        loadComponent: () => import('./components/combobox/combobox.page').then((m) => m.ComboboxPageComponent),
+        loadComponent: () =>
+          import('./components/combobox/combobox.page').then((m) => m.ComboboxPageComponent),
       },
       {
         path: 'components/context-menu',
@@ -154,23 +174,34 @@ export default [
       {
         path: 'components/dropdown-menu',
         loadComponent: () =>
-          import('./components/dropdown-menu/dropdown-menu.page').then((m) => m.DropdownMenuPageComponent),
+          import('./components/dropdown-menu/dropdown-menu.page').then(
+            (m) => m.DropdownMenuPageComponent,
+          ),
       },
       {
         path: 'components/empty',
-        loadComponent: () => import('./components/empty/empty.page').then((m) => m.EmptyPageComponent),
+        loadComponent: () =>
+          import('./components/empty/empty.page').then((m) => m.EmptyPageComponent),
       },
       {
         path: 'components/hover-card',
-        loadComponent: () => import('./components/hover-card/hover-card.page').then((m) => m.HoverCardPageComponent),
+        loadComponent: () =>
+          import('./components/hover-card/hover-card.page').then((m) => m.HoverCardPageComponent),
       },
       {
         path: 'components/field',
-        loadComponent: () => import('./components/field/field.page').then((m) => m.FieldPageComponent),
+        loadComponent: () =>
+          import('./components/field/field.page').then((m) => m.FieldPageComponent),
+      },
+      {
+        path: 'components/file-upload',
+        loadComponent: () =>
+          import('./components/file-upload/file-upload.page').then((m) => m.FileUploadPageComponent),
       },
       {
         path: 'components/input',
-        loadComponent: () => import('./components/input/input.page').then((m) => m.InputPageComponent),
+        loadComponent: () =>
+          import('./components/input/input.page').then((m) => m.InputPageComponent),
       },
       {
         path: 'components/input-otp',
@@ -180,6 +211,11 @@ export default [
       {
         path: 'components/item',
         loadComponent: () => import('./components/item/item.page').then((m) => m.ItemPageComponent),
+      },
+      {
+        path: 'components/kbd',
+        loadComponent: () =>
+          import('./components/kbd/kbd.page').then((m) => m.KbdPageComponent),
       },
       {
         path: 'components/menubar',
@@ -194,11 +230,14 @@ export default [
           ),
       },
       {
+        path: 'components/number-input',
+        loadComponent: () =>
+          import('./components/number-input/number-input.page').then((m) => m.NumberInputPageComponent),
+      },
+      {
         path: 'components/pagination',
         loadComponent: () =>
-          import('./components/pagination/pagination.page').then(
-            (m) => m.PaginationPageComponent,
-          ),
+          import('./components/pagination/pagination.page').then((m) => m.PaginationPageComponent),
       },
       {
         path: 'components/popover',
@@ -213,7 +252,9 @@ export default [
       {
         path: 'components/radio-group',
         loadComponent: () =>
-          import('./components/radio-group/radio-group.page').then((m) => m.RadioGroupPageComponent),
+          import('./components/radio-group/radio-group.page').then(
+            (m) => m.RadioGroupPageComponent,
+          ),
       },
       {
         path: 'components/resizable',
@@ -227,11 +268,13 @@ export default [
       },
       {
         path: 'components/sheet',
-        loadComponent: () => import('./components/sheet/sheet.page').then((m) => m.SheetPageComponent),
+        loadComponent: () =>
+          import('./components/sheet/sheet.page').then((m) => m.SheetPageComponent),
       },
       {
         path: 'components/sidebar',
-        loadComponent: () => import('./components/sidebar/sidebar.page').then((m) => m.SidebarPageComponent),
+        loadComponent: () =>
+          import('./components/sidebar/sidebar.page').then((m) => m.SidebarPageComponent),
       },
       {
         path: 'components/skeleton',
@@ -244,24 +287,34 @@ export default [
           import('./components/spinner/spinner.page').then((m) => m.SpinnerPageComponent),
       },
       {
+        path: 'components/stepper',
+        loadComponent: () =>
+          import('./components/stepper/stepper.page').then((m) => m.StepperPageComponent),
+      },
+      {
         path: 'components/slider',
-        loadComponent: () => import('./components/slider/slider.page').then((m) => m.SliderPageComponent),
+        loadComponent: () =>
+          import('./components/slider/slider.page').then((m) => m.SliderPageComponent),
       },
       {
         path: 'components/modal',
-        loadComponent: () => import('./components/modal/modal.page').then((m) => m.ModalPageComponent),
+        loadComponent: () =>
+          import('./components/modal/modal.page').then((m) => m.ModalPageComponent),
       },
       {
         path: 'components/select',
-        loadComponent: () => import('./components/select/select.page').then((m) => m.SelectPageComponent),
+        loadComponent: () =>
+          import('./components/select/select.page').then((m) => m.SelectPageComponent),
       },
       {
         path: 'components/switch',
-        loadComponent: () => import('./components/switch/switch.page').then((m) => m.SwitchPageComponent),
+        loadComponent: () =>
+          import('./components/switch/switch.page').then((m) => m.SwitchPageComponent),
       },
       {
         path: 'components/table',
-        loadComponent: () => import('./components/table/table.page').then((m) => m.TablePageComponent),
+        loadComponent: () =>
+          import('./components/table/table.page').then((m) => m.TablePageComponent),
       },
       {
         path: 'components/tabs',
@@ -274,7 +327,8 @@ export default [
       },
       {
         path: 'components/toggle',
-        loadComponent: () => import('./components/toggle/toggle.page').then((m) => m.TogglePageComponent),
+        loadComponent: () =>
+          import('./components/toggle/toggle.page').then((m) => m.TogglePageComponent),
       },
       {
         path: 'components/tooltip',
@@ -282,8 +336,14 @@ export default [
           import('./components/tooltip/tooltip.page').then((m) => m.TooltipPageComponent),
       },
       {
+        path: 'components/tree',
+        loadComponent: () =>
+          import('./components/tree/tree.page').then((m) => m.TreePageComponent),
+      },
+      {
         path: 'components/toast',
-        loadComponent: () => import('./components/toast/toast.page').then((m) => m.ToastPageComponent),
+        loadComponent: () =>
+          import('./components/toast/toast.page').then((m) => m.ToastPageComponent),
       },
       {
         path: 'components/virtual-scroll',
@@ -292,15 +352,6 @@ export default [
             (m) => m.VirtualScrollPageComponent,
           ),
       },
-      {
-        path: '**',
-        pathMatch: 'full',
-        redirectTo: 'overview',
-      }
     ],
-  },
-  {
-    path: '**',
-    redirectTo: 'overview',
   },
 ] satisfies Routes;

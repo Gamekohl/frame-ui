@@ -1,12 +1,19 @@
-import { Component, signal, viewChild } from '@angular/core';
+import { Component, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FrProgress, FrProgressIndicator } from '../progress';
 
 @Component({
   imports: [FrProgress, FrProgressIndicator],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <div frProgress #progress="frProgress" [value]="value()" [max]="max()" aria-label="Upload progress">
+    <div
+      frProgress
+      #progress="frProgress"
+      [value]="value()"
+      [max]="max()"
+      aria-label="Upload progress"
+    >
       <div frProgressIndicator></div>
     </div>
   `,
@@ -31,7 +38,9 @@ describe('FrProgress', () => {
 
   it('renders progress semantics and determinate state', () => {
     const root = fixture.nativeElement.querySelector('.frame-progress') as HTMLElement;
-    const indicator = fixture.nativeElement.querySelector('.frame-progress__indicator') as HTMLElement;
+    const indicator = fixture.nativeElement.querySelector(
+      '.frame-progress__indicator',
+    ) as HTMLElement;
 
     expect(root.getAttribute('role')).toBe('progressbar');
     expect(root.getAttribute('aria-valuemin')).toBe('0');

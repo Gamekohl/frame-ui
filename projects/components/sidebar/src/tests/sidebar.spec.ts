@@ -1,4 +1,4 @@
-import { Component, signal, viewChild } from '@angular/core';
+import { Component, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
@@ -32,6 +32,7 @@ import {
     FrSidebarRail,
     FrSidebarTrigger,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frSidebarProvider #provider="frSidebarProvider" [defaultOpen]="defaultOpen()">
       <aside frSidebar collapsible="icon" variant="inset">
@@ -70,6 +71,7 @@ class SidebarHost {
 
 @Component({
   imports: [FrSidebar, FrSidebarProvider],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frSidebarProvider [open]="open()" (openChange)="openChange.set($event)">
       <aside frSidebar></aside>
@@ -83,6 +85,7 @@ class ControlledSidebarHost {
 
 @Component({
   imports: [FrSidebar, FrSidebarProvider, FrSidebarRail],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frSidebarProvider>
       <aside frSidebar collapsible="offcanvas">
@@ -95,6 +98,7 @@ class OffcanvasRailHost {}
 
 @Component({
   imports: [FrSidebar, FrSidebarMenuButton, FrSidebarProvider, FrSidebarRail],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frSidebarProvider>
       <aside frSidebar [minSize]="minSize()" [maxSize]="maxSize()" [resizable]="resizable()">
@@ -127,7 +131,9 @@ describe('FrSidebar', () => {
   it('provides expanded state to the sidebar and primitives', () => {
     const provider = fixture.nativeElement.querySelector('[frSidebarProvider]') as HTMLElement;
     const sidebar = fixture.nativeElement.querySelector('[frSidebar]') as HTMLElement;
-    const activeButton = fixture.nativeElement.querySelector('[frSidebarMenuButton][data-active]') as HTMLElement;
+    const activeButton = fixture.nativeElement.querySelector(
+      '[frSidebarMenuButton][data-active]',
+    ) as HTMLElement;
     const skeleton = fixture.nativeElement.querySelector('[frSidebarMenuSkeleton]') as HTMLElement;
 
     expect(provider.getAttribute('data-state')).toBe('expanded');
@@ -139,7 +145,8 @@ describe('FrSidebar', () => {
   });
 
   it('toggles collapsed state from the trigger', () => {
-    const trigger = fixture.debugElement.query(By.directive(FrSidebarTrigger)).nativeElement as HTMLButtonElement;
+    const trigger = fixture.debugElement.query(By.directive(FrSidebarTrigger))
+      .nativeElement as HTMLButtonElement;
 
     trigger.click();
     fixture.detectChanges();
@@ -152,9 +159,11 @@ describe('FrSidebar', () => {
   });
 
   it('does not toggle icon-collapsed sidebars from a rail click', () => {
-    const trigger = fixture.debugElement.query(By.directive(FrSidebarTrigger)).nativeElement as HTMLButtonElement;
+    const trigger = fixture.debugElement.query(By.directive(FrSidebarTrigger))
+      .nativeElement as HTMLButtonElement;
     const provider = fixture.nativeElement.querySelector('[frSidebarProvider]') as HTMLElement;
-    const rail = fixture.debugElement.query(By.directive(FrSidebarRail)).nativeElement as HTMLElement;
+    const rail = fixture.debugElement.query(By.directive(FrSidebarRail))
+      .nativeElement as HTMLElement;
 
     trigger.click();
     fixture.detectChanges();
@@ -169,9 +178,11 @@ describe('FrSidebar', () => {
   });
 
   it('keeps expanded width after an icon rail click followed by trigger expansion', () => {
-    const trigger = fixture.debugElement.query(By.directive(FrSidebarTrigger)).nativeElement as HTMLButtonElement;
+    const trigger = fixture.debugElement.query(By.directive(FrSidebarTrigger))
+      .nativeElement as HTMLButtonElement;
     const provider = fixture.nativeElement.querySelector('[frSidebarProvider]') as HTMLElement;
-    const rail = fixture.debugElement.query(By.directive(FrSidebarRail)).nativeElement as HTMLElement;
+    const rail = fixture.debugElement.query(By.directive(FrSidebarRail))
+      .nativeElement as HTMLElement;
 
     trigger.click();
     fixture.detectChanges();
@@ -192,8 +203,11 @@ describe('FrSidebar', () => {
     const offcanvasFixture = TestBed.createComponent(OffcanvasRailHost);
     offcanvasFixture.detectChanges();
 
-    const provider = offcanvasFixture.debugElement.query(By.directive(FrSidebarProvider)).injector.get(FrSidebarProvider);
-    const rail = offcanvasFixture.debugElement.query(By.directive(FrSidebarRail)).nativeElement as HTMLElement;
+    const provider = offcanvasFixture.debugElement
+      .query(By.directive(FrSidebarProvider))
+      .injector.get(FrSidebarProvider);
+    const rail = offcanvasFixture.debugElement.query(By.directive(FrSidebarRail))
+      .nativeElement as HTMLElement;
 
     rail.click();
     offcanvasFixture.detectChanges();
@@ -204,7 +218,8 @@ describe('FrSidebar', () => {
   it('resizes from the sidebar rail without toggling', () => {
     const provider = fixture.nativeElement.querySelector('[frSidebarProvider]') as HTMLElement;
     const sidebar = fixture.nativeElement.querySelector('[frSidebar]') as HTMLElement;
-    const rail = fixture.debugElement.query(By.directive(FrSidebarRail)).nativeElement as HTMLElement;
+    const rail = fixture.debugElement.query(By.directive(FrSidebarRail))
+      .nativeElement as HTMLElement;
 
     vi.spyOn(sidebar, 'getBoundingClientRect').mockReturnValue({
       bottom: 0,
@@ -228,10 +243,12 @@ describe('FrSidebar', () => {
   });
 
   it('expands an icon-collapsed sidebar when dragging the rail to resize', () => {
-    const trigger = fixture.debugElement.query(By.directive(FrSidebarTrigger)).nativeElement as HTMLButtonElement;
+    const trigger = fixture.debugElement.query(By.directive(FrSidebarTrigger))
+      .nativeElement as HTMLButtonElement;
     const provider = fixture.nativeElement.querySelector('[frSidebarProvider]') as HTMLElement;
     const sidebar = fixture.nativeElement.querySelector('[frSidebar]') as HTMLElement;
-    const rail = fixture.debugElement.query(By.directive(FrSidebarRail)).nativeElement as HTMLElement;
+    const rail = fixture.debugElement.query(By.directive(FrSidebarRail))
+      .nativeElement as HTMLElement;
 
     trigger.click();
     fixture.detectChanges();
@@ -263,9 +280,12 @@ describe('FrSidebar', () => {
     resizeFixture.componentInstance.maxSize.set(260);
     resizeFixture.detectChanges();
 
-    const provider = resizeFixture.nativeElement.querySelector('[frSidebarProvider]') as HTMLElement;
+    const provider = resizeFixture.nativeElement.querySelector(
+      '[frSidebarProvider]',
+    ) as HTMLElement;
     const sidebar = resizeFixture.nativeElement.querySelector('[frSidebar]') as HTMLElement;
-    const rail = resizeFixture.debugElement.query(By.directive(FrSidebarRail)).nativeElement as HTMLElement;
+    const rail = resizeFixture.debugElement.query(By.directive(FrSidebarRail))
+      .nativeElement as HTMLElement;
 
     vi.spyOn(sidebar, 'getBoundingClientRect').mockReturnValue({
       bottom: 0,
@@ -297,9 +317,12 @@ describe('FrSidebar', () => {
     resizeFixture.componentInstance.resizable.set(false);
     resizeFixture.detectChanges();
 
-    const provider = resizeFixture.nativeElement.querySelector('[frSidebarProvider]') as HTMLElement;
+    const provider = resizeFixture.nativeElement.querySelector(
+      '[frSidebarProvider]',
+    ) as HTMLElement;
     const sidebar = resizeFixture.nativeElement.querySelector('[frSidebar]') as HTMLElement;
-    const rail = resizeFixture.debugElement.query(By.directive(FrSidebarRail)).nativeElement as HTMLElement;
+    const rail = resizeFixture.debugElement.query(By.directive(FrSidebarRail))
+      .nativeElement as HTMLElement;
 
     vi.spyOn(sidebar, 'getBoundingClientRect').mockReturnValue({
       bottom: 0,
@@ -325,10 +348,13 @@ describe('FrSidebar', () => {
     const resizeFixture = TestBed.createComponent(ResizableSidebarHost);
     resizeFixture.detectChanges();
 
-    const provider = resizeFixture.nativeElement.querySelector('[frSidebarProvider]') as HTMLElement;
+    const provider = resizeFixture.nativeElement.querySelector(
+      '[frSidebarProvider]',
+    ) as HTMLElement;
     const sidebar = resizeFixture.nativeElement.querySelector('[frSidebar]') as HTMLElement;
     const longLabel = resizeFixture.nativeElement.querySelector('[data-long-label]') as HTMLElement;
-    const rail = resizeFixture.debugElement.query(By.directive(FrSidebarRail)).nativeElement as HTMLElement;
+    const rail = resizeFixture.debugElement.query(By.directive(FrSidebarRail))
+      .nativeElement as HTMLElement;
 
     vi.spyOn(sidebar, 'scrollWidth', 'get').mockReturnValue(192);
     vi.spyOn(longLabel, 'scrollWidth', 'get').mockReturnValue(276);
@@ -366,10 +392,13 @@ describe('FrSidebar', () => {
     const resizeFixture = TestBed.createComponent(ResizableSidebarHost);
     resizeFixture.detectChanges();
 
-    const provider = resizeFixture.nativeElement.querySelector('[frSidebarProvider]') as HTMLElement;
+    const provider = resizeFixture.nativeElement.querySelector(
+      '[frSidebarProvider]',
+    ) as HTMLElement;
     const sidebar = resizeFixture.nativeElement.querySelector('[frSidebar]') as HTMLElement;
     const longLabel = resizeFixture.nativeElement.querySelector('[data-long-label]') as HTMLElement;
-    const rail = resizeFixture.debugElement.query(By.directive(FrSidebarRail)).nativeElement as HTMLElement;
+    const rail = resizeFixture.debugElement.query(By.directive(FrSidebarRail))
+      .nativeElement as HTMLElement;
 
     vi.spyOn(sidebar, 'getBoundingClientRect').mockReturnValue({
       bottom: 0,
@@ -404,7 +433,9 @@ describe('FrSidebar', () => {
   });
 
   it('prevents disabled menu button actions', () => {
-    const disabled = fixture.nativeElement.querySelector('button[frSidebarMenuButton][data-disabled]') as HTMLButtonElement;
+    const disabled = fixture.nativeElement.querySelector(
+      'button[frSidebarMenuButton][data-disabled]',
+    ) as HTMLButtonElement;
     const event = new MouseEvent('click', { bubbles: true, cancelable: true });
 
     disabled.dispatchEvent(event);
@@ -416,11 +447,42 @@ describe('FrSidebar', () => {
     const controlledFixture = TestBed.createComponent(ControlledSidebarHost);
     controlledFixture.detectChanges();
 
-    const provider = controlledFixture.debugElement.query(By.directive(FrSidebarProvider)).injector.get(FrSidebarProvider);
+    const provider = controlledFixture.debugElement
+      .query(By.directive(FrSidebarProvider))
+      .injector.get(FrSidebarProvider);
     provider.toggleSidebar();
     controlledFixture.detectChanges();
 
     expect(provider.open()).toBe(false);
     expect(controlledFixture.componentInstance.openChange()).toBe(true);
+  });
+
+  it('ignores keydown events without a key, as dispatched by browser autofill', () => {
+    const provider = fixture.debugElement
+      .query(By.directive(FrSidebarProvider))
+      .injector.get(FrSidebarProvider);
+
+    expect(() => provider.handleKeydown(new Event('keydown') as KeyboardEvent)).not.toThrow();
+  });
+
+  it.each(['pointercancel', 'destroy'])('ends rail resizing on %s', (end) => {
+    const rail = fixture.nativeElement.querySelector('[frSidebarRail]') as HTMLElement;
+    const provider = fixture.debugElement
+      .query(By.directive(FrSidebarProvider))
+      .injector.get(FrSidebarProvider);
+
+    rail.dispatchEvent(new PointerEvent('pointerdown', { clientX: 0, bubbles: true }));
+
+    if (end === 'destroy') {
+      fixture.destroy();
+    } else {
+      document.dispatchEvent(new PointerEvent('pointercancel'));
+    }
+
+    const setWidth = vi.spyOn(provider, 'setSidebarWidth');
+    document.dispatchEvent(new PointerEvent('pointermove', { clientX: 90 }));
+    document.dispatchEvent(new PointerEvent('pointerup'));
+
+    expect(setWidth).not.toHaveBeenCalled();
   });
 });

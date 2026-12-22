@@ -11,10 +11,17 @@ export type FrSheetConfig<Data = unknown, Result = unknown, Component = unknown>
   Data,
   DialogRef<Result, Component>
 > & {
+  /**
+   * @deprecated Use `data` instead.
+   */
   bodyData?: unknown;
+  /**
+   * @deprecated Use `inputs` instead.
+   */
   bodyInputs?: Record<string, unknown>;
   description?: string;
   footerActions?: FrSheetFooterAction[];
+  inputs?: Record<string, unknown>;
   scrollable?: boolean;
   showCloseButton?: boolean;
   side?: FrSheetSide;
@@ -57,7 +64,7 @@ export class FrSheetService {
         data: {
           bodyComponent: content as Type<unknown>,
           bodyData: config.bodyData ?? config.data,
-          bodyInputs: config.bodyInputs,
+          bodyInputs: config.inputs ?? config.bodyInputs,
           description: config.description,
           footerActions: config.footerActions,
           scrollable: config.scrollable,
@@ -183,6 +190,7 @@ function hasShellOptions(config: FrSheetConfig): boolean {
     config.bodyInputs,
     config.description,
     config.footerActions,
+    config.inputs,
     config.scrollable,
     config.showCloseButton,
     config.side,
@@ -198,6 +206,7 @@ function withoutShellOptions<Data, Result, Component>(
     bodyInputs: _bodyInputs,
     description: _description,
     footerActions: _footerActions,
+    inputs: _inputs,
     scrollable: _scrollable,
     showCloseButton: _showCloseButton,
     side: _side,

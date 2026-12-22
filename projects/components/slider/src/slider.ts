@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   DoCheck,
   ElementRef,
   booleanAttribute,
@@ -15,6 +16,7 @@ import { DOCUMENT } from '@angular/common';
 
 import { FrControlValueAccessor, provideDsValueAccessor } from '@frame-ui-ng/components/forms';
 import { clampNumber, coerceNumber } from '@frame-ui-ng/components/utils';
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
 
 export const FR_SLIDER_ORIENTATIONS = ['horizontal', 'vertical'] as const;
 
@@ -63,6 +65,7 @@ function coerceValue(value: FrSliderValue | null | undefined): number[] {
         class="frame-slider__native"
         type="range"
         [attr.aria-label]="thumbLabel($index)"
+        [attr.aria-describedby]="ariaDescribedby()"
         [attr.aria-valuetext]="valueText(thumb)"
         [disabled]="disabled()"
         [min]="min()"
@@ -81,10 +84,14 @@ function coerceValue(value: FrSliderValue | null | undefined): number[] {
   `,
 })
 export class FrSlider extends FrControlValueAccessor<FrSliderValue | null> implements DoCheck {
+  private readonly labels = inject(FRAME_UI_CONFIG).labels;
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly document = inject(DOCUMENT);
-  private controlledByInput = false;
+  private readonly destroyRef = inject(DestroyRef);
+  /** Last value written by an input, the form or the user; `null` falls back to `defaultValue`. */
+  private source: FrSliderValue | null = null;
   private lastInputKey = '';
+  private lastValueKey = 'null';
 
   readonly min = input(0, { transform: numberAttribute });
   readonly max = input(100, { transform: numberAttribute });
@@ -96,7 +103,8 @@ export class FrSlider extends FrControlValueAccessor<FrSliderValue | null> imple
   readonly inverted = input(false, { transform: booleanAttribute });
   readonly defaultValue = input<FrSliderValue>(0);
   readonly valueInput = input<FrSliderValue | null>(null, { alias: 'value' });
-  readonly ariaLabel = input('Slider thumb', { alias: 'aria-label' });
+  readonly ariaLabel = input(inject(FRAME_UI_CONFIG).labels.sliderThumb, { alias: 'aria-label' });
+  readonly ariaDescribedby = input<string | null>(null, { alias: 'aria-describedby' });
   readonly formatValue = input<((value: number) => string) | null>(null);
 
   readonly valueChange = output<FrSliderValue>();
@@ -104,7 +112,7 @@ export class FrSlider extends FrControlValueAccessor<FrSliderValue | null> imple
   protected readonly values = signal<number[]>([0]);
   protected readonly activeThumb = signal<number | null>(null);
   protected readonly disabled = computed(() => this.disabledInput() || this.formDisabled());
-  protected readonly invalid = computed(() => this.invalidInput() || this.formInvalid());
+  protected readonly invalid = computed(() => this.showInvalid(this.invalidInput()));
   protected readonly rangeStartPercent = computed(() => {
     const values = this.values();
     return values.length > 1 ? this.percentForValue(values[0]) : 0;
@@ -115,8 +123,9 @@ export class FrSlider extends FrControlValueAccessor<FrSliderValue | null> imple
   });
 
   ngDoCheck(): void {
+    const valueKey = String(this.valueInput());
     const inputKey = [
-      this.valueInput(),
+      valueKey,
       this.defaultValue(),
       this.min(),
       this.max(),
@@ -130,25 +139,21 @@ export class FrSlider extends FrControlValueAccessor<FrSliderValue | null> imple
 
     this.lastInputKey = inputKey;
 
-    const controlledValue = this.valueInput();
-    if (controlledValue !== null) {
-      this.controlledByInput = true;
-      this.values.set(this.normalizeValues(coerceValue(controlledValue)));
-      return;
+    if (valueKey !== this.lastValueKey) {
+      this.lastValueKey = valueKey;
+      this.source = this.valueInput();
     }
 
-    if (!this.controlledByInput) {
-      this.values.set(this.normalizeValues(coerceValue(this.defaultValue())));
-    }
+    this.applySource();
   }
 
   protected setViewValue(value: FrSliderValue | null): void {
-    if (value === null || value === undefined) {
-      this.values.set(this.normalizeValues(coerceValue(this.defaultValue())));
-      return;
-    }
+    this.source = value;
+    this.applySource();
+  }
 
-    this.values.set(this.normalizeValues(coerceValue(value)));
+  private applySource(): void {
+    this.values.set(this.normalizeValues(coerceValue(this.source ?? this.defaultValue())));
   }
 
   protected handleNativeInput(index: number, rawValue: string): void {
@@ -179,15 +184,23 @@ export class FrSlider extends FrControlValueAccessor<FrSliderValue | null> imple
       this.commitThumbValue(index, this.valueFromPointer(moveEvent));
     };
 
-    const up = () => {
+    const stopListening = () => {
       this.document.removeEventListener('pointermove', move);
       this.document.removeEventListener('pointerup', up);
+      this.document.removeEventListener('pointercancel', up);
+    };
+    const unregisterDestroy = this.destroyRef.onDestroy(stopListening);
+
+    const up = () => {
+      stopListening();
+      unregisterDestroy();
       this.activeThumb.set(null);
       this.markTouched();
     };
 
     this.document.addEventListener('pointermove', move);
-    this.document.addEventListener('pointerup', up, { once: true });
+    this.document.addEventListener('pointerup', up);
+    this.document.addEventListener('pointercancel', up);
   }
 
   protected thumbLabel(index: number): string {
@@ -198,11 +211,11 @@ export class FrSlider extends FrControlValueAccessor<FrSliderValue | null> imple
     }
 
     if (index === 0) {
-      return `${this.ariaLabel()} minimum`;
+      return `${this.ariaLabel()} ${this.labels.sliderMinimum}`;
     }
 
     if (index === count - 1) {
-      return `${this.ariaLabel()} maximum`;
+      return `${this.ariaLabel()} ${this.labels.sliderMaximum}`;
     }
 
     return `${this.ariaLabel()} ${index + 1}`;
@@ -231,6 +244,7 @@ export class FrSlider extends FrControlValueAccessor<FrSliderValue | null> imple
     this.values.set(normalized);
 
     const emitted = this.toExternalValue(normalized);
+    this.source = emitted;
     this.notifyValueChange(emitted);
     this.valueChange.emit(emitted);
   }

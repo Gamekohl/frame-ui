@@ -16,6 +16,7 @@ export const FR_DROPDOWN_MENU_PARENT = new InjectionToken<FrDropdownMenuParent>(
 export class FrDropdownMenuTree {
   private readonly triggers = new Set<{ close(): void }>();
   private closeTimeoutId: ReturnType<typeof setTimeout> | null = null;
+  private openedByHover = false;
   private pointerInsideCount = 0;
 
   register(trigger: { close(): void }): void {
@@ -41,9 +42,21 @@ export class FrDropdownMenuTree {
   leaveInteractiveArea(delay: number): void {
     this.pointerInsideCount = Math.max(0, this.pointerInsideCount - 1);
 
-    if (this.pointerInsideCount === 0) {
+    // A menu opened by click or keyboard must not vanish because the mouse passed over it.
+    if (this.pointerInsideCount === 0 && this.openedByHover) {
       this.scheduleClose(delay);
     }
+  }
+
+  markOpenedByHover(): void {
+    this.openedByHover = true;
+  }
+
+  /** The panel is removed without a `mouseleave` when an item closes it, so start over. */
+  reset(): void {
+    this.cancelClose();
+    this.openedByHover = false;
+    this.pointerInsideCount = 0;
   }
 
   scheduleClose(delay: number): void {

@@ -98,7 +98,7 @@ export const CONFIRM_POPOVER_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add confirm-popover',
+      code: 'npx @frame-ui-ng/cli info confirm-popover',
     },
     manual: {
       steps: [

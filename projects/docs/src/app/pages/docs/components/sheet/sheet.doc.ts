@@ -155,7 +155,7 @@ const programmaticHtml = `<button frButton type="button" (click)="openSetup()">
 const customCss = `.settings-launcher {
   --frame-sheet-bg: color-mix(in srgb, var(--frame-primary) 8%, var(--frame-background));
   --frame-sheet-border: color-mix(in srgb, var(--frame-primary) 30%, var(--frame-border));
-  --frame-sheet-inline-size: min(100vw, 32rem);
+  --frame-sheet-width: min(100vw, 32rem);
 }`;
 
 const rtlHtml = `<div dir="rtl">
@@ -173,23 +173,16 @@ const rtlHtml = `<div dir="rtl">
   </ng-template>
 </div>`;
 
-const tokens = `--frame-sheet-backdrop-blur: 2px;
---frame-sheet-backdrop-bg: rgb(0 0 0 / 0.5);
---frame-sheet-bg: var(--frame-background);
---frame-sheet-border: var(--frame-border);
+const tokens = `--frame-sheet-bg: var(--frame-background);
 --frame-sheet-color: var(--frame-foreground);
---frame-sheet-muted-color: var(--frame-muted-foreground);
---frame-sheet-shadow: var(--frame-shadow-lg);
+--frame-sheet-border: var(--frame-border);
 --frame-sheet-radius: 0px;
---frame-sheet-padding: 1.5rem;
---frame-sheet-gap: 1rem;
---frame-sheet-inline-size: min(100vw, 28rem);
---frame-sheet-block-size: min(100dvh, 28rem);
---frame-sheet-close-bg: transparent;
---frame-sheet-close-color: var(--frame-muted-foreground);
---frame-sheet-close-hover-bg: var(--frame-muted);
---frame-sheet-close-hover-color: var(--frame-foreground);
---frame-sheet-z-index: 1000;`;
+--frame-sheet-shadow: var(--frame-shadow-lg);
+--frame-sheet-padding: var(--frame-density-panel-padding-lg);
+--frame-sheet-gap: var(--frame-density-gap-xl);
+--frame-sheet-width: min(100vw, 28rem);
+--frame-sheet-height: min(100dvh, 28rem);
+--frame-sheet-backdrop: rgb(0 0 0 / 0.5);`;
 
 export const SHEET_DOC: ComponentDoc = {
   slug: 'sheet',
@@ -209,7 +202,7 @@ export const SHEET_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add sheet',
+      code: 'npx @frame-ui-ng/cli info sheet',
     },
     manual: {
       steps: [
@@ -248,8 +241,6 @@ FrSheetContent
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Open the sheet, then hover the trigger, panel, header, title, description, body, or footer to inspect the tokens behind each part.',
     preview: {
       component: DocsSheetPreviewComponent,
       containerClass: 'block',
@@ -258,17 +249,9 @@ FrSheetContent
       },
       inspectorTargets: [
         {
-          id: 'trigger',
-          label: 'Trigger',
-          selector: '[data-token-target="sheet-trigger"]',
-          description: 'The trigger can inherit sheet custom properties that are copied into the overlay when opened.',
-          tokens: ['--frame-sheet-bg', '--frame-sheet-border', '--frame-sheet-inline-size'],
-        },
-        {
           id: 'panel',
           label: 'Panel',
           selector: '[data-token-target="sheet-panel"]',
-          description: 'The panel owns placement, surface, border, shadow, spacing, and edge-specific sizing.',
           tokens: [
             '--frame-sheet-bg',
             '--frame-sheet-border',
@@ -276,57 +259,55 @@ FrSheetContent
             '--frame-sheet-shadow',
             '--frame-sheet-padding',
             '--frame-sheet-gap',
-            '--frame-sheet-inline-size',
-            '--frame-sheet-block-size',
-            '--frame-sheet-z-index',
+            '--frame-sheet-width',
+            '--frame-sheet-height',
           ],
         },
         {
           id: 'header',
           label: 'Header',
           selector: '[data-token-target="sheet-header"]',
-          description: 'The header inherits panel spacing and reserves space for the optional close button.',
-          tokens: ['--frame-sheet-padding', '--frame-sheet-gap'],
+          tokens: [
+            '--frame-sheet-padding',
+            '--frame-sheet-gap',
+          ],
         },
         {
           id: 'title',
           label: 'Title',
           selector: '[data-token-target="sheet-title"]',
-          description: 'The title uses the sheet foreground token for high-contrast hierarchy.',
-          tokens: ['--frame-sheet-color'],
-        },
-        {
-          id: 'description',
-          label: 'Description',
-          selector: '[data-token-target="sheet-description"]',
-          description: 'The description uses muted text for supporting context.',
-          tokens: ['--frame-sheet-muted-color'],
+          tokens: [
+            '--frame-sheet-color',
+          ],
         },
         {
           id: 'body',
           label: 'Body',
           selector: '[data-token-target="sheet-body"]',
-          description: 'The body is the flexible content area and becomes scrollable when the panel is marked scrollable.',
-          tokens: ['--frame-sheet-padding', '--frame-sheet-gap'],
+          tokens: [
+            '--frame-sheet-padding',
+            '--frame-sheet-gap',
+          ],
         },
         {
           id: 'footer',
           label: 'Footer',
           selector: '[data-token-target="sheet-footer"]',
-          description: 'The footer keeps sheet actions visually grouped at the end of the panel.',
-          tokens: ['--frame-sheet-padding', '--frame-sheet-gap'],
+          tokens: [
+            '--frame-sheet-padding',
+            '--frame-sheet-gap',
+          ],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override sheet tokens on a trigger, the panel, or an ancestor to tune the sheet surface, size, border, shadow, and spacing.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview uses local token overrides for a larger, slightly tinted configuration sheet.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsSheetPreviewComponent,
         inputs: {
@@ -491,8 +472,6 @@ FrSheetContent
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune sheet backdrop, surface, sizing, spacing, close button states, and overlay layering.',
   tokens,
 };
 

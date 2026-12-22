@@ -162,8 +162,6 @@ export type ConfirmPopoverPreviewConfig = {
       color: var(--frame-muted-foreground);
       font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
     }
 
     .docs-confirm-popover-inspector {

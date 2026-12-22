@@ -88,15 +88,14 @@ const customStylingHtml = `<frame-hover-card>
 </frame-hover-card>`;
 
 const customStylingCss = `.custom-hover-card-trigger {
-  --frame-hover-card-content-width: 18rem;
-  --frame-hover-card-content-radius: var(--frame-radius-lg);
-  --frame-hover-card-content-bg: linear-gradient(
+  --frame-hover-card-width: 18rem;
+  --frame-hover-card-radius: var(--frame-radius-lg);
+  --frame-hover-card-bg: linear-gradient(
     135deg,
     var(--frame-surface),
     color-mix(in srgb, var(--frame-primary) 10%, var(--frame-surface))
   );
-  --frame-hover-card-content-shadow: 0 24px 70px color-mix(in srgb, var(--frame-primary) 18%, transparent);
-  --frame-hover-card-title-color: var(--frame-primary);
+  --frame-hover-card-shadow: 0 24px 70px color-mix(in srgb, var(--frame-primary) 18%, transparent);
 }
 
 .custom-hover-card__badge {
@@ -141,7 +140,7 @@ export const HOVER_CARD_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add hover-card',
+      code: 'npx @frame-ui-ng/cli info hover-card',
     },
     manual: {
       steps: [
@@ -169,58 +168,25 @@ export const HOVER_CARD_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description: 'Inspect the hover card surface, title, description, and supporting metadata.',
     preview: {
       component: DocsHoverCardPreviewComponent,
       inputs: {
         config: { mode: 'inspector' },
       },
-      inspectorLayout: 'popover',
       inspectorTargets: [
         {
           id: 'content',
           label: 'Panel',
           selector: '[data-token-target="hover-card-content"]',
-          description: 'The panel controls width, padding, surface, border, radius, shadow, spacing, and motion.',
           tokens: [
-            '--frame-hover-card-content-width',
-            '--frame-hover-card-content-padding',
-            '--frame-hover-card-content-radius',
-            '--frame-hover-card-content-bg',
-            '--frame-hover-card-content-color',
-            '--frame-hover-card-content-border',
-            '--frame-hover-card-content-shadow',
-            '--frame-hover-card-content-gap',
-            '--frame-hover-card-motion-duration',
-            '--frame-hover-card-motion-easing',
-            '--frame-hover-card-motion-distance',
-            '--frame-hover-card-motion-scale',
+            '--frame-hover-card-width',
+            '--frame-hover-card-padding',
+            '--frame-hover-card-radius',
+            '--frame-hover-card-bg',
+            '--frame-hover-card-color',
+            '--frame-hover-card-border',
+            '--frame-hover-card-shadow',
           ],
-        },
-        {
-          id: 'title',
-          label: 'Title',
-          selector: '[data-token-target="hover-card-title"]',
-          description: 'Title tokens define the primary identity or heading inside the card.',
-          tokens: [
-            '--frame-hover-card-title-color',
-            '--frame-hover-card-title-font-size',
-            '--frame-hover-card-title-font-weight',
-          ],
-        },
-        {
-          id: 'description',
-          label: 'Description',
-          selector: '[data-token-target="hover-card-description"]',
-          description: 'Description tokens tune the supporting copy beneath the title.',
-          tokens: ['--frame-hover-card-description-color', '--frame-hover-card-description-font-size'],
-        },
-        {
-          id: 'meta',
-          label: 'Meta',
-          selector: '[data-token-target="hover-card-meta"]',
-          description: 'Meta tokens style secondary facts such as dates, counts, or compact context rows.',
-          tokens: ['--frame-hover-card-meta-color', '--frame-hover-card-meta-font-size'],
         },
       ],
     },
@@ -298,25 +264,13 @@ export const HOVER_CARD_DOC: ComponentDoc = {
   tokensDescription:
     'Hover card tokens style the floating content shell and common text affordances while leaving nested primitives such as Avatar and Button to their own token contracts.',
   tokens: `
-  --frame-hover-card-content-width: 20rem;
-  --frame-hover-card-content-padding: 1rem;
-  --frame-hover-card-content-radius: var(--frame-radius-md);
-  --frame-hover-card-content-bg: var(--frame-surface);
-  --frame-hover-card-content-color: var(--frame-surface-foreground);
-  --frame-hover-card-content-border: var(--frame-border);
-  --frame-hover-card-content-shadow: var(--frame-shadow-md);
-  --frame-hover-card-content-gap: 0.75rem;
-  --frame-hover-card-title-color: var(--frame-foreground);
-  --frame-hover-card-title-font-size: 0.875rem;
-  --frame-hover-card-title-font-weight: 600;
-  --frame-hover-card-description-color: var(--frame-muted-foreground);
-  --frame-hover-card-description-font-size: 0.875rem;
-  --frame-hover-card-meta-color: var(--frame-muted-foreground);
-  --frame-hover-card-meta-font-size: 0.75rem;
-  --frame-hover-card-motion-duration: 140ms;
-  --frame-hover-card-motion-easing: cubic-bezier(0.16, 1, 0.3, 1);
-  --frame-hover-card-motion-distance: 0.25rem;
-  --frame-hover-card-motion-scale: 0.96;
+  --frame-hover-card-width: 20rem;
+  --frame-hover-card-bg: var(--frame-surface);
+  --frame-hover-card-color: var(--frame-surface-foreground);
+  --frame-hover-card-border: var(--frame-border);
+  --frame-hover-card-radius: var(--frame-radius-md);
+  --frame-hover-card-shadow: var(--frame-shadow-md);
+  --frame-hover-card-padding: var(--frame-density-panel-padding-md);
   `,
 };
 

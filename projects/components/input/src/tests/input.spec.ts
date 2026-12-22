@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
@@ -27,6 +27,7 @@ import {
     FrInputLabel,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frInputFieldGroup>
       <div frInputField>
@@ -50,6 +51,7 @@ class TestHostComponent {
 @Component({
   imports: [ReactiveFormsModule, FrInput, FrInputField, FrInputLabel],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frInputField>
       <label frInputLabel for="name">Name</label>

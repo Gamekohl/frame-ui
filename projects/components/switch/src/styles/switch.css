@@ -1,130 +1,130 @@
-@import './_vars.css';
-
-[frSwitchField],
-frame-switch-field {
+.frame-switch-field {
   display: flex;
   align-items: flex-start;
-  gap: var(--frame-switch-field-gap);
+  gap: var(--frame-density-gap-lg);
   width: 100%;
-  color: var(--frame-switch-field-color);
+  color: var(--frame-foreground);
 }
 
-[frSwitchField]:has([frSwitch]:disabled),
-frame-switch-field:has([frSwitch]:disabled) {
-  color: var(--frame-switch-field-disabled-color);
+.frame-switch-field:has(.frame-switch:disabled) {
+  color: var(--frame-muted-foreground);
 }
 
-[frSwitchContent],
-frame-switch-content {
+.frame-switch-content {
   display: grid;
-  gap: var(--frame-switch-content-gap);
+  gap: var(--frame-density-gap-sm);
   min-width: 0;
 }
 
-[frSwitchLabel],
-frame-switch-label {
-  font-size: var(--frame-switch-label-font-size);
-  font-weight: var(--frame-switch-label-font-weight);
+.frame-switch-label {
+  font-size: 0.875rem;
+  font-weight: 600;
   line-height: 1.3;
 }
 
-[frSwitchDescription],
-frame-switch-description {
-  color: var(--frame-switch-description-color);
-  font-size: var(--frame-switch-description-font-size);
+.frame-switch-description {
+  color: var(--frame-muted-foreground);
+  font-size: 0.8125rem;
   line-height: 1.45;
   margin: 0;
 }
 
-[frSwitchError],
-frame-switch-error {
-  color: var(--frame-switch-error-color);
-  font-size: var(--frame-switch-error-font-size);
+.frame-switch-error {
+  color: var(--frame-destructive);
+  font-size: 0.8125rem;
   line-height: 1.45;
   margin: 0;
 }
 
-[frSwitch] {
+/* The thumb keeps the same distance to the track on every side, so its corners follow the track. */
+.frame-switch {
   appearance: none;
-  -webkit-appearance: none;
   position: relative;
-  display: inline-flex;
   flex: 0 0 auto;
-  inline-size: var(--frame-switch-width);
-  block-size: var(--frame-switch-height);
+  box-sizing: border-box;
+  inline-size: calc(var(--frame-switch-height, 1.25rem) * 1.75);
+  block-size: var(--frame-switch-height, 1.25rem);
   margin: 0;
-  border: 1px solid var(--frame-border);
-  border-radius: var(--frame-switch-radius);
-  background: var(--frame-switch-bg);
-  box-shadow: var(--frame-switch-border-shadow);
+  border: 1px solid transparent;
+  /* Square themes stay square. Any other radius gives a pill, because a slightly rounded one looks off. */
+  border-radius: var(--frame-switch-radius, calc(var(--frame-radius-sm) * 999));
+  background: var(--frame-switch-bg, color-mix(in srgb, var(--frame-muted-foreground) 72%, var(--frame-background)));
   cursor: pointer;
-  outline: none;
   vertical-align: middle;
   transition:
-    background-color var(--frame-switch-transition-duration) ease,
-    border-color var(--frame-switch-transition-duration) ease,
-    box-shadow var(--frame-switch-transition-duration) ease,
-    opacity var(--frame-switch-transition-duration) ease;
+    background-color 160ms ease,
+    border-color 160ms ease;
 }
 
-[frSwitch][data-size='sm'] {
-  --frame-switch-width: var(--frame-switch-sm-width);
-  --frame-switch-height: var(--frame-switch-sm-height);
-  --frame-switch-thumb-size: var(--frame-switch-sm-thumb-size);
+.frame-switch:where([data-size='sm']) {
+  --frame-switch-height: 1rem;
 }
 
-[frSwitch]::before {
+.frame-switch::before {
   content: '';
   position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: var(--frame-switch-padding);
-  inline-size: var(--frame-switch-thumb-size);
-  block-size: var(--frame-switch-thumb-size);
-  border-radius: var(--frame-switch-radius);
-  background: var(--frame-switch-thumb-bg);
-  box-shadow: var(--frame-switch-thumb-shadow);
-  transform: translateY(-50%);
+  inset-block: 2px;
+  inset-inline-start: 2px;
+  aspect-ratio: 1;
+  border-radius: max(0px, calc(var(--frame-switch-radius, calc(var(--frame-radius-sm) * 999)) - 3px));
+  background: var(--frame-switch-thumb-bg, var(--frame-background));
+  transform: scale(0.7);
   transition:
-    inset-inline-start var(--frame-switch-transition-duration) var(--frame-switch-transition-easing),
-    transform var(--frame-switch-transition-duration) var(--frame-switch-transition-easing);
+    background-color 160ms ease,
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-[frSwitch]:checked {
-  border-color: color-mix(in srgb, var(--frame-primary) 72%, var(--frame-border));
-  background: var(--frame-switch-checked-bg);
-  box-shadow: var(--frame-switch-checked-border-shadow);
+.frame-switch:where(:not(:disabled)):hover {
+  background: var(--frame-switch-bg, var(--frame-muted-foreground));
 }
 
-[frSwitch]:checked::before {
-  inset-inline-start: calc(100% - var(--frame-switch-thumb-size) - var(--frame-switch-padding));
+.frame-switch:where(:not(:disabled)):hover::before {
+  transform: scale(0.8);
 }
 
-[frSwitch]:where(:not(:disabled)):hover {
-  background: var(--frame-switch-hover-bg);
+.frame-switch:checked {
+  background: var(--frame-switch-checked-bg, var(--frame-primary));
 }
 
-[frSwitch]:where(:not(:disabled)):checked:hover {
-  background: var(--frame-switch-checked-hover-bg);
+.frame-switch:checked::before {
+  background: var(--frame-switch-thumb-bg, var(--frame-primary-foreground));
+  transform: translateX(calc(var(--frame-switch-height, 1.25rem) * 0.75));
 }
 
-[frSwitch]:focus-visible {
+.frame-switch:checked:dir(rtl)::before {
+  transform: translateX(calc(var(--frame-switch-height, 1.25rem) * -0.75));
+}
+
+.frame-switch:where(:not(:disabled)):checked:hover {
+  background: color-mix(
+    in srgb,
+    var(--frame-switch-checked-bg, var(--frame-primary)) 88%,
+    var(--frame-foreground)
+  );
+}
+
+.frame-switch:focus-visible {
   outline: 1px solid var(--frame-ring);
   outline-offset: 2px;
-  box-shadow: none;
 }
 
-[frSwitch]:checked:focus-visible {
-  box-shadow: none;
-}
-
-[frSwitch]:disabled {
+.frame-switch:disabled {
   cursor: not-allowed;
-  opacity: var(--frame-switch-disabled-opacity);
+  opacity: 0.5;
 }
 
-[frSwitch][aria-invalid='true'],
-[frSwitch].ng-invalid.ng-touched,
-[frSwitch].ng-invalid.ng-dirty {
-  border-color: var(--frame-switch-invalid-border);
-  box-shadow: none;
+.frame-switch[aria-invalid='true'],
+.frame-switch.ng-invalid.ng-touched,
+.frame-switch.ng-invalid.ng-dirty {
+  border-color: var(--frame-destructive);
+}
+
+@media (forced-colors: active) {
+  .frame-switch::before {
+    background: ButtonText;
+  }
+
+  .frame-switch:checked {
+    background: Highlight;
+  }
 }

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { FrChart, FrChartSeries, FrChartType } from '../chart';
@@ -16,6 +16,7 @@ const emptyCartesianTypes: readonly FrChartType[] = [
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       [type]="type()"
@@ -37,6 +38,7 @@ class EmptyChartHost {
 
 @Component({
   imports: [FrChart],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-chart
       [type]="type()"
@@ -64,7 +66,9 @@ describe('FrChart empty states', () => {
       fixture.componentInstance.type.set(type);
       fixture.detectChanges();
 
-      const empty = fixture.nativeElement.querySelector('.frame-chart__empty') as HTMLElement | null;
+      const empty = fixture.nativeElement.querySelector(
+        '.frame-chart__empty',
+      ) as HTMLElement | null;
 
       expect(empty?.textContent).toContain('No chart data');
 

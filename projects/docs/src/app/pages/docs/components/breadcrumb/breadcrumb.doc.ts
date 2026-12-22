@@ -5,12 +5,9 @@ const breadcrumbImportsCode = `import { FrBreadcrumbModule } from '@frame-ui-ng/
 
 const customStylingConfig: BreadcrumbPreviewConfig = {
   className: 'w-full rounded-3xl border p-6',
-  style: `--frame-breadcrumb-root-color: color-mix(in srgb, var(--frame-primary) 42%, var(--frame-muted-foreground));
---frame-breadcrumb-link-hover-color: var(--frame-primary);
---frame-breadcrumb-page-color: var(--frame-primary);
---frame-breadcrumb-list-gap: 0.5rem;
---frame-breadcrumb-separator-color: yellow;
---frame-breadcrumb-ellipsis-hover-bg: color-mix(in srgb, var(--frame-primary) 12%, transparent);`,
+  style: `--frame-breadcrumb-color: color-mix(in srgb, var(--frame-primary) 42%, var(--frame-muted-foreground));
+--frame-breadcrumb-active-color: var(--frame-primary);
+--frame-breadcrumb-gap: 0.5rem;`,
 };
 
 export const BREADCRUMB_DOC: ComponentDoc = {
@@ -28,7 +25,7 @@ export const BREADCRUMB_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add breadcrumb',
+      code: 'npx @frame-ui-ng/cli info breadcrumb',
     },
     manual: {
       steps: [
@@ -71,8 +68,6 @@ export const BREADCRUMB_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the breadcrumb root, list, link, separator, or current page to inspect the tokens that shape the navigation trail.',
     preview: {
       component: DocsBreadcrumbPreviewComponent,
       inputs: {
@@ -85,57 +80,45 @@ export const BREADCRUMB_DOC: ComponentDoc = {
           id: 'root',
           label: 'Root',
           selector: '[data-token-target="breadcrumb-root"]',
-          description: 'The root establishes the text color, size, and line-height for the trail.',
           tokens: [
-            '--frame-breadcrumb-root-color',
-            '--frame-breadcrumb-root-font-size',
-            '--frame-breadcrumb-root-line-height',
+            '--frame-breadcrumb-color',
           ],
         },
         {
           id: 'list',
           label: 'List',
           selector: '[data-token-target="breadcrumb-list"]',
-          description: 'The list handles wrapping and spacing between items and separators.',
-          tokens: ['--frame-breadcrumb-list-gap'],
+          tokens: [
+            '--frame-breadcrumb-gap',
+          ],
         },
         {
           id: 'link',
           label: 'Link',
           selector: '[data-token-target="breadcrumb-link"]',
-          description: 'Links keep previous pages quiet until hover or keyboard focus.',
           tokens: [
-            '--frame-breadcrumb-link-color',
-            '--frame-breadcrumb-link-hover-color',
-            '--frame-breadcrumb-link-focus-shadow',
+            '--frame-breadcrumb-color',
+            '--frame-breadcrumb-active-color',
           ],
-        },
-        {
-          id: 'separator',
-          label: 'Separator',
-          selector: '[data-token-target="breadcrumb-separator"]',
-          description: 'Separators visually divide the trail while remaining hidden from assistive technology.',
-          tokens: ['--frame-breadcrumb-separator-color', '--frame-breadcrumb-separator-size'],
         },
         {
           id: 'page',
           label: 'Current page',
           selector: '[data-token-target="breadcrumb-page"]',
-          description: 'The current page uses aria-current="page" and a stronger foreground color.',
-          tokens: ['--frame-breadcrumb-page-color'],
+          tokens: [
+            '--frame-breadcrumb-active-color',
+          ],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override breadcrumb tokens on a local wrapper when navigation needs stronger brand color, wider spacing, or a custom hover treatment.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description:
-        'This preview applies local overrides for link color, current-page color, separator color, spacing, and ellipsis hover background.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsBreadcrumbPreviewComponent,
         inputs: {
@@ -411,23 +394,10 @@ ${customStylingConfig.style}
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune breadcrumb color, spacing, focus treatment, separators, and ellipsis affordance.',
   tokens: `
-  --frame-breadcrumb-root-color: var(--frame-muted-foreground);
-  --frame-breadcrumb-root-font-size: 0.875rem;
-  --frame-breadcrumb-root-line-height: 1.25rem;
-  --frame-breadcrumb-list-gap: 0.375rem;
-  --frame-breadcrumb-link-color: var(--frame-muted-foreground);
-  --frame-breadcrumb-link-hover-color: var(--frame-foreground);
-  --frame-breadcrumb-link-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-ring) 24%, transparent);
-  --frame-breadcrumb-page-color: var(--frame-foreground);
-  --frame-breadcrumb-separator-color: var(--frame-muted-foreground);
-  --frame-breadcrumb-separator-size: 0.875rem;
-  --frame-breadcrumb-ellipsis-size: 1.5rem;
-  --frame-breadcrumb-ellipsis-radius: var(--frame-radius-sm);
-  --frame-breadcrumb-ellipsis-hover-bg: var(--frame-muted);
-  --frame-breadcrumb-transition-duration: 150ms;
+  --frame-breadcrumb-color: var(--frame-muted-foreground);
+  --frame-breadcrumb-gap: var(--frame-density-gap-md);
+  --frame-breadcrumb-active-color: var(--frame-foreground);
   `,
 };
 

@@ -200,9 +200,7 @@ export type ToastPreviewConfig = {
       --frame-toast-border: color-mix(in srgb, var(--frame-primary) 38%, var(--frame-border));
       --frame-toast-radius: var(--frame-radius-lg);
       --frame-toast-shadow: 0 24px 70px color-mix(in srgb, var(--frame-primary) 22%, transparent);
-      --frame-toast-status-bg: var(--frame-primary);
-      --frame-toast-action-bg: var(--frame-foreground);
-      --frame-toast-action-color: var(--frame-background);
+      --frame-toast-status-color: var(--frame-primary);
     }
 
     .docs-toast-inspector {
@@ -214,8 +212,8 @@ export type ToastPreviewConfig = {
 
     .docs-toast-static-stack {
       display: grid;
-      width: min(100%, var(--frame-toast-viewport-width));
-      padding-block-end: var(--frame-toast-stack-depth);
+      width: min(100%, 26rem);
+      padding-block-end: 2.25rem;
     }
 
     .docs-toast-static-stack .frame-toast {
@@ -229,11 +227,11 @@ export type ToastPreviewConfig = {
 
     .docs-toast-static-stack .frame-toast + .frame-toast {
       z-index: 1;
-      transform: translateY(var(--frame-toast-stack-offset)) scale(calc(1 - var(--frame-toast-stack-scale-step)));
+      transform: translateY(0.875rem) scale(0.975);
     }
 
     .docs-toast-inspector .frame-toast {
-      width: min(100%, var(--frame-toast-viewport-width));
+      width: min(100%, 26rem);
     }
   `,
 })
@@ -253,7 +251,7 @@ export class DocsToastPreviewComponent {
 
   constructor() {
     effect(() => {
-      this.config().mode;
+      this.config();
       this.toast.dismissAll();
     });
   }

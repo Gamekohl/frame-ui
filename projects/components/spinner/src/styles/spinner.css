@@ -1,48 +1,42 @@
-@import './_vars.css';
-
-[frSpinner],
-frame-spinner,
 .frame-spinner {
   box-sizing: border-box;
   display: inline-flex;
-  inline-size: var(--frame-spinner-size);
-  block-size: var(--frame-spinner-size);
+  inline-size: var(--frame-spinner-size, 1rem);
+  block-size: var(--frame-spinner-size, 1rem);
   flex: 0 0 auto;
-  border: var(--frame-spinner-stroke) solid var(--frame-spinner-track-color);
-  border-block-start-color: var(--frame-spinner-indicator-color);
-  border-radius: var(--frame-spinner-radius);
+  /* The arc comes first: Tailwind repeats color-mix() declarations in a later rule. */
+  border: var(--frame-spinner-stroke, 2px) solid var(--frame-spinner-color, currentColor);
+  border-inline-color: var(
+    --frame-spinner-track-color,
+    color-mix(in srgb, currentColor 24%, transparent)
+  );
+  border-block-end-color: var(
+    --frame-spinner-track-color,
+    color-mix(in srgb, currentColor 24%, transparent)
+  );
+  border-radius: var(--frame-radius-full);
   color: currentColor;
-  animation: frame-spinner-spin var(--frame-spinner-duration) linear infinite;
+  animation: frame-spinner-spin var(--frame-spinner-duration, 700ms) linear infinite;
 }
 
-[frSpinner][data-size='xs'],
-frame-spinner[data-size='xs'],
-.frame-spinner[data-size='xs'] {
+.frame-spinner:where([data-size='xs']) {
   --frame-spinner-size: 0.75rem;
   --frame-spinner-stroke: 1.5px;
 }
 
-[frSpinner][data-size='sm'],
-frame-spinner[data-size='sm'],
-.frame-spinner[data-size='sm'] {
+.frame-spinner:where([data-size='sm']) {
   --frame-spinner-size: 0.875rem;
 }
 
-[frSpinner][data-size='md'],
-frame-spinner[data-size='md'],
-.frame-spinner[data-size='md'] {
+.frame-spinner:where([data-size='md']) {
   --frame-spinner-size: 1rem;
 }
 
-[frSpinner][data-size='lg'],
-frame-spinner[data-size='lg'],
-.frame-spinner[data-size='lg'] {
+.frame-spinner:where([data-size='lg']) {
   --frame-spinner-size: 1.25rem;
 }
 
-[frSpinner][data-size='xl'],
-frame-spinner[data-size='xl'],
-.frame-spinner[data-size='xl'] {
+.frame-spinner:where([data-size='xl']) {
   --frame-spinner-size: 1.75rem;
   --frame-spinner-stroke: 2.5px;
 }
@@ -54,8 +48,6 @@ frame-spinner[data-size='xl'],
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [frSpinner],
-  frame-spinner,
   .frame-spinner {
     animation-duration: 1.4s;
   }

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CdkDrag, CdkDragHandle, CdkDropList } from '@angular/cdk/drag-drop';
 import { TestBed } from '@angular/core/testing';
 
@@ -7,6 +7,7 @@ import { FrDrag, FrDragHandle, FrDropList, FrDragDropGroup } from '../drag-drop'
 @Component({
   imports: [FrDrag, FrDragHandle, FrDropList, FrDragDropGroup],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frDragDropGroup [frDragDropGroupDisabled]="groupDisabled()">
       <div
@@ -37,6 +38,7 @@ class TestHostComponent {
 @Component({
   imports: [FrDrag, FrDragHandle, FrDropList],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frDropList [frDropListData]="cards()">
       @for (card of cards(); track card.id) {
@@ -70,6 +72,7 @@ class NestedHostComponent {
 @Component({
   imports: [FrDrag],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<div frDrag [frDragData]="item">Whole element drag</div>`,
 })
 class WholeElementHostComponent {
@@ -83,7 +86,8 @@ describe('FrDragDrop', () => {
     fixture.detectChanges();
 
     const listElement = fixture.nativeElement.querySelector('[frDropList]') as HTMLElement;
-    const list = fixture.debugElement.query((node) => !!node.injector.get(CdkDropList, null))!
+    const list = fixture.debugElement
+      .query((node) => !!node.injector.get(CdkDropList, null))!
       .injector.get<CdkDropList<string[]>>(CdkDropList);
 
     expect(listElement.classList.contains('frame-drop-list')).toBe(true);
@@ -98,7 +102,8 @@ describe('FrDragDrop', () => {
     fixture.detectChanges();
 
     const dragElement = fixture.nativeElement.querySelector('[frDrag]') as HTMLElement;
-    const drag = fixture.debugElement.query((node) => !!node.injector.get(CdkDrag, null))!
+    const drag = fixture.debugElement
+      .query((node) => !!node.injector.get(CdkDrag, null))!
       .injector.get<CdkDrag<string>>(CdkDrag);
 
     expect(dragElement.classList.contains('frame-drag')).toBe(true);
@@ -116,14 +121,22 @@ describe('FrDragDrop', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('[frDragDropGroup]').getAttribute('data-disabled')).toBe('');
-    expect(fixture.nativeElement.querySelector('[frDropList]').getAttribute('data-disabled')).toBe('');
+    expect(
+      fixture.nativeElement.querySelector('[frDragDropGroup]').getAttribute('data-disabled'),
+    ).toBe('');
+    expect(fixture.nativeElement.querySelector('[frDropList]').getAttribute('data-disabled')).toBe(
+      '',
+    );
     expect(fixture.nativeElement.querySelector('[frDrag]').getAttribute('data-disabled')).toBe('');
-    expect(fixture.nativeElement.querySelector('[frDragHandle]').getAttribute('data-disabled')).toBe('');
+    expect(
+      fixture.nativeElement.querySelector('[frDragHandle]').getAttribute('data-disabled'),
+    ).toBe('');
 
-    const drag = fixture.debugElement.query((node) => !!node.injector.get(CdkDrag, null))!
+    const drag = fixture.debugElement
+      .query((node) => !!node.injector.get(CdkDrag, null))!
       .injector.get<CdkDrag<string>>(CdkDrag);
-    const handle = fixture.debugElement.query((node) => !!node.injector.get(CdkDragHandle, null))!
+    const handle = fixture.debugElement
+      .query((node) => !!node.injector.get(CdkDragHandle, null))!
       .injector.get<CdkDragHandle>(CdkDragHandle);
 
     expect(drag.disabled).toBe(true);
@@ -135,7 +148,8 @@ describe('FrDragDrop', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    const drag = fixture.debugElement.query((node) => !!node.injector.get(CdkDrag, null))!
+    const drag = fixture.debugElement
+      .query((node) => !!node.injector.get(CdkDrag, null))!
       .injector.get<CdkDrag<string>>(CdkDrag);
 
     expect(drag.data).toBe('whole-element');

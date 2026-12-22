@@ -38,7 +38,7 @@ const outlineHtml = `<div frEmpty variant="outline">
 const backgroundHtml = `<div
   frEmpty
   variant="soft"
-  style="--frame-empty-soft-bg: linear-gradient(135deg, color-mix(in srgb, var(--frame-primary) 10%, transparent), var(--frame-muted));"
+  style="--frame-empty-bg: linear-gradient(135deg, color-mix(in srgb, var(--frame-primary) 10%, transparent), var(--frame-muted));"
 >
   <div frEmptyHeader>
     <div frEmptyMedia variant="icon">
@@ -130,7 +130,7 @@ export const EMPTY_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add empty',
+      code: 'npx @frame-ui-ng/cli info empty',
     },
     manual: {
       steps: [
@@ -160,72 +160,31 @@ export const EMPTY_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description: 'Inspect the empty state shell, header, media, title, description, and action content.',
     preview: {
       component: DocsEmptyPreviewComponent,
       inputs: {
         config: { mode: 'inspector' },
       },
-      inspectorLayout: 'popover',
       inspectorTargets: [
         {
           id: 'root',
           label: 'Root',
           selector: '.docs-empty-inspector',
-          description: 'The root controls layout, spacing, padding, border, background, radius, and text alignment.',
           tokens: [
             '--frame-empty-padding',
             '--frame-empty-gap',
             '--frame-empty-radius',
             '--frame-empty-border',
             '--frame-empty-bg',
-            '--frame-empty-color',
           ],
-        },
-        {
-          id: 'header',
-          label: 'Header',
-          selector: '[data-token-target="empty-header"]',
-          description: 'The header groups media, title, and description with a compact vertical rhythm.',
-          tokens: ['--frame-empty-header-gap'],
         },
         {
           id: 'media',
           label: 'Media',
           selector: '[data-token-target="empty-media"]',
-          description: 'Media can hold icons, avatars, avatar groups, or custom illustration content.',
           tokens: [
             '--frame-empty-media-size',
-            '--frame-empty-media-radius',
-            '--frame-empty-media-bg',
-            '--frame-empty-media-color',
-            '--frame-empty-media-icon-size',
           ],
-        },
-        {
-          id: 'title',
-          label: 'Title',
-          selector: '[data-token-target="empty-title"]',
-          description: 'Title tokens define the primary message emphasis.',
-          tokens: ['--frame-empty-title-color', '--frame-empty-title-font-size', '--frame-empty-title-font-weight'],
-        },
-        {
-          id: 'description',
-          label: 'Description',
-          selector: '[data-token-target="empty-description"]',
-          description: 'Description tokens tune supporting copy width, color, and type scale.',
-          tokens: [
-            '--frame-empty-description-color',
-            '--frame-empty-description-font-size',
-            '--frame-empty-description-max-width',
-          ],
-        },
-        {
-          id: 'content',
-          label: 'Content',
-          selector: '[data-token-target="empty-content"]',
-          description: 'Content tokens control spacing between actions, inputs, and links.',
-          tokens: ['--frame-empty-content-gap'],
         },
       ],
     },
@@ -316,27 +275,12 @@ export const EMPTY_DOC: ComponentDoc = {
   tokensDescription:
     'Empty tokens style the root layout, media well, copy, and action spacing while leaving nested components like Button, Input, and Avatar to their own token contracts.',
   tokens: `
-  --frame-empty-padding: 3rem 1.5rem;
-  --frame-empty-gap: 1.5rem;
-  --frame-empty-radius: var(--frame-radius-lg);
   --frame-empty-border: transparent;
   --frame-empty-bg: transparent;
-  --frame-empty-color: var(--frame-foreground);
-  --frame-empty-outline-border: var(--frame-border);
-  --frame-empty-soft-bg: var(--frame-muted);
-  --frame-empty-header-gap: 0.75rem;
-  --frame-empty-content-gap: 0.75rem;
+  --frame-empty-radius: var(--frame-radius-lg);
+  --frame-empty-padding: calc(var(--frame-density-panel-padding-lg) + var(--frame-density-panel-padding-lg)) var(--frame-density-panel-padding-lg);
+  --frame-empty-gap: var(--frame-density-panel-padding-lg);
   --frame-empty-media-size: 3rem;
-  --frame-empty-media-radius: var(--frame-radius-lg);
-  --frame-empty-media-bg: var(--frame-muted);
-  --frame-empty-media-color: var(--frame-muted-foreground);
-  --frame-empty-media-icon-size: 1.5rem;
-  --frame-empty-title-color: var(--frame-foreground);
-  --frame-empty-title-font-size: 1rem;
-  --frame-empty-title-font-weight: 600;
-  --frame-empty-description-color: var(--frame-muted-foreground);
-  --frame-empty-description-font-size: 0.875rem;
-  --frame-empty-description-max-width: 32rem;
   `,
 };
 

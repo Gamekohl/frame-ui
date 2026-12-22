@@ -1,53 +1,43 @@
-@import './_vars.css';
-
-[frCarousel],
-frame-carousel,
 .frame-carousel {
-  --frame-corner-handle-radius: var(--frame-carousel-viewport-radius);
   position: relative;
   display: block;
   width: 100%;
   box-sizing: border-box;
 }
 
-[frCarouselContent],
 .frame-carousel__content {
   box-sizing: border-box;
   display: flex;
-  gap: var(--frame-carousel-gap);
+  gap: var(--frame-carousel-gap, var(--frame-density-gap-lg, 0.75rem));
   overflow: auto;
   overscroll-behavior: contain;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   cursor: grab;
-  border: 1px solid var(--frame-carousel-viewport-border);
-  border-radius: var(--frame-carousel-viewport-radius);
-  background: var(--frame-carousel-viewport-bg);
-  box-shadow: var(--frame-carousel-viewport-shadow);
+  border: 1px solid var(--frame-carousel-border, var(--frame-border));
+  border-radius: var(--frame-carousel-radius, var(--frame-radius-lg));
+  background: var(--frame-carousel-bg, var(--frame-surface));
+  box-shadow: var(--frame-shadow-sm);
   scroll-padding-inline: var(--frame-carousel-scroll-padding, 0px);
   scroll-padding-block: var(--frame-carousel-scroll-padding, 0px);
   touch-action: pan-y;
   user-select: none;
 }
 
-[frCarouselContent][data-dragging],
 .frame-carousel__content[data-dragging] {
   cursor: grabbing;
   scroll-behavior: auto;
 }
 
-[frCarouselContent][data-drag-free],
 .frame-carousel__content[data-drag-free] {
   scroll-snap-type: x proximity;
 }
 
-[frCarouselContent]::-webkit-scrollbar,
 .frame-carousel__content::-webkit-scrollbar {
   display: none;
 }
 
-[frCarouselContent][data-orientation='vertical'],
 .frame-carousel__content[data-orientation='vertical'] {
   block-size: var(--frame-carousel-vertical-size, 20rem);
   flex-direction: column;
@@ -55,82 +45,64 @@ frame-carousel,
   touch-action: pan-x;
 }
 
-[frCarouselContent][data-orientation='vertical'][data-drag-free],
 .frame-carousel__content[data-orientation='vertical'][data-drag-free] {
   scroll-snap-type: y proximity;
 }
 
-[frCarouselContent][data-dragging],
 .frame-carousel__content[data-dragging] {
   scroll-snap-type: none;
 }
 
-[frCarouselItem],
-[data-frame-carousel-clone],
-.frame-carousel__item {
-  flex: 0 0 var(--frame-carousel-item-size);
+.frame-carousel__item,
+[data-frame-carousel-clone] {
+  flex: 0 0 var(--frame-carousel-item-size, 100%);
   min-width: 0;
   min-height: 0;
   scroll-snap-align: var(--frame-carousel-snap-align, start);
   user-select: none;
 }
 
-[frCarousel][data-align='center'] [frCarouselItem],
-[frCarousel][data-align='center'] [data-frame-carousel-clone],
-frame-carousel[data-align='center'] [frCarouselItem],
-frame-carousel[data-align='center'] [data-frame-carousel-clone],
-.frame-carousel[data-align='center'] .frame-carousel__item,
-.frame-carousel[data-align='center'] [data-frame-carousel-clone] {
+.frame-carousel:where([data-align='center']) .frame-carousel__item,
+.frame-carousel:where([data-align='center']) :where([data-frame-carousel-clone]) {
   --frame-carousel-snap-align: center;
 }
 
-[frCarousel][data-align='end'] [frCarouselItem],
-[frCarousel][data-align='end'] [data-frame-carousel-clone],
-frame-carousel[data-align='end'] [frCarouselItem],
-frame-carousel[data-align='end'] [data-frame-carousel-clone],
-.frame-carousel[data-align='end'] .frame-carousel__item,
-.frame-carousel[data-align='end'] [data-frame-carousel-clone] {
+.frame-carousel:where([data-align='end']) .frame-carousel__item,
+.frame-carousel:where([data-align='end']) :where([data-frame-carousel-clone]) {
   --frame-carousel-snap-align: end;
 }
 
-[frCarouselControls],
-frame-carousel-controls,
 .frame-carousel__controls {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   flex: 0 0 auto;
-  gap: var(--frame-carousel-control-gap, 0.625rem);
+  gap: 0.625rem;
   justify-content: flex-start;
   margin-block-start: 1rem;
-  min-block-size: var(--frame-carousel-control-size, 2.5rem);
+  min-block-size: var(--frame-carousel-control-size, var(--frame-density-control-height-lg, 2.5rem));
   min-inline-size: max-content;
 }
 
-[frCarouselControl],
-[frCarouselPrevious],
-[frCarouselNext],
 .frame-carousel__control {
   box-sizing: border-box;
   display: inline-flex;
-  flex: 0 0 var(--frame-carousel-control-size, 2.5rem);
-  inline-size: var(--frame-carousel-control-size, 2.5rem);
-  min-inline-size: var(--frame-carousel-control-size, 2.5rem);
-  block-size: var(--frame-carousel-control-size, 2.5rem);
-  min-block-size: var(--frame-carousel-control-size, 2.5rem);
+  flex: 0 0 var(--frame-carousel-control-size, var(--frame-density-control-height-lg, 2.5rem));
+  inline-size: var(--frame-carousel-control-size, var(--frame-density-control-height-lg, 2.5rem));
+  min-inline-size: var(--frame-carousel-control-size, var(--frame-density-control-height-lg, 2.5rem));
+  block-size: var(--frame-carousel-control-size, var(--frame-density-control-height-lg, 2.5rem));
+  min-block-size: var(--frame-carousel-control-size, var(--frame-density-control-height-lg, 2.5rem));
   padding: 0;
 }
 
 .frame-button.frame-carousel__control {
-  width: var(--frame-carousel-control-size, 2.5rem);
-  min-width: var(--frame-carousel-control-size, 2.5rem);
-  height: var(--frame-carousel-control-size, 2.5rem);
-  min-height: var(--frame-carousel-control-size, 2.5rem);
+  width: var(--frame-carousel-control-size, var(--frame-density-control-height-lg, 2.5rem));
+  min-width: var(--frame-carousel-control-size, var(--frame-density-control-height-lg, 2.5rem));
+  height: var(--frame-carousel-control-size, var(--frame-density-control-height-lg, 2.5rem));
+  min-height: var(--frame-carousel-control-size, var(--frame-density-control-height-lg, 2.5rem));
   padding-inline: 0;
 }
 
-[frCarouselDots],
-frame-carousel-dots,
 .frame-carousel__dots {
   display: flex;
   align-items: center;
@@ -139,42 +111,35 @@ frame-carousel-dots,
   margin-block-start: 0.875rem;
 }
 
-[frCarouselDot],
 .frame-carousel__dot {
   display: inline-flex;
-  inline-size: var(--frame-carousel-dot-size);
-  block-size: var(--frame-carousel-dot-size);
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
   align-items: center;
   justify-content: center;
   border: 0;
-  border-radius: var(--frame-radius-full);
-  background: var(--frame-carousel-dot-bg);
+  border-radius: var(--frame-radius-sm);
+  background: color-mix(in srgb, var(--frame-muted-foreground) 42%, transparent);
   cursor: pointer;
   padding: 0;
   transition:
     background-color 160ms ease,
     inline-size 160ms ease,
-    opacity 160ms ease,
-    transform 160ms ease;
+    opacity 160ms ease;
 }
 
-[frCarouselDot]:hover,
 .frame-carousel__dot:hover {
   opacity: 0.78;
-  transform: translateY(-1px);
 }
 
-[frCarouselDot][data-active],
 .frame-carousel__dot[data-active] {
-  inline-size: var(--frame-carousel-dot-active-size);
-  background: var(--frame-carousel-dot-active-bg);
+  inline-size: 1.75rem;
+  background: var(--frame-primary);
 }
 
-[frCarouselThumbs],
-frame-carousel-thumbs,
 .frame-carousel__thumbs {
   display: flex;
-  gap: var(--frame-carousel-thumb-gap);
+  gap: 0.625rem;
   margin-block-start: 0.875rem;
   overflow-x: auto;
   padding-block: 0.125rem;
@@ -182,20 +147,18 @@ frame-carousel-thumbs,
   justify-content: center;
 }
 
-[frCarouselThumbs]::-webkit-scrollbar,
 .frame-carousel__thumbs::-webkit-scrollbar {
   display: none;
 }
 
-[frCarouselThumb],
 .frame-carousel__thumb {
   display: inline-grid;
-  min-inline-size: var(--frame-carousel-thumb-size);
-  block-size: var(--frame-carousel-thumb-size);
+  min-inline-size: var(--frame-carousel-thumb-size, 4.25rem);
+  block-size: var(--frame-carousel-thumb-size, 4.25rem);
   place-items: center;
   overflow: hidden;
-  border: 1px solid var(--frame-carousel-thumb-border);
-  border-radius: var(--frame-carousel-thumb-radius);
+  border: 1px solid var(--frame-border);
+  border-radius: var(--frame-radius-md);
   background: var(--frame-surface);
   color: var(--frame-muted-foreground);
   cursor: pointer;
@@ -203,35 +166,26 @@ frame-carousel-thumbs,
   transition:
     border-color 150ms ease,
     box-shadow 150ms ease,
-    color 150ms ease,
-    transform 150ms ease;
+    color 150ms ease;
 }
 
-[frCarouselThumb]:hover,
 .frame-carousel__thumb:hover {
-  transform: translateY(-1px);
+  border-color: var(--frame-border-strong);
 }
 
-[frCarouselThumb][data-active],
 .frame-carousel__thumb[data-active] {
-  border-color: var(--frame-carousel-thumb-active-border);
+  border-color: var(--frame-primary);
   color: var(--frame-foreground);
-  box-shadow: 0 0 0 1px var(--frame-carousel-thumb-active-border);
+  box-shadow: 0 0 0 1px var(--frame-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [frCarouselContent],
   .frame-carousel__content {
     scroll-behavior: auto;
   }
 
-  [frCarouselDot],
   .frame-carousel__dot,
-  [frCarouselControl],
-  [frCarouselPrevious],
-  [frCarouselNext],
   .frame-carousel__control,
-  [frCarouselThumb],
   .frame-carousel__thumb {
     transition: none;
   }

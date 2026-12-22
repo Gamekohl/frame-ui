@@ -1,13 +1,16 @@
+import { FocusTrap, FocusTrapFactory } from '@angular/cdk/a11y';
+import { DialogRef } from '@angular/cdk/dialog';
 import {
   CdkConnectedOverlay,
   CdkOverlayOrigin,
   ConnectedOverlayPositionChange,
   ConnectedPosition,
 } from '@angular/cdk/overlay';
-import { NgTemplateOutlet } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   Injector,
   afterNextRender,
   booleanAttribute,
@@ -16,7 +19,9 @@ import {
   input,
   model,
   signal,
+  viewChild,
 } from '@angular/core';
+import { mirrorCustomProperties } from '@frame-ui-ng/components/utils';
 
 import { FrPopoverContent } from './popover.content';
 import { buildPopoverPositions } from './popover.position';
@@ -61,7 +66,8 @@ const DEFAULT_POSITIONS: ConnectedPosition[] = buildPopoverPositions({
       [cdkConnectedOverlayHasBackdrop]="true"
       [cdkConnectedOverlayBackdropClass]="'frame-popover__backdrop'"
       (backdropClick)="close()"
-      (detach)="close()"
+      (attach)="handleAttach()"
+      (detach)="handleDetach()"
       (overlayKeydown)="handleOverlayKeydown($event)"
       (positionChange)="handlePositionChange($event)"
     >
@@ -74,6 +80,12 @@ const DEFAULT_POSITIONS: ConnectedPosition[] = buildPopoverPositions({
 })
 export class FrPopoverRoot {
   private readonly injector = inject(Injector);
+  private readonly document = inject(DOCUMENT);
+  private readonly focusTrapFactory = inject(FocusTrapFactory);
+  private readonly overlay = viewChild(CdkConnectedOverlay);
+  private focusTrap: FocusTrap | null = null;
+  /** The dialog this popover sits in, if any. */
+  readonly dialogRef = inject(DialogRef, { optional: true });
   protected readonly contentInjector = Injector.create({
     providers: [{ provide: FR_POPOVER_CONTROLLER, useValue: this }],
     parent: this.injector,
@@ -81,6 +93,8 @@ export class FrPopoverRoot {
 
   readonly defaultOpen = input(false, { transform: booleanAttribute });
   readonly debugVisible = input(false, { transform: booleanAttribute });
+  /** Moves focus into the panel on open. Turn off when the trigger must keep it, e.g. a text input. */
+  readonly autoFocus = input(true, { transform: booleanAttribute });
   readonly open = model(false);
 
   readonly content = signal<FrPopoverContent | null>(null);
@@ -92,6 +106,8 @@ export class FrPopoverRoot {
   readonly positions = computed(() => this.content()?.getPositions() ?? DEFAULT_POSITIONS);
 
   constructor() {
+    inject(DestroyRef).onDestroy(() => this.focusTrap?.destroy());
+
     afterNextRender(() => {
       if (this.defaultOpen() || this.debugVisible()) {
         this.open.set(true);
@@ -129,7 +145,6 @@ export class FrPopoverRoot {
     }
 
     this.open.set(true);
-    queueMicrotask(() => this.syncCustomPropertiesToOverlay());
   }
 
   close(): void {
@@ -138,6 +153,41 @@ export class FrPopoverRoot {
     }
 
     this.open.set(false);
+  }
+
+  protected handleAttach(): void {
+    this.syncCustomPropertiesToOverlay();
+
+    // Popovers that are open from the start must not pull the focus to themselves.
+    if (!this.autoFocus() || this.defaultOpen() || this.debugVisible()) {
+      return;
+    }
+
+    afterNextRender(
+      () => {
+        const pane = this.overlay()?.overlayRef?.overlayElement;
+
+        if (pane && this.isOpen()) {
+          this.focusTrap = this.focusTrapFactory.create(pane);
+
+          if (!this.focusTrap.focusInitialElement()) {
+            pane.querySelector<HTMLElement>('.frame-popover__content')?.focus();
+          }
+        }
+      },
+      { injector: this.injector },
+    );
+  }
+
+  protected handleDetach(): void {
+    this.focusTrap?.destroy();
+    this.focusTrap = null;
+    this.close();
+
+    // Focus was inside the removed panel.
+    if (this.document.activeElement === this.document.body) {
+      this.triggerElement?.focus();
+    }
   }
 
   handleOverlayKeydown(event: KeyboardEvent): void {
@@ -168,30 +218,10 @@ export class FrPopoverRoot {
   }
 
   private syncCustomPropertiesToOverlay(): void {
-    if (typeof getComputedStyle === 'undefined') {
-      return;
-    }
+    const pane = this.overlay()?.overlayRef?.overlayElement;
 
-    const triggerElement = this.triggerElement;
-    const overlayPane = document.querySelector<HTMLElement>('.cdk-overlay-pane.frame-popover-overlay');
-    const panel = overlayPane?.querySelector<HTMLElement>('.frame-popover__content');
-
-    if (!triggerElement || !overlayPane || !panel) {
-      return;
-    }
-
-    const sourceStyles = getComputedStyle(triggerElement);
-
-    for (let index = 0; index < sourceStyles.length; index += 1) {
-      const propertyName = sourceStyles.item(index);
-
-      if (!propertyName.startsWith('--frame-popover-')) {
-        continue;
-      }
-
-      const propertyValue = sourceStyles.getPropertyValue(propertyName);
-      overlayPane.style.setProperty(propertyName, propertyValue);
-      panel.style.setProperty(propertyName, propertyValue);
+    if (this.triggerElement && pane) {
+      mirrorCustomProperties(this.triggerElement, pane, ['--frame-popover-']);
     }
   }
 }

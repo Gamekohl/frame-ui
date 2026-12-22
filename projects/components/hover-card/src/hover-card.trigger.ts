@@ -8,8 +8,8 @@ import { FR_HOVER_CARD_CONTROLLER } from './hover-card.tokens';
   selector: '[frHoverCardTrigger]',
   host: {
     class: 'frame-hover-card__trigger',
-    '[attr.aria-expanded]': 'root.isOpen()',
-    '[attr.data-state]': 'root.isOpen() ? "open" : "closed"',
+    // Not `data-state` or `aria-expanded`: a menu or popover on the same element needs those.
+    '[attr.data-hover-card-state]': 'root.isOpen() ? "open" : "closed"',
     '(mouseenter)': 'handleMouseEnter()',
     '(mouseleave)': 'handleMouseLeave()',
     '(focusin)': 'handleFocusIn()',

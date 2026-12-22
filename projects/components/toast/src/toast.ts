@@ -1,6 +1,16 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, TemplateRef, computed, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  TemplateRef,
+  afterRenderEffect,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
 import { FrSpinner } from '@frame-ui-ng/components/spinner';
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
 
 import { FrToastService } from './toast.service';
 import { FR_TOAST_POSITIONS, FrToastPosition, FrToastRecord } from './toast.types';
@@ -12,8 +22,13 @@ import { FR_TOAST_POSITIONS, FrToastPosition, FrToastRecord } from './toast.type
   host: {
     class: 'frame-toast-viewport',
     '[attr.data-strategy]': 'strategy()',
+    '[attr.popover]': 'strategy() === "fixed" ? "manual" : null',
     '[attr.aria-live]': 'politeness()',
     '[attr.aria-label]': 'label()',
+    '(mouseenter)': 'toast.pause()',
+    '(focusin)': 'toast.pause()',
+    '(mouseleave)': 'resumeWhenLeft()',
+    '(focusout)': 'resumeWhenLeft()',
   },
   imports: [NgTemplateOutlet, FrSpinner],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -29,7 +44,7 @@ import { FR_TOAST_POSITIONS, FrToastPosition, FrToastRecord } from './toast.type
         >
           @for (toast of positionToasts; track toast.id; let toastIndex = $index) {
               <article
-                class="frame-toast frame-corner-handles"
+                class="frame-toast"
                 [attr.data-variant]="toast.variant"
               [attr.data-loading]="toast.loading"
               [attr.data-dismissible]="toast.dismissible"
@@ -73,11 +88,11 @@ import { FR_TOAST_POSITIONS, FrToastPosition, FrToastRecord } from './toast.type
                 </button>
               }
 
-              @if (toast.dismissible && !toast.action) {
+              @if (toast.dismissible) {
                 <button
                   class="frame-toast__close"
                   type="button"
-                  aria-label="Dismiss notification"
+                  [attr.aria-label]="dismissLabel"
                   (click)="dismiss(toast.id)"
                   data-token-target="toast-close"
                 >
@@ -96,13 +111,15 @@ import { FR_TOAST_POSITIONS, FrToastPosition, FrToastRecord } from './toast.type
   `,
 })
 export class FrToastViewport {
-  private readonly toast = inject(FrToastService);
+  protected readonly toast = inject(FrToastService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   readonly strategy = input<'fixed' | 'inline'>('fixed');
-  readonly label = input('Notifications');
+  readonly label = input(inject(FRAME_UI_CONFIG).labels.notifications);
   readonly politeness = input<'polite' | 'assertive' | 'off'>('polite');
   readonly closeIcon = input<TemplateRef<unknown> | null>(null);
 
+  protected readonly dismissLabel = inject(FRAME_UI_CONFIG).labels.dismissNotification;
   protected readonly positions = FR_TOAST_POSITIONS;
   protected readonly groupedToasts = computed(() => {
     const groups = new Map<FrToastPosition, FrToastRecord[]>();
@@ -115,6 +132,38 @@ export class FrToastViewport {
 
     return groups;
   });
+
+  constructor() {
+    const host = this.host;
+
+    // Modals live in the browser's top layer, which no z-index can beat, so toasts join it on top.
+    afterRenderEffect(() => {
+      const count = this.toast.toasts().length;
+
+      // Removing the toast under the pointer or focus fires no leave event.
+      this.resumeWhenLeft();
+
+      if (this.strategy() !== 'fixed' || typeof host.showPopover !== 'function') {
+        return;
+      }
+
+      const isOpen = host.matches(':popover-open');
+
+      if (isOpen && (count === 0 || document.querySelector('.cdk-overlay-popover:popover-open'))) {
+        host.hidePopover();
+      }
+
+      if (count > 0 && !host.matches(':popover-open')) {
+        host.showPopover();
+      }
+    });
+  }
+
+  protected resumeWhenLeft(): void {
+    if (!this.host.matches(':hover') && !this.host.contains(this.host.ownerDocument.activeElement)) {
+      this.toast.resume();
+    }
+  }
 
   protected dismiss(id: string): void {
     this.toast.dismiss(id);

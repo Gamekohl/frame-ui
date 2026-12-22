@@ -1,5 +1,5 @@
 import { computed, signal } from '@angular/core';
-import { ThemeService } from '@frame-ui-ng/foundation';
+import { ThemeService } from '@frame-ui-ng/components/theme';
 
 import {
   DOCS_CUSTOM_COLOR_DEFAULTS,
@@ -233,10 +233,10 @@ export class DocsHeaderAppearanceState {
 
     if (mode === 'dark') {
       localStorage.setItem('theme', 'dark');
-      root.classList.add('dark');
+      this.themeService.setTheme('dark');
     } else {
       localStorage.removeItem('theme');
-      root.classList.remove('dark');
+      this.themeService.setTheme('light');
     }
 
     if (this.selectedPalette() === 'custom') {

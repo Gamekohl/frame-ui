@@ -1,77 +1,69 @@
-@import './_vars.css';
-
-[frAlert] {
+.frame-alert {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--frame-alert-root-gap, 0.75rem);
+  gap: var(--frame-density-gap-sm);
   align-items: start;
-  border: 1px solid var(--frame-alert-root-border, var(--frame-border));
-  border-radius: var(--frame-alert-root-radius);
-  background: var(--frame-alert-root-bg, var(--frame-surface));
-  /* box-shadow: var(--frame-alert-root-shadow, none); */
-  color: var(--frame-alert-root-color, var(--frame-surface-foreground));
-  padding-block: var(--frame-alert-root-padding-y, 1rem);
-  padding-inline: var(--frame-alert-root-padding-x, 1rem);
+  border: 1px solid var(--frame-alert-border, transparent);
+  border-inline-start: 5px solid var(--frame-alert-border, var(--frame-foreground));
+  border-radius: var(--frame-alert-radius, var(--frame-radius-md));
+  background: var(--frame-alert-bg, color-mix(in srgb, var(--frame-foreground) 5%, var(--frame-surface)));
+  color: var(--frame-alert-color, var(--frame-surface-foreground));
+  padding-block: var(--frame-alert-padding, var(--frame-density-panel-padding-md));
+  padding-inline: var(--frame-alert-padding, var(--frame-density-panel-padding-md));
 }
 
-[frAlertIcon] {
+.frame-alert__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   grid-column: 1;
   grid-row: 1;
-  inline-size: var(--frame-alert-root-icon-size, 1rem);
-  block-size: var(--frame-alert-root-icon-size, 1rem);
+  /* ng-icon sizes itself from this; its own size input still wins. */
+  --ng-icon__size: var(--frame-alert-icon-size, 1rem);
+  inline-size: var(--frame-alert-icon-size, 1rem);
+  block-size: var(--frame-alert-icon-size, 1rem);
   margin-block-start: 0.125rem;
   flex: 0 0 auto;
   margin-right: 0.125rem;
 }
 
-[frAlert] > :not([frAlertIcon]) {
+.frame-alert > :not(.frame-alert__icon) {
   grid-column: 2;
   min-width: 0;
 }
 
-[frAlert][data-variant='destructive'] {
-  background: var(--frame-alert-root-destructive-bg, color-mix(in srgb, var(--frame-destructive) 10%, var(--frame-surface)));
-  border-color: var(--frame-alert-root-destructive-border, color-mix(in srgb, var(--frame-destructive) 28%, var(--frame-border)));
-  color: var(--frame-alert-root-destructive-color, var(--frame-surface-foreground));
+.frame-alert[data-variant='destructive'] {
+  border-inline-start-color: var(--frame-alert-border, var(--frame-destructive));
 }
 
-[frAlert][data-variant='success'] {
-  background: var(--frame-alert-root-success-bg, color-mix(in srgb, var(--frame-success) 10%, var(--frame-surface)));
-  border-color: var(--frame-alert-root-success-border, color-mix(in srgb, var(--frame-success) 28%, var(--frame-border)));
-  color: var(--frame-alert-root-success-color, var(--frame-surface-foreground));
+.frame-alert[data-variant='success'] {
+  border-inline-start-color: var(--frame-alert-border, var(--frame-success));
 }
 
-[frAlert][data-variant='danger'] {
-  background: var(--frame-alert-root-danger-bg, color-mix(in srgb, var(--frame-warning) 10%, var(--frame-surface)));
-  border-color: var(--frame-alert-root-danger-border, color-mix(in srgb, var(--frame-warning) 30%, var(--frame-border)));
-  color: var(--frame-alert-root-danger-color, var(--frame-surface-foreground));
+.frame-alert[data-variant='danger'] {
+  border-inline-start-color: var(--frame-alert-border, var(--frame-warning));
 }
 
-[frAlert][data-variant='info'] {
-  background: var(--frame-alert-root-info-bg, color-mix(in srgb, var(--frame-info) 10%, var(--frame-surface)));
-  border-color: var(--frame-alert-root-info-border, color-mix(in srgb, var(--frame-info) 28%, var(--frame-border)));
-  color: var(--frame-alert-root-info-color, var(--frame-surface-foreground));
+.frame-alert[data-variant='info'] {
+  border-inline-start-color: var(--frame-alert-border, var(--frame-info));
 }
 
-[frAlertTitle] {
+.frame-alert__title {
   margin: 0;
-  font-size: var(--frame-alert-title-font-size, 0.9375rem);
-  font-weight: var(--frame-alert-title-font-weight, 600);
+  font-size: 0.9375rem;
+  font-weight: 700;
   line-height: 1.2;
 }
 
-[frAlertDescription] {
-  color: var(--frame-alert-description-color, var(--frame-muted-foreground));
-  font-size: var(--frame-alert-description-font-size, 0.875rem);
-  line-height: var(--frame-alert-description-line-height, 1.5);
+.frame-alert__description {
+  color: var(--frame-muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.65;
 }
 
-[frAlert][data-variant='destructive'] [frAlertDescription],
-[frAlert][data-variant='success'] [frAlertDescription],
-[frAlert][data-variant='danger'] [frAlertDescription],
-[frAlert][data-variant='info'] [frAlertDescription] {
+.frame-alert[data-variant='destructive'] .frame-alert__description,
+.frame-alert[data-variant='success'] .frame-alert__description,
+.frame-alert[data-variant='danger'] .frame-alert__description,
+.frame-alert[data-variant='info'] .frame-alert__description {
   color: color-mix(in srgb, currentColor 72%, var(--frame-muted-foreground));
 }

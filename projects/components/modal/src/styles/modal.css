@@ -1,12 +1,10 @@
-@import "./_vars.css";
-
 .cdk-overlay-backdrop.frame-modal__backdrop {
-  backdrop-filter: blur(var(--frame-modal-backdrop-blur));
-  background: var(--frame-modal-backdrop-bg);
+  backdrop-filter: blur(3px);
+  background: var(--frame-modal-backdrop, rgb(0 0 0 / 0.52));
 }
 
 .cdk-global-overlay-wrapper:has(.frame-modal__overlay-pane) {
-  z-index: var(--frame-modal-z-index);
+  z-index: 1000;
 }
 
 .frame-modal__overlay-pane .cdk-dialog-container {
@@ -24,13 +22,13 @@
   max-height: 80dvh;
   width: min(calc(100vw - 2rem), 32rem);
   flex-direction: column;
-  gap: var(--frame-modal-gap);
+  gap: var(--frame-modal-gap, var(--frame-density-gap-xl));
   overflow: hidden;
-  border: 1px solid var(--frame-modal-border);
-  border-radius: var(--frame-modal-radius);
-  background: var(--frame-modal-bg);
-  box-shadow: var(--frame-modal-shadow);
-  color: var(--frame-modal-color);
+  border: 1px solid var(--frame-modal-border, var(--frame-border));
+  border-radius: var(--frame-modal-radius, var(--frame-radius-lg));
+  background: var(--frame-modal-bg, var(--frame-background));
+  box-shadow: var(--frame-modal-shadow, var(--frame-shadow-lg));
+  color: var(--frame-modal-color, var(--frame-foreground));
   animation: frame-modal-enter 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -61,7 +59,7 @@
 }
 
 .frame-modal__panel[data-scrollable] {
-  height: var(--frame-modal-scrollable-height);
+  height: min(calc(100dvh - 2rem), 28rem);
   min-height: 0;
 }
 
@@ -72,7 +70,7 @@
 .frame-modal__header,
 .frame-modal__body,
 .frame-modal__footer {
-  padding-inline: var(--frame-modal-padding);
+  padding-inline: var(--frame-modal-padding, var(--frame-density-panel-padding-lg));
 }
 
 .frame-modal__header {
@@ -80,9 +78,9 @@
   flex: 0 0 auto;
   gap: 0.375rem;
   border-block-end: 1px solid var(--frame-frame-line-muted);
-  padding-block-start: var(--frame-modal-padding);
+  padding-block-start: var(--frame-modal-padding, var(--frame-density-panel-padding-lg));
   padding-block-end: 1rem;
-  padding-inline-end: calc(var(--frame-modal-padding) + 2rem);
+  padding-inline-end: calc(var(--frame-modal-padding, var(--frame-density-panel-padding-lg)) + 2rem);
 }
 
 .frame-modal__body {
@@ -97,7 +95,7 @@
   flex: 1 1 auto;
   overflow: auto;
   overscroll-behavior: contain;
-  padding-block-end: var(--frame-modal-padding);
+  padding-block-end: var(--frame-modal-padding, var(--frame-density-panel-padding-lg));
 }
 
 .frame-modal__footer {
@@ -108,7 +106,7 @@
   gap: 0.625rem;
   border-block-start: 1px solid var(--frame-frame-line-muted);
   padding-block-start: 1rem;
-  padding-block-end: var(--frame-modal-padding);
+  padding-block-end: var(--frame-modal-padding, var(--frame-density-panel-padding-lg));
 }
 
 .frame-modal__panel[data-confirm-modal] .frame-modal__footer {
@@ -117,24 +115,24 @@
 
 .frame-modal__panel[data-sticky-footer] .frame-modal__footer {
   flex: 0 0 auto;
-  border-block-start: 1px solid var(--frame-modal-border);
-  background: color-mix(in srgb, var(--frame-modal-bg) 92%, transparent);
+  border-block-start: 1px solid var(--frame-modal-border, var(--frame-border));
+  background: color-mix(in srgb, var(--frame-modal-bg, var(--frame-background)) 92%, transparent);
   padding-block-start: 1rem;
   backdrop-filter: blur(12px);
 }
 
 .frame-modal__title {
   margin: 0;
-  color: var(--frame-modal-color);
+  color: var(--frame-modal-color, var(--frame-foreground));
   font-size: 1.125rem;
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0;
 }
 
 .frame-modal__description {
   margin: 0;
-  color: var(--frame-modal-muted-color);
+  color: var(--frame-muted-foreground);
   font-size: 0.875rem;
   line-height: 1.5;
 }
@@ -148,9 +146,9 @@
   height: 2rem;
   place-items: center;
   border: 1px solid var(--frame-frame-line-muted);
-  border-radius: var(--frame-modal-close-radius);
-  background: var(--frame-modal-close-bg);
-  color: var(--frame-modal-close-color);
+  border-radius: var(--frame-radius-sm);
+  background: transparent;
+  color: var(--frame-muted-foreground);
   cursor: pointer;
   font: inherit;
   line-height: 1;
@@ -161,8 +159,8 @@
 }
 
 .frame-modal__close:hover {
-  background: var(--frame-modal-close-hover-bg);
-  color: var(--frame-modal-close-hover-color);
+  background: var(--frame-muted);
+  color: var(--frame-foreground);
 }
 
 .frame-modal__close:active {

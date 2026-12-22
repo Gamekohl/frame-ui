@@ -1,6 +1,4 @@
-@import "./_vars.css";
-
-frame-hover-card {
+.frame-hover-card {
   display: inline-block;
 }
 
@@ -8,24 +6,25 @@ frame-hover-card {
   display: inline-flex;
 }
 
-[frHoverCardTrigger] {
+/* `:where` keeps the pointer of a button or link that is also a trigger. */
+:where(.frame-hover-card__trigger) {
   cursor: default;
 }
 
 .frame-hover-card__content {
   display: grid;
-  gap: var(--frame-hover-card-content-gap);
-  width: var(--frame-hover-card-content-width);
-  max-width: min(var(--frame-hover-card-content-width), calc(100vw - 2rem));
-  border: 1px solid var(--frame-hover-card-content-border);
-  border-radius: var(--frame-hover-card-content-radius);
-  background: var(--frame-hover-card-content-bg);
-  box-shadow: var(--frame-hover-card-content-shadow);
-  color: var(--frame-hover-card-content-color);
-  padding: var(--frame-hover-card-content-padding);
+  gap: var(--frame-density-gap-lg);
+  width: var(--frame-hover-card-width, 20rem);
+  max-width: min(var(--frame-hover-card-width, 20rem), calc(100vw - 2rem));
+  border: 1px solid var(--frame-hover-card-border, var(--frame-border));
+  border-radius: var(--frame-hover-card-radius, var(--frame-radius-md));
+  background: var(--frame-hover-card-bg, var(--frame-surface));
+  box-shadow: var(--frame-hover-card-shadow, var(--frame-shadow-md));
+  color: var(--frame-hover-card-color, var(--frame-surface-foreground));
+  padding: var(--frame-hover-card-padding, var(--frame-density-panel-padding-md));
   outline: none;
   transform-origin: var(--frame-hover-card-transform-origin, center);
-  animation: frame-hover-card-in var(--frame-hover-card-motion-duration) var(--frame-hover-card-motion-easing);
+  animation: frame-hover-card-in 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .frame-hover-card-overlay--top .frame-hover-card__content {
@@ -45,28 +44,28 @@ frame-hover-card {
 }
 
 .frame-hover-card__title {
-  color: var(--frame-hover-card-title-color);
-  font-size: var(--frame-hover-card-title-font-size);
-  font-weight: var(--frame-hover-card-title-font-weight);
+  color: var(--frame-foreground);
+  font-size: 0.875rem;
+  font-weight: 700;
   line-height: 1.2;
 }
 
 .frame-hover-card__description {
-  color: var(--frame-hover-card-description-color);
-  font-size: var(--frame-hover-card-description-font-size);
+  color: var(--frame-muted-foreground);
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 
 .frame-hover-card__meta {
-  color: var(--frame-hover-card-meta-color);
-  font-size: var(--frame-hover-card-meta-font-size);
+  color: var(--frame-muted-foreground);
+  font-size: 0.75rem;
   line-height: 1.35;
 }
 
 @keyframes frame-hover-card-in {
   from {
     opacity: 0;
-    transform: translateY(var(--frame-hover-card-motion-distance)) scale(var(--frame-hover-card-motion-scale));
+    transform: translateY(0.25rem) scale(0.96);
   }
 
   to {

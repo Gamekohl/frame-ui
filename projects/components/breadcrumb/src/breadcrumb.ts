@@ -1,4 +1,6 @@
-import { Component, Directive, input } from '@angular/core';
+import { Component, Directive, inject, input, ChangeDetectionStrategy } from '@angular/core';
+
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
 
 /** Breadcrumb navigation landmark. */
 @Directive({
@@ -55,7 +57,7 @@ export class FrBreadcrumbPage {}
   host: {
     class: 'frame-breadcrumb__separator',
     'aria-hidden': 'true',
-    'role': 'presentation',
+    role: 'presentation',
   },
 })
 export class FrBreadcrumbSeparator {}
@@ -65,8 +67,9 @@ export class FrBreadcrumbSeparator {}
   selector: '[frBreadcrumbEllipsis], frame-breadcrumb-ellipsis',
   host: {
     class: 'frame-breadcrumb__ellipsis',
-    'role': 'presentation',
+    role: 'presentation',
   },
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
       <circle cx="5" cy="12" r="1.75"></circle>
@@ -77,6 +80,5 @@ export class FrBreadcrumbSeparator {}
   `,
 })
 export class FrBreadcrumbEllipsis {
-  readonly label = input('More pages');
+  readonly label = input(inject(FRAME_UI_CONFIG).labels.morePages);
 }
-

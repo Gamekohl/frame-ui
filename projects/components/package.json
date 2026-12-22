@@ -1,6 +1,6 @@
 {
   "name": "@frame-ui-ng/components",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "description": "Angular components for FrameUI.",
   "license": "MIT",
   "repository": {
@@ -22,11 +22,10 @@
     "access": "public"
   },
   "peerDependencies": {
-    "@angular/cdk": ">=21.0.0 <22.0.0",
-    "@angular/common": ">=21.0.0 <22.0.0",
-    "@angular/core": ">=21.0.0 <22.0.0",
-    "@angular/forms": ">=21.0.0 <22.0.0",
-    "@frame-ui-ng/foundation": "1.1.0",
+    "@angular/cdk": ">=22.0.0 <23.0.0",
+    "@angular/common": ">=22.0.0 <23.0.0",
+    "@angular/core": ">=22.0.0 <23.0.0",
+    "@angular/forms": ">=22.0.0 <23.0.0",
     "rxjs": "^7.8.0"
   },
   "dependencies": {
@@ -37,18 +36,12 @@
       "style": "./styles.css",
       "default": "./styles.css"
     },
-    "./styles/components.css": {
-      "style": "./styles/components.css",
-      "default": "./styles/components.css"
-    },
-    "./styles/corner-handles.css": {
-      "style": "./styles/corner-handles.css",
-      "default": "./styles/corner-handles.css"
+    "./styles/*.css": {
+      "style": "./styles/*.css",
+      "default": "./styles/*.css"
     }
   },
   "sideEffects": [
-    "./styles.css",
-    "./styles/components.css",
-    "./styles/corner-handles.css"
+    "**/*.css"
   ]
 }

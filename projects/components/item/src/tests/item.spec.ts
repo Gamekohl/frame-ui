@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import {
@@ -23,6 +23,7 @@ import {
     FrItemSeparator,
     FrItemTitle,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frItemGroup>
       <a frItem variant="outline" size="sm" interactive href="/docs">

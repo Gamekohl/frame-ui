@@ -1,130 +1,108 @@
-@import './_vars.css';
-
-[frResizablePanelGroup],
-frame-resizable-panel-group {
+.frame-resizable {
   box-sizing: border-box;
   display: flex;
   overflow: hidden;
-  min-inline-size: var(--frame-resizable-panel-min-size);
-  min-block-size: var(--frame-resizable-panel-min-size);
-  border: 1px solid var(--frame-resizable-border);
-  border-radius: var(--frame-resizable-radius);
-  background: var(--frame-resizable-bg);
-  color: var(--frame-resizable-color);
+  min-inline-size: 0;
+  min-block-size: 0;
+  border: 1px solid var(--frame-resizable-border, var(--frame-border));
+  border-radius: var(--frame-resizable-radius, var(--frame-radius-lg));
+  background: var(--frame-resizable-bg, var(--frame-surface));
+  color: var(--frame-foreground);
 }
 
-[frResizablePanelGroup][data-orientation='vertical'],
-frame-resizable-panel-group[data-orientation='vertical'] {
+.frame-resizable[data-orientation='vertical'] {
   flex-direction: column;
 }
 
-[frResizablePanel],
-frame-resizable-panel {
+.frame-resizable__panel {
   box-sizing: border-box;
   position: relative;
   overflow: auto;
-  min-inline-size: var(--frame-resizable-panel-min-size);
-  min-block-size: var(--frame-resizable-panel-min-size);
+  min-inline-size: 0;
+  min-block-size: 0;
 }
 
-[frResizablePanel]:not([data-no-padding]),
-frame-resizable-panel:not([data-no-padding]) {
-  padding: var(--frame-resizable-panel-padding);
+.frame-resizable__panel:not([data-no-padding]) {
+  padding: var(--frame-density-panel-padding-md);
 }
 
-[frResizablePanel][data-collapsed],
-frame-resizable-panel[data-collapsed] {
+.frame-resizable__panel[data-collapsed] {
   overflow: hidden;
 }
 
-[frResizablePanel][data-collapsed]:not([data-no-padding]),
-frame-resizable-panel[data-collapsed]:not([data-no-padding]) {
+.frame-resizable__panel[data-collapsed]:not([data-no-padding]) {
   padding: 0;
 }
 
-[frResizableHandle],
-frame-resizable-handle {
+.frame-resizable__handle {
   position: relative;
   display: grid;
   place-items: center;
-  flex: 0 0 var(--frame-resizable-handle-size);
+  flex: 0 0 var(--frame-resizable-handle-size, 0.625rem);
   align-self: stretch;
   border: 0;
-  background: var(--frame-resizable-handle-bg);
+  background: linear-gradient(var(--frame-border)) center / 1px 100% no-repeat;
   cursor: col-resize;
   outline: none;
   touch-action: none;
   transition:
-    background-color var(--frame-resizable-transition-duration) var(--frame-resizable-transition-easing),
-    box-shadow var(--frame-resizable-transition-duration) var(--frame-resizable-transition-easing);
+    background-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
-[frResizableHandle]::before,
-frame-resizable-handle::before {
+.frame-resizable__handle::before {
   content: '';
   position: absolute;
   inset-block: 0;
-  inline-size: var(--frame-resizable-handle-hit-size);
+  inline-size: 1rem;
 }
 
-[frResizableHandle][data-orientation='vertical'],
-frame-resizable-handle[data-orientation='vertical'] {
-  flex-basis: var(--frame-resizable-handle-size);
+.frame-resizable__handle[data-orientation='vertical'] {
+  flex-basis: var(--frame-resizable-handle-size, 0.625rem);
   inline-size: auto;
-  block-size: var(--frame-resizable-handle-size);
+  block-size: var(--frame-resizable-handle-size, 0.625rem);
+  background-size: 100% 1px;
   cursor: row-resize;
 }
 
-[frResizableHandle][data-orientation='vertical']::before,
-frame-resizable-handle[data-orientation='vertical']::before {
+.frame-resizable__handle[data-orientation='vertical']::before {
   inset-inline: 0;
   inset-block: auto;
-  block-size: var(--frame-resizable-handle-hit-size);
+  block-size: 1rem;
   inline-size: auto;
 }
 
-[frResizableHandle]::after,
-frame-resizable-handle::after {
+.frame-resizable__handle::after {
   content: '';
   display: block;
-  inline-size: var(--frame-resizable-handle-indicator-thickness);
-  block-size: var(--frame-resizable-handle-indicator-size);
-  border-radius: var(--frame-radius-full);
-  background: var(--frame-resizable-handle-indicator-bg);
+  inline-size: 0.25rem;
+  block-size: 2rem;
+  border-radius: var(--frame-radius-sm);
+  background: var(--frame-border-strong);
   opacity: 0;
   transition:
-    opacity var(--frame-resizable-transition-duration) var(--frame-resizable-transition-easing),
-    background-color var(--frame-resizable-transition-duration) var(--frame-resizable-transition-easing);
+    opacity 150ms ease,
+    background-color 150ms ease;
 }
 
-[frResizableHandle][data-orientation='vertical']::after,
-frame-resizable-handle[data-orientation='vertical']::after {
-  inline-size: var(--frame-resizable-handle-indicator-size);
-  block-size: var(--frame-resizable-handle-indicator-thickness);
+.frame-resizable__handle[data-orientation='vertical']::after {
+  inline-size: 2rem;
+  block-size: 0.25rem;
 }
 
-[frResizableHandle][data-handle]::after,
-frame-resizable-handle[data-handle]::after {
+.frame-resizable__handle[data-handle]::after {
   opacity: 1;
 }
 
-[frResizableHandle]:where(:hover, [data-dragging]),
-frame-resizable-handle:where(:hover, [data-dragging]) {
-  background: var(--frame-resizable-handle-hover-bg);
+.frame-resizable__handle:where(:hover, [data-dragging]) {
+  background-color: color-mix(in srgb, var(--frame-foreground) 8%, transparent);
 }
 
-[frResizableHandle][data-dragging],
-frame-resizable-handle[data-dragging] {
-  background: var(--frame-resizable-handle-active-bg);
+.frame-resizable__handle[data-dragging] {
+  background-color: var(--frame-resizable-handle-active-bg, color-mix(in srgb, var(--frame-foreground) 14%, transparent));
 }
 
-[frResizableHandle]:focus-visible,
-frame-resizable-handle:focus-visible {
-  box-shadow: var(--frame-resizable-handle-focus-shadow);
-}
-
-[frResizableHandle][data-disabled],
-frame-resizable-handle[data-disabled] {
+.frame-resizable__handle[data-disabled] {
   cursor: not-allowed;
   opacity: 0.6;
 }

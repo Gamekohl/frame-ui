@@ -7,7 +7,6 @@ import {
   tablerBuildingStore,
   tablerChartAreaLine,
   tablerCheck,
-  tablerChevronDown,
   tablerCode,
   tablerCoffee,
   tablerComponents,
@@ -16,6 +15,7 @@ import {
   tablerHome,
   tablerLayoutBoard,
   tablerLayoutDashboard,
+  tablerMenu2,
   tablerPalette,
   tablerSearch,
   tablerSettings,
@@ -24,6 +24,7 @@ import {
   tablerSunMoon,
   tablerTools,
   tablerUsers,
+  tablerX,
 } from '@ng-icons/tabler-icons';
 
 export const DOCS_HEADER_ICONS = {
@@ -34,7 +35,6 @@ export const DOCS_HEADER_ICONS = {
   tablerBrandGithub,
   tablerBuildingStore,
   tablerCheck,
-  tablerChevronDown,
   tablerCode,
   tablerCoffee,
   tablerComponents,
@@ -44,6 +44,7 @@ export const DOCS_HEADER_ICONS = {
   tablerHome,
   tablerLayoutBoard,
   tablerLayoutDashboard,
+  tablerMenu2,
   tablerPalette,
   tablerSearch,
   tablerSettings,
@@ -52,4 +53,5 @@ export const DOCS_HEADER_ICONS = {
   tablerSunMoon,
   tablerTools,
   tablerUsers,
+  tablerX,
 };

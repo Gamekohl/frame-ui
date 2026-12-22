@@ -1,6 +1,5 @@
 import { Injectable, inject } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { codeToHtml } from 'shiki';
 
 import {
   DocsCodeLanguage,
@@ -52,6 +51,7 @@ export class CodeHighlightService {
       return cached;
     }
 
+    const { codeToHtml } = await import('shiki/bundle/web');
     const html = await codeToHtml(code, {
       lang: language,
       themes: {

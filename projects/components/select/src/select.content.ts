@@ -40,7 +40,7 @@ export class FrSelectContent extends FrDropdownMenuContent {
 
   readonly position = input<FrSelectPosition>('item-aligned');
 
-  select: FrSelect | null = null;
+  select: FrSelect<unknown> | null = null;
 
   constructor() {
     super();
@@ -108,6 +108,7 @@ export class FrSelectContent extends FrDropdownMenuContent {
   hostDirectives: [FrDropdownMenuPanel],
   host: {
     class: 'frame-select__content',
+    '[attr.role]': '"listbox"',
     '[attr.data-position]': 'content.position()',
     '[style.min-width.px]': 'content.panelMinWidth()',
   },

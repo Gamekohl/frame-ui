@@ -1,4 +1,3 @@
-import { SelectionModel } from '@angular/cdk/collections';
 import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -30,7 +29,7 @@ import { FrPaginationModule } from '@frame-ui-ng/components/pagination';
 import { FrSelectModule } from '@frame-ui-ng/components/select';
 import { FrSheetModule, FrSheetService } from '@frame-ui-ng/components/sheet';
 import { FrSidebarModule } from '@frame-ui-ng/components/sidebar';
-import { FrTableModule } from '@frame-ui-ng/components/table';
+import { FrTableModule, FrTableSortState, frSortRows } from '@frame-ui-ng/components/table';
 import { FrTabsModule } from '@frame-ui-ng/components/tabs';
 import { FrTooltipModule } from '@frame-ui-ng/components/tooltip';
 import { FrToastModule, FrToastService } from '@frame-ui-ng/components/toast';
@@ -193,7 +192,8 @@ export class ProductCatalogTemplatePage {
   protected readonly statusFilter = signal('All status');
   protected readonly stockFilter = signal('All stock');
   protected readonly recentlyChangedProductId = signal<number | null>(null);
-  protected readonly selection = new SelectionModel<number>(true);
+  protected readonly selected = signal<readonly number[]>([]);
+  protected readonly sort = signal<FrTableSortState | null>(null);
 
   protected readonly selectedProduct = computed(
     () =>
@@ -228,6 +228,9 @@ export class ProductCatalogTemplatePage {
   protected readonly displayedProducts = computed(() =>
     this.viewMode() === 'attention' ? this.attentionProducts() : this.filteredProducts(),
   );
+
+  protected readonly sortedProducts = computed(() => frSortRows(this.displayedProducts(), this.sort()));
+  protected readonly visibleProductIds = computed(() => this.displayedProducts().map((item) => item.id));
 
   protected readonly metrics = computed(() => {
     const products = this.products();
@@ -492,27 +495,6 @@ export class ProductCatalogTemplatePage {
 
       this.scheduleBulkRestock(selectedProducts, result as ProductRestockValue);
     });
-  }
-
-  protected toggleAllVisible(): void {
-    const visibleIds = this.displayedProducts().map((product) => product.id);
-
-    if (this.allVisibleSelected()) {
-      visibleIds.forEach((id) => this.selection.deselect(id));
-      return;
-    }
-
-    visibleIds.forEach((id) => this.selection.select(id));
-  }
-
-  protected allVisibleSelected(): boolean {
-    const visibleIds = this.displayedProducts().map((product) => product.id);
-
-    return visibleIds.length > 0 && visibleIds.every((id) => this.selection.isSelected(id));
-  }
-
-  protected headerSelectionIndeterminate(): boolean {
-    return this.selection.hasValue() && !this.allVisibleSelected();
   }
 
   protected stockState(product: CatalogProduct): StockState {
@@ -848,18 +830,12 @@ export class ProductCatalogTemplatePage {
       status: 'Archived',
       visibility: 'Hidden',
     });
-    this.selection.deselect(product.id);
+    this.selected.update((ids) => ids.filter((id) => id !== product.id));
     this.markChanged(product.id, `${product.name} was archived.`, 'Archived product');
   }
 
-  private selectedIds(): number[] {
-    return this.selection.selected;
-  }
-
   private selectedProducts(): CatalogProduct[] {
-    const selectedIds = this.selectedIds();
-
-    return this.products().filter((product) => selectedIds.includes(product.id));
+    return this.products().filter((product) => this.selected().includes(product.id));
   }
 
   private finishBulkAction(message: string, action = 'Updated selected products'): void {
@@ -880,8 +856,8 @@ export class ProductCatalogTemplatePage {
       ipAddress: 'Current session',
       changes: [],
     });
-    this.recentlyChangedProductId.set(this.selection.selected[0] ?? null);
-    this.selection.clear();
+    this.recentlyChangedProductId.set(this.selected()[0] ?? null);
+    this.selected.set([]);
     this.toast.success(message);
   }
 

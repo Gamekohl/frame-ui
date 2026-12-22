@@ -130,8 +130,6 @@ const customStylingCss = `.docs-item-featured {
   --frame-item-bg: color-mix(in srgb, var(--frame-primary) 10%, var(--frame-surface));
   --frame-item-border: color-mix(in srgb, var(--frame-primary) 24%, var(--frame-border));
   --frame-item-radius: var(--frame-radius-lg);
-  --frame-item-media-bg: var(--frame-primary);
-  --frame-item-media-color: var(--frame-primary-foreground);
 }`;
 
 const rtlHtml = `<div dir="rtl">
@@ -166,7 +164,7 @@ export const ITEM_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add item',
+      code: 'npx @frame-ui-ng/cli info item',
     },
     manual: {
       steps: [
@@ -207,8 +205,6 @@ export const ITEM_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'item-tokens',
     title: 'Token Inspector',
-    description:
-      'Inspect the item root, grouped surface, media, content, text, actions, footer, and separator tokens.',
     preview: {
       component: DocsItemPreviewComponent,
       inputs: {
@@ -221,95 +217,48 @@ export const ITEM_DOC: ComponentDoc = {
           id: 'item-root',
           label: 'Item',
           selector: '[data-token-target="item-root"]',
-          description:
-            'The item root controls row layout, spacing, radius, border, surface, hover state, focus ring, and disabled opacity.',
           tokens: [
             '--frame-item-gap',
             '--frame-item-padding',
-            '--frame-item-radius',
             '--frame-item-bg',
             '--frame-item-color',
-            '--frame-item-border',
             '--frame-item-hover-bg',
-            '--frame-item-hover-color',
-            '--frame-item-focus-shadow',
-            '--frame-item-disabled-opacity',
           ],
         },
         {
           id: 'item-group',
           label: 'Group',
           selector: '[data-token-target="item-group"]',
-          description:
-            'Groups wrap related items in a shared bordered surface and reuse the item radius and border tokens.',
-          tokens: ['--frame-item-radius', '--frame-item-outline-border'],
+          tokens: [
+            '--frame-item-radius',
+          ],
         },
         {
           id: 'item-media',
           label: 'Media',
           selector: '[data-token-target="item-media"]',
-          description:
-            'Media tokens size and style the leading icon, image, or avatar container.',
           tokens: [
             '--frame-item-media-size',
-            '--frame-item-media-radius',
-            '--frame-item-media-bg',
-            '--frame-item-media-color',
-            '--frame-item-media-icon-size',
           ],
-        },
-        {
-          id: 'item-content',
-          label: 'Content',
-          selector: '[data-token-target="item-content"]',
-          description:
-            'Content tokens define the vertical rhythm for title, description, header, and footer areas.',
-          tokens: ['--frame-item-content-gap', '--frame-item-header-gap', '--frame-item-footer-gap'],
-        },
-        {
-          id: 'item-title',
-          label: 'Title',
-          selector: '[data-token-target="item-title"]',
-          description: 'Title tokens tune the primary text treatment inside each item.',
-          tokens: [
-            '--frame-item-title-color',
-            '--frame-item-title-font-size',
-            '--frame-item-title-font-weight',
-          ],
-        },
-        {
-          id: 'item-description',
-          label: 'Description',
-          selector: '[data-token-target="item-description"]',
-          description: 'Description tokens tune secondary explanatory text inside each item.',
-          tokens: ['--frame-item-description-color', '--frame-item-description-font-size'],
-        },
-        {
-          id: 'item-actions',
-          label: 'Actions',
-          selector: '[data-token-target="item-actions"]',
-          description:
-            'Actions sit at the far inline edge and use a dedicated gap token for controls or metadata.',
-          tokens: ['--frame-item-actions-gap'],
         },
         {
           id: 'item-separator',
           label: 'Separator',
           selector: '[data-token-target="item-separator"]',
-          description: 'Separators divide grouped rows using the same outline border token.',
-          tokens: ['--frame-item-padding', '--frame-item-outline-border'],
+          tokens: [
+            '--frame-item-padding',
+          ],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override item tokens locally to tune row density, media treatment, hover states, and grouped surfaces without changing the markup.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview customizes the item surface, radius, and media treatment.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsItemPreviewComponent,
         inputs: {
@@ -317,9 +266,7 @@ export const ITEM_DOC: ComponentDoc = {
             mode: 'basic',
             style: `--frame-item-bg: color-mix(in srgb, var(--frame-primary) 10%, var(--frame-surface));
 --frame-item-border: color-mix(in srgb, var(--frame-primary) 24%, var(--frame-border));
---frame-item-radius: var(--frame-radius-lg);
---frame-item-media-bg: var(--frame-primary);
---frame-item-media-color: var(--frame-primary-foreground);`,
+--frame-item-radius: var(--frame-radius-lg);`,
           },
         },
       },
@@ -462,41 +409,15 @@ export const ITEM_DOC: ComponentDoc = {
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to customize item spacing, variants, media, typography, actions, and compact sizes.',
   tokens: `
-  --frame-item-gap: 0.875rem;
-  --frame-item-padding: 1rem;
-  --frame-item-radius: var(--frame-radius-lg);
   --frame-item-bg: transparent;
-  --frame-item-color: var(--frame-foreground);
   --frame-item-border: transparent;
-  --frame-item-outline-border: var(--frame-border);
-  --frame-item-muted-bg: var(--frame-muted);
-  --frame-item-hover-bg: var(--frame-accent);
-  --frame-item-hover-color: var(--frame-accent-foreground);
-  --frame-item-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-ring) 24%, transparent);
-  --frame-item-disabled-opacity: 0.5;
-  --frame-item-content-gap: 0.25rem;
-  --frame-item-header-gap: 0.625rem;
-  --frame-item-footer-gap: 0.5rem;
-  --frame-item-actions-gap: 0.5rem;
+  --frame-item-color: var(--frame-foreground);
+  --frame-item-radius: var(--frame-radius-lg);
+  --frame-item-padding: var(--frame-density-panel-padding-md);
+  --frame-item-gap: var(--frame-density-gap-lg);
   --frame-item-media-size: 2.5rem;
-  --frame-item-media-radius: var(--frame-radius-md);
-  --frame-item-media-bg: var(--frame-muted);
-  --frame-item-media-color: var(--frame-muted-foreground);
-  --frame-item-media-icon-size: 1.25rem;
-  --frame-item-title-color: var(--frame-foreground);
-  --frame-item-title-font-size: 0.9375rem;
-  --frame-item-title-font-weight: 600;
-  --frame-item-description-color: var(--frame-muted-foreground);
-  --frame-item-description-font-size: 0.875rem;
-  --frame-item-sm-padding: 0.75rem;
-  --frame-item-sm-media-size: 2rem;
-  --frame-item-sm-title-font-size: 0.875rem;
-  --frame-item-xs-padding: 0.5rem;
-  --frame-item-xs-media-size: 1.75rem;
-  --frame-item-xs-title-font-size: 0.8125rem;
+  --frame-item-hover-bg: var(--frame-accent);
   `,
 };
 

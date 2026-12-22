@@ -5,10 +5,6 @@
   "compilerOptions": {
     "strict": true,
     "paths": {
-      "@frame-ui-ng/foundation": [
-        "./projects/foundation/src/public-api.ts",
-        "./dist/foundation"
-      ],
       "@frame-ui-ng/components": [
         "./projects/components/public-api.ts",
         "./dist/components"
@@ -60,11 +56,18 @@
       ,"@frame-ui-ng/components/tabs": [         "./projects/components/tabs/public-api.ts",         "./dist/components/tabs"       ]
       ,"@frame-ui-ng/components/table": [         "./projects/components/table/public-api.ts",         "./dist/components/table"       ]
       ,"@frame-ui-ng/components/textarea": [         "./projects/components/textarea/public-api.ts",         "./dist/components/textarea"       ]
+      ,"@frame-ui-ng/components/theme": [         "./projects/components/theme/public-api.ts",         "./dist/components/theme"       ]
       ,"@frame-ui-ng/components/toggle": [         "./projects/components/toggle/public-api.ts",         "./dist/components/toggle"       ]
       ,"@frame-ui-ng/components/tooltip": [         "./projects/components/tooltip/public-api.ts",         "./dist/components/tooltip"       ]
       ,"@frame-ui-ng/components/toast": [         "./projects/components/toast/public-api.ts",         "./dist/components/toast"       ]
       ,"@frame-ui-ng/components/utils": [         "./projects/components/utils/public-api.ts",         "./dist/components/utils"       ]
       ,"@frame-ui-ng/components/virtual-scroll": [         "./projects/components/virtual-scroll/public-api.ts",         "./dist/components/virtual-scroll"       ]
+      ,"@frame-ui-ng/components/chip": [         "./projects/components/chip/public-api.ts",         "./dist/components/chip"       ]
+      ,"@frame-ui-ng/components/file-upload": [         "./projects/components/file-upload/public-api.ts",         "./dist/components/file-upload"       ]
+      ,"@frame-ui-ng/components/kbd": [         "./projects/components/kbd/public-api.ts",         "./dist/components/kbd"       ]
+      ,"@frame-ui-ng/components/number-input": [         "./projects/components/number-input/public-api.ts",         "./dist/components/number-input"       ]
+      ,"@frame-ui-ng/components/stepper": [         "./projects/components/stepper/public-api.ts",         "./dist/components/stepper"       ]
+      ,"@frame-ui-ng/components/tree": [         "./projects/components/tree/public-api.ts",         "./dist/components/tree"       ]
     },
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
@@ -86,18 +89,6 @@
   "files": [],
   "references": [
     {
-      "path": "./projects/foundation/tsconfig.lib.json"
-    },
-    {
-      "path": "./projects/foundation/tsconfig.spec.json"
-    },
-    {
-      "path": "./projects/playground/tsconfig.app.json"
-    },
-    {
-      "path": "./projects/playground/tsconfig.spec.json"
-    },
-    {
       "path": "./projects/components/tsconfig.lib.json"
     },
     {
@@ -114,9 +105,6 @@
     },
     {
       "path": "./projects/docs/tsconfig.spec.json"
-    },
-    {
-      "path": "./projects/ai-composer-eval/tsconfig.app.json"
     }
   ]
 }

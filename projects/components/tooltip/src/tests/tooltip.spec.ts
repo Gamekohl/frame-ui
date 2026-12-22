@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
@@ -6,6 +6,7 @@ import { FrTooltipDirective, FrTooltipShortcut } from '../tooltip';
 
 @Component({
   imports: [FrTooltipDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button [frTooltip]="tooltip()" [frTooltipArrow]="true" frTooltipSide="bottom" type="button">
       Save
@@ -18,11 +19,8 @@ class InlineTooltipHostComponent {
 
 @Component({
   imports: [FrTooltipDirective],
-  template: `
-    <button [frTooltip]="tooltip" disabled type="button">
-      Ship release
-    </button>
-  `,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: ` <button [frTooltip]="tooltip" disabled type="button">Ship release</button> `,
 })
 class DisabledInlineTooltipHostComponent {
   readonly tooltip = 'Every team member needs to approve.';
@@ -30,10 +28,9 @@ class DisabledInlineTooltipHostComponent {
 
 @Component({
   imports: [FrTooltipDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <button [frTooltip]="tooltip" [disabled]="disabled()" type="button">
-      Ship release
-    </button>
+    <button [frTooltip]="tooltip" [disabled]="disabled()" type="button">Ship release</button>
   `,
 })
 class DynamicDisabledInlineTooltipHostComponent {
@@ -43,6 +40,7 @@ class DynamicDisabledInlineTooltipHostComponent {
 
 @Component({
   imports: [FrTooltipDirective, FrTooltipShortcut],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button [frTooltip]="tip" type="button">Save</button>
 
@@ -53,6 +51,18 @@ class DynamicDisabledInlineTooltipHostComponent {
   `,
 })
 class TemplateTooltipHostComponent {}
+
+@Component({
+  imports: [FrTooltipDirective],
+  template: `
+    @if (visible()) {
+      <button frTooltip="Not available" disabled type="button">Ship release</button>
+    }
+  `,
+})
+class ConditionalDisabledTooltipHostComponent {
+  readonly visible = signal(true);
+}
 
 describe('FrTooltipDirective', () => {
   afterEach(() => {
@@ -76,7 +86,7 @@ describe('FrTooltipDirective', () => {
     expect(panel?.getAttribute('data-arrow')).toBe('');
     expect(panel?.getAttribute('data-side')).toBe('bottom');
     expect(trigger.getAttribute('aria-describedby')).toMatch(/^frame-tooltip-inline-/);
-    expect(trigger.getAttribute('data-state')).toBe('open');
+    expect(trigger.getAttribute('data-tooltip-state')).toBe('open');
   });
 
   it('aligns the arrow with the trigger center when the panel is shifted', async () => {
@@ -91,7 +101,9 @@ describe('FrTooltipDirective', () => {
     fixture.detectChanges();
 
     const panel = document.querySelector('.frame-tooltip__content') as HTMLElement;
-    const directive = fixture.debugElement.query(By.directive(FrTooltipDirective)).injector.get(FrTooltipDirective) as unknown as {
+    const directive = fixture.debugElement
+      .query(By.directive(FrTooltipDirective))
+      .injector.get(FrTooltipDirective) as unknown as {
       scheduleArrowPosition(side: 'bottom'): void;
     };
 
@@ -145,7 +157,7 @@ describe('FrTooltipDirective', () => {
     fixture.detectChanges();
 
     expect(document.querySelector('.frame-tooltip__content')).toBeNull();
-    expect(trigger.getAttribute('data-state')).toBe('closed');
+    expect(trigger.getAttribute('data-tooltip-state')).toBe('closed');
   });
 
   it('opens on focus and closes with escape', async () => {
@@ -154,7 +166,9 @@ describe('FrTooltipDirective', () => {
 
     const trigger = fixture.nativeElement.querySelector('button') as HTMLElement;
 
-    trigger.dispatchEvent(new FocusEvent('focusin'));
+    // Without a key press, a click from an earlier test makes :focus-visible false.
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    trigger.focus();
     fixture.detectChanges();
     await wait(0);
     fixture.detectChanges();
@@ -171,7 +185,9 @@ describe('FrTooltipDirective', () => {
     const fixture = TestBed.createComponent(DisabledInlineTooltipHostComponent);
     fixture.detectChanges();
 
-    const wrapper = fixture.nativeElement.querySelector('.frame-tooltip__disabled-trigger') as HTMLElement;
+    const wrapper = fixture.nativeElement.querySelector(
+      '.frame-tooltip__disabled-trigger',
+    ) as HTMLElement;
     const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
 
     wrapper.dispatchEvent(new MouseEvent('mouseenter'));
@@ -194,7 +210,9 @@ describe('FrTooltipDirective', () => {
     await wait(0);
     fixture.detectChanges();
 
-    const wrapper = fixture.nativeElement.querySelector('.frame-tooltip__disabled-trigger') as HTMLElement;
+    const wrapper = fixture.nativeElement.querySelector(
+      '.frame-tooltip__disabled-trigger',
+    ) as HTMLElement;
 
     wrapper.dispatchEvent(new MouseEvent('mouseenter'));
     fixture.detectChanges();
@@ -219,9 +237,22 @@ describe('FrTooltipDirective', () => {
 
     const shortcut = document.querySelector('[frTooltipShortcut]') as HTMLElement;
 
-    expect(document.querySelector('.frame-tooltip__content')?.textContent).toContain('Save current draft');
+    expect(document.querySelector('.frame-tooltip__content')?.textContent).toContain(
+      'Save current draft',
+    );
     expect(shortcut.classList.contains('frame-tooltip__shortcut')).toBe(true);
     expect(shortcut.textContent).toContain('Ctrl S');
+  });
+
+  it('removes the disabled-trigger wrapper on destroy', () => {
+    const fixture = TestBed.createComponent(ConditionalDisabledTooltipHostComponent);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.frame-tooltip__disabled-trigger')).not.toBeNull();
+
+    fixture.componentInstance.visible.set(false);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.frame-tooltip__disabled-trigger')).toBeNull();
   });
 });
 

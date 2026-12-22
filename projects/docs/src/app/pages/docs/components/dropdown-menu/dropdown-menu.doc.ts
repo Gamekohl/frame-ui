@@ -97,14 +97,12 @@ const inspectorConfig: DropdownMenuPreviewConfig = {
 const customStylingConfig: DropdownMenuPreviewConfig = {
   className: 'flex items-start justify-center',
   triggerLabel: 'Styled workspace menu',
-  style: `--frame-dropdown-menu-panel-radius: var(--frame-radius-lg);
---frame-dropdown-menu-panel-shadow: 0 24px 60px color-mix(in srgb, var(--frame-primary) 16%, transparent);
---frame-dropdown-menu-panel-padding: 0.375rem;
+  style: `--frame-dropdown-menu-radius: var(--frame-radius-lg);
+--frame-dropdown-menu-shadow: 0 24px 60px color-mix(in srgb, var(--frame-primary) 16%, transparent);
+--frame-dropdown-menu-padding: 0.375rem;
 --frame-dropdown-menu-item-height: 2.25rem;
---frame-dropdown-menu-item-radius: var(--frame-radius-lg);
---frame-dropdown-menu-item-hover-bg: yellow;
---frame-dropdown-menu-item-hover-color: color-mix(in srgb, var(--frame-primary) 55%, var(--frame-foreground));
---frame-dropdown-menu-label-color: color-mix(in srgb, var(--frame-primary) 45%, var(--frame-muted-foreground));`,
+--frame-dropdown-menu-active-bg: yellow;
+--frame-dropdown-menu-active-color: color-mix(in srgb, var(--frame-primary) 55%, var(--frame-foreground));`,
   items: shortcutsItems,
 };
 
@@ -126,7 +124,7 @@ export const DROPDOWN_MENU_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add dropdown-menu',
+      code: 'npx @frame-ui-ng/cli info dropdown-menu',
     },
     manual: {
       steps: [
@@ -193,118 +191,59 @@ viewProviders: [provideIcons({ tablerCheck, tablerCopy, tablerExternalLink, tabl
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'The trigger itself is app-owned, so the inspector focuses on the menu surface: panel, labels, rows, shortcuts, and state indicators. Hover a region to inspect the token contract and click to pin the popover.',
     preview: {
       component: DocsDropdownMenuPreviewComponent,
       containerClass: 'w-full',
       inputs: {
         config: inspectorConfig,
       },
-      inspectorLayout: 'popover',
       inspectorTargets: [
         {
           id: 'trigger',
           label: 'Trigger button',
           selector: '[data-token-target="dropdown-menu-trigger"]',
-          description:
-            'The trigger in this docs preview is a regular button rather than a dropdown-menu-owned surface, so it follows the button token contract from the host app or component library button primitive.',
           tokens: [
-            '--frame-button-root-height',
-            '--frame-button-root-padding-x',
-            '--frame-button-root-radius',
-            '--frame-button-root-font-size',
-            '--frame-button-root-gap',
-            '--frame-button-root-bg',
-            '--frame-button-root-color',
-            '--frame-button-root-hover-filter',
+            '--frame-button-height',
+            '--frame-button-padding-x',
+            '--frame-button-radius',
+            '--frame-button-bg',
+            '--frame-button-color',
           ],
         },
         {
           id: 'panel',
           label: 'Menu panel',
           selector: '[data-token-target="dropdown-menu-panel-preview"]',
-          description:
-            'The panel surface defines minimum width, border, radius, background, shadow, padding, and the motion settings used when the overlay opens.',
           tokens: [
-            '--frame-dropdown-menu-panel-min-width',
-            '--frame-dropdown-menu-panel-radius',
-            '--frame-dropdown-menu-panel-bg',
-            '--frame-dropdown-menu-panel-color',
-            '--frame-dropdown-menu-panel-border',
-            '--frame-dropdown-menu-panel-shadow',
-            '--frame-dropdown-menu-panel-padding',
-            '--frame-dropdown-menu-motion-duration',
-            '--frame-dropdown-menu-motion-easing',
-            '--frame-dropdown-menu-motion-distance',
-            '--frame-dropdown-menu-motion-scale',
-          ],
-        },
-        {
-          id: 'label',
-          label: 'Section label',
-          selector: '[data-token-target="dropdown-menu-label-preview"]',
-          description:
-            'Labels use a quieter typographic layer so menus can group destructive, navigational, and utility actions without adding visual noise.',
-          tokens: [
-            '--frame-dropdown-menu-label-color',
-            '--frame-dropdown-menu-label-font-size',
-            '--frame-dropdown-menu-label-font-weight',
+            '--frame-dropdown-menu-min-width',
+            '--frame-dropdown-menu-radius',
+            '--frame-dropdown-menu-bg',
+            '--frame-dropdown-menu-color',
+            '--frame-dropdown-menu-border',
+            '--frame-dropdown-menu-shadow',
+            '--frame-dropdown-menu-padding',
           ],
         },
         {
           id: 'item',
           label: 'Menu item',
           selector: '[data-token-target="dropdown-menu-item-preview"]',
-          description:
-            'Row tokens control height, spacing, radius, typography, hover colors, destructive variants, and disabled opacity across links, actions, and submenu triggers.',
           tokens: [
-            '--frame-dropdown-menu-item-gap',
             '--frame-dropdown-menu-item-height',
-            '--frame-dropdown-menu-item-radius',
-            '--frame-dropdown-menu-item-padding',
-            '--frame-dropdown-menu-item-font-size',
-            '--frame-dropdown-menu-item-hover-bg',
-            '--frame-dropdown-menu-item-hover-color',
-            '--frame-dropdown-menu-item-disabled-opacity',
-            '--frame-dropdown-menu-item-destructive-color',
-            '--frame-dropdown-menu-item-destructive-hover-bg',
-            '--frame-dropdown-menu-item-destructive-hover-color',
-            '--frame-dropdown-menu-item-inset-padding',
+            '--frame-dropdown-menu-active-bg',
+            '--frame-dropdown-menu-active-color',
           ],
-        },
-        {
-          id: 'shortcut',
-          label: 'Shortcut copy',
-          selector: '[data-token-target="dropdown-menu-shortcut-preview"]',
-          description:
-            'Shortcuts sit on a lighter secondary layer so keyboard hints stay legible without competing with the action label.',
-          tokens: [
-            '--frame-dropdown-menu-shortcut-gap',
-            '--frame-dropdown-menu-shortcut-color',
-            '--frame-dropdown-menu-shortcut-font-size',
-          ],
-        },
-        {
-          id: 'indicator',
-          label: 'Selection indicator',
-          selector: '[data-token-target="dropdown-menu-indicator-preview"]',
-          description:
-            'Checkbox and radio-style states reserve space through the shared indicator token so aligned rows do not jump when selection changes.',
-          tokens: ['--frame-dropdown-menu-indicator-size'],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Scope token overrides to a wrapper when a product area needs a softer menu radius, a different shadow, or custom hover treatment without changing the dropdown structure or behavior.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description:
-        'This preview applies local overrides to the panel surface, menu row sizing, and label color treatment.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsDropdownMenuPreviewComponent,
         inputs: {
@@ -619,38 +558,16 @@ ${customStylingConfig.style}
   tokensDescription:
     'Dropdown menu tokens style the overlay surface and its internal rows. The trigger itself remains host-app owned, so pair these menu tokens with whatever button or trigger primitive your app already uses.',
   tokens: `
-  --frame-dropdown-menu-panel-min-width: 13rem;
-  --frame-dropdown-menu-panel-radius: var(--frame-radius-md);
-  --frame-dropdown-menu-panel-bg: var(--frame-surface);
-  --frame-dropdown-menu-panel-color: var(--frame-surface-foreground);
-  --frame-dropdown-menu-panel-border: var(--frame-border);
-  --frame-dropdown-menu-panel-shadow: var(--frame-shadow-md);
-  --frame-dropdown-menu-panel-padding: 0.25rem;
-  --frame-dropdown-menu-label-color: var(--frame-muted-foreground);
-  --frame-dropdown-menu-label-font-size: 0.75rem;
-  --frame-dropdown-menu-label-font-weight: 600;
-  --frame-dropdown-menu-separator-margin: 0.25rem -0.25rem;
-  --frame-dropdown-menu-separator-bg: var(--frame-border);
-  --frame-dropdown-menu-item-gap: 0.5rem;
-  --frame-dropdown-menu-item-height: 2rem;
-  --frame-dropdown-menu-item-radius: var(--frame-radius-sm);
-  --frame-dropdown-menu-item-padding: 0.375rem 0.5rem;
-  --frame-dropdown-menu-item-font-size: 0.875rem;
-  --frame-dropdown-menu-item-hover-bg: var(--frame-accent);
-  --frame-dropdown-menu-item-hover-color: var(--frame-accent-foreground);
-  --frame-dropdown-menu-item-disabled-opacity: 0.5;
-  --frame-dropdown-menu-item-destructive-color: var(--frame-destructive);
-  --frame-dropdown-menu-item-destructive-hover-bg: color-mix(in srgb, var(--frame-destructive) 12%, var(--frame-surface));
-  --frame-dropdown-menu-item-destructive-hover-color: var(--frame-destructive);
-  --frame-dropdown-menu-item-inset-padding: 2rem;
-  --frame-dropdown-menu-shortcut-gap: 0.75rem;
-  --frame-dropdown-menu-shortcut-color: var(--frame-muted-foreground);
-  --frame-dropdown-menu-shortcut-font-size: 0.75rem;
-  --frame-dropdown-menu-indicator-size: 1rem;
-  --frame-dropdown-menu-motion-duration: 140ms;
-  --frame-dropdown-menu-motion-easing: cubic-bezier(0.16, 1, 0.3, 1);
-  --frame-dropdown-menu-motion-distance: 0.2rem;
-  --frame-dropdown-menu-motion-scale: 0.98;
+  --frame-dropdown-menu-bg: var(--frame-surface);
+  --frame-dropdown-menu-color: var(--frame-surface-foreground);
+  --frame-dropdown-menu-border: var(--frame-border);
+  --frame-dropdown-menu-radius: var(--frame-radius-md);
+  --frame-dropdown-menu-shadow: var(--frame-shadow-md);
+  --frame-dropdown-menu-padding: var(--frame-density-panel-padding-sm);
+  --frame-dropdown-menu-min-width: 13rem;
+  --frame-dropdown-menu-item-height: var(--frame-density-control-height-sm);
+  --frame-dropdown-menu-active-bg: var(--frame-foreground);
+  --frame-dropdown-menu-active-color: var(--frame-background);
   `,
 };
 

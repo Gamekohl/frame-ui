@@ -1,14 +1,7 @@
-export type FrChartPoint2D = {
-  readonly x: number;
-  readonly y: number;
-};
+import { ChartPoint } from './chart.types';
 
-export function toRadians(angle: number): number {
+function toRadians(angle: number): number {
   return (angle * Math.PI) / 180;
-}
-
-export function toDegrees(radians: number): number {
-  return (radians * 180) / Math.PI;
 }
 
 export function polarToCartesian(
@@ -16,7 +9,7 @@ export function polarToCartesian(
   centerY: number,
   radius: number,
   angle: number,
-): FrChartPoint2D {
+): ChartPoint {
   const radians = toRadians(angle);
 
   return {
@@ -109,15 +102,15 @@ export function normalizedAngleFromPoint(
   centerX: number,
   centerY: number,
 ): number {
-  return (toDegrees(Math.atan2(pointY - centerY, pointX - centerX)) + 450) % 360;
+  return ((Math.atan2(pointY - centerY, pointX - centerX) * 180) / Math.PI + 450) % 360;
 }
 
 export function svgPointFromPointer(
-  event: PointerEvent,
+  event: MouseEvent,
   rect: DOMRect,
   viewBoxWidth: number,
   viewBoxHeight: number,
-): FrChartPoint2D {
+): ChartPoint {
   const scale = Math.min(rect.width / viewBoxWidth, rect.height / viewBoxHeight);
   const renderedWidth = viewBoxWidth * scale;
   const renderedHeight = viewBoxHeight * scale;
@@ -130,6 +123,6 @@ export function svgPointFromPointer(
   };
 }
 
-export function largeArcFlagForAngles(startAngle: number, endAngle: number): 0 | 1 {
+function largeArcFlagForAngles(startAngle: number, endAngle: number): 0 | 1 {
   return endAngle - startAngle > 180 ? 1 : 0;
 }

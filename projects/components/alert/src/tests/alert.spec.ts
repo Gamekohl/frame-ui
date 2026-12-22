@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { FrAlert, FrAlertDescription, FrAlertIcon, FrAlertTitle, FrAlertVariant } from '../alert';
@@ -6,6 +6,7 @@ import { FrAlert, FrAlertDescription, FrAlertIcon, FrAlertTitle, FrAlertVariant 
 @Component({
   imports: [FrAlert, FrAlertIcon, FrAlertTitle, FrAlertDescription],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <section frAlert [variant]="variant()">
       <span frAlertIcon>!</span>

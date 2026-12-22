@@ -1,5 +1,7 @@
 import { Directive, ElementRef, inject, input } from '@angular/core';
 
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
+
 import { FR_COMMAND } from './command.tokens';
 
 /** Command input component primitive. */
@@ -23,7 +25,7 @@ export class FrCommandInput {
   private readonly elementRef = inject<ElementRef<HTMLInputElement>>(ElementRef);
   protected readonly command = inject(FR_COMMAND);
 
-  readonly placeholder = input('Type a command or search...');
+  readonly placeholder = input(inject(FRAME_UI_CONFIG).labels.commandPlaceholder);
 
   protected handleInput(): void {
     this.command.setQuery(this.elementRef.nativeElement.value);

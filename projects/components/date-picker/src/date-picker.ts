@@ -4,14 +4,18 @@ import {
   ConnectedOverlayPositionChange,
   ConnectedPosition,
 } from '@angular/cdk/overlay';
-import { NgTemplateOutlet } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
+  LOCALE_ID,
   TemplateRef,
   booleanAttribute,
   computed,
+  inject,
   input,
+  model,
   output,
   signal,
   viewChild,
@@ -26,6 +30,7 @@ import {
   FrCalendarMode,
 } from '@frame-ui-ng/components/calendar';
 import { FrControlValueAccessor, provideDsValueAccessor } from '@frame-ui-ng/components/forms';
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
 
 export type FrDatePickerValue = Date | FrCalendarDateRange | null;
 
@@ -36,6 +41,8 @@ export type FrDatePickerPreset = {
 
 export type FrDatePickerFormatter = (value: FrDatePickerValue, locale: string) => string;
 export type FrDatePickerParser = (value: string, locale: string) => FrDatePickerValue | undefined;
+
+let nextDialogId = 0;
 
 const POSITIONS: ConnectedPosition[] = [
   {
@@ -86,16 +93,22 @@ const POSITIONS: ConnectedPosition[] = [
             }
           </span>
           <input
+            #trigger
             class="frame-date-picker__input"
             type="text"
+            [attr.id]="inputId()"
+            [attr.aria-describedby]="ariaDescribedby()"
+            [attr.aria-label]="ariaLabel()"
+            [attr.aria-labelledby]="ariaLabelledby()"
             [disabled]="disabled()"
             [readOnly]="readonlyInput()"
             [placeholder]="placeholder()"
             [value]="inputValue()"
             [attr.aria-expanded]="isOpen()"
             [attr.aria-invalid]="invalid() ? 'true' : null"
+            role="combobox"
+            [attr.aria-controls]="isOpen() ? dialogId : null"
             aria-haspopup="dialog"
-            (focus)="open()"
             (click)="open()"
             (input)="handleInput($any($event.target).value)"
             (change)="commitInput($any($event.target).value)"
@@ -105,8 +118,13 @@ const POSITIONS: ConnectedPosition[] = [
         </span>
       } @else {
         <button
+          #trigger
           class="frame-date-picker__trigger"
           type="button"
+          [attr.id]="inputId()"
+          [attr.aria-describedby]="ariaDescribedby()"
+          [attr.aria-label]="ariaLabel() ? ariaLabel() + ', ' + (displayValue() || placeholder()) : null"
+          [attr.aria-labelledby]="ariaLabelledby()"
           [disabled]="disabled()"
           [attr.aria-expanded]="isOpen()"
           [attr.aria-invalid]="invalid() ? 'true' : null"
@@ -142,11 +160,16 @@ const POSITIONS: ConnectedPosition[] = [
       [cdkConnectedOverlayPush]="true"
       [cdkConnectedOverlayViewportMargin]="12"
       (overlayOutsideClick)="close()"
-      (attach)="focusCalendar()"
-      (detach)="close()"
+      (attach)="handleAttach()"
+      (detach)="handleDetach()"
       (positionChange)="handlePositionChange($event)"
     >
-      <div class="frame-date-picker__content frame-corner-handles" role="dialog" [attr.aria-label]="dialogLabel()">
+      <div
+        class="frame-date-picker__content frame-corner-handles"
+        role="dialog"
+        [id]="dialogId"
+        [attr.aria-label]="dialogLabel()"
+      >
         <ng-container [ngTemplateOutlet]="headerTemplate() ?? null" />
 
         <frame-calendar
@@ -190,9 +213,9 @@ const POSITIONS: ConnectedPosition[] = [
         }
 
         @if (presets().length) {
-          <div class="frame-date-picker__presets" aria-label="Date presets">
+          <div class="frame-date-picker__presets" role="group" [attr.aria-label]="presetsLabel">
             @for (preset of presets(); track preset.label) {
-              <button class="frame-date-picker__preset" type="button" (click)="selectPreset(preset)">
+              <button class="frame-date-picker__preset" type="button" [disabled]="disabled()" (click)="selectPreset(preset)">
                 {{ preset.label }}
               </button>
             }
@@ -208,8 +231,9 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
   readonly mode = input<FrCalendarMode>('single');
   readonly captionLayout = input<FrCalendarCaptionLayout>('dropdown');
   readonly numberOfMonths = input(1);
-  readonly firstDayOfWeek = input(0);
-  readonly locale = input('en-US');
+  /** 0 is Sunday. Follows the locale by default. */
+  readonly firstDayOfWeek = input<number | null>(null);
+  readonly locale = input(inject(LOCALE_ID));
   readonly timeZone = input<string | undefined>(undefined);
   readonly dir = input<'ltr' | 'rtl'>('ltr');
   readonly fromYear = input(new Date().getFullYear() - 100);
@@ -223,8 +247,8 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
   readonly closeOnSelect = input(true, { transform: booleanAttribute });
   readonly debugVisible = input(false, { transform: booleanAttribute });
   readonly showTime = input(false, { transform: booleanAttribute });
-  readonly placeholder = input('Pick a date');
-  readonly dialogLabel = input('Choose date');
+  readonly placeholder = input(inject(FRAME_UI_CONFIG).labels.datePlaceholder);
+  readonly dialogLabel = input(inject(FRAME_UI_CONFIG).labels.chooseDate);
   readonly icon = input<string | null>(null);
   readonly disabledDates = input<Date[]>([]);
   readonly dateLabels = input<Record<string, string>>({});
@@ -232,35 +256,46 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
   readonly cellTemplate = input<TemplateRef<FrCalendarCellContext> | null>(null);
   readonly previousMonthTemplate = input<TemplateRef<unknown> | null>(null);
   readonly nextMonthTemplate = input<TemplateRef<unknown> | null>(null);
-  readonly previousMonthLabel = input('Previous month');
-  readonly nextMonthLabel = input('Next month');
+  readonly previousMonthLabel = input(inject(FRAME_UI_CONFIG).labels.previousMonth);
+  readonly nextMonthLabel = input(inject(FRAME_UI_CONFIG).labels.nextMonth);
   readonly headerTemplate = input<TemplateRef<unknown> | null>(null);
   readonly footerTemplate = input<TemplateRef<unknown> | null>(null);
   readonly month = input<Date | null | undefined>(undefined);
   readonly presets = input<FrDatePickerPreset[]>([]);
   readonly formatter = input<FrDatePickerFormatter>(defaultFormatter);
   readonly parser = input<FrDatePickerParser>(defaultParser);
-  readonly timeLabel = input('Time');
+  readonly timeLabel = input(inject(FRAME_UI_CONFIG).labels.time);
+  protected readonly dialogId = `frame-date-picker-dialog-${nextDialogId++}`;
 
-  readonly valueChange = output<FrDatePickerValue>();
+  /** Id for the inner button or input, so a `<label for>` can point at it. */
+  readonly inputId = input<string | null>(null);
+  readonly ariaLabel = input<string | null>(null, { alias: 'aria-label' });
+  readonly ariaLabelledby = input<string | null>(null, { alias: 'aria-labelledby' });
+  readonly ariaDescribedby = input<string | null>(null, { alias: 'aria-describedby' });
+
   readonly openChange = output<boolean>();
   readonly monthChange = output<Date>();
 
   readonly calendar = viewChild(FrCalendar);
+  private readonly document = inject(DOCUMENT);
+  private readonly overlay = viewChild(CdkConnectedOverlay);
+  private readonly trigger = viewChild<ElementRef<HTMLElement>>('trigger');
+  private focusCalendarOnAttach = false;
+  protected readonly presetsLabel = inject(FRAME_UI_CONFIG).labels.datePresets;
   readonly positions = POSITIONS;
   readonly isOpen = signal(false);
   readonly overlaySide = signal<'bottom' | 'top'>('bottom');
-  readonly value = signal<FrDatePickerValue>(null);
+  readonly value = model<FrDatePickerValue>(null);
   readonly inputDraft = signal<string | null>(null);
 
   readonly disabled = computed(() => this.disabledInput() || this.formDisabled());
-  readonly invalid = computed(() => this.invalidInput() || this.formInvalid());
-  readonly hasValue = computed(() => hasValue(this.value(), this.mode()));
-  readonly displayValue = computed(() => this.formatter()(this.value(), this.locale()));
+  readonly invalid = computed(() => this.showInvalid(this.invalidInput()));
+  readonly hasValue = computed(() => hasValue(this.calendarValue(), this.mode()));
+  readonly displayValue = computed(() => this.formatter()(this.calendarValue(), this.locale()));
   readonly inputValue = computed(() => this.inputDraft() ?? this.displayValue());
   readonly calendarValue = computed(() => normalizeValue(this.value(), this.mode()));
   readonly singleDate = computed(() => {
-    const value = this.value();
+    const value = this.calendarValue();
     return value instanceof Date ? value : null;
   });
   readonly timeValue = computed(() => {
@@ -278,11 +313,15 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
   }
 
   toggle(): void {
-    this.isOpen() ? this.close() : this.open();
+    if (this.isOpen()) {
+      this.close();
+    } else {
+      this.open();
+    }
   }
 
   open(): void {
-    if (this.disabled()) {
+    if (this.disabled() || this.isOpen()) {
       return;
     }
 
@@ -291,14 +330,22 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
   }
 
   close(): void {
-    if (this.debugVisible()) {
+    if (this.debugVisible() || !this.isOpen()) {
       return;
     }
+
+    const focusInside = this.overlay()?.overlayRef?.overlayElement?.contains(
+      this.document.activeElement,
+    );
 
     this.isOpen.set(false);
     this.openChange.emit(false);
     this.inputDraft.set(null);
     this.markAsTouched();
+
+    if (focusInside) {
+      this.trigger()?.nativeElement.focus();
+    }
   }
 
   clear(): void {
@@ -306,10 +353,14 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
   }
 
   selectPreset(preset: FrDatePickerPreset): void {
+    if (this.disabled()) {
+      return;
+    }
+
     const next = typeof preset.value === 'function' ? preset.value() : preset.value;
     this.commitValue(normalizeValue(next, this.mode()));
 
-    if (this.closeOnSelect() && isCompleteValue(this.value(), this.mode())) {
+    if (this.closeOnSelect() && isCompleteValue(this.calendarValue(), this.mode())) {
       this.close();
     }
   }
@@ -321,7 +372,7 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
 
     this.commitValue(normalizeValue(next, this.mode()));
 
-    if (this.closeOnSelect() && isCompleteValue(this.value(), this.mode())) {
+    if (this.closeOnSelect() && isCompleteValue(this.calendarValue(), this.mode())) {
       this.close();
     }
   }
@@ -358,19 +409,69 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
   }
 
   handleTriggerKeydown(event: KeyboardEvent): void {
+    if (this.editable()) {
+      // Space types and Enter commits the text through the native change event.
+      if (event.key === ' ' || event.key === 'Enter') {
+        return;
+      }
+
+      if (event.key === 'Tab' && this.isOpen()) {
+        const draft = this.inputDraft();
+
+        if (draft !== null) {
+          this.commitInput(draft);
+        }
+
+        this.close();
+        return;
+      }
+
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+
+        if (this.isOpen()) {
+          this.focusCalendar();
+        } else {
+          this.focusCalendarOnAttach = true;
+          this.open();
+        }
+
+        return;
+      }
+    }
+
     if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       this.open();
     }
 
-    if (event.key === 'Escape') {
+    if (event.key === 'Escape' && this.isOpen()) {
       event.preventDefault();
+      // The Escape is used up here; a surrounding modal must stay open.
+      event.stopPropagation();
       this.close();
     }
   }
 
   handlePositionChange(event: ConnectedOverlayPositionChange): void {
     this.overlaySide.set(event.connectionPair.overlayY === 'bottom' ? 'top' : 'bottom');
+  }
+
+  protected handleAttach(): void {
+    // Moving focus would interrupt typing in the editable input.
+    if (!this.editable() || this.focusCalendarOnAttach) {
+      this.focusCalendar();
+    }
+
+    this.focusCalendarOnAttach = false;
+  }
+
+  protected handleDetach(): void {
+    // Still open means the overlay closed itself on Escape, so the focused day is already gone.
+    if (this.isOpen() && !this.debugVisible()) {
+      this.close();
+      this.trigger()?.nativeElement.focus();
+    }
   }
 
   focusCalendar(): void {
@@ -382,7 +483,7 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
   }
 
   protected setViewValue(value: FrDatePickerValue): void {
-    this.value.set(normalizeValue(value, this.mode()));
+    this.value.set(value);
     this.inputDraft.set(null);
   }
 
@@ -390,7 +491,6 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
     this.value.set(value);
     this.inputDraft.set(null);
     this.notifyValueChange(value);
-    this.valueChange.emit(value);
     this.markAsTouched();
   }
 }
@@ -433,21 +533,71 @@ function defaultFormatter(value: FrDatePickerValue, locale: string): string {
   return value.from ? formatter.format(value.from) : '';
 }
 
-function defaultParser(value: string): FrDatePickerValue | undefined {
+/** Reads ISO dates, numbers in the order of the locale, and month names. */
+function defaultParser(value: string, locale: string): FrDatePickerValue | undefined {
   const trimmed = value.trim();
 
   if (!trimmed) {
     return null;
   }
 
-  const isoDate = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+  const numbers: string[] = trimmed.match(/\d+/g) ?? [];
+  const words: string[] = trimmed.toLocaleLowerCase(locale).match(/\p{L}+/gu) ?? [];
+  const month = monthNames(locale).findIndex((names) => names.some((name) => words.includes(name)));
 
-  if (isoDate) {
-    return new Date(Number(isoDate[1]), Number(isoDate[2]) - 1, Number(isoDate[3]));
+  if (month >= 0 && numbers.length === 2) {
+    const [day, year] = numbers[0].length === 4 ? [numbers[1], numbers[0]] : numbers;
+    return createDate(year, month + 1, day);
+  }
+
+  if (month < 0 && numbers.length === 3) {
+    const order = numbers[0].length === 4 ? ['year', 'month', 'day'] : dateOrder(locale);
+    const part = (type: string) => numbers[order.indexOf(type)];
+
+    return createDate(part('year'), Number(part('month')), part('day'));
+  }
+
+  // `Date` reads plain numbers the American way, whatever the locale is.
+  if (words.length === 0) {
+    return undefined;
   }
 
   const parsed = new Date(trimmed);
   return Number.isNaN(parsed.getTime()) ? undefined : parsed;
+}
+
+function dateOrder(locale: string): string[] {
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'short' })
+    .formatToParts(new Date(2026, 0, 2))
+    .map((part) => part.type)
+    .filter((type) => type === 'day' || type === 'month' || type === 'year');
+}
+
+function monthNames(locale: string): string[][] {
+  const formats = [
+    new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }),
+    new Intl.DateTimeFormat(locale, { dateStyle: 'long' }),
+    new Intl.DateTimeFormat(locale, { month: 'short' }),
+  ];
+
+  return Array.from({ length: 12 }, (_, month) =>
+    formats.flatMap((format) =>
+      format
+        .formatToParts(new Date(2026, month, 1))
+        .filter((part) => part.type === 'month' && !/\d/.test(part.value))
+        .flatMap((part) => part.value.toLocaleLowerCase(locale).match(/\p{L}+/gu) ?? []),
+    ),
+  );
+}
+
+/** Undefined for days that do not exist, which `Date` would silently move to the next month. */
+function createDate(yearText: string, month: number, dayText: string): Date | undefined {
+  const day = Number(dayText);
+  // Same rule browsers use for two digits: 49 is 2049, 50 is 1950.
+  const year = Number(yearText) + (yearText.length > 2 ? 0 : Number(yearText) < 50 ? 2000 : 1900);
+  const date = new Date(year, month - 1, day);
+
+  return date.getMonth() === month - 1 && date.getDate() === day ? date : undefined;
 }
 
 function isRange(value: unknown): value is FrCalendarDateRange {

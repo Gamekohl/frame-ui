@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import {
@@ -20,6 +20,7 @@ import {
     FrSidebarMenuItem,
     FrSidebarMenuButton,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frSidebarProvider>
       <aside frSidebar>
@@ -40,6 +41,7 @@ class SidebarImportsHost {}
 
 @Component({
   imports: [FrSidebarModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frSidebarProvider>
       <aside frSidebar>

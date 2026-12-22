@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import {
@@ -15,6 +15,7 @@ import {
 @Component({
   imports: [FrButton, FrButtonIcon, FrButtonLabel],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button
       frButton
@@ -41,6 +42,7 @@ class TestHostComponent {
 @Component({
   imports: [FrButton, FrButtonLabel, FrButtonLoading],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button frButton [loading]="loading()" type="button">
       <span frButtonLabel>Save</span>
@@ -55,6 +57,7 @@ class TestLoadingHostComponent {
 @Component({
   imports: [FrButtonIcon, FrIconButton],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button
       frIconButton
@@ -87,7 +90,7 @@ describe('FrButton', () => {
     expect(button.getAttribute('data-size')).toBe('lg');
     expect(button.hasAttribute('data-radius')).toBe(false);
     expect(button.classList.contains('frame-button')).toBe(true);
-    expect(button.classList.contains('frame-corner-handles')).toBe(true);
+    expect(button.classList.contains('frame-corner-handles')).toBe(false);
   });
 
   it('updates disabled state and keeps optional slot markers stable', async () => {
@@ -134,7 +137,9 @@ describe('FrButton', () => {
     fixture.detectChanges();
 
     const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
-    const loadingIndicator = fixture.nativeElement.querySelector('[frButtonLoading]') as HTMLElement;
+    const loadingIndicator = fixture.nativeElement.querySelector(
+      '[frButtonLoading]',
+    ) as HTMLElement;
 
     expect(button.getAttribute('data-has-custom-loading')).toBe('');
     expect(button.hasAttribute('data-radius')).toBe(false);

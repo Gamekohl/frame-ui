@@ -1,155 +1,172 @@
 :host {
   display: block;
+  overflow-x: clip;
+  background: var(--color-background);
+}
+
+.intro-wrap {
+  inline-size: min(100% - 2 * var(--docs-gutter), 87.5rem);
+  margin-inline: auto;
+}
+
+.intro-section {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+.intro-top {
+  display: grid;
 }
 
 .intro-hero {
-  position: relative;
-  display: flex;
-  min-block-size: calc(100svh - 32rem);
-  flex-direction: column;
-  gap: clamp(2rem, 4vw, 3.5rem);
-  justify-content: center;
-  padding: clamp(1rem, 2vw, 1.5rem);
-  overflow: hidden;
-}
-
-.intro-copy {
-  position: relative;
-  z-index: 2;
-}
-
-.intro-chart-callout__container {
-  transition: box-shadow 0.2s, transform 0.2s;
-}
-
-.intro-chart-callout__container:hover {
-  box-shadow: 2px 2px 0 color-mix(in srgb, var(--frame-frame-line-muted, var(--frame-border)) 82%, transparent);
-  transform: translate(-1px, -1px);
-}
-
-.intro-chart-callout {
-  --intro-chart-accent: var(--frame-primary);
-  position: relative;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-content: center;
+  padding: clamp(2.5rem, 6vw, 5.5rem) var(--docs-gutter);
+  view-transition-name: docs-mast;
+}
+
+.intro-hero > div {
+  view-transition-class: docs-over;
+  view-transition-name: docs-mast-copy;
+}
+
+/* Next to the hero, not inside: the components on it need the normal tokens. */
+.intro-showcase {
+  min-block-size: 26rem;
+  view-transition-name: docs-lift;
+}
+
+/* The text keeps the left edge of the page, the components run to the edge of the window. */
+@media (min-width: 64rem) {
+  .intro-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-block-size: min(46rem, 100svh - var(--docs-header-height));
+  }
+
+  .intro-hero {
+    padding-inline: max(var(--docs-gutter), (100vw - 87.5rem) / 2) 3rem;
+  }
+}
+
+.intro-display,
+.intro-heading {
+  font-stretch: 112%;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.intro-display {
+  max-inline-size: 17ch;
+  font-size: clamp(2.625rem, 5.4vw, 5.5rem);
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  view-transition-name: docs-title;
+}
+
+.intro-heading {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+
+.intro-lead {
+  max-inline-size: 36em;
+  margin-block-start: 1.25rem;
+  color: var(--color-muted-foreground);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.intro-command {
+  display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--intro-chart-accent) 10%, transparent), transparent 38%),
-    var(--frame-background);
-  color: var(--frame-foreground);
-  padding: 0.75rem 0.875rem;
-  text-decoration: none;
+  justify-content: space-between;
+  gap: 1rem;
+  min-block-size: 2.875rem;
+  max-inline-size: 100%;
+  border: 1px solid currentColor;
+  padding: 0.5rem 1rem;
+  font-size: 0.9375rem;
+  text-align: start;
+  cursor: pointer;
 }
 
-.intro-chart-callout::before,
-.intro-chart-callout::after {
-  position: absolute;
-  inline-size: 0.625rem;
-  block-size: 0.625rem;
-  content: "";
-  pointer-events: none;
-}
-
-.intro-chart-callout__icon {
-  display: grid;
-  place-items: center;
-  inline-size: 2rem;
-  block-size: 2rem;
-  border: 1px solid color-mix(in srgb, var(--intro-chart-accent) 48%, var(--frame-border));
-  background: color-mix(in srgb, var(--intro-chart-accent) 9%, transparent);
-  color: var(--intro-chart-accent);
-}
-
-.intro-chart-callout__copy {
-  display: grid;
-  min-inline-size: 0;
-  gap: 0.125rem;
-}
-
-.intro-chart-callout__label {
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace), serif;
-  font-size: 0.875rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  line-height: 1.1;
-  text-transform: uppercase;
-}
-
-.intro-chart-callout__meta {
-  overflow: hidden;
-  color: var(--frame-muted-foreground);
-  font-size: 0.75rem;
-  line-height: 1.25;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.intro-chart-callout__spark {
-  display: grid;
-  grid-template-columns: repeat(4, 0.375rem);
-  align-items: end;
-  gap: 0.1875rem;
-  block-size: 1.5rem;
-  padding-inline: 0.25rem;
-}
-
-.intro-chart-callout__spark span {
-  display: block;
-  block-size: var(--bar);
-  background: var(--intro-chart-accent);
-}
-
-.intro-chart-callout__arrow {
-  color: var(--frame-muted-foreground);
-  transition: transform 150ms ease, color 150ms ease;
-}
-
-.intro-chart-callout:hover .intro-chart-callout__arrow,
-.intro-chart-callout:focus-visible .intro-chart-callout__arrow {
-  color: var(--intro-chart-accent);
-}
-
-.intro-chart-callout:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--intro-chart-accent) 70%, transparent);
+.intro-command:focus-visible {
+  outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
-.intro-showcase-panel {
-  position: absolute;
-  z-index: 1;
-  inset-block-start: 50%;
-  inset-inline-end: clamp(1.25rem, 4vw, 4rem);
-  inline-size: min(42vw, 40rem);
-  block-size: min(62svh, 35rem);
-  overflow: hidden;
-  opacity: 0.92;
-  transform: translateY(-44%) scale(0.92);
-  transform-origin: right center;
+.intro-terminal {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
 }
 
-.intro-showcase {
-  position: absolute;
+.intro-theme[aria-pressed='true'] {
+  background: var(--color-foreground);
+  color: var(--color-background);
 }
 
-@media (max-width: 1023px) {
-  .intro-hero {
-    min-block-size: auto;
-  }
-
-  .intro-copy {
-    padding-block-start: 5rem;
-    padding-inline: 0.5rem;
-    max-inline-size: none;
-  }
+.intro-themed {
+  display: grid;
+  gap: 1.5rem;
+  min-inline-size: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--frame-radius-md);
+  background: var(--color-background);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
 }
 
-@media (max-width: 520px) {
-  .intro-chart-callout {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
+.intro-index {
+  columns: 5 10rem;
+  column-gap: 2rem;
+  margin-block-start: 3rem;
+}
 
-  .intro-chart-callout__spark {
-    display: none;
-  }
+.intro-index a {
+  display: block;
+  padding-block: 0.5rem;
+  font-size: 1.1875rem;
+}
+
+.intro-index a:hover,
+.intro-footer a:hover,
+.intro-more a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.intro-more {
+  position: relative;
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.intro-more h2 {
+  margin-block: 1.75rem 0.5rem;
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.intro-more p {
+  color: var(--color-muted-foreground);
+  line-height: 1.5;
+}
+
+.intro-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  margin-block-start: clamp(4rem, 8vw, 7rem);
+}
+
+.intro-footer a {
+  padding-block: 0.625rem;
 }

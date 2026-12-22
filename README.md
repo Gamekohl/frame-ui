@@ -14,6 +14,16 @@ Visit [https://frame-ui.com](https://frame-ui.com) for documentation.
 
 --- 
 
+# Quick start
+
+```sh
+npx @frame-ui-ng/cli init
+```
+
+See the [CLI README](projects/cli/README.md) for blocks, generators, smaller stylesheets, and `doctor`.
+
+---
+
 # License
 
 Licensed under the [MIT License](LICENSE.md)

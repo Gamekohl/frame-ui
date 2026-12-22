@@ -5,6 +5,7 @@ import {
   input,
   linkedSignal,
   output,
+  signal,
 } from '@angular/core';
 
 import { FR_COLLAPSIBLE } from './collapsible.tokens';
@@ -33,8 +34,8 @@ export class FrCollapsible {
   readonly openChange = output<boolean>();
 
   readonly open = computed(() => this.openInput() ?? this.internalOpen());
-  readonly triggerId = computed(() => `frame-collapsible-trigger-${this.collapsibleId}`);
-  readonly contentId = computed(() => `frame-collapsible-content-${this.collapsibleId}`);
+  readonly triggerId = signal(`frame-collapsible-trigger-${this.collapsibleId}`);
+  readonly contentId = signal(`frame-collapsible-content-${this.collapsibleId}`);
 
   toggle(): void {
     if (this.disabled()) {

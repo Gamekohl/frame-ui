@@ -14,7 +14,7 @@ export type FrAlertVariant = (typeof FR_ALERT_VARIANTS)[number];
 @Directive({
   selector: '[frAlert]',
   host: {
-    class: 'frame-alert frame-corner-handles',
+    class: 'frame-alert',
     '[attr.data-variant]': 'variant()',
     'role': 'alert',
   },

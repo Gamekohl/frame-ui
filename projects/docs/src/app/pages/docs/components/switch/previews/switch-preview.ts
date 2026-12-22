@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+  inject,
+  input,
+  OnChanges,
+  OnInit,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FrSwitchModule, FrSwitchSize } from '@frame-ui-ng/components/switch';
@@ -81,7 +90,7 @@ export type SwitchPreviewConfig = {
     </div>
   `,
 })
-export class DocsSwitchPreviewComponent {
+export class DocsSwitchPreviewComponent implements OnChanges, OnInit {
   readonly config = input.required<SwitchPreviewConfig>();
 
   private readonly cdr = inject(ChangeDetectorRef);

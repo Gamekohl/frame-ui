@@ -21,7 +21,7 @@ export const CARD_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add card',
+      code: 'npx @frame-ui-ng/cli info card',
     },
     manual: {
       steps: [
@@ -60,8 +60,6 @@ export const CARD_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Inspect the card shell, header, title, description, action, content, and footer tokens.',
     preview: {
       component: DocsCardPreviewComponent,
       inputs: {
@@ -74,8 +72,6 @@ export const CARD_DOC: ComponentDoc = {
           id: 'root',
           label: 'Card',
           selector: '[data-token-target="card-root"]',
-          description:
-            'The card root controls the surface, border, radius, shadow, spacing, and typography.',
           tokens: [
             '--frame-card-bg',
             '--frame-card-color',
@@ -83,66 +79,42 @@ export const CARD_DOC: ComponentDoc = {
             '--frame-card-radius',
             '--frame-card-shadow',
             '--frame-card-spacing',
-            '--frame-card-font-size',
           ],
         },
         {
           id: 'header',
           label: 'Header',
           selector: '[data-token-target="card-header"]',
-          description:
-            'The header uses the shared card spacing and switches to a two-column layout when an action is present.',
-          tokens: ['--frame-card-spacing', '--frame-card-gap'],
-        },
-        {
-          id: 'title',
-          label: 'Title',
-          selector: '[data-token-target="card-title"]',
-          description: 'Title tokens define emphasis and rhythm for the primary card heading.',
           tokens: [
-            '--frame-card-title-color',
-            '--frame-card-title-font-size',
-            '--frame-card-title-font-weight',
-            '--frame-card-title-line-height',
-          ],
-        },
-        {
-          id: 'description',
-          label: 'Description',
-          selector: '[data-token-target="card-description"]',
-          description: 'Description tokens tune secondary helper text below the card title.',
-          tokens: [
-            '--frame-card-description-color',
-            '--frame-card-description-font-size',
-            '--frame-card-description-line-height',
+            '--frame-card-spacing',
           ],
         },
         {
           id: 'content',
           label: 'Content',
           selector: '[data-token-target="card-content"]',
-          description:
-            'Card content inherits the root foreground and uses the shared spacing token for inset.',
-          tokens: ['--frame-card-spacing', '--frame-card-color'],
+          tokens: [
+            '--frame-card-spacing',
+          ],
         },
         {
           id: 'footer',
           label: 'Footer',
           selector: '[data-token-target="card-footer"]',
-          description: 'Footer tokens control the separated action area at the bottom of the card.',
-          tokens: ['--frame-card-footer-bg', '--frame-card-footer-border', '--frame-card-spacing'],
+          tokens: [
+            '--frame-card-spacing',
+          ],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override card tokens locally to tune spacing, radius, surface, shadow, or footer treatment without changing the markup.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview customizes the root card spacing and surface tokens.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsCardPreviewComponent,
         inputs: {
@@ -384,21 +356,13 @@ export const CARD_DOC: ComponentDoc = {
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune card surface, spacing, typography, footer separation, and compact sizing.',
   tokens: `
   --frame-card-bg: var(--frame-surface);
   --frame-card-color: var(--frame-surface-foreground);
   --frame-card-border: var(--frame-border);
-  --frame-card-radius: var(--frame-radius-lg);
+  --frame-card-radius: var(--frame-radius-md);
   --frame-card-shadow: var(--frame-shadow-sm);
-  --frame-card-font-size: 0.875rem;
-  --frame-card-title-color: var(--frame-foreground);
-  --frame-card-title-font-size: 1rem;
-  --frame-card-title-font-weight: 600;
-  --frame-card-description-color: var(--frame-muted-foreground);
-  --frame-card-footer-bg: color-mix(in srgb, var(--frame-muted) 48%, transparent);
-  --frame-card-footer-border: var(--frame-border);
+  --frame-card-spacing: var(--frame-density-panel-padding-md);
   `,
 };
 

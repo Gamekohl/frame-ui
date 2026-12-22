@@ -1,10 +1,11 @@
 import { ApplicationConfig } from '@angular/core';
 import { provideRouter, withInMemoryScrolling, withViewTransitions } from '@angular/router';
-import { provideFrameUI } from '@frame-ui-ng/foundation';
-import { provideHttpClient, withFetch } from '@angular/common/http';
+import { provideFrameUI } from '@frame-ui-ng/components/theme';
+import { provideHttpClient } from '@angular/common/http';
 
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import { routes } from './app.routes';
+import { onViewTransitionCreated } from './shared/view-transition';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -14,15 +15,10 @@ export const appConfig: ApplicationConfig = {
         anchorScrolling: 'enabled',
         scrollPositionRestoration: 'enabled',
       }),
-      withViewTransitions(),
+      withViewTransitions({ skipInitialTransition: true, onViewTransitionCreated }),
     ),
     provideClientHydration(withEventReplay()),
-    provideHttpClient(withFetch()),
-    provideFrameUI({
-      theme: {
-        controlledBy: 'app',
-        using: 'class',
-      }
-    }),
+    provideHttpClient(),
+    provideFrameUI(),
   ],
 };

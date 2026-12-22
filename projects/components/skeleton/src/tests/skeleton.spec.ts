@@ -1,10 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FrSkeleton } from '../skeleton';
 
 @Component({
   imports: [FrSkeleton],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div
       frSkeleton
@@ -42,7 +43,9 @@ describe('FrSkeleton', () => {
     expect(skeleton.getAttribute('data-animated')).toBe('true');
     expect(skeleton.style.getPropertyValue('--frame-skeleton-width')).toBe('8rem');
     expect(skeleton.style.getPropertyValue('--frame-skeleton-height')).toBe('2rem');
-    expect(skeleton.style.getPropertyValue('--frame-skeleton-radius')).toBe('var(--frame-radius-full)');
+    expect(skeleton.style.getPropertyValue('--frame-skeleton-radius')).toBe(
+      'var(--frame-radius-full)',
+    );
   });
 
   it('can disable animation', () => {

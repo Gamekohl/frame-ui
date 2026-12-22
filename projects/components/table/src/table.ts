@@ -39,15 +39,9 @@ export type FrTableVariant = (typeof FR_TABLE_VARIANTS)[number];
 @Component({
   selector: 'table[frTable], frame-table',
   exportAs: 'frTable',
-  imports: [
-    DataRowOutlet,
-    FooterRowOutlet,
-    HeaderRowOutlet,
-    NoDataRowOutlet,
-  ],
+  imports: [DataRowOutlet, FooterRowOutlet, HeaderRowOutlet, NoDataRowOutlet],
   host: {
     class: 'cdk-table frame-table',
-    '[class.frame-corner-handles]': 'variant() === "outline" || variant() === "card"',
     '[class.cdk-table-fixed-layout]': 'fixedLayout',
     '[attr.data-density]': 'density()',
     '[attr.data-variant]': 'variant()',
@@ -68,7 +62,7 @@ export type FrTableVariant = (typeof FR_TABLE_VARIANTS)[number];
       useValue: null,
     },
   ],
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
   template: `
     <ng-content select="caption" />
@@ -79,14 +73,14 @@ export type FrTableVariant = (typeof FR_TABLE_VARIANTS)[number];
     }
 
     @if (_isNativeHtmlTable) {
-      <thead role="rowgroup" frTableHeader>
+      <thead role="rowgroup" class="frame-table__header">
         <ng-container headerRowOutlet />
       </thead>
-      <tbody role="rowgroup" frTableBody>
+      <tbody role="rowgroup" class="frame-table__body">
         <ng-container rowOutlet />
         <ng-container noDataRowOutlet />
       </tbody>
-      <tfoot role="rowgroup" frTableFooter>
+      <tfoot role="rowgroup" class="frame-table__footer">
         <ng-container footerRowOutlet />
       </tfoot>
     } @else {
@@ -108,7 +102,7 @@ export class FrTable<T> extends CdkTable<T> {
 @Directive({
   selector: '[frTableContainer], frame-table-container',
   host: {
-    class: 'frame-table-container frame-corner-handles',
+    class: 'frame-table-container',
   },
 })
 export class FrTableContainer {}
@@ -223,7 +217,7 @@ export class FrFooterCell {}
       useExisting: FrHeaderRow,
     },
   ],
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
   template: CDK_ROW_TEMPLATE,
 })
@@ -243,7 +237,7 @@ export class FrHeaderRow extends CdkHeaderRow {}
       useExisting: FrRow,
     },
   ],
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
   template: CDK_ROW_TEMPLATE,
 })
@@ -263,7 +257,7 @@ export class FrRow extends CdkRow {}
       useExisting: FrFooterRow,
     },
   ],
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
   template: CDK_ROW_TEMPLATE,
 })
@@ -291,6 +285,7 @@ export class FrHeaderRowDef {}
     },
   ],
 })
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- CdkRowDef<T> has it as well
 export class FrRowDef<T> {}
 
 /** Footer row definition bridge to CDK table. */
@@ -334,7 +329,7 @@ export class FrTableMuted {}
 @Directive({
   selector: '[frTableVirtual], frame-table-virtual',
   host: {
-    class: 'frame-table-virtual frame-corner-handles',
+    class: 'frame-table-virtual',
   },
 })
 export class FrTableVirtual {}
@@ -365,4 +360,3 @@ export class FrTableVirtualRow {}
   },
 })
 export class FrTableVirtualCell {}
-

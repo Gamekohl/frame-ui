@@ -1,4 +1,3 @@
-import { SelectionModel } from '@angular/cdk/collections';
 import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -15,7 +14,7 @@ import { FrModalService } from '@frame-ui-ng/components/modal';
 import { FrPaginationModule } from '@frame-ui-ng/components/pagination';
 import { FrSelectModule } from '@frame-ui-ng/components/select';
 import { FrSidebarModule } from '@frame-ui-ng/components/sidebar';
-import { FrTableModule } from '@frame-ui-ng/components/table';
+import { FrTableModule, FrTableSortState, frSortRows } from '@frame-ui-ng/components/table';
 import { FrTabsModule } from '@frame-ui-ng/components/tabs';
 import { FrTooltipModule } from '@frame-ui-ng/components/tooltip';
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -127,7 +126,8 @@ export class UserManagementTemplatePage {
   protected readonly searchTerm = signal('');
   protected readonly roleFilter = signal('All roles');
   protected readonly statusFilter = signal('All status');
-  protected readonly selection = new SelectionModel<number>(true);
+  protected readonly selected = signal<readonly number[]>([]);
+  protected readonly sort = signal<FrTableSortState | null>(null);
 
   protected readonly roleOptions = ROLE_OPTIONS;
   protected readonly statusOptions = STATUS_OPTIONS;
@@ -158,6 +158,9 @@ export class UserManagementTemplatePage {
     });
   });
 
+  protected readonly sortedUsers = computed(() => frSortRows(this.filteredUsers(), this.sort()));
+  protected readonly visibleUserIds = computed(() => this.filteredUsers().map((item) => item.id));
+
   protected readonly metrics = computed(() => [
     { label: 'Active', value: this.users().filter((user) => user.status === 'Active').length },
     { label: 'Inactive', value: this.users().filter((user) => user.status === 'Inactive').length },
@@ -173,16 +176,6 @@ export class UserManagementTemplatePage {
       users: this.filteredUsers().filter((user) => user.status === status),
     })),
   );
-
-  protected allVisibleSelected(): boolean {
-    const visibleIds = this.filteredUsers().map((user) => user.id);
-
-    return visibleIds.length > 0 && visibleIds.every((id) => this.selection.isSelected(id));
-  }
-
-  protected headerSelectionIndeterminate(): boolean {
-    return this.selection.hasValue() && !this.allVisibleSelected();
-  }
 
   protected dropListId(status: string): string {
     return `user-status-${status.toLowerCase()}`;
@@ -249,17 +242,6 @@ export class UserManagementTemplatePage {
       ariaLabel: `${user.name} details`,
       data: user,
     });
-  }
-
-  protected toggleAllVisible(): void {
-    const visibleIds = this.filteredUsers().map((user) => user.id);
-
-    if (this.allVisibleSelected()) {
-      visibleIds.forEach((id) => this.selection.deselect(id));
-      return;
-    }
-
-    visibleIds.forEach((id) => this.selection.select(id));
   }
 
   protected statusVariant(status: UserStatus): 'destructive' | 'secondary' | 'success' {

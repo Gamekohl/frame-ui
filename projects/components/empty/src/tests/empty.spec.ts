@@ -1,11 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
-import { FrEmpty, FrEmptyContent, FrEmptyDescription, FrEmptyHeader, FrEmptyMedia, FrEmptyTitle } from '../empty';
+import {
+  FrEmpty,
+  FrEmptyContent,
+  FrEmptyDescription,
+  FrEmptyHeader,
+  FrEmptyMedia,
+  FrEmptyTitle,
+} from '../empty';
 
 @Component({
   imports: [FrEmpty, FrEmptyContent, FrEmptyDescription, FrEmptyHeader, FrEmptyMedia, FrEmptyTitle],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frEmpty variant="outline" orientation="horizontal">
       <div frEmptyHeader>
@@ -31,7 +39,11 @@ describe('FrEmpty', () => {
     expect(empty.classList.contains('frame-empty')).toBe(true);
     expect(empty.getAttribute('data-variant')).toBe('outline');
     expect(empty.getAttribute('data-orientation')).toBe('horizontal');
-    expect(fixture.nativeElement.querySelector('[frEmptyMedia]').getAttribute('data-variant')).toBe('icon');
-    expect(fixture.nativeElement.querySelector('[frEmptyTitle]').textContent).toContain('No projects');
+    expect(fixture.nativeElement.querySelector('[frEmptyMedia]').getAttribute('data-variant')).toBe(
+      'icon',
+    );
+    expect(fixture.nativeElement.querySelector('[frEmptyTitle]').textContent).toContain(
+      'No projects',
+    );
   });
 });

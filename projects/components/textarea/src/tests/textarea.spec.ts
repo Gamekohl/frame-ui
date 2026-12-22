@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 
@@ -10,6 +10,7 @@ import { FrTextarea } from '../textarea';
 @Component({
   imports: [FrInputDescription, FrInputField, FrInputLabel, FrTextarea],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frInputField>
       <label frInputLabel for="message">Message</label>
@@ -23,6 +24,7 @@ class TextareaHostComponent {}
 @Component({
   imports: [ReactiveFormsModule, FrTextarea, FrField, FrFieldDescription, FrFieldLabel],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frField [disabled]="control.disabled" [invalid]="control.invalid && control.touched">
       <label frFieldLabel for="feedback">Feedback</label>
@@ -46,6 +48,7 @@ class TextareaReactiveFormsHostComponent {
 @Component({
   imports: [FrButton, FrButtonLabel, FrTextarea],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="textarea-inline-row">
       <textarea frTextarea placeholder="Type your message"></textarea>
@@ -125,4 +128,3 @@ describe('FrTextarea', () => {
     expect(button.classList.contains('frame-button')).toBe(true);
   });
 });
-

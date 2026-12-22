@@ -103,15 +103,14 @@ const controlledHtml = `<button frButton appearance="outline" type="button" (cli
 </frame-popover>`;
 
 const customStylingCss = `.review-popover-trigger {
-  --frame-popover-content-width: 22rem;
-  --frame-popover-content-radius: var(--frame-radius-lg);
-  --frame-popover-content-bg: linear-gradient(
+  --frame-popover-width: 22rem;
+  --frame-popover-radius: var(--frame-radius-lg);
+  --frame-popover-bg: linear-gradient(
     135deg,
     var(--frame-surface),
     color-mix(in srgb, var(--frame-primary) 10%, var(--frame-surface))
   );
-  --frame-popover-content-shadow: 0 26px 80px color-mix(in srgb, var(--frame-primary) 20%, transparent);
-  --frame-popover-title-color: var(--frame-primary);
+  --frame-popover-shadow: 0 26px 80px color-mix(in srgb, var(--frame-primary) 20%, transparent);
 }`;
 
 const rtlHtml = `<div dir="rtl">
@@ -150,7 +149,7 @@ export const POPOVER_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add popover',
+      code: 'npx @frame-ui-ng/cli info popover',
     },
     manual: {
       steps: [
@@ -183,91 +182,36 @@ export const POPOVER_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'popover-tokens',
     title: 'Token Inspector',
-    description: 'Inspect the popover panel, header, title, description, body, footer, and close affordance.',
     preview: {
       component: DocsPopoverPreviewComponent,
       inputs: {
         config: { mode: 'inspector' },
       },
-      inspectorLayout: 'popover',
       inspectorTargets: [
         {
           id: 'panel',
           label: 'Panel',
           selector: '[data-token-target="popover-panel"]',
-          description: 'The panel controls width, padding, surface, border, radius, shadow, spacing, and motion.',
           tokens: [
-            '--frame-popover-content-width',
-            '--frame-popover-content-padding',
-            '--frame-popover-content-radius',
-            '--frame-popover-content-bg',
-            '--frame-popover-content-color',
-            '--frame-popover-content-border',
-            '--frame-popover-content-shadow',
-            '--frame-popover-content-gap',
-            '--frame-popover-motion-duration',
-            '--frame-popover-motion-easing',
-            '--frame-popover-motion-distance',
-            '--frame-popover-motion-scale',
+            '--frame-popover-width',
+            '--frame-popover-padding',
+            '--frame-popover-radius',
+            '--frame-popover-bg',
+            '--frame-popover-color',
+            '--frame-popover-border',
+            '--frame-popover-shadow',
           ],
-        },
-        {
-          id: 'header',
-          label: 'Header',
-          selector: '[data-token-target="popover-header"]',
-          description: 'Header tokens tune the rhythm between title and supporting description.',
-          tokens: ['--frame-popover-header-gap'],
-        },
-        {
-          id: 'title',
-          label: 'Title',
-          selector: '[data-token-target="popover-title"]',
-          description: 'Title tokens define the primary heading treatment.',
-          tokens: [
-            '--frame-popover-title-color',
-            '--frame-popover-title-font-size',
-            '--frame-popover-title-font-weight',
-          ],
-        },
-        {
-          id: 'description',
-          label: 'Description',
-          selector: '[data-token-target="popover-description"]',
-          description: 'Description tokens style supporting explanatory text.',
-          tokens: ['--frame-popover-description-color', '--frame-popover-description-font-size'],
-        },
-        {
-          id: 'body',
-          label: 'Body',
-          selector: '[data-token-target="popover-body"]',
-          description: 'Body tokens control spacing for custom content such as forms.',
-          tokens: ['--frame-popover-body-gap'],
-        },
-        {
-          id: 'footer',
-          label: 'Footer',
-          selector: '[data-token-target="popover-footer"]',
-          description: 'Footer tokens control action spacing.',
-          tokens: ['--frame-popover-footer-gap'],
-        },
-        {
-          id: 'close',
-          label: 'Close',
-          selector: '[data-token-target="popover-close"]',
-          description: 'Close tokens cover focusable close affordances inside the popover.',
-          tokens: ['--frame-popover-close-radius', '--frame-popover-close-hover-bg'],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override popover tokens on the trigger or an ancestor to customize panel width, surface, radius, shadow, text, and motion.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview uses a warmer panel surface, larger radius, and primary-colored title.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsPopoverPreviewComponent,
         inputs: {
@@ -375,27 +319,13 @@ export const POPOVER_DOC: ComponentDoc = {
   tokensDescription:
     'Popover defines tokens for the overlay surface, header rhythm, title and description text, body and footer spacing, close affordances, and entry motion.',
   tokens: `
-  --frame-popover-content-width: 20rem;
-  --frame-popover-content-padding: 1rem;
-  --frame-popover-content-radius: var(--frame-radius-md);
-  --frame-popover-content-bg: var(--frame-surface);
-  --frame-popover-content-color: var(--frame-surface-foreground);
-  --frame-popover-content-border: var(--frame-border);
-  --frame-popover-content-shadow: var(--frame-shadow-md);
-  --frame-popover-content-gap: 0.875rem;
-  --frame-popover-header-gap: 0.25rem;
-  --frame-popover-title-color: var(--frame-foreground);
-  --frame-popover-title-font-size: 0.875rem;
-  --frame-popover-title-font-weight: 600;
-  --frame-popover-description-color: var(--frame-muted-foreground);
-  --frame-popover-description-font-size: 0.875rem;
-  --frame-popover-body-gap: 0.75rem;
-  --frame-popover-footer-gap: 0.5rem;
-  --frame-popover-close-radius: var(--frame-radius-sm);
-  --frame-popover-close-hover-bg: var(--frame-accent);
-  --frame-popover-motion-duration: 140ms;
-  --frame-popover-motion-distance: 0.25rem;
-  --frame-popover-motion-scale: 0.96;
+  --frame-popover-width: 20rem;
+  --frame-popover-bg: var(--frame-surface);
+  --frame-popover-color: var(--frame-surface-foreground);
+  --frame-popover-border: var(--frame-border);
+  --frame-popover-radius: var(--frame-radius-md);
+  --frame-popover-shadow: var(--frame-shadow-md);
+  --frame-popover-padding: var(--frame-density-panel-padding-md);
   `,
 };
 

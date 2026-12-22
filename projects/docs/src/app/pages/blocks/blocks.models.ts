@@ -1,9 +1,6 @@
-import { Type } from '@angular/core';
+import catalog from '../../../../public/content/blocks/blocks.json';
 
-export type BlockPreviewDevice = 'desktop' | 'mobile';
-export type BlockPreviewInputs = Record<string, unknown>;
-
-export type BlockCatalogBlock = {
+export type BlockDefinition = {
   readonly id: string;
   readonly category: string;
   readonly title: string;
@@ -11,24 +8,12 @@ export type BlockCatalogBlock = {
   readonly componentName: string;
 };
 
-export type BlockCatalogCategory = {
+export type BlockCategory = {
   readonly id: string;
   readonly title: string;
   readonly description: string;
   readonly icon: string;
-  readonly blocks: readonly BlockCatalogBlock[];
-};
-
-export type BlockImplementation<TVariant extends string = string> = {
-  readonly variant: TVariant;
-  readonly componentCode: string;
-  readonly previewComponent: Type<unknown>;
-  readonly previewInputs: (options: { readonly device: BlockPreviewDevice }) => BlockPreviewInputs;
-};
-
-export type BlockDefinition<TVariant extends string = string> =
-  BlockCatalogBlock & BlockImplementation<TVariant>;
-
-export type BlockCategory = Omit<BlockCatalogCategory, 'blocks'> & {
   readonly blocks: readonly BlockDefinition[];
 };
+
+export const BLOCK_CATEGORIES: readonly BlockCategory[] = catalog;

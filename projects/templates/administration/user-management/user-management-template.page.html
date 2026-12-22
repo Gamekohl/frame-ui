@@ -2,9 +2,6 @@
   <section class="mx-auto grid max-w-350 gap-4">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="grid gap-1">
-        <p class="m-0 font-mono text-xs font-bold uppercase tracking-wider text-primary">
-          Template preview
-        </p>
         <h1 class="m-0 text-2xl font-semibold leading-tight text-foreground">User management</h1>
         <p class="m-0 max-w-3xl text-sm leading-6 text-muted-foreground">
           Manage catalog operators, store roles, access status, and the people behind daily product
@@ -148,7 +145,7 @@
               <div class="grid gap-2 sm:grid-cols-3">
                 @for (metric of metrics(); track metric.label) {
                   <div class="rounded-lg border border-border bg-muted p-3">
-                    <span class="text-xs uppercase text-muted-foreground">{{ metric.label }}</span>
+                    <span class="text-xs text-muted-foreground">{{ metric.label }}</span>
                     <strong class="mt-1 block text-xl text-foreground">{{ metric.value }}</strong>
                   </div>
                 }
@@ -298,31 +295,29 @@
 
               @if (viewMode() === 'table') {
                 <div frTableContainer class="max-h-160 w-full overflow-auto border border-border">
-                  <table frTable [dataSource]="filteredUsers()">
+                  <table
+                    frTable
+                    frTableSort
+                    [(sort)]="sort"
+                    [frTableSelection]="visibleUserIds()"
+                    [(selected)]="selected"
+                    [dataSource]="sortedUsers()"
+                  >
                     <ng-container frColumnDef="select">
                       <th frHeaderCell *frHeaderCellDef>
-                        <input
-                          frCheckbox
-                          type="checkbox"
-                          aria-label="Select all"
-                          [checked]="allVisibleSelected()"
-                          [indeterminate]="headerSelectionIndeterminate()"
-                          (change)="toggleAllVisible()"
-                        />
+                        <input type="checkbox" frTableSelectAll />
                       </th>
                       <td frCell *frCellDef="let user">
                         <input
-                          frCheckbox
                           type="checkbox"
-                          [checked]="selection.isSelected(user.id)"
-                          (change)="selection.toggle(user.id)"
-                          [attr.aria-label]="'Select ' + user.name"
+                          [frTableSelectRow]="user.id"
+                          [aria-label]="'Select ' + user.name"
                         />
                       </td>
                     </ng-container>
 
                     <ng-container frColumnDef="name">
-                      <th frHeaderCell *frHeaderCellDef>Full name</th>
+                      <th frHeaderCell frSortHeader="name" *frHeaderCellDef>Full name</th>
                       <td frCell *frCellDef="let user">
                         <frame-hover-card [openDelay]="120" [closeDelay]="100">
                           <button
@@ -372,7 +367,7 @@
                     </ng-container>
 
                     <ng-container frColumnDef="email">
-                      <th frHeaderCell *frHeaderCellDef>Email</th>
+                      <th frHeaderCell frSortHeader="email" *frHeaderCellDef>Email</th>
                       <td frCell *frCellDef="let user">
                         <a
                           class="text-foreground underline decoration-border underline-offset-4 hover:text-primary"
@@ -383,12 +378,12 @@
                     </ng-container>
 
                     <ng-container frColumnDef="role">
-                      <th frHeaderCell *frHeaderCellDef>Role</th>
+                      <th frHeaderCell frSortHeader="role" *frHeaderCellDef>Role</th>
                       <td frCell *frCellDef="let user">{{ user.role }}</td>
                     </ng-container>
 
                     <ng-container frColumnDef="status">
-                      <th frHeaderCell *frHeaderCellDef>Status</th>
+                      <th frHeaderCell frSortHeader="status" *frHeaderCellDef>Status</th>
                       <td frCell *frCellDef="let user">
                         <span frBadge [variant]="statusVariant(user.status)">{{
                           user.status
@@ -566,7 +561,7 @@
                 class="flex flex-col gap-3 border-t border-border pt-3 md:flex-row md:items-center md:justify-between"
               >
                 <span class="text-sm text-muted-foreground">
-                  {{ selection.selected.length }} selected · Showing {{ filteredUsers().length }} of
+                  {{ selected().length }} selected · Showing {{ filteredUsers().length }} of
                   {{ users().length }} users
                 </span>
                 <nav frPagination aria-label="User table pages">

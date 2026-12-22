@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { FrModalService } from '@frame-ui-ng/components/modal';
@@ -9,11 +9,12 @@ import { FrConfirmModalTrigger } from '../confirm-modal.trigger';
 @Component({
   imports: [FrConfirmModalTrigger],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button
       [frConfirmModal]="{
         title: 'Approve deployment?',
-        description: 'Production will receive the selected build.'
+        description: 'Production will receive the selected build.',
       }"
       frConfirmModalConfirmLabel="Approve"
       (frConfirmModalConfirmed)="confirmed = true"
@@ -25,6 +26,13 @@ import { FrConfirmModalTrigger } from '../confirm-modal.trigger';
 class ConfirmTriggerHostComponent {
   confirmed = false;
 }
+
+@Component({
+  imports: [FrConfirmModalTrigger],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `<button frConfirmModal>Delete</button>`,
+})
+class BareTriggerHostComponent {}
 
 const MODAL_LEAVE_ANIMATION_WAIT_MS = 170;
 
@@ -67,7 +75,9 @@ describe('FrConfirmModal', () => {
     modalRef.closed.subscribe((result) => closedResults.push(result));
     modalRef.componentRef?.changeDetectorRef.detectChanges();
 
-    const actions = Array.from(document.body.querySelectorAll('button.frame-button')) as HTMLButtonElement[];
+    const actions = Array.from(
+      document.body.querySelectorAll('button.frame-button'),
+    ) as HTMLButtonElement[];
 
     expect(actions[0].textContent).toContain('Keep draft');
     expect(actions[1].textContent).toContain('Publish now');
@@ -76,6 +86,15 @@ describe('FrConfirmModal', () => {
     await waitForModalLeaveAnimation();
 
     expect(closedResults).toEqual(['confirm']);
+  });
+
+  it('has the default title when the trigger has no value', () => {
+    const fixture = TestBed.createComponent(BareTriggerHostComponent);
+    fixture.detectChanges();
+    fixture.nativeElement.querySelector('button').click();
+    fixture.detectChanges();
+
+    expect(document.body.querySelector('.frame-modal__title')?.textContent).toBe('Are you sure?');
   });
 
   it('ignores backdrop clicks by default', async () => {
@@ -88,22 +107,28 @@ describe('FrConfirmModal', () => {
     backdrop.click();
     await new Promise((resolve) => setTimeout(resolve));
 
-    expect(document.body.querySelector('.frame-modal__panel')?.textContent).toContain('Delete environment?');
+    expect(document.body.querySelector('.frame-modal__panel')?.textContent).toContain(
+      'Delete environment?',
+    );
   });
 
   it('opens from the trigger directive and emits confirmed', async () => {
     const fixture = TestBed.createComponent(ConfirmTriggerHostComponent);
     fixture.detectChanges();
 
-    const trigger = fixture.debugElement.query(By.directive(FrConfirmModalTrigger)).nativeElement as HTMLButtonElement;
+    const trigger = fixture.debugElement.query(By.directive(FrConfirmModalTrigger))
+      .nativeElement as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable();
 
-    expect(document.body.querySelector('.frame-modal__panel')?.textContent).toContain('Approve deployment?');
+    expect(document.body.querySelector('.frame-modal__panel')?.textContent).toContain(
+      'Approve deployment?',
+    );
 
-    const confirmButton = Array.from(document.body.querySelectorAll('button.frame-button'))
-      .find((button) => button.textContent?.includes('Approve')) as HTMLButtonElement;
+    const confirmButton = Array.from(document.body.querySelectorAll('button.frame-button')).find(
+      (button) => button.textContent?.includes('Approve'),
+    ) as HTMLButtonElement;
     confirmButton.click();
     await waitForModalLeaveAnimation();
 

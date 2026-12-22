@@ -1,4 +1,5 @@
-import { Directive, inject, input, output } from '@angular/core';
+import { CDK_MENU } from '@angular/cdk/menu';
+import { Directive, inject, input, isDevMode, output } from '@angular/core';
 import { take } from 'rxjs';
 
 import { FrConfirmModalResult } from './confirm-modal';
@@ -25,6 +26,15 @@ export class FrConfirmModalTrigger {
   readonly cancelled = output<void>({ alias: 'frConfirmModalCancelled' });
   readonly confirmed = output<void>({ alias: 'frConfirmModalConfirmed' });
 
+  constructor() {
+    if (isDevMode() && inject(CDK_MENU, { optional: true })) {
+      console.warn(
+        'frConfirmModal cannot report its result on a menu item: the menu removes the item when it is chosen. ' +
+          'Use (click) with FrConfirmModalService.open() instead.',
+      );
+    }
+  }
+
   open(): void {
     this.confirmModal
       .open(this.resolvedConfig())
@@ -46,7 +56,7 @@ export class FrConfirmModalTrigger {
 
   private resolvedConfig(): FrConfirmModalConfig {
     const config = this.config();
-    const baseConfig: FrConfirmModalConfig = typeof config === 'string' ? { title: config } : config;
+    const baseConfig: FrConfirmModalConfig = typeof config === 'string' ? { title: config || undefined } : config;
 
     return {
       ...baseConfig,

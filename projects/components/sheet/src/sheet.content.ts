@@ -38,7 +38,7 @@ export class FrSheetContent {
   readonly side = input<FrSheetSide, unknown>('right', { transform: coerceSheetSide });
   readonly width = input<string | null>(null);
 
-  buildConfig(viewContainerRef: ViewContainerRef): FrSheetConfig {
+  buildConfig(viewContainerRef?: ViewContainerRef): FrSheetConfig {
     return {
       ariaLabel: this.ariaLabel() ?? undefined,
       ariaLabelledBy: this.ariaLabelledBy() ?? undefined,

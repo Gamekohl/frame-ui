@@ -1,15 +1,17 @@
-import { NgOptimizedImage } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FrAlertModule } from '@frame-ui-ng/components/alert';
 import { FrAvatarModule } from '@frame-ui-ng/components/avatar';
 import { FrBadgeModule } from '@frame-ui-ng/components/badge';
 import { FrButtonModule } from '@frame-ui-ng/components/button';
-import { FrCardModule } from '@frame-ui-ng/components/card';
 import { FrCheckboxModule } from '@frame-ui-ng/components/checkbox';
-import { FrComboboxModule } from '@frame-ui-ng/components/combobox';
-import { FrDropdownMenuModule } from '@frame-ui-ng/components/dropdown-menu';
 import { FrFieldModule } from '@frame-ui-ng/components/field';
-import { FrHoverCardModule } from '@frame-ui-ng/components/hover-card';
+import { FrFileUploadModule } from '@frame-ui-ng/components/file-upload';
+import { FrInputModule } from '@frame-ui-ng/components/input';
+import { FrInputOtpModule } from '@frame-ui-ng/components/input-otp';
+import { FrItemModule } from '@frame-ui-ng/components/item';
+import { FrModalModule } from '@frame-ui-ng/components/modal';
+import { FrNumberInputModule } from '@frame-ui-ng/components/number-input';
 import { FrPopoverModule } from '@frame-ui-ng/components/popover';
 import { FrProgressModule } from '@frame-ui-ng/components/progress';
 import { FrRadioGroupModule } from '@frame-ui-ng/components/radio-group';
@@ -17,97 +19,91 @@ import { FrSelectModule } from '@frame-ui-ng/components/select';
 import { FrSidebarModule } from '@frame-ui-ng/components/sidebar';
 import { FrSliderModule } from '@frame-ui-ng/components/slider';
 import { FrSwitchModule } from '@frame-ui-ng/components/switch';
-import { FrTooltipModule } from '@frame-ui-ng/components/tooltip';
-import { FrSeparator } from '@frame-ui-ng/components/separator';
-import { ThemeService } from '@frame-ui-ng/foundation';
+import { FrTabsModule } from '@frame-ui-ng/components/tabs';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
-  tablerArrowRight,
+  tablerAlertTriangle,
   tablerBell,
-  tablerCheck,
   tablerChevronDown,
   tablerCircleCheck,
-  tablerDots,
+  tablerCode,
   tablerFolder,
-  tablerHome,
-  tablerPalette,
-  tablerPin,
   tablerPlus,
-  tablerSearch,
   tablerSettings,
-  tablerSparkles,
-  tablerUser,
   tablerUsers,
-  tablerX,
+  tablerWorld,
 } from '@ng-icons/tabler-icons';
 
+/**
+ * A picture made of real components. A card can be used once the pointer has been over it. Until
+ * then it is inert, so the keyboard does not walk through cards that the edge cuts off.
+ */
 @Component({
   selector: 'app-showcase',
   imports: [
-    ReactiveFormsModule,
-    FrSidebarModule,
-    FrButtonModule,
-    FrCardModule,
-    FrBadgeModule,
+    FrAlertModule,
     FrAvatarModule,
+    FrBadgeModule,
+    FrButtonModule,
     FrCheckboxModule,
-    FrProgressModule,
-    FrSwitchModule,
-    FrDropdownMenuModule,
-    FrSelectModule,
-    FrComboboxModule,
-    FrHoverCardModule,
-    FrPopoverModule,
-    FrRadioGroupModule,
     FrFieldModule,
+    FrFileUploadModule,
+    FrInputModule,
+    FrInputOtpModule,
+    FrItemModule,
+    FrModalModule,
+    FrNumberInputModule,
+    FrPopoverModule,
+    FrProgressModule,
+    FrRadioGroupModule,
+    FrSelectModule,
+    FrSidebarModule,
     FrSliderModule,
-    FrTooltipModule,
+    FrSwitchModule,
+    FrTabsModule,
     NgIcon,
-    FrSeparator,
-    NgOptimizedImage,
+    ReactiveFormsModule,
   ],
   templateUrl: './showcase.html',
   styleUrl: './showcase.css',
+  host: { '(pointerover)': 'activate($event)' },
+  changeDetection: ChangeDetectionStrategy.OnPush,
   viewProviders: [
     provideIcons({
-      tablerArrowRight,
+      tablerAlertTriangle,
       tablerBell,
-      tablerCheck,
-      tablerCircleCheck,
-      tablerDots,
-      tablerFolder,
-      tablerHome,
-      tablerPalette,
-      tablerPlus,
-      tablerSearch,
-      tablerSettings,
-      tablerSparkles,
-      tablerUsers,
-      tablerUser,
-      tablerPin,
       tablerChevronDown,
-      tablerX,
+      tablerCircleCheck,
+      tablerCode,
+      tablerFolder,
+      tablerPlus,
+      tablerSettings,
+      tablerUsers,
+      tablerWorld,
     }),
   ],
 })
-export class Showcase {
-  readonly themeService = inject(ThemeService);
-
-  protected readonly navItems = [
-    { label: 'Dashboard', href: '#', icon: 'tablerHome', active: true, badge: null, action: false },
-    { label: 'Search', href: '#', icon: 'tablerSearch', active: false, badge: null, action: false },
-    {
-      label: 'Projects',
-      href: '#',
-      icon: 'tablerFolder',
-      active: false,
-      badge: '12',
-      action: true,
-    },
-    { label: 'Members', href: '#', icon: 'tablerUsers', active: false, badge: null, action: false },
-    { label: 'Alerts', href: '#', icon: 'tablerBell', active: false, badge: '3', action: true },
+export class ShowcaseComponent {
+  protected readonly projects = [
+    { name: 'Atlas Studio', detail: 'Deployed 2 hours ago', icon: 'tablerFolder' },
+    { name: 'Northwind Portal', detail: 'Waiting for review', icon: 'tablerWorld' },
+    { name: 'Beacon API', detail: 'Build failed', icon: 'tablerCode' },
   ];
+  protected readonly menu = [
+    { label: 'Members', icon: 'tablerUsers', badge: '12' },
+    { label: 'Alerts', icon: 'tablerBell', badge: '3' },
+    { label: 'Settings', icon: 'tablerSettings', badge: null },
+  ];
+  protected readonly current = signal(this.menu[0]);
+  protected readonly files = signal<readonly File[]>([]);
+  protected readonly members = ['JV', 'MK', 'AS'];
+  protected readonly plan = new FormControl('pro');
+  protected readonly code = new FormControl('4071');
+  protected readonly seats = signal<number | null>(12);
 
-  readonly notificationsControl = new FormControl(true, { nonNullable: true });
-  readonly frameworkControl = new FormControl<string | null>('angular');
+  protected activate(event: Event): void {
+    const card = (event.target as Element).closest('.showcase__card');
+
+    card?.querySelector('.showcase__face')?.removeAttribute('inert');
+  }
 }

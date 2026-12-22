@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
@@ -25,6 +25,7 @@ import {
     FrContextMenuTrigger,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frContextMenu [closeDelay]="0">
       <div [frContextMenuTrigger]="menu" [longPressDelay]="20">Right click here</div>

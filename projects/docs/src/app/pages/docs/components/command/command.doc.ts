@@ -156,7 +156,7 @@ export const COMMAND_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add command',
+      code: 'npx @frame-ui-ng/cli info command',
     },
     manual: {
       steps: [
@@ -197,8 +197,6 @@ export const COMMAND_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Inspect the command shell, input, list, group, item, footer, and shortcut tokens.',
     preview: {
       component: DocsCommandPreviewComponent,
       inputs: {
@@ -211,7 +209,6 @@ export const COMMAND_DOC: ComponentDoc = {
           id: 'root',
           label: 'Command',
           selector: '[data-token-target="command-root"]',
-          description: 'The command root controls the surface, radius, border, color, and shadow.',
           tokens: [
             '--frame-command-bg',
             '--frame-command-color',
@@ -221,80 +218,21 @@ export const COMMAND_DOC: ComponentDoc = {
           ],
         },
         {
-          id: 'input',
-          label: 'Input',
-          selector: '[data-token-target="command-input"]',
-          description: 'Input tokens tune search height, padding, border, and placeholder color.',
-          tokens: [
-            '--frame-command-input-height',
-            '--frame-command-input-padding-inline',
-            '--frame-command-input-border',
-            '--frame-command-input-radius',
-            '--frame-command-input-color',
-            '--frame-command-input-placeholder-color',
-          ],
-        },
-        {
           id: 'list',
           label: 'List',
           selector: '[data-token-target="command-list"]',
-          description: 'The list owns scrolling, spacing, and interior padding.',
           tokens: [
             '--frame-command-list-max-height',
-            '--frame-command-list-padding',
-            '--frame-command-list-gap',
-          ],
-        },
-        {
-          id: 'group',
-          label: 'Group',
-          selector: '[data-token-target="command-group"]',
-          description: 'Group heading tokens control muted section labels.',
-          tokens: [
-            '--frame-command-group-heading-padding',
-            '--frame-command-group-heading-color',
-            '--frame-command-group-heading-font-size',
-            '--frame-command-group-heading-font-weight',
           ],
         },
         {
           id: 'item',
           label: 'Item',
           selector: '[data-token-target="command-item"]',
-          description:
-            'Item tokens tune action row sizing, radius, spacing, and highlighted state.',
           tokens: [
             '--frame-command-item-height',
-            '--frame-command-item-gap',
-            '--frame-command-item-padding',
-            '--frame-command-item-radius',
-            '--frame-command-item-highlighted-bg',
-            '--frame-command-item-highlighted-color',
-          ],
-        },
-        {
-          id: 'shortcut',
-          label: 'Shortcut',
-          selector: '[data-token-target="command-shortcut"]',
-          description: 'Shortcut tokens style display-only keyboard hints.',
-          tokens: ['--frame-command-shortcut-color', '--frame-command-shortcut-font-size'],
-        },
-        {
-          id: 'footer',
-          label: 'Footer',
-          selector: '[data-token-target="command-footer"]',
-          description: 'Footer tokens style persistent navigation or close hints below the list.',
-          tokens: [
-            '--frame-command-footer-border',
-            '--frame-command-footer-color',
-            '--frame-command-footer-font-size',
-            '--frame-command-footer-gap',
-            '--frame-command-footer-padding',
-            '--frame-command-footer-margin',
-            '--frame-command-footer-key-bg',
-            '--frame-command-footer-key-border',
-            '--frame-command-footer-key-color',
-            '--frame-command-footer-key-font-size',
+            '--frame-command-active-bg',
+            '--frame-command-active-color',
           ],
         },
       ],
@@ -302,19 +240,19 @@ export const COMMAND_DOC: ComponentDoc = {
   },
 
   styling: {
-    description:
-      'Override command tokens locally to tune the surface, list height, item highlight treatment, or dialog presentation.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview customizes the command surface and highlighted item state.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsCommandPreviewComponent,
         inputs: {
           config: {
             style: `--frame-command-radius: var(--frame-radius-lg);
 --frame-command-shadow: 0 24px 60px rgb(0 0 0 / 0.18);
---frame-command-item-highlighted-bg: color-mix(in srgb, var(--frame-primary) 14%, transparent);`,
+--frame-command-active-bg: color-mix(in srgb, var(--frame-primary) 14%, transparent);
+--frame-command-active-color: var(--frame-foreground);`,
           },
         },
       },
@@ -344,7 +282,8 @@ export const COMMAND_DOC: ComponentDoc = {
           code: `.custom-command {
   --frame-command-radius: var(--frame-radius-lg);
   --frame-command-shadow: 0 24px 60px rgb(0 0 0 / 0.18);
-  --frame-command-item-highlighted-bg: color-mix(in srgb, var(--frame-primary) 14%, transparent);
+  --frame-command-active-bg: color-mix(in srgb, var(--frame-primary) 14%, transparent);
+  --frame-command-active-color: var(--frame-foreground);
 }`,
         },
       ],
@@ -541,22 +480,16 @@ readonly components = [
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune command surfaces, search input, groups, items, shortcuts, separators, and dialog overlays.',
   tokens: `
   --frame-command-bg: var(--frame-surface);
   --frame-command-color: var(--frame-surface-foreground);
   --frame-command-border: var(--frame-border);
   --frame-command-radius: var(--frame-radius-lg);
   --frame-command-shadow: var(--frame-shadow-sm);
-  --frame-command-input-height: 3.25rem;
-  --frame-command-input-radius: var(--frame-radius-md);
   --frame-command-list-max-height: 20rem;
-  --frame-command-item-height: 2.5rem;
-  --frame-command-item-highlighted-bg: var(--frame-accent);
-  --frame-command-item-highlighted-color: var(--frame-accent-foreground);
-  --frame-command-shortcut-color: var(--frame-muted-foreground);
-  --frame-command-backdrop-bg: rgb(0 0 0 / 0.42);
+  --frame-command-item-height: var(--frame-density-control-height-sm);
+  --frame-command-active-bg: var(--frame-foreground);
+  --frame-command-active-color: var(--frame-background);
   `,
 };
 

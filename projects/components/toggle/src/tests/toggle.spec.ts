@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
@@ -6,6 +6,7 @@ import { FrToggle, FrToggleIcon, FrToggleLabel } from '../toggle';
 
 @Component({
   imports: [FrToggle, FrToggleIcon, FrToggleLabel],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button
       frToggle
@@ -30,7 +31,10 @@ class ToggleHost {
 
 @Component({
   imports: [FrToggle],
-  template: ` <button frToggle [pressed]="pressed()" (pressedChange)="pressed.set($event)">Mute</button> `,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <button frToggle [pressed]="pressed()" (pressedChange)="pressed.set($event)">Mute</button>
+  `,
 })
 class ControlledToggleHost {
   readonly pressed = signal(true);
@@ -38,6 +42,7 @@ class ControlledToggleHost {
 
 @Component({
   imports: [FrToggle, ReactiveFormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ` <button frToggle [formControl]="control">Notifications</button> `,
 })
 class ToggleFormHost {

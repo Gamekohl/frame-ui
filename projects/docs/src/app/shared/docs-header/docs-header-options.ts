@@ -261,9 +261,15 @@ export const DOCS_CHART_PAGES: readonly DocsSearchPage[] = [
 
 export const DOCS_TOOLS_PAGES: readonly DocsSearchPage[] = [
   {
+    title: 'CLI',
+    path: '/docs/cli',
+    section: 'Tooling',
+    keywords: ['command line', 'terminal', 'npx', 'init', 'add', 'generate', 'styles', 'doctor', 'mcp'],
+  },
+  {
     title: 'MCP',
     path: '/docs/mcp',
     section: 'Tooling',
-    keywords: ['model context protocol', 'ai', 'tools', 'composer', 'coming soon'],
+    keywords: ['model context protocol', 'ai', 'tools', 'claude', 'cursor', 'agent'],
   },
 ];

@@ -11,6 +11,11 @@ export const routes: Routes = [
     loadChildren: () => import('./pages/blocks/blocks.routes'),
   },
   {
+    path: 'block-preview/:id',
+    loadComponent: () =>
+      import('./pages/blocks/block-preview.page').then((m) => m.BlockPreviewPage),
+  },
+  {
     path: 'templates',
     loadChildren: () => import('../../../templates/templates.routes'),
   },
@@ -86,7 +91,11 @@ export const routes: Routes = [
     ],
   },
   {
+    path: '404',
+    loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
+  },
+  {
     path: '**',
-    redirectTo: 'docs',
+    loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
   },
 ];

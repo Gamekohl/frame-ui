@@ -1,26 +1,18 @@
-.frame-select__content,
-[frSelectPanel],
-frame-select-panel {
-  min-width: var(--frame-select-content-min-width);
-  max-height: var(--frame-select-content-max-height);
+.frame-select__content {
+  min-width: 12rem;
+  max-height: var(--frame-select-panel-max-height, min(18rem, 50vh));
   overflow: auto;
 }
 
-.frame-select__content[data-position='item-aligned'],
-[frSelectPanel][data-position='item-aligned'],
-frame-select-panel[data-position='item-aligned'] {
-  min-width: var(--frame-select-content-min-width);
+.frame-select__content[data-position='item-aligned'] {
+  min-width: 12rem;
 }
 
-.frame-select__content[data-position='popper'],
-[frSelectPanel][data-position='popper'],
-frame-select-panel[data-position='popper'] {
-  box-shadow: var(--frame-select-content-popper-shadow);
+.frame-select__content[data-position='popper'] {
+  box-shadow: var(--frame-shadow-md);
 }
 
-.frame-select__content:has(.frame-calendar),
-[frSelectPanel]:has(.frame-calendar),
-frame-select-panel:has(.frame-calendar) {
+.frame-select__content:has(.frame-calendar) {
   max-height: none;
   max-width: calc(100vw - 1.5rem);
   overflow: visible;

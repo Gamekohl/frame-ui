@@ -52,15 +52,15 @@ const delayHtml = `<button
 </button>`;
 
 const customCss = `.branded-tooltip {
-  --frame-tooltip-content-bg: linear-gradient(
+  --frame-tooltip-bg: linear-gradient(
     135deg,
     color-mix(in srgb, var(--frame-success) 32%, var(--frame-foreground)),
     color-mix(in srgb, var(--frame-info) 28%, var(--frame-foreground))
   );
-  --frame-tooltip-content-color: var(--frame-background);
-  --frame-tooltip-content-radius: var(--frame-radius-full);
-  --frame-tooltip-content-padding: 0.5rem 0.875rem;
-  --frame-tooltip-content-shadow: 0 16px 36px color-mix(in srgb, var(--frame-success) 24%, transparent);
+  --frame-tooltip-color: var(--frame-background);
+  --frame-tooltip-radius: var(--frame-radius-full);
+  --frame-tooltip-padding: 0.5rem 0.875rem;
+  --frame-tooltip-shadow: 0 16px 36px color-mix(in srgb, var(--frame-success) 24%, transparent);
 }`;
 
 const rtlHtml = `<div dir="rtl" lang="ar">
@@ -69,24 +69,14 @@ const rtlHtml = `<div dir="rtl" lang="ar">
   </button>
 </div>`;
 
-const tokens = `--frame-tooltip-content-bg: var(--frame-foreground);
---frame-tooltip-content-color: var(--frame-background);
---frame-tooltip-content-border: transparent;
---frame-tooltip-content-radius: var(--frame-radius-md);
---frame-tooltip-content-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
---frame-tooltip-content-padding: 0.375rem 0.625rem;
---frame-tooltip-content-font-size: 0.8125rem;
---frame-tooltip-content-font-weight: 500;
---frame-tooltip-content-line-height: 1.35;
---frame-tooltip-shortcut-bg: color-mix(in srgb, currentColor 14%, transparent);
---frame-tooltip-shortcut-radius: var(--frame-radius-sm);
---frame-tooltip-shortcut-padding: 0.0625rem 0.3125rem;
---frame-tooltip-shortcut-font-size: 0.75rem;
---frame-tooltip-arrow-size: 0.5rem;
---frame-tooltip-motion-duration: 140ms;
---frame-tooltip-motion-distance: 0.25rem;
---frame-tooltip-motion-scale: 0.96;
---frame-tooltip-motion-easing: cubic-bezier(0.16, 1, 0.3, 1);`;
+const tokens = `--frame-tooltip-bg: var(--frame-surface);
+--frame-tooltip-color: var(--frame-foreground);
+--frame-tooltip-border: var(--frame-frame-line-muted, var(--frame-border));
+--frame-tooltip-radius: var(--frame-radius-md);
+--frame-tooltip-shadow: var(--frame-shadow-md);
+--frame-tooltip-padding: calc(var(--frame-density-gap-md) * 0.75) calc(var(--frame-density-gap-md) * 1.25);
+--frame-tooltip-max-width: 18rem;
+--frame-tooltip-arrow-size: 0.5rem;`;
 
 export const TOOLTIP_DOC: ComponentDoc = {
   slug: 'tooltip',
@@ -106,7 +96,7 @@ export const TOOLTIP_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add tooltip',
+      code: 'npx @frame-ui-ng/cli info tooltip',
     },
     manual: {
       steps: [
@@ -132,8 +122,6 @@ export const TOOLTIP_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'The preview renders a persistent static panel so you can inspect tooltip surface, text, arrow, and motion tokens without fighting hover state.',
     preview: {
       component: DocsTooltipPreviewComponent,
       containerClass: 'block',
@@ -145,69 +133,34 @@ export const TOOLTIP_DOC: ComponentDoc = {
           id: 'panel',
           label: 'Tooltip panel',
           selector: '[data-token-target="tooltip-panel"]',
-          description: 'The floating panel controls surface, border, radius, shadow, and padding.',
           tokens: [
-            '--frame-tooltip-content-bg',
-            '--frame-tooltip-content-color',
-            '--frame-tooltip-content-border',
-            '--frame-tooltip-content-radius',
-            '--frame-tooltip-content-shadow',
-            '--frame-tooltip-content-padding',
-          ],
-        },
-        {
-          id: 'text',
-          label: 'Tooltip text',
-          selector: '[data-token-target="tooltip-text"]',
-          description: 'Tooltip copy uses compact text tokens for short supplemental hints.',
-          tokens: [
-            '--frame-tooltip-content-font-size',
-            '--frame-tooltip-content-font-weight',
-            '--frame-tooltip-content-line-height',
-          ],
-        },
-        {
-          id: 'shortcut',
-          label: 'Shortcut',
-          selector: '[data-token-target="tooltip-panel"]',
-          description: 'Shortcut hints use a dedicated attribute and compact tokenized styling.',
-          tokens: [
-            '--frame-tooltip-shortcut-bg',
-            '--frame-tooltip-shortcut-radius',
-            '--frame-tooltip-shortcut-padding',
-            '--frame-tooltip-shortcut-font-size',
-          ],
-        },
-        {
-          id: 'motion',
-          label: 'Motion',
-          selector: '[data-token-target="tooltip-panel"]',
-          description: 'Motion tokens tune the entrance distance, scale, duration, and easing.',
-          tokens: [
-            '--frame-tooltip-motion-duration',
-            '--frame-tooltip-motion-distance',
-            '--frame-tooltip-motion-scale',
-            '--frame-tooltip-motion-easing',
+            '--frame-tooltip-bg',
+            '--frame-tooltip-color',
+            '--frame-tooltip-border',
+            '--frame-tooltip-radius',
+            '--frame-tooltip-shadow',
+            '--frame-tooltip-padding',
           ],
         },
         {
           id: 'arrow',
           label: 'Arrow',
           selector: '[data-token-target="tooltip-panel"]',
-          description: 'Arrow tooltips use the same panel background and a dedicated arrow size token.',
-          tokens: ['--frame-tooltip-arrow-size', '--frame-tooltip-content-bg'],
+          tokens: [
+            '--frame-tooltip-arrow-size',
+            '--frame-tooltip-bg',
+          ],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Set tooltip tokens on the trigger. The overlay copies --frame-tooltip-* custom properties to the floating panel when it opens.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview uses local token overrides on the trigger for a softer branded tooltip.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsTooltipPreviewComponent,
         inputs: {
@@ -328,7 +281,5 @@ export const TOOLTIP_DOC: ComponentDoc = {
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune tooltip surface, typography, shortcut hints, arrow size, and entrance motion.',
   tokens,
 };

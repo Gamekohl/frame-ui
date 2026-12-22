@@ -80,7 +80,6 @@ const customCss = `.brand-slider {
   --frame-slider-range-bg: linear-gradient(90deg, var(--frame-primary), var(--frame-warning));
   --frame-slider-thumb-size: 1.45rem;
   --frame-slider-thumb-border: color-mix(in srgb, var(--frame-primary) 82%, var(--frame-warning));
-  --frame-slider-thumb-shadow: 0 10px 30px color-mix(in srgb, var(--frame-primary) 26%, transparent);
 }`;
 
 const rtlHtml = `<section dir="rtl" lang="ar">
@@ -88,20 +87,12 @@ const rtlHtml = `<section dir="rtl" lang="ar">
   <frame-slider [defaultValue]="35" aria-label="كثافة العرض" />
 </section>`;
 
-const tokens = `--frame-slider-width: 100%;
---frame-slider-height: 1.25rem;
---frame-slider-vertical-width: 1.25rem;
---frame-slider-vertical-height: 12rem;
---frame-slider-track-size: 0.5rem;
---frame-slider-track-bg: var(--frame-muted);
+const tokens = `--frame-slider-track-size: 0.5rem;
+--frame-slider-track-bg: color-mix(in srgb, var(--frame-foreground) 8%, transparent);
 --frame-slider-range-bg: var(--frame-primary);
 --frame-slider-thumb-size: 1.25rem;
---frame-slider-thumb-bg: var(--frame-background);
+--frame-slider-thumb-bg: var(--frame-primary);
 --frame-slider-thumb-border: var(--frame-primary);
---frame-slider-thumb-border-width: 2px;
---frame-slider-thumb-shadow: 0 2px 10px rgb(0 0 0 / 0.16);
---frame-slider-thumb-focus-shadow: 0 0 0 4px color-mix(in srgb, var(--frame-ring) 24%, transparent);
---frame-slider-disabled-opacity: 0.5;
 --frame-slider-radius: var(--frame-radius-sm);`;
 
 export const SLIDER_DOC: ComponentDoc = {
@@ -122,7 +113,7 @@ export const SLIDER_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add slider',
+      code: 'npx @frame-ui-ng/cli info slider',
     },
     manual: {
       steps: [
@@ -152,8 +143,6 @@ ${importsCode}`,
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the slider surface, label, description, or slider root to inspect the tokens that control track, range, thumb, and focus treatment.',
     preview: {
       component: DocsSliderPreviewComponent,
       containerClass: 'block',
@@ -162,58 +151,29 @@ ${importsCode}`,
       },
       inspectorTargets: [
         {
-          id: 'surface',
-          label: 'Preview surface',
-          selector: '[data-token-target="slider-surface"]',
-          description: 'The surrounding surface demonstrates how slider tokens can be scoped to a settings card.',
-          tokens: ['--frame-surface', '--frame-border', '--frame-radius-lg'],
-        },
-        {
           id: 'root',
           label: 'Slider root',
           selector: '[data-token-target="slider-root"]',
-          description: 'The root exposes sizing, track, range, thumb, disabled, and focus tokens.',
           tokens: [
-            '--frame-slider-width',
-            '--frame-slider-height',
             '--frame-slider-track-size',
             '--frame-slider-track-bg',
             '--frame-slider-range-bg',
             '--frame-slider-thumb-size',
             '--frame-slider-thumb-bg',
             '--frame-slider-thumb-border',
-            '--frame-slider-thumb-border-width',
-            '--frame-slider-thumb-shadow',
-            '--frame-slider-thumb-focus-shadow',
-            '--frame-slider-disabled-opacity',
             '--frame-slider-radius',
           ],
-        },
-        {
-          id: 'label',
-          label: 'Label',
-          selector: '[data-token-target="slider-label"]',
-          description: 'Labels usually come from the surrounding composition and inherit document typography.',
-          tokens: ['--frame-foreground'],
-        },
-        {
-          id: 'description',
-          label: 'Description',
-          selector: '[data-token-target="slider-description"]',
-          description: 'Supporting copy uses muted foreground tokens in the docs composition.',
-          tokens: ['--frame-muted-foreground'],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override slider tokens on the slider or an ancestor to tune track color, range treatment, thumb size, focus ring, and disabled opacity.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview uses local token overrides for a more expressive range treatment.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsSliderPreviewComponent,
         inputs: {
@@ -363,7 +323,5 @@ ${importsCode}`,
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune slider dimensions, track, range, thumb, radius, focus ring, and disabled opacity.',
   tokens,
 };

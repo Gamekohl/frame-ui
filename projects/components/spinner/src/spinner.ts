@@ -1,4 +1,6 @@
-import { Directive, booleanAttribute, input } from '@angular/core';
+import { Directive, booleanAttribute, inject, input } from '@angular/core';
+
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
 
 export const FR_SPINNER_SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 
@@ -23,7 +25,7 @@ export class FrSpinner {
   readonly customSize = input<string | null>(null, { alias: 'sizeValue' });
   readonly decorative = input(false, { transform: booleanAttribute });
   readonly duration = input<string | null>(null);
-  readonly label = input('Loading');
+  readonly label = input(inject(FRAME_UI_CONFIG).labels.loading);
   readonly size = input<FrSpinnerSize>('md');
   readonly stroke = input<string | null>(null);
 }

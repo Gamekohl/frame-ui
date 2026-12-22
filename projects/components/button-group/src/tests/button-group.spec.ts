@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { FrButtonGroup } from '../button-group';
@@ -6,6 +6,7 @@ import { FrButtonGroup } from '../button-group';
 @Component({
   imports: [FrButtonGroup],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frButtonGroup>
       <button type="button">One</button>

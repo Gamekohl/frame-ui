@@ -18,9 +18,11 @@ import {
   inject,
   input,
   model,
+  output,
   signal,
   ViewContainerRef,
   viewChild,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 
 import { FrControlValueAccessor, provideDsValueAccessor } from '@frame-ui-ng/components/forms';
@@ -29,6 +31,10 @@ import { FrComboboxItem } from './combobox.items';
 
 export type FrComboboxValue = unknown;
 export type FrComboboxStringifier = (item: FrComboboxValue) => string;
+export type FrComboboxFilter = (query: string, label: string) => boolean;
+
+const defaultComboboxFilter: FrComboboxFilter = (query, label) =>
+  label.toLowerCase().includes(query.trim().toLowerCase());
 
 const defaultComboboxStringifier: FrComboboxStringifier = (item) => {
   if (typeof item === 'object' && item !== null && 'label' in item) {
@@ -77,6 +83,7 @@ const POSITIONS: ConnectedPosition[] = [
     '[attr.data-invalid]': 'invalid() ? "" : null',
     '[attr.data-show-clear]': 'showClear() ? "" : null',
   },
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span cdkOverlayOrigin #origin="cdkOverlayOrigin" class="frame-combobox__anchor">
       <ng-content />
@@ -124,16 +131,19 @@ export class FrCombobox
   readonly debugVisible = input(false, { transform: booleanAttribute });
   readonly disabledInput = input(false, { alias: 'disabled', transform: booleanAttribute });
   readonly invalidInput = input(false, { alias: 'invalid', transform: booleanAttribute });
-  /** @deprecated Item labels are resolved automatically. */
+  /** Decides which items match the query. `false` shows all, for lists that a server filters. */
+  readonly filter = input<FrComboboxFilter | false>(defaultComboboxFilter);
+  /** Text for a selected value that is not in the list, for example with results from a server. */
   readonly itemToStringValue = input<FrComboboxStringifier>(defaultComboboxStringifier);
   readonly multiple = input(false, { transform: booleanAttribute });
   readonly showClear = input(false, { transform: booleanAttribute });
+  readonly openChange = output<boolean>();
   readonly value = model<FrComboboxValue | FrComboboxValue[] | null>(null);
 
   readonly disabled = computed(() => this.disabledInput() || this.formDisabled());
-  readonly invalid = computed(() => this.invalidInput() || this.formInvalid());
+  readonly invalid = computed(() => this.showInvalid(this.invalidInput()));
   readonly isOpen = signal(false);
-  readonly query = signal('');
+  readonly query = model('');
   readonly queryActive = signal(false);
   readonly anchorWidth = signal<number | null>(null);
   readonly highlightedIndex = signal(0);
@@ -164,6 +174,12 @@ export class FrCombobox
 
   constructor() {
     super();
+
+    effect(() => {
+      if (this.disabled() && this.isOpen()) {
+        this.close();
+      }
+    });
 
     effect(() => {
       const content = this.content();
@@ -230,10 +246,11 @@ export class FrCombobox
     this.bumpItems();
   }
 
-  visibleItems(): FrComboboxItem[] {
+  /** Cached because every item reads it to resolve its highlight state. */
+  readonly visibleItems = computed(() => {
     this.itemsVersion();
     return Array.from(this.items).filter((item) => item.isVisible());
-  }
+  });
 
   visibleCount(): number {
     return this.visibleItems().length;
@@ -265,17 +282,34 @@ export class FrCombobox
   }
 
   itemVisible(label: string): boolean {
-    const query = this.query().trim().toLowerCase();
-    return !query || label.toLowerCase().includes(query);
+    const query = this.query();
+    const filter = this.filter();
+
+    return !filter || !query.trim() || filter(query, label);
   }
 
   open(): void {
-    if (this.disabled()) {
+    if (this.disabled() || this.isOpen()) {
       return;
     }
 
     this.measureAnchor();
     this.isOpen.set(true);
+    this.openChange.emit(true);
+  }
+
+  /** Keys that leave the field; shared by the text and the chips input. */
+  handleLeaveKeys(event: KeyboardEvent): void {
+    if (event.key === 'Tab' && this.isOpen()) {
+      this.close();
+    }
+
+    if (event.key === 'Escape' && this.isOpen()) {
+      event.preventDefault();
+      // The Escape is used up here; a surrounding modal must stay open.
+      event.stopPropagation();
+      this.close();
+    }
   }
 
   close(): void {
@@ -283,7 +317,10 @@ export class FrCombobox
       return;
     }
 
-    this.isOpen.set(false);
+    if (this.isOpen()) {
+      this.isOpen.set(false);
+      this.openChange.emit(false);
+    }
     if (!this.query()) {
       this.queryActive.set(false);
     }
@@ -303,6 +340,10 @@ export class FrCombobox
   }
 
   selectItem(value: FrComboboxValue, label: string): void {
+    if (this.disabled()) {
+      return;
+    }
+
     this.rememberItemLabel(value, label);
 
     if (this.multiple()) {

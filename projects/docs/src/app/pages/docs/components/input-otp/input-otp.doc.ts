@@ -3,7 +3,7 @@ import { DocsInputOtpPreviewComponent } from './previews/input-otp-preview';
 
 const importsCode = `import { FR_INPUT_OTP_PATTERN_DIGITS_AND_CHARS, FrInputOtpModule } from '@frame-ui-ng/components/input-otp';`;
 
-const formImportsCode = `import { FormControl, Validators } from '@angular/forms';
+const formImportsCode = `import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FrButtonModule } from '@frame-ui-ng/components/button';
 import { FrFieldModule } from '@frame-ui-ng/components/field';
 
@@ -11,7 +11,7 @@ readonly code = new FormControl('', {
   validators: [Validators.required, Validators.minLength(6)],
 });`;
 
-const basicTs = `import { FormControl } from '@angular/forms';
+const basicTs = `import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 readonly code = new FormControl('');`;
 
@@ -94,7 +94,7 @@ readonly pattern = FR_INPUT_OTP_PATTERN_DIGITS_AND_CHARS;`;
 const alphanumericHtml = `<frame-input-otp
   [formControl]="inviteCode"
   [maxLength]="6"
-  [pattern]="pattern"
+  [charPattern]="pattern"
 >
   <div frInputOtpGroup>
     <div frInputOtpSlot [index]="0"></div>
@@ -136,7 +136,7 @@ const formHtml = `<form (submit)="$event.preventDefault()">
 
 const rtlHtml = `<div dir="rtl">
   <label>رمز التحقق</label>
-  <frame-input-otp [formControl]="code" [maxLength]="6" [pattern]="anyCharacterPattern">
+  <frame-input-otp [formControl]="code" [maxLength]="6" [charPattern]="anyCharacterPattern">
     <div frInputOtpGroup>
       <div frInputOtpSlot [index]="0"></div>
       <div frInputOtpSlot [index]="1"></div>
@@ -169,7 +169,7 @@ export const INPUT_OTP_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add input-otp',
+      code: 'npx @frame-ui-ng/cli info input-otp',
     },
     manual: {
       steps: [
@@ -204,56 +204,27 @@ export const INPUT_OTP_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description: 'Inspect the root, slot, active slot, group, and separator tokens.',
     preview: {
       component: DocsInputOtpPreviewComponent,
       inputs: {
         config: { mode: 'inspector' },
       },
-      inspectorLayout: 'popover',
       inspectorTargets: [
         {
           id: 'root',
           label: 'Root',
           selector: '[data-token-target="input-otp-root"]',
-          description: 'The root controls the spacing between groups and separators.',
-          tokens: ['--frame-input-otp-gap'],
-        },
-        {
-          id: 'group',
-          label: 'Group',
-          selector: '[data-token-target="input-otp-group"]',
-          description: 'Groups collapse adjacent slots into a segmented input surface.',
-          tokens: ['--frame-input-otp-group-gap'],
+          tokens: [
+            '--frame-input-otp-gap',
+          ],
         },
         {
           id: 'slot',
           label: 'Slot',
           selector: '[data-token-target="input-otp-slot"]',
-          description: 'Slots inherit the base input surface while exposing OTP-specific sizing and typography.',
           tokens: [
             '--frame-input-otp-slot-size',
-            '--frame-input-otp-slot-radius',
-            '--frame-input-otp-slot-bg',
-            '--frame-input-otp-slot-color',
-            '--frame-input-otp-slot-border',
-            '--frame-input-otp-slot-font-size',
-            '--frame-input-otp-slot-font-weight',
           ],
-        },
-        {
-          id: 'active-slot',
-          label: 'Active slot',
-          selector: '[data-token-target="input-otp-active-slot"]',
-          description: 'The active slot uses the same focus treatment as FrInput.',
-          tokens: ['--frame-input-otp-slot-focus-border', '--frame-input-otp-slot-focus-shadow'],
-        },
-        {
-          id: 'separator',
-          label: 'Separator',
-          selector: '[data-token-target="input-otp-separator"]',
-          description: 'Separators create visual grouping for longer codes.',
-          tokens: ['--frame-input-otp-separator-color', '--frame-input-otp-separator-size'],
         },
       ],
     },
@@ -371,25 +342,14 @@ readonly pin = new FormControl("");` },
   tokensDescription:
     'Input OTP builds its visible slots on top of the same surface decisions as FrInput, then adds slot, group, and separator tokens for segmented code entry.',
   tokens: `
-  --frame-input-otp-gap: 0.5rem;
-  --frame-input-otp-group-gap: 0;
-  --frame-input-otp-slot-size: 2.5rem;
-  --frame-input-otp-slot-radius: var(--frame-input-root-radius);
-  --frame-input-otp-slot-bg: var(--frame-input-root-bg);
-  --frame-input-otp-slot-color: var(--frame-input-root-color);
-  --frame-input-otp-slot-border: var(--frame-input-root-border);
-  --frame-input-otp-slot-font-size: 1rem;
-  --frame-input-otp-slot-font-weight: 500;
-  --frame-input-otp-slot-focus-border: var(--frame-input-root-focus-border);
-  --frame-input-otp-slot-focus-shadow: var(--frame-input-root-focus-shadow);
-  --frame-input-otp-slot-invalid-border: var(--frame-input-root-invalid-border);
-  --frame-input-otp-slot-invalid-shadow: var(--frame-input-root-invalid-shadow);
-  --frame-input-otp-slot-disabled-bg: var(--frame-input-root-disabled-bg);
-  --frame-input-otp-slot-disabled-color: var(--frame-input-root-disabled-color);
-  --frame-input-otp-slot-disabled-opacity: var(--frame-input-root-disabled-opacity);
-  --frame-input-otp-slot-placeholder-color: var(--frame-input-root-placeholder-color);
-  --frame-input-otp-separator-color: var(--frame-muted-foreground);
-  --frame-input-otp-separator-size: 0.375rem;
+  --frame-input-otp-slot-size: var(--frame-density-control-height-lg);
+  --frame-input-otp-gap: var(--frame-density-gap-md);
+  --frame-input-height: var(--frame-density-control-height-lg);
+  --frame-input-radius: var(--frame-radius-md);
+  --frame-input-bg: var(--frame-surface);
+  --frame-input-color: var(--frame-surface-foreground);
+  --frame-input-border: var(--frame-border-strong);
+  --frame-input-padding-x: var(--frame-density-control-padding-x-md);
   `,
 };
 

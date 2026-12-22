@@ -1,147 +1,116 @@
-<div class="docs-token-inspector" [class.docs-token-inspector--side-panel]="layout() === 'side-panel'">
+<div class="docs-token-inspector">
+  <span #probe hidden></span>
+
   <div
     #canvas
-    cdkOverlayOrigin
-    #overlayOrigin="cdkOverlayOrigin"
-    class="docs-token-inspector__canvas relative overflow-hidden border border-border bg-background/70 p-4 sm:p-5"
-    (mouseleave)="scheduleClearActive()"
+    class="docs-token-inspector__canvas"
+    (pointerover)="outlineFromPreview($event)"
+    (pointerleave)="outline(null)"
+    (click)="selectFromPreview($event)"
   >
-    <div #previewHost [class]="containerClass() ?? 'flex min-h-75 items-center justify-center'">
+    <div
+      class="docs-token-inspector__preview"
+      [class]="containerClass() ?? 'flex min-h-75 items-center justify-center'"
+    >
       <ng-container [ngComponentOutlet]="component()" [ngComponentOutletInputs]="inputs()" />
     </div>
 
-    @for (target of measuredTargets(); track target.id) {
-      <button
-        type="button"
-        class="docs-token-inspector__hotspot"
-        [class.docs-token-inspector__hotspot--active]="visibleTarget()?.id === target.id"
-        [style.left.px]="target.rect.left"
-        [style.top.px]="target.rect.top"
-        [style.width.px]="target.rect.width"
-        [style.height.px]="target.rect.height"
-        [style.z-index]="10 + $index"
-        [attr.aria-label]="'Inspect ' + target.label"
-        (mouseenter)="setActive(target.id)"
-        (mouseleave)="scheduleClearActive()"
-        (click)="togglePinned(target.id)"
-        (focus)="setActive(target.id)"
-      ></button>
-    }
-
-    @if (visibleTarget(); as active) {
+    @for (rect of outlines(); track $index) {
       <div
-        animate.enter="docs-token-inspector-fade-in"
-        animate.leave="docs-token-inspector-fade-out"
         class="docs-token-inspector__outline"
-        [style.left.px]="active.rect.left"
-        [style.top.px]="active.rect.top"
-        [style.width.px]="active.rect.width"
-        [style.height.px]="active.rect.height"
+        [style.left.px]="rect.left"
+        [style.top.px]="rect.top"
+        [style.width.px]="rect.width"
+        [style.height.px]="rect.height"
       ></div>
-
-      @if (layout() === 'popover') {
-        <div
-          class="docs-token-inspector__overlay-origin"
-          [style.left.px]="canvasWidth()"
-          [style.top.px]="active.rect.top + active.rect.height / 2"
-        ></div>
-      }
     }
   </div>
 
-  @if (visibleTarget(); as active) {
-    @if (layout() === 'side-panel') {
-      <ng-template
-        cdkConnectedOverlay
-        [cdkConnectedOverlayOpen]="true"
-        [cdkConnectedOverlayOrigin]="overlayOrigin"
-        [cdkConnectedOverlayPositions]="sidePanelPositions"
-        [cdkConnectedOverlayPush]="true"
-        [cdkConnectedOverlayViewportMargin]="12"
-      >
-        <aside
-          animate.enter="docs-token-inspector-popover-enter"
-          animate.leave="docs-token-inspector-popover-leave"
-          class="docs-token-inspector__panel"
-          (mouseenter)="cancelClearActive()"
-          (mouseleave)="scheduleClearActive()"
-        >
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <p class="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                Token Inspector
-              </p>
-              <h3 class="mt-1 text-base font-semibold tracking-tight text-foreground">
-                {{ active.label }}
-              </h3>
+  @if (selected(); as active) {
+    <div class="docs-token-inspector__panel">
+      <div class="docs-token-inspector__parts" role="group" aria-label="Parts">
+        @for (part of parts(); track part.id) {
+          <button
+            frButton
+            type="button"
+            size="sm"
+            [appearance]="part.id === active.id ? 'primary' : 'outline'"
+            [attr.aria-pressed]="part.id === active.id"
+            (click)="select(part.id)"
+            (pointerenter)="outline(part)"
+            (pointerleave)="outline(null)"
+            (focus)="outline(part)"
+            (blur)="outline(null)"
+          >
+            {{ part.label }}
+          </button>
+        }
+      </div>
+
+      @if (active.description) {
+        <p class="text-sm leading-6 text-muted-foreground">{{ active.description }}</p>
+      }
+
+      <ul class="docs-token-inspector__tokens">
+        @for (row of rows(); track row.name) {
+          <li class="docs-token-inspector__token">
+            <label class="docs-token-inspector__name" [attr.for]="'inspect' + row.name">
+              {{ row.name }}
+              @if (row.hint) {
+                <span class="text-muted-foreground">= {{ row.hint }}</span>
+              }
+            </label>
+
+            <div class="docs-token-inspector__field">
+              @if (row.hex) {
+                <span class="docs-token-inspector__swatch" [style.background]="row.resolved">
+                  <input
+                    type="color"
+                    [value]="row.hex"
+                    [attr.aria-label]="'Pick a color for ' + row.name"
+                    (input)="change(row.name, $any($event.target).value)"
+                  />
+                </span>
+              }
+              <input
+                frInput
+                type="text"
+                spellcheck="false"
+                autocomplete="off"
+                placeholder="not set"
+                [id]="'inspect' + row.name"
+                [value]="row.value"
+                (input)="change(row.name, $any($event.target).value)"
+                (change)="settle(row.name, $any($event.target).value)"
+              />
+              @if (row.changed) {
+                <button
+                  frButton
+                  type="button"
+                  size="sm"
+                  appearance="ghost"
+                  [attr.aria-label]="'Reset ' + row.name"
+                  (click)="reset(row.name)"
+                >
+                  Reset
+                </button>
+              }
             </div>
+          </li>
+        }
+      </ul>
 
-            @if (pinnedTargetId()) {
-              <button frButton size="sm" appearance="outline" type="button" (click)="clearPinned()">
-                Clear
-              </button>
-            }
-          </div>
-
-          @if (active.description) {
-            <p class="mt-3 text-sm leading-6 text-muted-foreground">
-              {{ active.description }}
-            </p>
-          }
-
-          <div class="mt-4 flex flex-col gap-2">
-            @for (token of active.tokenValues; track token.name) {
-              <docs-code-block title="Token" [code]="token.name + ': ' + token.value" language="scss" rounded />
-            }
-          </div>
-        </aside>
-      </ng-template>
-    } @else {
-      <ng-template
-        cdkConnectedOverlay
-        [cdkConnectedOverlayOpen]="true"
-        [cdkConnectedOverlayOrigin]="overlayOrigin"
-        [cdkConnectedOverlayPositions]="overlayPositions"
-        [cdkConnectedOverlayPush]="true"
-        [cdkConnectedOverlayViewportMargin]="12"
-      >
-        <div
-          animate.enter="docs-token-inspector-popover-enter"
-          animate.leave="docs-token-inspector-popover-leave"
-          class="docs-token-inspector__popover"
-          (mouseenter)="cancelClearActive()"
-          (mouseleave)="scheduleClearActive()"
-        >
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <p class="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                Token Inspector
-              </p>
-              <h3 class="mt-1 text-base font-semibold tracking-tight text-foreground">
-                {{ active.label }}
-              </h3>
-            </div>
-
-            @if (pinnedTargetId()) {
-              <button frButton size="sm" appearance="outline" type="button" (click)="clearPinned()">
-                Clear
-              </button>
-            }
-          </div>
-
-          @if (active.description) {
-            <p class="mt-3 text-sm leading-6 text-muted-foreground">
-              {{ active.description }}
-            </p>
-          }
-
-          <div class="mt-4 flex flex-col gap-2">
-            @for (token of active.tokenValues; track token.name) {
-              <docs-code-block title="Token" [code]="token.name + ': ' + token.value" language="scss" rounded />
-            }
-          </div>
+      @if (css(); as code) {
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="text-sm leading-6 text-muted-foreground">
+            Your changes. Put the class <code>my-theme</code> on a wrapper around the component.
+          </p>
+          <button frButton type="button" size="sm" appearance="outline" (click)="resetAll()">
+            Reset all
+          </button>
         </div>
-      </ng-template>
-    }
+        <docs-code-block [code]="code" language="css" />
+      }
+    </div>
   }
 </div>

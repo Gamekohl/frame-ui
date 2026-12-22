@@ -55,10 +55,7 @@ export class FrComboboxInput {
       return;
     }
 
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      this.root.close();
-    }
+    this.root.handleLeaveKeys(event);
   }
 }
 
@@ -83,6 +80,7 @@ export class FrComboboxTrigger {
   selector: 'button[frComboboxClear]',
   host: {
     class: 'frame-combobox__clear',
+    '[attr.disabled]': 'root.disabled() ? "" : null',
     '[attr.hidden]': 'hidden() ? "" : null',
     type: 'button',
     '(click)': 'root.clear()',

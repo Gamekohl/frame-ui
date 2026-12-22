@@ -1,80 +1,22 @@
 .frame-chart__tooltip {
-  --frame-chart-tooltip-transform: translate(
-    var(--frame-chart-tooltip-offset-x),
-    calc(-100% - var(--frame-chart-tooltip-offset-y))
-  );
-
   position: absolute;
   z-index: 1;
-  display: flex;
-  min-width: 10rem;
-  flex-direction: column;
+  display: grid;
   gap: 0.35rem;
+  min-inline-size: 10rem;
   padding: 0.625rem 0.75rem;
-  border: 1px solid var(--frame-chart-tooltip-border);
+  border: 1px solid var(--frame-chart-tooltip-border, var(--frame-border));
   border-radius: var(--frame-radius-md);
-  background: var(--frame-chart-tooltip-bg);
-  box-shadow: var(--frame-chart-tooltip-shadow);
-  color: var(--frame-chart-tooltip-color);
+  background: var(--frame-chart-tooltip-bg, var(--frame-surface));
+  box-shadow: var(--frame-shadow-lg);
+  color: var(--frame-chart-tooltip-color, var(--frame-foreground));
   font-size: 0.8125rem;
   pointer-events: none;
-  transform: var(--frame-chart-tooltip-transform);
-  transform-origin: bottom center;
-  animation: frame-chart-tooltip-enter var(--frame-chart-tooltip-motion-duration)
-    var(--frame-chart-tooltip-motion-easing);
+  translate: 0.875rem calc(-100% - 1rem);
 }
 
 .frame-chart__tooltip[data-side='left'] {
-  --frame-chart-tooltip-transform: translate(
-    calc(-100% - var(--frame-chart-tooltip-offset-x)),
-    calc(-100% - var(--frame-chart-tooltip-offset-y))
-  );
-
-  transform-origin: bottom right;
-}
-
-@keyframes frame-chart-tooltip-enter {
-  from {
-    opacity: 0;
-    transform:
-      translate(
-        var(--frame-chart-tooltip-offset-x),
-        calc(-100% - var(--frame-chart-tooltip-offset-y) + var(--frame-chart-tooltip-motion-distance))
-      )
-      scale(var(--frame-chart-tooltip-motion-scale));
-  }
-
-  to {
-    opacity: 1;
-    transform: var(--frame-chart-tooltip-transform);
-  }
-}
-
-.frame-chart__tooltip[data-side='left'] {
-  animation-name: frame-chart-tooltip-enter-left;
-}
-
-@keyframes frame-chart-tooltip-enter-left {
-  from {
-    opacity: 0;
-    transform:
-      translate(
-        calc(-100% - var(--frame-chart-tooltip-offset-x)),
-        calc(-100% - var(--frame-chart-tooltip-offset-y) + var(--frame-chart-tooltip-motion-distance))
-      )
-      scale(var(--frame-chart-tooltip-motion-scale));
-  }
-
-  to {
-    opacity: 1;
-    transform: var(--frame-chart-tooltip-transform);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .frame-chart__tooltip {
-    animation: none;
-  }
+  translate: calc(-100% - 0.875rem) calc(-100% - 1rem);
 }
 
 .frame-chart__tooltip-label {
@@ -90,23 +32,21 @@
 
 .frame-chart__tooltip-row strong {
   margin-inline-start: auto;
-  font-weight: 650;
+  font-weight: 700;
 }
 
 .frame-chart__tooltip-marker,
 .frame-chart__legend-marker {
-  width: 0.625rem;
-  height: 0.625rem;
   flex: 0 0 auto;
-  border-radius: 999px;
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: var(--frame-radius-sm);
 }
 
 .frame-chart__legend {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: 0.5rem 1rem;
-  margin-block-start: 0.25rem;
   color: var(--frame-muted-foreground);
   font-size: 0.8125rem;
 }
@@ -118,12 +58,17 @@
 }
 
 .frame-chart__legend-button {
+  padding: 0;
   border: 0;
-  background: transparent;
+  background: none;
   color: inherit;
   cursor: pointer;
   font: inherit;
-  padding: 0;
+}
+
+.frame-chart__legend-button:focus-visible {
+  outline: 1px solid var(--frame-ring);
+  outline-offset: 2px;
 }
 
 .frame-chart__legend-button[data-hidden] {
@@ -131,6 +76,23 @@
 }
 
 .frame-chart__legend-button[data-hidden] .frame-chart__legend-marker {
-  background: transparent !important;
+  background: none !important;
   outline: 1px solid currentcolor;
+}
+
+.frame-chart__heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  color: var(--frame-muted-foreground);
+  font-size: 0.75rem;
+}
+
+.frame-chart__heatmap-legend-step {
+  box-sizing: border-box;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  border: 1px solid color-mix(in srgb, var(--frame-border) 72%, transparent);
+  border-radius: var(--frame-radius-sm);
 }

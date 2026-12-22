@@ -204,11 +204,8 @@ const rtlHtml = `<div frSidebarProvider dir="rtl">
 
 const customCss = `.workspace-shell {
   --frame-sidebar-bg: color-mix(in srgb, var(--frame-primary) 8%, var(--frame-background));
-  --frame-sidebar-accent: color-mix(in srgb, var(--frame-primary) 14%, var(--frame-background));
-  --frame-sidebar-primary: var(--frame-primary);
+  --frame-sidebar-active-bg: color-mix(in srgb, var(--frame-primary) 14%, var(--frame-background));
   --frame-sidebar-border: color-mix(in srgb, var(--frame-primary) 28%, var(--frame-border));
-  --frame-sidebar-radius: var(--frame-radius-lg);
-  --frame-sidebar-shadow: 0 24px 80px color-mix(in srgb, var(--frame-primary) 20%, transparent);
 }`;
 
 const tokens = `--frame-sidebar-width: 16rem;
@@ -218,21 +215,9 @@ const tokens = `--frame-sidebar-width: 16rem;
 --frame-sidebar-color: var(--frame-foreground);
 --frame-sidebar-muted-color: var(--frame-muted-foreground);
 --frame-sidebar-border: var(--frame-border);
---frame-sidebar-accent: var(--frame-accent);
---frame-sidebar-accent-color: var(--frame-accent-foreground);
---frame-sidebar-primary: var(--frame-primary);
---frame-sidebar-primary-color: var(--frame-primary-foreground);
---frame-sidebar-ring: var(--frame-ring);
---frame-sidebar-radius: var(--frame-radius-lg);
---frame-sidebar-margin: 0.5rem;
---frame-sidebar-padding: 0.5rem;
---frame-sidebar-gap: 0.5rem;
---frame-sidebar-menu-button-height: 2rem;
---frame-sidebar-menu-button-radius: var(--frame-radius-md);
---frame-sidebar-shadow: 0 20px 60px rgb(0 0 0 / 0.12);
---frame-sidebar-transition-duration: 200ms;
---frame-sidebar-z-index: 40;
---frame-sidebar-mobile-backdrop: rgb(0 0 0 / 0.42);`;
+--frame-sidebar-active-bg: var(--frame-accent);
+--frame-sidebar-active-color: var(--frame-accent-foreground);
+--frame-sidebar-item-height: var(--frame-density-control-height-sm);`;
 
 export const SIDEBAR_DOC: ComponentDoc = {
   slug: 'sidebar',
@@ -252,7 +237,7 @@ export const SIDEBAR_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add sidebar',
+      code: 'npx @frame-ui-ng/cli info sidebar',
     },
     manual: {
       steps: [
@@ -299,8 +284,6 @@ export const SIDEBAR_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the provider, sidebar, header, content, menu, active button, badge, rail, or inset to inspect the tokens used by the composed shell.',
     preview: {
       component: DocsSidebarPreviewComponent,
       containerClass: 'block',
@@ -312,84 +295,69 @@ export const SIDEBAR_DOC: ComponentDoc = {
           id: 'provider',
           label: 'Provider',
           selector: '[data-token-target="sidebar-provider"]',
-          description: 'The provider coordinates open state, mobile state, shortcut behavior, and layout context.',
-          tokens: ['--frame-sidebar-width', '--frame-sidebar-width-icon', '--frame-sidebar-width-mobile'],
+          tokens: [
+            '--frame-sidebar-width',
+            '--frame-sidebar-width-icon',
+            '--frame-sidebar-width-mobile',
+          ],
         },
         {
           id: 'root',
           label: 'Sidebar',
           selector: '[data-token-target="sidebar-root"]',
-          description: 'The sidebar root owns width, surface, border, color, shadow, and transition behavior.',
           tokens: [
             '--frame-sidebar-width',
             '--frame-sidebar-width-icon',
             '--frame-sidebar-bg',
             '--frame-sidebar-color',
             '--frame-sidebar-border',
-            '--frame-sidebar-radius',
-            '--frame-sidebar-margin',
-            '--frame-sidebar-shadow',
-            '--frame-sidebar-transition-duration',
           ],
-        },
-        {
-          id: 'content',
-          label: 'Content',
-          selector: '[data-token-target="sidebar-content"]',
-          description: 'The content region scrolls between the sticky-style header and footer areas.',
-          tokens: ['--frame-sidebar-padding', '--frame-sidebar-gap'],
         },
         {
           id: 'menu',
           label: 'Menu',
           selector: '[data-token-target="sidebar-menu"]',
-          description: 'Menu tokens define item rhythm and button interaction states.',
           tokens: [
-            '--frame-sidebar-menu-button-height',
-            '--frame-sidebar-menu-button-radius',
-            '--frame-sidebar-accent',
-            '--frame-sidebar-accent-color',
+            '--frame-sidebar-item-height',
+            '--frame-sidebar-active-bg',
+            '--frame-sidebar-active-color',
           ],
-        },
-        {
-          id: 'active',
-          label: 'Active button',
-          selector: '[data-token-target="sidebar-active-button"]',
-          description: 'Active menu buttons use primary tokens to establish the current location.',
-          tokens: ['--frame-sidebar-primary', '--frame-sidebar-primary-color'],
         },
         {
           id: 'badge',
           label: 'Badge',
           selector: '[data-token-target="sidebar-menu-badge"]',
-          description: 'Menu badges inherit muted sidebar text and sit inside menu item positioning.',
-          tokens: ['--frame-sidebar-muted-color'],
+          tokens: [
+            '--frame-sidebar-muted-color',
+          ],
         },
         {
           id: 'sub',
           label: 'Submenu',
           selector: '[data-token-target="sidebar-menu-sub"]',
-          description: 'Submenus use the sidebar border and muted text to create secondary hierarchy.',
-          tokens: ['--frame-sidebar-border', '--frame-sidebar-muted-color'],
+          tokens: [
+            '--frame-sidebar-border',
+            '--frame-sidebar-muted-color',
+          ],
         },
         {
           id: 'rail',
           label: 'Rail',
           selector: '[data-token-target="sidebar-rail"]',
-          description: 'The rail is a narrow hit target that toggles or resizes the sidebar from the edge.',
-          tokens: ['--frame-sidebar-border'],
+          tokens: [
+            '--frame-sidebar-border',
+          ],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override sidebar tokens on the provider, sidebar, or any ancestor to tune width, surfaces, borders, active states, radius, and motion.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview uses local token overrides for a floating, branded workspace shell.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsSidebarPreviewComponent,
         inputs: {
@@ -590,8 +558,6 @@ export const SIDEBAR_DOC: ComponentDoc = {
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune sidebar width, surfaces, text, borders, active states, menu rhythm, shadows, motion, and mobile layering.',
   tokens,
 };
 

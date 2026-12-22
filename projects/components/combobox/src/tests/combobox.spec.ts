@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -8,6 +8,7 @@ import {
   FrComboboxChip,
   FrComboboxChips,
   FrComboboxChipsInput,
+  FrComboboxClear,
   FrComboboxContent,
   FrComboboxEmpty,
   FrComboboxGroup,
@@ -31,8 +32,9 @@ import {
     FrComboboxPanel,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <div frCombobox [(value)]="value" autoHighlight showClear>
+    <div frCombobox [(value)]="value" [disabled]="disabled()" autoHighlight showClear>
       <input frComboboxInput placeholder="Select framework" />
 
       <ng-template frComboboxContent>
@@ -50,6 +52,7 @@ import {
   `,
 })
 class TestHostComponent {
+  readonly disabled = signal(false);
   readonly value = signal<unknown | unknown[] | null>(null);
 }
 
@@ -64,6 +67,7 @@ class TestHostComponent {
     FrComboboxPanel,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frCombobox [formControl]="control">
       <input frComboboxInput />
@@ -91,6 +95,7 @@ class ReactiveFormsHostComponent {
     FrComboboxPanel,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frCombobox [(value)]="value" debugVisible>
       <input frComboboxInput />
@@ -118,6 +123,7 @@ class LabelRegistrationHostComponent {
     FrComboboxPanel,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frCombobox [(value)]="value">
       <input frComboboxInput />
@@ -138,6 +144,7 @@ class LazyLabelHostComponent {
 @Component({
   imports: [FrCombobox, FrComboboxInput],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frCombobox [(value)]="value" [itemToStringValue]="stringifyValue">
       <input frComboboxInput />
@@ -160,6 +167,7 @@ class LegacyStringifierHostComponent {
     FrComboboxPanel,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frCombobox [(value)]="value">
       <input frComboboxInput />
@@ -181,6 +189,7 @@ class SelectedSearchHostComponent {
 @Component({
   imports: [FrCombobox, FrComboboxChip, FrComboboxChips, FrComboboxChipsInput, FrComboboxValueList],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frCombobox multiple [(value)]="value">
       <div frComboboxChips>
@@ -211,6 +220,7 @@ class MultipleChipsHostComponent {
     FrComboboxValueList,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frCombobox multiple [(value)]="value">
       <div frComboboxChips>
@@ -252,6 +262,7 @@ class ChipsNavigationHostComponent {
     FrComboboxPanel,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div frCombobox>
       <input frComboboxInput />
@@ -278,6 +289,35 @@ class ChipsNavigationHostComponent {
   `,
 })
 class GroupedComboboxHostComponent {}
+
+@Component({
+  imports: [FrCombobox, FrComboboxContent, FrComboboxInput, FrComboboxItem, FrComboboxList, FrComboboxPanel],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <div frCombobox [filter]="false" [(value)]="value" (queryChange)="search($event)">
+      <input frComboboxInput />
+      <ng-template frComboboxContent>
+        <div frComboboxPanel>
+          <div frComboboxList>
+            @for (city of cities(); track city) {
+              <button frComboboxItem [value]="city">{{ city }}</button>
+            }
+          </div>
+        </div>
+      </ng-template>
+    </div>
+  `,
+})
+class ServerSearchHostComponent {
+  readonly value = signal<unknown>(null);
+  readonly cities = signal<string[]>([]);
+  readonly queries: string[] = [];
+
+  search(query: string): void {
+    this.queries.push(query);
+    this.cities.set(query ? ['Munich', 'Nuremberg'] : []);
+  }
+}
 
 describe('FrCombobox', () => {
   afterEach(() => {
@@ -480,6 +520,50 @@ describe('FrCombobox', () => {
     expect(input.disabled).toBe(true);
   });
 
+  it('does not clear a disabled combobox', async () => {
+    @Component({
+      imports: [FrCombobox, FrComboboxClear, FrComboboxInput],
+      template: `
+        <div frCombobox [(value)]="value" disabled showClear>
+          <input frComboboxInput />
+          <button frComboboxClear aria-label="Clear"></button>
+        </div>
+      `,
+    })
+    class ClearHostComponent {
+      readonly value = signal<unknown>('svelte');
+    }
+
+    const fixture = TestBed.createComponent(ClearHostComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.nativeElement.querySelector('button').click();
+
+    expect(fixture.componentInstance.value()).toBe('svelte');
+  });
+
+  it('closes an open list when the combobox becomes disabled', async () => {
+    const fixture = TestBed.createComponent(TestHostComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const input = fixture.debugElement.query(By.directive(FrComboboxInput)).nativeElement as HTMLInputElement;
+    input.focus();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const item = document.body.querySelector<HTMLButtonElement>('button[frcomboboxitem][value="svelte"]')!;
+    expect(item).toBeTruthy();
+
+    fixture.componentInstance.disabled.set(true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    item.click();
+
+    expect(document.body.querySelector('button[frcomboboxitem][value="svelte"]')).toBeNull();
+    expect(fixture.componentInstance.value()).toBeNull();
+  });
+
   it('updates the displayed value when a selected item label is registered', async () => {
     const fixture = TestBed.createComponent(LabelRegistrationHostComponent);
     fixture.detectChanges();
@@ -552,5 +636,27 @@ describe('FrCombobox', () => {
     fixture.detectChanges();
 
     expect(fixture.componentInstance.value()).toEqual([]);
+  });
+
+  it('reports the query and leaves filtering to a server', () => {
+    const fixture = TestBed.createComponent(ServerSearchHostComponent);
+    fixture.detectChanges();
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+
+    input.dispatchEvent(new FocusEvent('focus'));
+    input.value = 'Bavaria';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    fixture.detectChanges();
+
+    const items = document.querySelectorAll<HTMLButtonElement>('.frame-combobox__item:not([data-hidden])');
+    expect([...items].map((item) => item.textContent?.trim())).toEqual(['Munich', 'Nuremberg']);
+
+    items[1].click();
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.value()).toBe('Nuremberg');
+    expect(fixture.componentInstance.queries).toEqual(['Bavaria', '']);
+    expect(input.value).toBe('Nuremberg');
   });
 });

@@ -81,14 +81,8 @@ const inspectorConfig: FieldPreviewConfig = {
 
 const customStylingConfig: FieldPreviewConfig = {
   legendVariant: 'label',
-  style: `--frame-field-set-gap: 1.25rem;
---frame-field-group-gap: 1.25rem;
---frame-field-gap: 0.625rem;
---frame-field-content-gap: 0.5rem;
---frame-field-legend-color: color-mix(in srgb, var(--frame-primary) 38%, var(--frame-foreground));
---frame-field-label-color: color-mix(in srgb, var(--frame-primary) 22%, var(--frame-foreground));
---frame-field-description-color: color-mix(in srgb, var(--frame-primary) 28%, var(--frame-muted-foreground));
---frame-field-separator-color: color-mix(in srgb, var(--frame-primary) 36%, var(--frame-muted-foreground));`,
+  style: `--frame-field-group-gap: 1.25rem;
+--frame-field-gap: 0.625rem;`,
   items: [
     {
       label: 'Campaign owner',
@@ -116,7 +110,7 @@ export const FIELD_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add field',
+      code: 'npx @frame-ui-ng/cli info field',
     },
     manual: {
       steps: [
@@ -134,17 +128,24 @@ export const FIELD_DOC: ComponentDoc = {
   usage: [
     {
       language: 'ts',
-      code: importsCode,
+      code: `import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+${importsCode}
+
+workspaceName = new FormControl('', Validators.required);`,
     },
     {
       language: 'html',
       code: `<div frField>
-  <label frFieldLabel for="workspace-name">Workspace name</label>
+  <label frFieldLabel>Workspace name</label>
 
   <div frFieldContent>
-    <input frInput id="workspace-name" />
+    <input frInput [formControl]="workspaceName" />
     <p frFieldDescription>Visible in share links and the global workspace switcher.</p>
   </div>
+
+  @if (workspaceName.touched && workspaceName.invalid) {
+    <p frFieldError>Enter a name.</p>
+  }
 </div>`,
     },
   ],
@@ -152,8 +153,6 @@ export const FIELD_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the legend, field row, label, content stack, description, error area, or separator to inspect the spacing and typography tokens that shape the field layout.',
     preview: {
       component: DocsFieldPreviewComponent,
       containerClass: 'block',
@@ -162,74 +161,40 @@ export const FIELD_DOC: ComponentDoc = {
       },
       inspectorTargets: [
         {
-          id: 'legend',
-          label: 'Field legend',
-          selector: '[data-token-target="field-legend"]',
-          description:
-            'Legends establish the section title and can optionally borrow the smaller label typography scale.',
-          tokens: [
-            '--frame-field-legend-color',
-            '--frame-field-legend-font-size',
-            '--frame-field-legend-font-weight',
-            '--frame-field-set-gap',
-          ],
-        },
-        {
           id: 'row',
           label: 'Field row',
           selector: '[data-token-target="field-field"]',
-          description:
-            'Row tokens control the vertical spacing between the label and the content stack plus invalid-state inheritance.',
-          tokens: ['--frame-field-gap', '--frame-field-content-gap', '--frame-field-error-color'],
+          tokens: [
+            '--frame-field-gap',
+            '--frame-field-error-color',
+          ],
         },
         {
           id: 'label',
           label: 'Label',
           selector: '[data-token-target="field-label"]',
-          description:
-            'Labels define the primary type scale and inherit the error color when the field becomes invalid.',
           tokens: [
-            '--frame-field-label-font-size',
-            '--frame-field-label-font-weight',
-            '--frame-field-label-color',
             '--frame-field-error-color',
           ],
-        },
-        {
-          id: 'content',
-          label: 'Content stack',
-          selector: '[data-token-target="field-content"]',
-          description:
-            'The content stack spaces the control, description, and error messaging without pushing that responsibility into each individual control primitive.',
-          tokens: ['--frame-field-content-gap', '--frame-field-gap'],
-        },
-        {
-          id: 'description',
-          label: 'Description text',
-          selector: '[data-token-target="field-description"]',
-          description:
-            'Descriptions use a quieter color and smaller type scale to support the label without overpowering the control.',
-          tokens: ['--frame-field-description-color', '--frame-field-description-font-size'],
         },
         {
           id: 'error',
           label: 'Error message',
           selector: '[data-token-target="field-error"]',
-          description: 'Error tokens define the color and type scale for validation messaging.',
-          tokens: ['--frame-field-error-color', '--frame-field-error-font-size'],
+          tokens: [
+            '--frame-field-error-color',
+          ],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override field tokens on a local wrapper when a form section needs different spacing or more branded supporting typography without changing the structure.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description:
-        'This preview applies local token overrides to the set spacing and supporting typography colors.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsFieldPreviewComponent,
         inputs: {
@@ -389,27 +354,10 @@ summaryControl = new FormControl('Spring campaign launch', {
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune field spacing, legend and label typography, descriptions, errors, and separator styling without changing the field structure.',
   tokens: `
-  --frame-field-set-gap: 1.5rem;
-  --frame-field-group-gap: 1rem;
-  --frame-field-gap: 0.5rem;
-  --frame-field-content-gap: 0.375rem;
-  --frame-field-legend-color: var(--frame-foreground);
-  --frame-field-legend-font-size: 1rem;
-  --frame-field-legend-font-weight: 700;
-  --frame-field-label-font-size: 0.875rem;
-  --frame-field-label-font-weight: 600;
-  --frame-field-label-color: var(--frame-foreground);
-  --frame-field-description-color: var(--frame-muted-foreground);
-  --frame-field-description-font-size: 0.8125rem;
+  --frame-field-gap: var(--frame-density-gap-md);
+  --frame-field-group-gap: var(--frame-density-gap-xl);
   --frame-field-error-color: var(--frame-destructive);
-  --frame-field-error-font-size: 0.8125rem;
-  --frame-field-separator-gap: 0.75rem;
-  --frame-field-separator-color: var(--frame-muted-foreground);
-  --frame-field-separator-bg: var(--frame-border);
-  --frame-field-separator-font-size: 0.75rem;
   `,
 };
 

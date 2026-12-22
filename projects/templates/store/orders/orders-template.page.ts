@@ -1,4 +1,3 @@
-import { SelectionModel } from '@angular/cdk/collections';
 import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -25,7 +24,7 @@ import { FrInputModule } from '@frame-ui-ng/components/input';
 import { FrModalService } from '@frame-ui-ng/components/modal';
 import { FrSheetModule, FrSheetService } from '@frame-ui-ng/components/sheet';
 import { FrSidebarModule } from '@frame-ui-ng/components/sidebar';
-import { FrTableModule } from '@frame-ui-ng/components/table';
+import { FrTableModule, FrTableSortState, frSortRows } from '@frame-ui-ng/components/table';
 import { FrTabsModule } from '@frame-ui-ng/components/tabs';
 import { FrToastModule, FrToastService } from '@frame-ui-ng/components/toast';
 import { FrTooltipModule } from '@frame-ui-ng/components/tooltip';
@@ -145,7 +144,8 @@ export class OrdersTemplatePage {
   protected readonly adminNav = ADMIN_NAV;
   protected readonly columns = ORDER_COLUMNS;
   protected readonly statuses = ORDER_STATUSES;
-  protected readonly selection = new SelectionModel<string>(true);
+  protected readonly selected = signal<readonly string[]>([]);
+  protected readonly sort = signal<FrTableSortState | null>(null);
   protected readonly orders = signal<CommerceOrder[]>([...INITIAL_ORDERS]);
   protected readonly statusFilter = signal<(typeof ORDER_STATUSES)[number]>('All orders');
   protected readonly searchTerm = signal('');
@@ -167,6 +167,9 @@ export class OrdersTemplatePage {
       return matchesStatus && matchesSearch;
     });
   });
+
+  protected readonly sortedOrders = computed(() => frSortRows(this.filteredOrders(), this.sort()));
+  protected readonly visibleOrderIds = computed(() => this.filteredOrders().map((item) => item.id));
 
   protected readonly selectedOrder = computed(
     () => this.orders().find((order) => order.id === this.selectedOrderId()) ?? this.orders()[0],
@@ -197,14 +200,14 @@ export class OrdersTemplatePage {
   protected setStatus(value: string | null): void {
     if (ORDER_STATUSES.includes(value as (typeof ORDER_STATUSES)[number])) {
       this.statusFilter.set(value as (typeof ORDER_STATUSES)[number]);
-      this.selection.clear();
+      this.selected.set([]);
     }
   }
 
   protected resetFilters(): void {
     this.searchTerm.set('');
     this.statusFilter.set('All orders');
-    this.selection.clear();
+    this.selected.set([]);
   }
 
   protected openOrderDetails(order: CommerceOrder): void {
@@ -319,7 +322,7 @@ export class OrdersTemplatePage {
     this.toast.success(
       `${eligible.length} pick ${eligible.length === 1 ? 'list' : 'lists'} prepared.`,
     );
-    this.selection.clear();
+    this.selected.set([]);
   }
 
   protected bulkStartPacking(): void {
@@ -347,28 +350,8 @@ export class OrdersTemplatePage {
       ipAddress: 'Current session',
       changes: [{ label: 'Fulfillment', before: 'Ready to pick', after: 'Packing' }],
     });
-    this.selection.clear();
+    this.selected.set([]);
     this.toast.success(`${eligible.length} orders moved to packing.`);
-  }
-
-  protected toggleAllVisible(): void {
-    const visibleIds = this.filteredOrders().map((order) => order.id);
-
-    if (visibleIds.length > 0 && visibleIds.every((id) => this.selection.isSelected(id))) {
-      this.selection.deselect(...visibleIds);
-      return;
-    }
-
-    this.selection.select(...visibleIds);
-  }
-
-  protected allVisibleSelected(): boolean {
-    const visibleIds = this.filteredOrders().map((order) => order.id);
-    return visibleIds.length > 0 && visibleIds.every((id) => this.selection.isSelected(id));
-  }
-
-  protected headerSelectionIndeterminate(): boolean {
-    return this.selection.hasValue() && !this.allVisibleSelected();
   }
 
   protected statusVariant(
@@ -412,7 +395,7 @@ export class OrdersTemplatePage {
   }
 
   private selectedOrders(): CommerceOrder[] {
-    const ids = new Set(this.selection.selected);
+    const ids = new Set(this.selected());
     return this.orders().filter((order) => ids.has(order.id));
   }
 

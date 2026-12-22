@@ -1,59 +1,54 @@
-@import './_vars.css';
-
-[frCollapsible],
-frame-collapsible {
+.frame-collapsible {
   display: block;
   background: transparent;
 }
 
-[frCollapsibleTrigger] {
-  gap: var(--frame-collapsible-trigger-gap, 0.5rem);
-  color: var(--frame-collapsible-trigger-color, var(--frame-foreground));
+.frame-collapsible__trigger {
+  gap: var(--frame-density-gap-md);
+  color: var(--frame-foreground);
   transition:
     color 160ms ease,
     box-shadow 160ms ease;
 }
 
-[frCollapsibleTrigger][data-state='open'] {
-  color: var(--frame-collapsible-trigger-open-color, var(--frame-collapsible-trigger-color, var(--frame-foreground)));
+.frame-collapsible__trigger[data-state='open'] {
+  color: var(--frame-foreground);
 }
 
-[frCollapsibleTrigger]:focus-visible {
+.frame-collapsible__trigger:focus-visible {
   outline: 1px solid var(--frame-ring);
   outline-offset: 2px;
 }
 
-[frCollapsibleTrigger]:where(:disabled, [data-disabled]) {
+.frame-collapsible__trigger:where(:disabled, [data-disabled]) {
   cursor: not-allowed;
-  opacity: var(--frame-collapsible-trigger-disabled-opacity, 0.55);
+  opacity: 0.55;
 }
 
-[frCollapsibleContent] {
+.frame-collapsible__content {
   box-sizing: border-box;
-  color: var(--frame-collapsible-content-color, var(--frame-muted-foreground));
+  color: var(--frame-muted-foreground);
   display: flow-root;
-  font-size: var(--frame-collapsible-content-font-size, 0.875rem);
-  line-height: var(--frame-collapsible-content-line-height, 1.6);
+  font-size: 0.875rem;
+  line-height: 1.6;
   overflow: hidden;
   padding-block-start: 0;
   transition:
-    height var(--frame-collapsible-content-transition-duration, 220ms)
-      var(--frame-collapsible-content-transition-timing, ease),
-    opacity var(--frame-collapsible-content-transition-duration, 220ms)
-      var(--frame-collapsible-content-transition-timing, ease);
+    height 220ms ease,
+    opacity 220ms ease;
   will-change: height, opacity;
 }
 
-[frCollapsibleContent]::after {
+.frame-collapsible__content::after {
   content: '';
   display: block;
-  height: var(--frame-collapsible-content-padding-block-start, 0.75rem);
+  height: 0.75rem;
 }
 
-[frCollapsibleContent][data-state='closed'] {
-  opacity: var(--frame-collapsible-content-opacity-closed, 0);
+.frame-collapsible__content[data-state='closed'] {
+  opacity: 0;
 }
 
-[frCollapsibleContent][data-state='open'] {
-  opacity: var(--frame-collapsible-content-opacity-open, 1);
+.frame-collapsible__content[data-state='open'] {
+  opacity: 1;
 }

@@ -1,50 +1,46 @@
-@import './_vars.css';
-
-[frCheckboxField] {
+.frame-checkbox-field {
   display: inline-flex;
   align-items: center;
-  gap: var(--frame-checkbox-field-gap, 0.75rem);
+  gap: var(--frame-density-gap-lg);
   width: fit-content;
-  color: var(--frame-checkbox-label-color, var(--frame-foreground));
+  color: var(--frame-foreground);
 }
 
-[frCheckboxField]:has([frCheckbox]:disabled) {
-  color: var(--frame-checkbox-label-disabled-color, var(--frame-muted-foreground));
+.frame-checkbox-field:has(.frame-checkbox:disabled) {
+  color: var(--frame-muted-foreground);
 }
 
-[frCheckboxLabel] {
+.frame-checkbox-label {
   font-size: 0.875rem;
   line-height: 1.35;
 }
 
-[frCheckbox] {
+.frame-checkbox {
   appearance: none;
   -webkit-appearance: none;
   margin: 0;
-  inline-size: var(--frame-checkbox-root-size, 1rem);
-  block-size: var(--frame-checkbox-root-size, 1rem);
+  inline-size: var(--frame-checkbox-size, 1rem);
+  block-size: var(--frame-checkbox-size, 1rem);
   display: inline-grid;
   place-content: center;
   flex: 0 0 auto;
   vertical-align: middle;
-  border: 1px solid var(--frame-checkbox-root-border, var(--frame-border));
-  border-radius: var(--frame-checkbox-root-radius);
-  background: var(--frame-checkbox-root-bg, var(--frame-surface));
-  color: var(--frame-checkbox-root-color, var(--frame-primary-foreground));
+  border: 1px solid var(--frame-checkbox-border, var(--frame-border-strong));
+  border-radius: var(--frame-checkbox-radius, var(--frame-radius-sm));
+  background: var(--frame-checkbox-bg, var(--frame-surface));
+  color: var(--frame-checkbox-checked-color, var(--frame-primary-foreground));
   cursor: pointer;
   transition:
     background-color 150ms ease,
     border-color 150ms ease,
-    box-shadow 150ms ease,
     color 150ms ease,
-    opacity 150ms ease,
-    transform 150ms ease;
+    opacity 150ms ease;
 }
 
-[frCheckbox]::before {
+.frame-checkbox::before {
   content: '';
-  inline-size: var(--frame-checkbox-indicator-size, 0.625rem);
-  block-size: var(--frame-checkbox-indicator-size, 0.625rem);
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
   opacity: 0;
   transform: scale(0.65) rotate(-8deg);
   transform-origin: center;
@@ -55,37 +51,31 @@
   box-shadow: inset 1rem 1rem currentColor;
 }
 
-[frCheckbox]:where(:not(:disabled)):hover {
-  background: var(--frame-checkbox-root-hover-bg, var(--frame-checkbox-root-bg, var(--frame-surface)));
-  border-color: var(--frame-checkbox-root-hover-border, var(--frame-checkbox-root-border, var(--frame-border)));
-  transform: translate(-1px, -1px);
-  box-shadow: 2px 2px 0 color-mix(in srgb, var(--frame-frame-line-muted, var(--frame-border)) 82%, transparent);
+.frame-checkbox:where(:not(:disabled)):hover {
+  background: var(--frame-checkbox-bg, var(--frame-surface));
+  border-color: var(--frame-muted-foreground);
 }
 
-[frCheckbox]:focus-visible {
-  outline: 2px solid transparent;
+.frame-checkbox:focus-visible {
+  outline: 1px solid var(--frame-ring);
   outline-offset: 2px;
-  box-shadow: var(
-    --frame-checkbox-root-focus-shadow,
-    0 0 0 3px color-mix(in srgb, var(--frame-checkbox-root-ring-color, var(--frame-ring)) 35%, transparent)
-  );
 }
 
-[frCheckbox]:checked,
-[frCheckbox]:indeterminate {
-  background: var(--frame-checkbox-root-checked-bg, var(--frame-primary));
-  border-color: var(--frame-checkbox-root-checked-border, var(--frame-primary));
-  color: var(--frame-checkbox-root-checked-color, var(--frame-primary-foreground));
+.frame-checkbox:checked,
+.frame-checkbox:indeterminate {
+  background: var(--frame-checkbox-checked-bg, var(--frame-primary));
+  border-color: var(--frame-checkbox-checked-bg, var(--frame-primary));
+  color: var(--frame-checkbox-checked-color, var(--frame-primary-foreground));
 }
 
-[frCheckbox]:checked::before {
+.frame-checkbox:checked::before {
   opacity: 1;
   transform: scale(1) rotate(0deg);
 }
 
-[frCheckbox]:indeterminate::before {
-  inline-size: var(--frame-checkbox-indeterminate-width, 0.5rem);
-  block-size: var(--frame-checkbox-indeterminate-height, 0.125rem);
+.frame-checkbox:indeterminate::before {
+  inline-size: 0.5rem;
+  block-size: 0.125rem;
   opacity: 1;
   transform: scale(1) rotate(0deg);
   border-radius: var(--frame-radius-full);
@@ -94,11 +84,13 @@
   background: currentColor;
 }
 
-[frCheckbox]:disabled {
+.frame-checkbox:disabled {
   cursor: not-allowed;
-  opacity: var(--frame-checkbox-root-disabled-opacity, 0.55);
+  opacity: 0.55;
 }
 
-[frCheckbox][aria-invalid='true'] {
-  border-color: var(--frame-checkbox-root-invalid-border, color-mix(in srgb, var(--frame-destructive) 65%, var(--frame-border)));
+.frame-checkbox[aria-invalid='true'],
+.frame-checkbox.ng-invalid.ng-touched,
+.frame-checkbox.ng-invalid.ng-dirty {
+  border-color: color-mix(in srgb, var(--frame-destructive) 65%, var(--frame-border));
 }

@@ -5,7 +5,6 @@
   <section class="mx-auto grid max-w-350 gap-4">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="grid gap-1">
-        <p class="m-0 font-mono text-xs font-bold uppercase text-primary">Template preview</p>
         <h1 class="m-0 text-2xl font-semibold leading-tight text-foreground">Commerce overview</h1>
         <p class="m-0 max-w-3xl text-sm leading-6 text-muted-foreground">
           A decision-first home for catalog, fulfillment, inventory, and procurement teams.
@@ -122,7 +121,6 @@
 
           <div class="grid gap-5 p-4 lg:p-6">
             <header class="grid gap-2">
-              <p class="m-0 font-mono text-xs font-bold uppercase text-primary">Today</p>
               <h2 class="m-0 text-3xl font-semibold tracking-tight text-foreground">
                 Store operations
               </h2>
@@ -131,21 +129,18 @@
               </p>
             </header>
 
-            <section class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <dl class="m-0 flex flex-wrap gap-x-14 gap-y-5">
               @for (metric of metrics(); track metric.label) {
-                <article
-                  class="flex min-h-32 flex-col rounded-lg border border-border bg-muted p-4"
-                >
-                  <span class="min-h-5 text-xs uppercase leading-5 text-muted-foreground">{{
-                    metric.label
-                  }}</span>
-                  <strong class="mt-2 block text-2xl text-foreground">{{ metric.value }}</strong>
-                  <span class="mt-auto block pt-2 text-xs leading-5 text-muted-foreground">{{
-                    metric.detail
-                  }}</span>
-                </article>
+                <div class="flex flex-col-reverse">
+                  <dt class="text-sm text-muted-foreground">
+                    {{ metric.label }}<span class="block text-xs">{{ metric.detail }}</span>
+                  </dt>
+                  <dd class="m-0 text-4xl font-bold tracking-tight text-foreground">
+                    {{ metric.value }}
+                  </dd>
+                </div>
               }
-            </section>
+            </dl>
 
             <section frAlert variant="danger">
               <ng-icon frAlertIcon name="tablerAlertTriangle" />
@@ -168,49 +163,30 @@
                   <span frBadge variant="outline">{{ openTasks().length }} open</span>
                 </div>
 
-                <div class="grid gap-2">
+                <div>
                   @for (task of openTasks(); track task.id) {
                     <article
-                      class="grid gap-4 rounded-lg border border-border bg-background p-4 lg:grid-cols-[1fr_auto] lg:items-center"
+                      animate.leave="task-leave"
+                      class="grid gap-x-4 gap-y-3 border-b border-border py-4 lg:grid-cols-[1fr_auto] lg:items-center"
                     >
-                      <div class="flex min-w-0 items-start gap-3">
-                        <span
-                          class="mt-0.5 grid size-9 shrink-0 place-items-center border border-border bg-muted"
+                      <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <h4 class="m-0 text-sm font-semibold text-foreground">
+                            {{ task.title }}
+                          </h4>
+                          <span frBadge [variant]="severityVariant(task.severity)">{{
+                            task.severity
+                          }}</span>
+                        </div>
+                        <p class="m-0 mt-1 text-sm leading-6 text-muted-foreground">
+                          {{ task.description }}
+                        </p>
+                        <div
+                          class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground"
                         >
-                          @switch (task.area) {
-                            @case ('Orders') {
-                              <ng-icon name="tablerTruckDelivery" size="18" />
-                            }
-                            @case ('Inventory') {
-                              <ng-icon name="tablerDatabase" size="18" />
-                            }
-                            @case ('Catalog') {
-                              <ng-icon name="tablerPackage" size="18" />
-                            }
-                            @default {
-                              <ng-icon name="tablerFileText" size="18" />
-                            }
-                          }
-                        </span>
-                        <div class="min-w-0">
-                          <div class="flex flex-wrap items-center gap-2">
-                            <h4 class="m-0 text-sm font-semibold text-foreground">
-                              {{ task.title }}
-                            </h4>
-                            <span frBadge [variant]="severityVariant(task.severity)">{{
-                              task.severity
-                            }}</span>
-                          </div>
-                          <p class="m-0 mt-1 text-sm leading-6 text-muted-foreground">
-                            {{ task.description }}
-                          </p>
-                          <div
-                            class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground"
-                          >
-                            <span>{{ task.area }}</span
-                            ><span>{{ task.metric }}</span
-                            ><span>Owner: {{ task.owner }}</span>
-                          </div>
+                          <span>{{ task.area }}</span
+                          ><span>{{ task.metric }}</span
+                          ><span>Owner: {{ task.owner }}</span>
                         </div>
                       </div>
                       <div class="flex flex-wrap gap-2 lg:justify-end">
@@ -245,33 +221,25 @@
               </section>
 
               <aside class="grid gap-5">
-                <section class="grid gap-4 rounded-lg border border-border bg-muted p-4">
+                <section class="grid gap-3">
                   <div class="flex items-center justify-between gap-3">
                     <div>
                       <h3 class="m-0 text-base font-semibold text-foreground">Order volume</h3>
                       <p class="m-0 mt-1 text-xs text-muted-foreground">Last 7 days</p>
                     </div>
-                    <span class="grid size-9 place-items-center border border-border bg-background">
-                      <ng-icon name="tablerChartBar" size="18" />
-                    </span>
                   </div>
-                  <div class="grid gap-2 border border-border bg-background p-3">
-                    <div class="flex justify-between text-xs text-muted-foreground">
-                      <span>Orders</span><span>Day</span>
-                    </div>
-                    <frame-chart
-                      type="bar"
-                      xKey="day"
-                      aria-label="Order volume over the last 7 days"
-                      [data]="orderVolume"
-                      [height]="170"
-                      [series]="orderSeries"
-                      [showLegend]="false"
-                    />
-                  </div>
+                  <frame-chart
+                    type="bar"
+                    xKey="day"
+                    aria-label="Order volume over the last 7 days"
+                    [data]="orderVolume"
+                    [height]="170"
+                    [series]="orderSeries"
+                    [showLegend]="false"
+                  />
                 </section>
 
-                <section class="grid gap-3 rounded-lg border border-border bg-muted p-4">
+                <section class="grid gap-3 border-t border-border pt-5">
                   <div class="flex items-end justify-between gap-3">
                     <div>
                       <h3 class="m-0 text-base font-semibold text-foreground">

@@ -135,15 +135,8 @@ const customStylingConfig: AccordionPreviewConfig = {
   defaultValue: 'contact',
   border: true,
   className: 'docs-accordion-preview',
-  style: `--frame-accordion-item-border: color-mix(in srgb, var(--frame-primary) 18%, transparent);
---frame-accordion-item-radius: var(--frame-radius-md);
---frame-accordion-trigger-min-height: 3.5rem;
---frame-accordion-trigger-padding-x: 1rem;
---frame-accordion-trigger-color: red;
---frame-accordion-content-padding-inline: 1rem;
---frame-accordion-content-padding-bottom: 1.25rem;
---frame-accordion-content-color: var(--frame-primary);
---frame-accordion-icon-rotation: 135deg;`,
+  style: `--frame-accordion-border: color-mix(in srgb, var(--frame-primary) 18%, transparent);
+--frame-accordion-padding: 1rem;`,
   items: [
     {
       value: 'contact',
@@ -178,7 +171,7 @@ export const ACCORDION_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add accordion',
+      code: 'npx @frame-ui-ng/cli info accordion',
     },
     manual: {
       steps: [
@@ -221,8 +214,6 @@ export const ACCORDION_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Hover the highlighted regions to see which accordion tokens control the trigger, content, border, and icon. Click a region to pin it while you inspect the current token values.',
     preview: {
       component: DocsAccordionPreviewComponent,
       containerClass: 'block',
@@ -231,68 +222,39 @@ export const ACCORDION_DOC: ComponentDoc = {
       },
       inspectorTargets: [
         {
-          id: 'trigger-label',
-          label: 'Trigger label',
-          selector: '[data-token-target="trigger-label"]',
-          description: 'The text label inherits the trigger typography and foreground styling.',
-          tokens: [
-            '--frame-accordion-trigger-color',
-            '--frame-accordion-trigger-font-size',
-            '--frame-accordion-trigger-font-weight',
-          ],
-        },
-        {
           id: 'trigger',
           label: 'Trigger row',
           selector: '[data-token-target="trigger"]',
-          description: 'The full trigger row controls spacing, height, and interactive alignment.',
           tokens: [
-            '--frame-accordion-trigger-min-height',
-            '--frame-accordion-trigger-padding-y',
-            '--frame-accordion-trigger-padding-x',
-            '--frame-accordion-trigger-gap',
+            '--frame-accordion-padding',
           ],
         },
         {
           id: 'content',
           label: 'Expanded content',
           selector: '[data-token-target="content"]',
-          description: 'The content panel exposes text color, padding, and motion-related tokens.',
           tokens: [
-            '--frame-accordion-content-color',
-            '--frame-accordion-content-padding-bottom',
-            '--frame-accordion-content-padding-inline',
-            '--frame-accordion-content-line-height',
-            '--frame-accordion-content-motion-duration',
-            '--frame-accordion-content-motion-timing',
+            '--frame-accordion-padding',
           ],
         },
         {
           id: 'item-border',
           label: 'Item container',
           selector: '[data-token-target="item-border"]',
-          description: 'Each item container defines the divider and corner treatment.',
-          tokens: ['--frame-accordion-item-border', '--frame-accordion-item-radius'],
-        },
-        {
-          id: 'icon',
-          label: 'Icon',
-          selector: '[data-token-target="icon"]',
-          description: 'The icon tokens control size and open-state rotation behavior.',
-          tokens: ['--frame-accordion-icon-size', '--frame-accordion-icon-rotation'],
+          tokens: [
+            '--frame-accordion-border',
+          ],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Customize the accordion by scoping design token overrides to a wrapper class. This keeps one-off treatments local while preserving the default component contract everywhere else.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description:
-        'This preview applies local token overrides to adjust spacing, color, radius, and icon rotation.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsAccordionPreviewComponent,
         inputs: {
@@ -456,30 +418,10 @@ ${customStylingConfig.style}
     },
   ],
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune spacing, typography, borders, motion, and icon behavior without changing the component markup. Override them globally for system-wide defaults or locally on a wrapper class for one-off variants.',
   tokens: `
   --frame-accordion-radius: var(--frame-radius-md);
-  --frame-accordion-item-border: var(--frame-border);
-  --frame-accordion-item-radius: 0px;
-  --frame-accordion-trigger-min-height: 3.25rem;
-  --frame-accordion-trigger-padding-y: 1rem;
-  --frame-accordion-trigger-padding-x: 1rem;
-  --frame-accordion-trigger-gap: 1rem;
-  --frame-accordion-trigger-color: var(--frame-foreground);
-  --frame-accordion-trigger-font-size: 0.9375rem;
-  --frame-accordion-trigger-font-weight: 500;
-  --frame-accordion-trigger-hover-color: var(--frame-foreground);
-  --frame-accordion-trigger-disabled-opacity: 0.55;
-  --frame-accordion-content-padding-bottom: 1rem;
-  --frame-accordion-content-padding-inline: 1rem;
-  --frame-accordion-content-color: var(--frame-muted-foreground);
-  --frame-accordion-content-font-size: 0.875rem;
-  --frame-accordion-content-line-height: 1.6;
-  --frame-accordion-content-motion-duration: 220ms;
-  --frame-accordion-content-motion-timing: cubic-bezier(0.2, 0, 0, 1);
-  --frame-accordion-icon-size: 1rem;
-  --frame-accordion-icon-rotation: 180deg;
+  --frame-accordion-border: var(--frame-border);
+  --frame-accordion-padding: var(--frame-density-panel-padding-md);
   `,
 };
 

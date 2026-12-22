@@ -12,6 +12,7 @@ export class FrToastService {
   private readonly timers = new Map<string, ReturnType<typeof setTimeout>>();
   private readonly removalTimers = new Map<string, ReturnType<typeof setTimeout>>();
   private readonly toastRecords = signal<FrToastRecord[]>([]);
+  private paused = false;
 
   readonly toasts = computed(() => this.toastRecords());
 
@@ -107,7 +108,30 @@ export class FrToastService {
     );
   }
 
+  /** Keeps all toasts on screen until `resume()`, for example while one is being read. */
+  pause(): void {
+    this.paused = true;
+
+    for (const id of [...this.timers.keys()]) {
+      this.clearTimer(id);
+    }
+  }
+
+  /** Every toast gets its full duration again. */
+  resume(): void {
+    if (!this.paused) {
+      return;
+    }
+
+    this.paused = false;
+    this.toastRecords()
+      .filter((toast) => toast.state === 'visible')
+      .forEach((toast) => this.scheduleDismiss(toast));
+  }
+
   dismissAll(): void {
+    this.paused = false;
+
     for (const id of this.timers.keys()) {
       this.clearTimer(id);
     }
@@ -146,7 +170,7 @@ export class FrToastService {
   private scheduleDismiss(toast: FrToastRecord): void {
     this.clearTimer(toast.id);
 
-    if (!toast.duration || toast.duration <= 0) {
+    if (this.paused || !toast.duration || toast.duration <= 0) {
       return;
     }
 

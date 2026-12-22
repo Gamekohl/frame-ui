@@ -22,7 +22,7 @@ export const COLLAPSIBLE_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add collapsible',
+      code: 'npx @frame-ui-ng/cli info collapsible',
     },
     manual: {
       steps: [
@@ -60,109 +60,9 @@ export const COLLAPSIBLE_DOC: ComponentDoc = {
 +-- FrCollapsibleTrigger
 +-- FrCollapsibleContent`,
 
-  tokenInspector: {
-    id: 'token-inspector',
-    title: 'Token inspector',
-    description: 'Inspect the collapsible trigger, disclosure content, and animation tokens.',
-    preview: {
-      component: DocsCollapsiblePreviewComponent,
-      inputs: {
-        config: {
-          mode: 'inspector',
-        },
-      },
-      inspectorTargets: [
-        {
-          id: 'root',
-          label: 'Collapsible',
-          selector: '[data-token-target="collapsible-root"]',
-          description: 'The root exposes state attributes for styling open and closed variants.',
-          tokens: [],
-        },
-        {
-          id: 'trigger',
-          label: 'Trigger',
-          selector: '[data-token-target="collapsible-trigger"]',
-          description: 'The trigger controls the disclosure region and can be paired with button styles.',
-          tokens: [
-            '--frame-collapsible-trigger-gap',
-            '--frame-collapsible-trigger-color',
-            '--frame-collapsible-trigger-open-color',
-            '--frame-collapsible-trigger-disabled-opacity',
-          ],
-        },
-        {
-          id: 'content',
-          label: 'Content',
-          selector: '[data-token-target="collapsible-content"]',
-          description: 'Content tokens tune text, spacing, opacity, and the open/close transition.',
-          tokens: [
-            '--frame-collapsible-content-color',
-            '--frame-collapsible-content-font-size',
-            '--frame-collapsible-content-line-height',
-            '--frame-collapsible-content-padding-block-start',
-            '--frame-collapsible-content-transition-duration',
-            '--frame-collapsible-content-transition-timing',
-          ],
-        },
-      ],
-    },
-  },
-
-  styling: {
-    description:
-      'Override collapsible tokens locally to tune trigger spacing, content typography, and reveal motion.',
-    preview: {
-      id: 'custom-styling-preview',
-      title: 'Custom Styling Preview',
-      description: 'This preview customizes the content color, spacing, and transition timing.',
-      preview: {
-        component: DocsCollapsiblePreviewComponent,
-        inputs: {
-          config: {
-            style: `--frame-collapsible-content-color: var(--frame-foreground);
---frame-collapsible-content-padding-block-start: 1rem;
---frame-collapsible-content-transition-duration: 320ms;`,
-          },
-        },
-      },
-      code: [
-        {
-          language: 'ts',
-          code: collapsibleImportsCode,
-        },
-        {
-          language: 'html',
-          code: `<section
-  frCollapsible
-  defaultOpen
-  style="--frame-collapsible-content-color: var(--frame-foreground); --frame-collapsible-content-padding-block-start: 1rem; --frame-collapsible-content-transition-duration: 320ms;"
->
-  <button frCollapsibleTrigger type="button">
-    <span>
-      <span>Approval policy</span>
-      <span>Show the exact rules used before a release can ship.</span>
-    </span>
-    <ng-icon name="tablerChevronDown" size="18" />
-  </button>
-
-  <div frCollapsibleContent>
-    Two maintainers must approve the release. Security-sensitive changes also require a
-    production readiness review from the platform team.
-  </div>
-</section>`,
-        },
-        {
-          language: 'css',
-          code: `[frCollapsible] {
-  --frame-collapsible-content-color: var(--frame-foreground);
-  --frame-collapsible-content-padding-block-start: 1rem;
-  --frame-collapsible-content-transition-duration: 320ms;
-}`,
-        },
-      ],
-    },
-  },
+  tokensTitle: 'Styling',
+  tokensDescription:
+    'Collapsible has no variables of its own. Style the classes frame-collapsible__trigger and frame-collapsible__content with plain CSS.',
 
   examples: [
     {
@@ -378,20 +278,5 @@ readonly detailsOpen = signal(false);`,
     },
   ],
 
-  tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune trigger spacing, content typography, and disclosure motion.',
-  tokens: `
-  --frame-collapsible-trigger-gap: 0.5rem;
-  --frame-collapsible-trigger-color: var(--frame-foreground);
-  --frame-collapsible-trigger-open-color: var(--frame-foreground);
-  --frame-collapsible-trigger-disabled-opacity: 0.55;
-  --frame-collapsible-content-color: var(--frame-muted-foreground);
-  --frame-collapsible-content-font-size: 0.875rem;
-  --frame-collapsible-content-line-height: 1.6;
-  --frame-collapsible-content-padding-block-start: 0.75rem;
-  --frame-collapsible-content-transition-duration: 220ms;
-  --frame-collapsible-content-transition-timing: ease;
-  `,
 };
 

@@ -1,3 +1,4 @@
+import { CDK_MENU } from '@angular/cdk/menu';
 import { Direction } from '@angular/cdk/bidi';
 import { ComponentType } from '@angular/cdk/portal';
 import { Dialog, DialogConfig, DialogRef } from '@angular/cdk/dialog';
@@ -51,7 +52,7 @@ export class FrCommandDialog {
   readonly role = input<'dialog' | 'alertdialog'>('dialog');
   readonly width = input<string | null>(null);
 
-  buildConfig(viewContainerRef: ViewContainerRef): FrCommandDialogConfig {
+  buildConfig(viewContainerRef?: ViewContainerRef): FrCommandDialogConfig {
     return {
       ariaLabel: this.ariaLabel() ?? undefined,
       ariaLabelledBy: this.ariaLabelledBy() ?? undefined,
@@ -91,7 +92,10 @@ export class FrCommandDialog {
 export class FrCommandDialogTrigger {
   private readonly commandDialog = inject(FrCommandService);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly viewContainerRef = inject(ViewContainerRef);
+  // A menu item is destroyed as soon as it is chosen, and a dialog created in its view would go with it.
+  private readonly viewContainerRef = inject(CDK_MENU, { optional: true })
+    ? undefined
+    : inject(ViewContainerRef);
   private dialogRef: FrCommandDialogRef | null = null;
 
   readonly content = input<FrCommandDialog | TemplateRef<unknown> | null>(null, {

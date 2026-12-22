@@ -1,53 +1,14 @@
 import { NgModule } from '@angular/core';
+
 import {
-  FrNavigationLinkSeparator,
   FrNavigationMenu,
-  FrNavigationMenuContent,
-  FrNavigationMenuFeature,
-  FrNavigationMenuGrid,
-  FrNavigationMenuIndicator,
-  FrNavigationMenuItem,
   FrNavigationMenuLink,
-  FrNavigationMenuLinkDescription,
-  FrNavigationMenuLinkTitle,
-  FrNavigationMenuList,
-  FrNavigationMenuPanel,
   FrNavigationMenuTrigger,
-  FrNavigationMenuViewport,
 } from './src/navigation-menu';
 
+/** Convenience module that exports all navigation menu primitives. */
 @NgModule({
-  imports: [
-    FrNavigationLinkSeparator,
-    FrNavigationMenu,
-    FrNavigationMenuContent,
-    FrNavigationMenuFeature,
-    FrNavigationMenuGrid,
-    FrNavigationMenuIndicator,
-    FrNavigationMenuItem,
-    FrNavigationMenuLink,
-    FrNavigationMenuLinkDescription,
-    FrNavigationMenuLinkTitle,
-    FrNavigationMenuList,
-    FrNavigationMenuPanel,
-    FrNavigationMenuTrigger,
-    FrNavigationMenuViewport,
-  ],
-  exports: [
-    FrNavigationLinkSeparator,
-    FrNavigationMenu,
-    FrNavigationMenuContent,
-    FrNavigationMenuFeature,
-    FrNavigationMenuGrid,
-    FrNavigationMenuIndicator,
-    FrNavigationMenuItem,
-    FrNavigationMenuLink,
-    FrNavigationMenuLinkDescription,
-    FrNavigationMenuLinkTitle,
-    FrNavigationMenuList,
-    FrNavigationMenuPanel,
-    FrNavigationMenuTrigger,
-    FrNavigationMenuViewport,
-  ],
+  imports: [FrNavigationMenu, FrNavigationMenuLink, FrNavigationMenuTrigger],
+  exports: [FrNavigationMenu, FrNavigationMenuLink, FrNavigationMenuTrigger],
 })
 export class FrNavigationMenuModule {}

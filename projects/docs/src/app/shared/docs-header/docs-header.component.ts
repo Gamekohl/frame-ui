@@ -1,40 +1,41 @@
 import { Overlay } from '@angular/cdk/overlay';
-import { NgOptimizedImage, isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   DestroyRef,
   PLATFORM_ID,
   ViewContainerRef,
+  computed,
   inject,
   viewChild,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { Router, RouterLink } from '@angular/router';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import {
   FrButton,
   FrButtonIcon,
   FrCommandDialog,
   FrCommandDialogRef,
   FrCommandService,
-  FrCornerHandles,
   FrIconButton,
 } from '@frame-ui-ng/components';
 import { FrCommandModule } from '@frame-ui-ng/components/command';
 import { FrDropdownMenuModule } from '@frame-ui-ng/components/dropdown-menu';
-import { FrModalService } from '@frame-ui-ng/components/modal';
+import { FrModalRef, FrModalService } from '@frame-ui-ng/components/modal';
 import { FrNavigationMenuModule } from '@frame-ui-ng/components/navigation-menu';
-import { FrSeparator } from '@frame-ui-ng/components/separator';
 import { FrSheetService } from '@frame-ui-ng/components/sheet';
 import { FrTooltipModule } from '@frame-ui-ng/components/tooltip';
-import { ThemeService } from '@frame-ui-ng/foundation';
+import { ThemeService } from '@frame-ui-ng/components/theme';
 import { NgIcon, provideIcons } from '@ng-icons/core';
+import { filter, map } from 'rxjs';
 
 import { ComponentCatalogEntry } from '../../pages/docs/shared/models/component-catalog-entry.model';
 import { ComponentsCatalogService } from '../../pages/docs/shared/services/components-catalog.service';
 import { ADMINISTRATION_TEMPLATE_PAGES } from '../../../../../templates/administration/shared/commerce-admin-template.registry';
 import { STORE_TEMPLATE_PAGES } from '../../../../../templates/store/shared/commerce-admin-template.registry';
-import { DocsAppearanceExportModalComponent } from '../docs-appearance-export-modal/docs-appearance-export-modal.component';
-import { DocsCustomPaletteSheetComponent } from '../docs-custom-palette-sheet/docs-custom-palette-sheet.component';
+import { isFrontPage, pageArea } from '../page-area';
+import { runViewTransition } from '../view-transition';
 import { DocsHeaderAppearanceState } from './docs-header-appearance-state';
 import { DOCS_HEADER_ICONS } from './docs-header-icons';
 import {
@@ -51,6 +52,7 @@ import {
 @Component({
   selector: 'app-docs-header',
   imports: [
+    NgTemplateOutlet,
     RouterLink,
     FrIconButton,
     FrButton,
@@ -60,20 +62,19 @@ import {
     FrDropdownMenuModule,
     FrNavigationMenuModule,
     FrTooltipModule,
-    NgOptimizedImage,
-    FrSeparator,
-    FrCornerHandles,
   ],
   templateUrl: './docs-header.component.html',
   host: {
     '(document:keydown)': 'handleDocumentKeydown($event)',
   },
+  changeDetection: ChangeDetectionStrategy.OnPush,
   viewProviders: [provideIcons(DOCS_HEADER_ICONS)],
 })
 export class DocsHeaderComponent {
   private readonly commandService = inject(FrCommandService);
   private readonly componentsCatalog = inject(ComponentsCatalogService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly document = inject(DOCUMENT);
   private readonly modalService = inject(FrModalService);
   private readonly overlay = inject(Overlay);
   private readonly platformId = inject(PLATFORM_ID);
@@ -82,6 +83,24 @@ export class DocsHeaderComponent {
   private readonly viewContainerRef = inject(ViewContainerRef);
   private readonly searchDialog = viewChild.required<FrCommandDialog>('searchDialog');
   private searchDialogRef: FrCommandDialogRef | null = null;
+  private exportModalRef?: Pick<FrModalRef, 'close'>;
+
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map((event) => event.urlAfterRedirects),
+    ),
+    // The router still says "/" before its first navigation.
+    { initialValue: this.document.location.pathname },
+  );
+  protected readonly area = computed(() => pageArea(this.url()));
+  protected readonly front = computed(() => isFrontPage(this.url()));
+  protected readonly links = [
+    { area: 'docs', label: 'Docs', path: '/docs/overview' },
+    { area: 'components', label: 'Components', path: '/docs/components' },
+    { area: 'charts', label: 'Charts', path: '/charts/introduction' },
+    { area: 'blocks', label: 'Blocks', path: '/blocks/authentication' },
+  ];
 
   readonly themeService = inject(ThemeService);
   readonly appearance = new DocsHeaderAppearanceState(
@@ -110,16 +129,19 @@ export class DocsHeaderComponent {
   });
 
   toggleTheme(): void {
-    this.appearance.toggleTheme();
+    runViewTransition(this.document, 'theme', () => this.appearance.toggleTheme());
   }
 
   setPalette(palette: DocsPaletteId): void {
     this.appearance.setPalette(palette);
   }
 
-  openCustomPaletteSheet(event: Event): void {
+  async openCustomPaletteSheet(event: Event): Promise<void> {
     event.preventDefault();
     this.appearance.setPalette('custom');
+    // Loaded on demand, because every page starts with the header.
+    const { DocsCustomPaletteSheetComponent } =
+      await import('../docs-custom-palette-sheet/docs-custom-palette-sheet.component');
     this.sheetService.closeAll();
     this.sheetService.open(DocsCustomPaletteSheetComponent, {
       ariaLabel: 'Custom colors',
@@ -160,10 +182,10 @@ export class DocsHeaderComponent {
     const dialog = this.searchDialog();
 
     this.commandService.closeAll();
-    const dialogRef = this.commandService.open(
-      dialog.templateRef,
-      dialog.buildConfig(this.viewContainerRef),
-    );
+    const dialogRef = this.commandService.open(dialog.templateRef, {
+      ...dialog.buildConfig(this.viewContainerRef),
+      positionStrategy: this.overlay.position().global().centerHorizontally().top('12vh'),
+    });
     this.searchDialogRef = dialogRef;
 
     dialogRef.closed.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
@@ -184,7 +206,7 @@ export class DocsHeaderComponent {
   }
 
   handleDocumentKeydown(event: KeyboardEvent): void {
-    if (event.defaultPrevented || !event.altKey || event.key.toLowerCase() !== 'p') {
+    if (event.defaultPrevented || !event.altKey || event.key?.toLowerCase() !== 'p') {
       return;
     }
 
@@ -225,7 +247,7 @@ export class DocsHeaderComponent {
     root.style.setProperty('--frame-radius-sm', preset.values.sm);
     root.style.setProperty('--frame-radius-md', preset.values.md);
     root.style.setProperty('--frame-radius-lg', preset.values.lg);
-    root.style.setProperty('--frame-button-root-radius', preset.values.md);
+    root.style.setProperty('--frame-button-radius', preset.values.md);
   }
 
   private applyDensity(density: DocsDensityId): void {
@@ -261,8 +283,12 @@ export class DocsHeaderComponent {
     root.setAttribute('data-frame-corner-handles', 'false');
   }
 
-  private openAppearanceExportModal(): void {
-    this.modalService.open(
+  private async openAppearanceExportModal(): Promise<void> {
+    const { DocsAppearanceExportModalComponent } =
+      await import('../docs-appearance-export-modal/docs-appearance-export-modal.component');
+    // A second click while it loads must not open it twice.
+    this.exportModalRef?.close();
+    this.exportModalRef = this.modalService.open(
       DocsAppearanceExportModalComponent,
       {
         cssCode: this.appearance.appearanceExportCssCode(),

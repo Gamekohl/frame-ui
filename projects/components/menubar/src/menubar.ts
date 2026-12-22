@@ -38,7 +38,7 @@ export const FR_MENUBAR_PARENT = new InjectionToken<FrMenuBar>('FrMenuBarParent'
     },
   ],
   host: {
-    class: 'frame-menubar frame-corner-handles',
+    class: 'frame-menubar',
     role: 'menubar',
   },
 })
@@ -68,7 +68,8 @@ export class FrMenuBarMenu {}
   ],
   host: {
     class: 'frame-menubar__trigger',
-    role: 'menuitem',
+    // Bound because CdkMenuTrigger writes its own role to the host.
+    '[attr.role]': '"menuitem"',
   },
 })
 export class FrMenuBarTrigger {}
@@ -106,7 +107,7 @@ export class FrMenuBarPanel {}
   hostDirectives: [
     {
       directive: FrDropdownMenuItem,
-      inputs: ['inset', 'variant'],
+      inputs: ['disabled', 'inset', 'variant'],
     },
   ],
   host: {
@@ -121,7 +122,7 @@ export class FrMenuBarItem {}
   hostDirectives: [
     {
       directive: FrDropdownMenuCheckboxItem,
-      inputs: ['checked', 'inset', 'variant'],
+      inputs: ['checked', 'closeOnSelect', 'disabled', 'inset', 'variant'],
     },
   ],
   host: {
@@ -146,7 +147,7 @@ export class FrMenuBarRadioGroup {}
   hostDirectives: [
     {
       directive: FrDropdownMenuRadioItem,
-      inputs: ['checked', 'inset', 'variant'],
+      inputs: ['checked', 'disabled', 'inset', 'variant'],
     },
   ],
   host: {
@@ -221,7 +222,7 @@ export class FrMenuBarSub {}
   hostDirectives: [
     {
       directive: FrDropdownMenuSubTrigger,
-      inputs: ['frDropdownMenuSubTrigger: frMenuBarSubTrigger', 'inset', 'triggerMode', 'variant'],
+      inputs: ['frDropdownMenuSubTrigger: frMenuBarSubTrigger', 'disabled', 'inset', 'triggerMode', 'variant'],
     },
   ],
   host: {

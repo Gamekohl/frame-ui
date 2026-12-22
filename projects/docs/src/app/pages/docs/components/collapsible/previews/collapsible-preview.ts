@@ -261,14 +261,12 @@ export type CollapsiblePreviewConfig = {
       color: var(--frame-muted-foreground);
       font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
     }
 
     .docs-collapsible-settings,
     .docs-collapsible-surface {
       border: 1px solid var(--frame-border);
-      border-radius: var(--frame-radius-xl);
+      border-radius: var(--frame-radius-lg);
       background: var(--frame-surface);
       padding-inline: 1rem;
     }

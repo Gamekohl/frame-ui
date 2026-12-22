@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  LOCALE_ID,
   TemplateRef,
   booleanAttribute,
   computed,
@@ -13,7 +14,8 @@ import {
   signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { FrSelectModule } from '@frame-ui-ng/components/select';
+
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
 
 export type FrCalendarMode = 'single' | 'range';
 export type FrCalendarCaptionLayout = 'label' | 'dropdown';
@@ -59,11 +61,11 @@ const VALUE_ACCESSOR = {
 /** Calendar control for single-date and range selection. */
 @Component({
   selector: 'frame-calendar',
-  imports: [NgTemplateOutlet, FrSelectModule],
+  imports: [NgTemplateOutlet],
   providers: [VALUE_ACCESSOR],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'frame-calendar frame-corner-handles',
+    class: 'frame-calendar',
     '[attr.data-mode]': 'mode()',
     '[attr.data-caption-layout]': 'captionLayout()',
     '[attr.data-disabled]': 'isDisabled() ? "" : null',
@@ -100,83 +102,28 @@ const VALUE_ACCESSOR = {
 
       @if (captionLayout() === 'dropdown') {
         <div class="frame-calendar__caption-controls">
-          <button
+          <select
+            #monthSelect
             class="frame-calendar__select"
-            [frSelect]="monthMenu"
+            [attr.aria-label]="labels.month"
             [disabled]="isDisabled()"
-            [value]="currentMonthValue()"
-            (valueChange)="setMonth($event)"
-            indicatorPosition="end"
-            aria-label="Month"
-            type="button"
+            (change)="setMonth(monthSelect.value)"
           >
-            <frame-select-value></frame-select-value>
-            <span frSelectIcon>
-              <svg
-                class="frame-calendar__select-icon"
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="m6 9 6 6 6-6"></path>
-              </svg>
-            </span>
-          </button>
-
-          <ng-template #monthMenu="frSelectContent" frSelectContent>
-            <frame-select-panel>
-              <frame-select-group>
-              @for (month of monthOptions(); track month.value) {
-                <button frSelectItem [value]="month.value" [label]="month.label" type="button">
-                  {{ month.label }}
-                </button>
-              }
-              </frame-select-group>
-            </frame-select-panel>
-          </ng-template>
-
-          <button
+            @for (month of monthOptions(); track month.value) {
+              <option [value]="month.value" [selected]="month.value === currentMonthValue()">{{ month.label }}</option>
+            }
+          </select>
+          <select
+            #yearSelect
             class="frame-calendar__select"
-            [frSelect]="yearMenu"
+            [attr.aria-label]="labels.year"
             [disabled]="isDisabled()"
-            [value]="currentYearValue()"
-            (valueChange)="setYear($event)"
-            indicatorPosition="end"
-            aria-label="Year"
-            type="button"
+            (change)="setYear(yearSelect.value)"
           >
-            <frame-select-value></frame-select-value>
-            <span frSelectIcon>
-              <svg
-                class="frame-calendar__select-icon"
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="m6 9 6 6 6-6"></path>
-              </svg>
-            </span>
-          </button>
-
-          <ng-template #yearMenu="frSelectContent" frSelectContent>
-            <frame-select-panel>
-              <frame-select-group>
-              @for (year of yearOptions(); track year) {
-                <button frSelectItem [value]="year" [label]="year" type="button">
-                  {{ year }}
-                </button>
-              }
-              </frame-select-group>
-            </frame-select-panel>
-          </ng-template>
+            @for (year of yearOptions(); track year) {
+              <option [value]="year" [selected]="year === currentYearValue()">{{ year }}</option>
+            }
+          </select>
         </div>
       } @else {
         <div class="frame-calendar__caption" aria-live="polite">
@@ -229,7 +176,7 @@ const VALUE_ACCESSOR = {
             <thead>
               <tr>
                 @if (showWeekNumber()) {
-                  <th class="frame-calendar__week-number-header" scope="col">Wk</th>
+                  <th class="frame-calendar__week-number-header" scope="col">{{ labels.weekNumber }}</th>
                 }
                 @for (weekday of weekdayLabels(); track weekday) {
                   <th class="frame-calendar__weekday" scope="col">{{ weekday }}</th>
@@ -245,6 +192,7 @@ const VALUE_ACCESSOR = {
                   @for (day of week; track day.key) {
                     <td
                       class="frame-calendar__cell"
+                      [attr.aria-selected]="day.selected ? 'true' : 'false'"
                       [attr.data-outside]="day.outside ? '' : null"
                       [attr.data-selected]="day.selected ? '' : null"
                       [attr.data-range-start]="day.rangeStart ? '' : null"
@@ -261,7 +209,6 @@ const VALUE_ACCESSOR = {
                         [attr.tabindex]="dayTabIndex(day)"
                         [attr.aria-label]="dayLabel(day.date)"
                         [attr.aria-pressed]="day.selected ? 'true' : 'false'"
-                        [attr.aria-selected]="day.selected ? 'true' : 'false'"
                         [attr.aria-current]="day.today ? 'date' : null"
                         (click)="selectDay(day)"
                         (focus)="focusedDate.set(day.date)"
@@ -294,8 +241,11 @@ export class FrCalendar implements ControlValueAccessor {
   readonly mode = input<FrCalendarMode>('single');
   readonly captionLayout = input<FrCalendarCaptionLayout>('label');
   readonly numberOfMonths = input(1);
-  readonly firstDayOfWeek = input(0);
-  readonly locale = input('en-US');
+  protected readonly labels = inject(FRAME_UI_CONFIG).labels;
+
+  /** 0 is Sunday. Follows the locale by default. */
+  readonly firstDayOfWeek = input<number | null>(null);
+  readonly locale = input(inject(LOCALE_ID));
   readonly timeZone = input<string | undefined>(undefined);
   readonly dir = input<'ltr' | 'rtl'>('ltr');
   readonly fromYear = input(new Date().getFullYear() - 100);
@@ -309,8 +259,8 @@ export class FrCalendar implements ControlValueAccessor {
   readonly cellTemplate = input<TemplateRef<FrCalendarCellContext> | null>(null);
   readonly previousMonthTemplate = input<TemplateRef<unknown> | null>(null);
   readonly nextMonthTemplate = input<TemplateRef<unknown> | null>(null);
-  readonly previousMonthLabel = input('Previous month');
-  readonly nextMonthLabel = input('Next month');
+  readonly previousMonthLabel = input(inject(FRAME_UI_CONFIG).labels.previousMonth);
+  readonly nextMonthLabel = input(inject(FRAME_UI_CONFIG).labels.nextMonth);
   readonly month = input<Date | null | undefined>(undefined);
   readonly selected = input<Date | FrCalendarDateRange | null | undefined>(undefined);
 
@@ -324,7 +274,7 @@ export class FrCalendar implements ControlValueAccessor {
   private readonly host = inject(ElementRef<HTMLElement>);
 
   readonly currentMonth = computed(() =>
-    startOfMonth(this.navigatedMonth() ?? this.month() ?? new Date()),
+    startOfMonth(this.navigatedMonth() ?? this.month() ?? this.selectedDate() ?? new Date()),
   );
   readonly currentMonthValue = computed(() => String(this.currentMonth().getMonth()));
   readonly currentYearValue = computed(() => String(this.currentMonth().getFullYear()));
@@ -333,8 +283,9 @@ export class FrCalendar implements ControlValueAccessor {
     const selected = this.selected();
     return normalizeValue(selected !== undefined ? selected : this.internalValue(), this.mode());
   });
+  readonly weekStart = computed(() => this.firstDayOfWeek() ?? localeWeekStart(this.locale()));
   readonly weekdayLabels = computed(() =>
-    buildWeekdayLabels(this.locale(), this.firstDayOfWeek(), this.timeZone()),
+    buildWeekdayLabels(this.locale(), this.weekStart(), this.timeZone()),
   );
   readonly monthOptions = computed(() =>
     Array.from({ length: 12 }, (_, value) => ({
@@ -392,20 +343,12 @@ export class FrCalendar implements ControlValueAccessor {
     this.updateMonth(addMonths(this.currentMonth(), 1));
   }
 
-  setMonth(value: string | null): void {
-    if (value === null) {
-      return;
-    }
-
+  setMonth(value: string): void {
     const month = new Date(this.currentMonth().getFullYear(), Number(value), 1);
     this.updateMonth(month);
   }
 
-  setYear(value: string | null): void {
-    if (value === null) {
-      return;
-    }
-
+  setYear(value: string): void {
     const month = new Date(Number(value), this.currentMonth().getMonth(), 1);
     this.updateMonth(month);
   }
@@ -580,7 +523,7 @@ export class FrCalendar implements ControlValueAccessor {
 
   private buildMonth(monthDate: Date): CalendarMonth {
     const start = startOfMonth(monthDate);
-    const gridStart = startOfWeek(start, this.firstDayOfWeek());
+    const gridStart = startOfWeek(start, this.weekStart());
     const weeks: CalendarDay[][] = [];
 
     // Always build a six-week grid so layout height stays stable across months.
@@ -621,6 +564,21 @@ export class FrCalendar implements ControlValueAccessor {
       weeks,
     };
   }
+}
+
+// shortcut: used only where the browser has no week data; lists the largest regions, add more on request.
+const SUNDAY_REGIONS = ['US', 'CA', 'MX', 'BR', 'CO', 'PE', 'JP', 'KR', 'TW', 'HK', 'IN', 'ID', 'PH', 'TH', 'IL', 'SA', 'ZA'];
+
+function localeWeekStart(locale: string): number {
+  type Week = { firstDay: number };
+  const info = new Intl.Locale(locale) as Intl.Locale & { getWeekInfo?(): Week; weekInfo?: Week };
+  const week = info.getWeekInfo?.() ?? info.weekInfo;
+
+  if (week) {
+    return week.firstDay % 7;
+  }
+
+  return SUNDAY_REGIONS.includes(info.maximize().region ?? '') ? 0 : 1;
 }
 
 function buildWeekdayLabels(locale: string, firstDayOfWeek: number, timeZone?: string): string[] {

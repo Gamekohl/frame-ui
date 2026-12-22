@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import {
@@ -22,6 +22,7 @@ import {
     FrBreadcrumbEllipsis,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <nav frBreadcrumb aria-label="Site path">
       <ol frBreadcrumbList>

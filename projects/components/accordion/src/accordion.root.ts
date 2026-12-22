@@ -7,6 +7,7 @@ import {
   input,
   output,
   signal,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { CdkAccordion } from '@angular/cdk/accordion';
 
@@ -25,6 +26,7 @@ import { FrAccordionType } from './accordion.types';
     '[attr.data-border]': 'border() ? "true" : "false"',
     '[attr.data-type]': 'type()',
   },
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ng-content />`,
 })
 export class FrAccordion {

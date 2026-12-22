@@ -9,12 +9,12 @@ describe('FrChart calendar heatmap chart', () => {
 
     const host = fixture.nativeElement.querySelector('frame-chart') as HTMLElement;
     const cells = fixture.nativeElement.querySelectorAll('.frame-chart__heatmap-cell');
-    const dayLabels = fixture.nativeElement.querySelector('.frame-chart__heatmap-rows') as SVGElement;
+    const dayLabels = fixture.nativeElement.querySelector('.frame-chart__axis--y') as SVGElement;
     const legend = fixture.nativeElement.querySelector('.frame-chart__heatmap-legend') as HTMLElement;
 
     expect(host.getAttribute('data-type')).toBe('calendar-heatmap');
     expect(cells.length).toBe(7);
-    expect(cells[1].getAttribute('aria-label')).toContain('Jun');
+    expect(fixture.nativeElement.querySelector('.frame-chart__axis--x').textContent).toContain('Jun');
     expect(dayLabels.textContent).toContain('Mon');
     expect(legend.textContent).toContain('Less');
     expect(legend.textContent).toContain('More');

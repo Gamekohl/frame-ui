@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 
@@ -30,6 +30,7 @@ import {
     FrCarouselThumbs,
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <section
       #carousel="frCarousel"
@@ -79,7 +80,9 @@ describe('FrCarousel', () => {
     const dots = fixture.nativeElement.querySelector('[frCarouselDots]') as HTMLElement;
     const dot = fixture.nativeElement.querySelector('[frCarouselDot]') as HTMLButtonElement;
     const controls = fixture.nativeElement.querySelector('[frCarouselControls]') as HTMLElement;
-    const previous = fixture.nativeElement.querySelector('[frCarouselPrevious]') as HTMLButtonElement;
+    const previous = fixture.nativeElement.querySelector(
+      '[frCarouselPrevious]',
+    ) as HTMLButtonElement;
     const next = fixture.nativeElement.querySelector('[frCarouselNext]') as HTMLButtonElement;
     const thumbs = fixture.nativeElement.querySelector('[frCarouselThumbs]') as HTMLElement;
     const thumb = fixture.nativeElement.querySelector('[frCarouselThumb]') as HTMLButtonElement;

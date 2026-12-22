@@ -1,3 +1,4 @@
+import { CDK_MENU } from '@angular/cdk/menu';
 import {
   DestroyRef,
   Directive,
@@ -11,6 +12,7 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { mirrorCustomProperties } from '@frame-ui-ng/components/utils';
 
 import { FrModalContent } from './modal.content';
 import { FrModalRef } from './modal.ref';
@@ -29,12 +31,13 @@ import { FrModalService } from './modal.service';
   },
 })
 export class FrModalTrigger {
-  private static readonly CUSTOM_PROPERTY_PREFIX = '--frame-modal-';
-
   private readonly destroyRef = inject(DestroyRef);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly modal = inject(FrModalService);
-  private readonly viewContainerRef = inject(ViewContainerRef);
+  // A menu item is destroyed as soon as it is chosen, and a dialog created in its view would go with it.
+  private readonly viewContainerRef = inject(CDK_MENU, { optional: true })
+    ? undefined
+    : inject(ViewContainerRef);
   private modalRef: FrModalRef | null = null;
 
   readonly content = input<FrModalContent | TemplateRef<unknown> | null>(null, {
@@ -75,26 +78,10 @@ export class FrModalTrigger {
   }
 
   private syncCustomPropertiesToOverlay(): void {
-    const overlayElement = this.modalRef?.overlayRef.overlayElement ?? null;
+    const pane = this.modalRef?.overlayRef.overlayElement;
 
-    if (!overlayElement) {
-      return;
-    }
-
-    const modalPanel = overlayElement.querySelector<HTMLElement>('.frame-modal__panel') ?? overlayElement;
-    const sourceStyles = getComputedStyle(this.elementRef.nativeElement);
-
-    for (let index = 0; index < sourceStyles.length; index += 1) {
-      const propertyName = sourceStyles.item(index);
-
-      if (!propertyName.startsWith(FrModalTrigger.CUSTOM_PROPERTY_PREFIX)) {
-        continue;
-      }
-
-      const propertyValue = sourceStyles.getPropertyValue(propertyName);
-
-      overlayElement.style.setProperty(propertyName, propertyValue);
-      modalPanel.style.setProperty(propertyName, propertyValue);
+    if (pane) {
+      mirrorCustomProperties(this.elementRef.nativeElement, pane, ['--frame-modal-']);
     }
   }
 }

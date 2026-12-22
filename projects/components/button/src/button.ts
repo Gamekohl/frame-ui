@@ -1,5 +1,6 @@
 import { Directive, booleanAttribute, computed, contentChild, input } from '@angular/core';
 import { FrSpinner } from '@frame-ui-ng/components/spinner';
+import { blockUnavailableLink } from '@frame-ui-ng/components/utils';
 
 export const FR_BUTTON_APPEARANCES = [
   'ghost',
@@ -13,11 +14,22 @@ export type FrButtonAppearance = (typeof FR_BUTTON_APPEARANCES)[number];
 export type FrButtonLoadingDisplay = (typeof FR_BUTTON_LOADING_DISPLAYS)[number];
 export type FrButtonSize = (typeof FR_BUTTON_SIZES)[number];
 
+// Declared before FrButton, whose query needs the class when no Angular linker runs.
+/** Loading indicator slot for button. */
+@Directive({
+  selector: '[frButtonLoading]',
+  host: {
+    class: 'frame-button__loading',
+    'aria-hidden': 'true',
+  },
+})
+export class FrButtonLoading {}
+
 /** Button host with FrameUI size and appearance variants. */
 @Directive({
   selector: 'a[frButton], button[frButton]',
   host: {
-    class: 'frame-button frame-corner-handles',
+    class: 'frame-button',
     '[attr.data-appearance]': 'appearance()',
     '[attr.data-disabled]': 'disabled() ? "" : null',
     '[attr.data-has-custom-loading]': 'hasCustomLoadingIndicator() ? "" : null',
@@ -44,6 +56,10 @@ export class FrButton {
     () => !!this.loadingIndicator() || !!this.spinnerIndicator(),
   );
   protected readonly isUnavailable = computed(() => this.disabled() || this.loading());
+
+  constructor() {
+    blockUnavailableLink(this.isUnavailable);
+  }
 }
 
 /** Icon-only button host with square sizing. */
@@ -58,12 +74,9 @@ export class FrButton {
   host: {
     class: 'frame-icon-button',
     '[attr.data-icon-button]': '""',
-    '[attr.aria-label]': 'ariaLabel()',
   },
 })
-export class FrIconButton {
-  readonly ariaLabel = input<string | null>(null, { alias: 'aria-label' });
-}
+export class FrIconButton {}
 
 /** Icon slot for button. */
 @Directive({
@@ -83,14 +96,3 @@ export class FrButtonIcon {}
   },
 })
 export class FrButtonLabel {}
-
-/** Loading indicator slot for button. */
-@Directive({
-  selector: '[frButtonLoading]',
-  host: {
-    class: 'frame-button__loading',
-    'aria-hidden': 'true',
-  },
-})
-export class FrButtonLoading {}
-

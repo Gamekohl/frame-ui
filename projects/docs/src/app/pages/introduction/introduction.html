@@ -1,131 +1,265 @@
-<main class="intro-page mx-auto grid max-w-350 gap-8 px-4 py-8 sm:px-6 xl:px-0">
-  <div
-    class="intro-chart-callout__container"
-    animate.enter="slide-in-enter"
-    style="--docs-enter-delay: 90ms"
-    frCornerHandles>
-    <a routerLink="/charts" class="intro-chart-callout border border-border group">
-            <span class="intro-chart-callout__icon" aria-hidden="true">
-              <ng-icon name="tablerChartAreaLine" size="18" />
-            </span>
-      <span class="intro-chart-callout__copy">
-              <span class="intro-chart-callout__label">Now with charts</span>
-              <span class="intro-chart-callout__meta">Area, bar, line, pie, heatmap, radial</span>
-            </span>
-      <span class="intro-chart-callout__spark" aria-hidden="true">
-              <span style="--bar: 38%"></span>
-              <span style="--bar: 72%"></span>
-              <span style="--bar: 52%"></span>
-              <span style="--bar: 88%"></span>
-            </span>
-      <ng-icon class="intro-chart-callout__arrow" name="tablerArrowRight" size="17" aria-hidden="true" />
-    </a>
+<ng-template #install>
+  <div class="flex flex-wrap gap-3">
+    <a frButton size="lg" routerLink="/docs/installation">Get started</a>
+    <button class="intro-command" type="button" (click)="copyInitCommand()">
+      <code>{{ initCommand }}</code>
+      <span class="font-sans font-semibold" aria-live="polite">{{ copyLabel() }}</span>
+    </button>
   </div>
-  <section
-    animate.enter="slide-in-enter"
-    style="--docs-enter-delay: 150ms"
-    class="intro-hero docs-blueprint-sheet"
-    data-grid="true"
-  >
-    <div class="intro-copy">
-      <div class="relative">
-        <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
-          <h4 class="docs-blueprint-title font-mono text-lg! font-semibold leading-tight">FrameUI</h4>
-          <span class="docs-blueprint-meta">Angular Components</span>
+</ng-template>
+
+<main>
+  <div class="intro-top">
+    <section class="intro-hero docs-signal">
+      <div>
+        <h1 class="intro-display">The frame for your Angular app.</h1>
+        <p class="mt-8 mb-10 max-w-xl text-lg leading-7 sm:text-xl sm:leading-8">
+          Components for the screens people work in all day: forms, tables, overlays, navigation and
+          charts. Built for Angular 22 and themed with CSS variables.
+        </p>
+        <ng-container [ngTemplateOutlet]="install" />
+      </div>
+    </section>
+    <app-showcase class="intro-showcase" />
+  </div>
+
+  <section class="intro-wrap intro-section grid items-center gap-x-20 gap-y-12 lg:grid-cols-2">
+    <div class="min-w-0">
+      <h2 class="intro-heading">Your AI tool looks it up instead of guessing.</h2>
+      <p class="intro-lead">
+        The MCP server gives Claude Code, Cursor and VS Code the selectors and inputs of the version
+        you have installed, and the code of every block. It runs on your computer and only reads.
+      </p>
+      <a frButton size="lg" class="mt-8" routerLink="/docs/mcp">Set up the MCP server</a>
+    </div>
+    <pre class="docs-ink intro-terminal"><code>&gt; Add a field for the number of seats, 1 to 50.
+
+  get_component  number-input
+
+  frame-number-input
+    [value]  number | null
+    [min]  number | undefined
+    [max]  number | undefined
+    …
+
+&lt;frame-number-input [min]="1" [max]="50" [(value)]="seats" /&gt;</code></pre>
+  </section>
+
+  <section class="intro-wrap intro-section">
+    <h2 class="intro-heading max-w-[18ch]">One command writes the form you were about to type.</h2>
+    <p class="intro-lead">
+      Name the fields. The CLI writes a typed reactive form with labels, errors and an edit mode
+      into your project. The code is yours to change.
+    </p>
+    <div class="mt-12 grid border border-(--frame-border-strong) lg:grid-cols-[1.4fr_1fr]">
+      <pre class="docs-ink intro-terminal"><code>npx &#64;frame-ui-ng/cli generate form customer
+  --fields "name,email:email,plan:select:free/pro"
+
+  create  src/app/customer-form/customer-form.ts  CustomerForm
+
+Use it: &lt;app-customer-form (submitted)="save($event)" /&gt;</code></pre>
+      <form class="grid gap-5 bg-background p-6 sm:p-10" (submit)="$event.preventDefault()">
+        <div frField>
+          <label frFieldLabel>Name</label>
+          <input frInput type="text" value="Julia Voss" autocomplete="off" />
         </div>
+        <div frField>
+          <label frFieldLabel>Email</label>
+          <input frInput type="email" value="julia@northwind.dev" autocomplete="off" />
+        </div>
+        <div frField>
+          <label frFieldLabel>Plan</label>
+          <button type="button" [frSelect]="planOptions" [formControl]="plan">
+            <frame-select-value placeholder="Select" />
+            <span frSelectIcon
+              ><ng-icon name="tablerChevronDown" size="16" aria-hidden="true"
+            /></span>
+          </button>
+          <ng-template #planOptions="frSelectContent" frSelectContent>
+            <frame-select-panel>
+              <button type="button" frSelectItem value="free">Free</button>
+              <button type="button" frSelectItem value="pro">Pro</button>
+            </frame-select-panel>
+          </ng-template>
+        </div>
+        <button frButton class="justify-self-start" type="submit">Save</button>
+      </form>
+    </div>
+  </section>
 
-        <div class="flex flex-col items-center">
-          <h1 class="docs-mono max-w-3xl text-center text-4xl font-semibold uppercase leading-tight text-foreground sm:text-5xl lg:text-6xl">
-            <span class="angular-color-gradient">Angular</span> UI primitives with a technical default style.
-          </h1>
+  <section class="bg-muted">
+    <div class="intro-wrap intro-section grid items-center gap-x-20 gap-y-12 lg:grid-cols-2">
+      <div class="min-w-0">
+        <h2 class="intro-heading">Not a fan of red? Change three lines.</h2>
+        <p class="intro-lead">
+          Every component reads the same CSS variables. Your templates stay as they are.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Theme">
+          @for (option of themes; track option.name) {
+            <button
+              frButton
+              type="button"
+              appearance="outline"
+              class="intro-theme"
+              [attr.aria-pressed]="option === theme()"
+              (click)="theme.set(option)"
+            >
+              <span class="size-3.5" aria-hidden="true" [style.background]="option.primary"></span>
+              {{ option.name }}
+            </button>
+          }
+        </div>
+        <pre class="mt-6 overflow-x-auto font-mono text-sm leading-7"><code>:root &#123;
+  --frame-primary: {{ theme().primary }};
+  --frame-radius-md: {{ theme().radius }};
+  --frame-density-control-height-md: {{ theme().height }};
+&#125;</code></pre>
+      </div>
 
-          <p class="mt-5 max-w-2xl text-center text-lg leading-8 text-muted-foreground">
-            FrameUI provides Angular components for application screens: forms, overlays, navigation,
-            feedback, data display, charts, and layout. The default theme uses sharp edges, clear borders, and
-            a restrained red accent so the components have their own visual direction.
-          </p>
-
-          <div class="mt-8 flex flex-wrap gap-3 justify-center">
-            <a frButton size="lg" appearance="outline" routerLink="/docs/installation">
-              <span frButtonLabel>Get started</span>
-            </a>
-            <a frButton size="lg" routerLink="/docs/components">
-              <span frButtonLabel>Browse components</span>
-              <ng-icon name="tablerArrowRight" size="18" frButtonIcon />
-            </a>
-            <a frButton size="lg" appearance="outline" routerLink="/charts">
-              <span frButtonLabel>Explore charts</span>
-              <ng-icon name="tablerChartAreaLine" size="18" frButtonIcon />
-            </a>
+      <div
+        class="intro-themed"
+        [style.--frame-primary]="theme().primary"
+        [style.--frame-primary-foreground]="'#fff'"
+        [style.--frame-ring]="theme().primary"
+        [style.--frame-radius-sm]="theme().radius"
+        [style.--frame-radius-md]="theme().radius"
+        [style.--frame-button-radius]="theme().radius"
+        [style.--frame-density-control-height-md]="theme().height"
+      >
+        <div class="flex items-center justify-between gap-3">
+          <p class="text-xl font-bold">Notification settings</p>
+          <span frBadge>3 new</span>
+        </div>
+        <div frField>
+          <label frFieldLabel>Workspace name</label>
+          <input frInput type="text" value="Northwind" autocomplete="off" />
+        </div>
+        <div class="grid gap-2">
+          <p class="text-sm font-semibold">Storage</p>
+          <div frProgress aria-label="Storage used" [value]="62">
+            <div frProgressIndicator></div>
           </div>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button frButton type="button">Save changes</button>
+          <button frButton type="button" appearance="outline">Cancel</button>
         </div>
       </div>
     </div>
-
-    <!--<div
-      animate.enter="slide-in-enter"
-      class="intro-showcase-panel hidden xl:block"
-      style="--docs-enter-delay: 120ms"
-      aria-hidden="true"
-    >
-      <app-showcase class="intro-showcase transform-[rotateX(20deg)rotateZ(-20deg)skewY(8deg)scale(0.8)translateX(132px)translateY(-140px)]"></app-showcase>
-    </div>-->
   </section>
 
-  <section class="grid gap-8 xl:grid-cols-[0.9fr_1.1fr]">
-    <article animate.enter="slide-in-enter" style="--docs-enter-delay: 150ms" class="docs-blueprint-sheet p-6 sm:p-8">
-      <div class="flex items-center justify-between gap-4 border-b border-border pb-4">
-        <h2 class="docs-blueprint-title">01 Design Approach</h2>
-        <span class="docs-blueprint-meta">Default Theme</span>
+  <section class="intro-wrap intro-section">
+    <h2 class="intro-heading max-w-[20ch]">Load the styles you use and leave the rest behind.</h2>
+    <p class="intro-lead">
+      Each component has its own stylesheet. The CLI reads your imports and writes one file with
+      just those. This is an app with a single button.
+    </p>
+    <dl class="mt-12 grid gap-6 text-lg font-semibold">
+      <div class="flex flex-col-reverse gap-2">
+        <dt>178 kB, full stylesheet</dt>
+        <dd class="h-18 bg-border" aria-hidden="true"></dd>
       </div>
+      <div class="flex flex-col-reverse gap-2">
+        <dt>14 kB, after <code class="text-base">npx &#64;frame-ui-ng/cli styles</code></dt>
+        <dd class="h-18 w-[7.9%] bg-primary" aria-hidden="true"></dd>
+      </div>
+    </dl>
+  </section>
 
-      <div class="mt-8 space-y-5">
-        <h3 class="font-mono text-2xl font-semibold uppercase leading-tight text-foreground sm:text-3xl">
-          Built for application screens.
-        </h3>
-        <p class="text-base leading-8 text-muted-foreground">
-          The default styles use clear borders, compact spacing, and simple surfaces. They work well
-          for forms, tables, menus, and dashboards, and can be changed with CSS variables.
-        </p>
+  <section class="docs-ink dark">
+    <div class="intro-wrap intro-section">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <h2 class="intro-heading">{{ components().length || '' }} components</h2>
+        <a frButton size="lg" routerLink="/docs/components">Browse components</a>
       </div>
-    </article>
+      <ul class="intro-index">
+        @for (component of components(); track component.slug) {
+          <li>
+            <a [routerLink]="['/docs/components', component.slug]">{{ component.name }}</a>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
 
-    <article animate.enter="slide-in-enter" style="--docs-enter-delay: 220ms" class="docs-blueprint-sheet p-6 sm:p-8">
-      <div class="flex items-center justify-between gap-4 border-b border-border pb-4">
-        <h2 class="docs-blueprint-title">02 Component Model</h2>
-        <span class="docs-blueprint-meta">Angular</span>
-      </div>
-
-      <div class="mt-8 grid gap-4 md:grid-cols-2">
-        <div class="border border-border bg-background p-4">
-          <p class="docs-blueprint-meta">Selectors</p>
-          <h3 class="mt-4 font-semibold text-foreground">Explicit templates</h3>
-          <p class="mt-2 text-sm leading-6 text-muted-foreground">
-            Attribute and element selectors keep component structure visible in Angular templates.
-          </p>
-        </div>
-        <div class="border border-border bg-background p-4">
-          <p class="docs-blueprint-meta">Styles</p>
-          <h3 class="mt-4 font-semibold text-foreground">Themeable defaults</h3>
-          <p class="mt-2 text-sm leading-6 text-muted-foreground">
-            Components use CSS variables, so the default theme can be changed without replacing APIs.
-          </p>
-        </div>
-        <div class="border border-border bg-background p-4">
-          <p class="docs-blueprint-meta">Scope</p>
-          <h3 class="mt-4 font-semibold text-foreground">Application UI</h3>
-          <p class="mt-2 text-sm leading-6 text-muted-foreground">
-            The library focuses on reusable primitives for real applications.
-          </p>
-        </div>
-        <div class="border border-border bg-background p-4">
-          <p class="docs-blueprint-meta">Charts</p>
-          <h3 class="mt-4 font-semibold text-foreground">Data visualization</h3>
-          <p class="mt-2 text-sm leading-6 text-muted-foreground">
-            Chart primitives are now available for dashboards, reports, and operational views.
-          </p>
-        </div>
-      </div>
-    </article>
+  <section
+    class="intro-wrap intro-section grid gap-x-12 gap-y-14 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]"
+  >
+    <div class="intro-more sm:col-span-2 lg:col-span-1">
+      <frame-chart
+        type="area"
+        curve="linear"
+        xKey="month"
+        aria-label="Sample revenue by month"
+        [data]="revenue"
+        [series]="revenueSeries"
+        [height]="240"
+        [showLegend]="false"
+        [showYAxis]="false"
+      />
+      <h2><a routerLink="/charts/introduction">Charts</a></h2>
+      <p>Area, bar, line, pie, donut, radial, heatmap and sparkline.</p>
+    </div>
+    <div class="intro-more">
+      <svg
+        viewBox="0 0 280 220"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path d="M50 10h180v200H50z" />
+        <path stroke-width="8" d="M70 36h80" />
+        <path d="M70 66h140v24H70zM70 106h140v24H70z" opacity="0.55" />
+        <path class="fill-primary" stroke="none" d="M70 150h140v26H70z" />
+      </svg>
+      <h2><a routerLink="/blocks/authentication">Blocks</a></h2>
+      <p>Login, signup, two-factor and dashboards, copied into your app.</p>
+    </div>
+    <div class="intro-more">
+      <svg
+        viewBox="0 0 280 220"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path d="M10 20h260v180H10z" />
+        <path fill="currentColor" d="M10 20h66v180H10z" />
+        <path class="stroke-background" stroke-width="5" d="M22 44h38M22 62h32M22 80h36" />
+        <path class="fill-border" stroke="none" d="M92 40h54v34H92zM154 40h54v34h-54z" />
+        <path class="fill-primary" stroke="none" d="M216 40h42v34h-42z" />
+        <path
+          stroke-width="4"
+          d="M92 96h166M92 118h166M92 140h166M92 162h166M92 184h128"
+          opacity="0.35"
+        />
+      </svg>
+      <h2><a routerLink="/templates/store/overview">Templates</a></h2>
+      <p>A store and an administration app to start from.</p>
+    </div>
   </section>
 </main>
+
+<footer class="docs-signal">
+  <div class="intro-wrap intro-section pb-10!">
+    <div class="flex flex-wrap items-center justify-between gap-12">
+      <div class="grid flex-[1_1_26rem] gap-7">
+        <h2 class="intro-heading">Add it to your app.</h2>
+        <ng-container [ngTemplateOutlet]="install" />
+      </div>
+      <svg class="size-40 sm:size-55" viewBox="0 0 16 16" aria-hidden="true">
+        <path fill="oklch(0.145 0 0)" d="M0 0h16v4H0z" />
+        <path fill="currentColor" d="M0 6h11v4H0zM0 12h5v4H0z" />
+      </svg>
+    </div>
+    <nav class="intro-footer" aria-label="Footer">
+      <a routerLink="/docs/overview">Docs</a>
+      <a routerLink="/docs/changelog">Changelog</a>
+      <a routerLink="/docs/roadmap">Roadmap</a>
+      <a href="https://github.com/gamekohl/frame-ui">GitHub</a>
+      <a href="https://www.npmjs.com/package/@frame-ui-ng/components">npm</a>
+      <span class="ml-auto">MIT License</span>
+    </nav>
+  </div>
+</footer>

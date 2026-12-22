@@ -6,93 +6,6 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "foundation": {
-      "projectType": "library",
-      "root": "projects/foundation",
-      "sourceRoot": "projects/foundation/src",
-      "prefix": "frame",
-      "architect": {
-        "build": {
-          "builder": "@angular/build:ng-packagr",
-          "configurations": {
-            "production": {
-              "tsConfig": "projects/foundation/tsconfig.lib.prod.json"
-            },
-            "development": {
-              "tsConfig": "projects/foundation/tsconfig.lib.json"
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "test": {
-          "builder": "@angular/build:unit-test",
-          "options": {
-            "tsConfig": "projects/foundation/tsconfig.spec.json"
-          }
-        }
-      }
-    },
-    "playground": {
-      "projectType": "application",
-      "schematics": {},
-      "root": "projects/playground",
-      "sourceRoot": "projects/playground/src",
-      "prefix": "app",
-      "architect": {
-        "build": {
-          "builder": "@angular/build:application",
-          "options": {
-            "browser": "projects/playground/src/main.ts",
-            "tsConfig": "projects/playground/tsconfig.app.json",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "projects/playground/public"
-              }
-            ],
-            "styles": ["projects/frame-ui-local.css", "projects/playground/src/styles.css"]
-          },
-          "configurations": {
-            "production": {
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "5kB",
-                  "maximumError": "8kB"
-                }
-              ],
-              "outputHashing": "all"
-            },
-            "development": {
-              "optimization": false,
-              "extractLicenses": false,
-              "sourceMap": true
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "serve": {
-          "builder": "@angular/build:dev-server",
-          "configurations": {
-            "production": {
-              "buildTarget": "playground:build:production"
-            },
-            "development": {
-              "buildTarget": "playground:build:development"
-            }
-          },
-          "defaultConfiguration": "development"
-        },
-        "test": {
-          "builder": "@angular/build:unit-test"
-        }
-      }
-    },
     "components": {
       "projectType": "library",
       "root": "projects/components",
@@ -157,7 +70,10 @@
             "browser": "projects/templates/store/main.ts",
             "index": "projects/templates/store/index.html",
             "tsConfig": "projects/templates/store/tsconfig.monorepo.json",
-            "styles": ["projects/frame-ui-local.css", "projects/templates/store/styles.css"]
+            "styles": [
+              "projects/frame-ui-local.css",
+              "projects/templates/store/styles.css"
+            ]
           },
           "configurations": {
             "production": {
@@ -273,13 +189,25 @@
               {
                 "glob": "**/*",
                 "input": "projects/docs/public"
+              },
+              {
+                "glob": "{authentication,dashboard}/*.ts",
+                "input": "projects/docs/src/app/pages/blocks",
+                "output": "content/blocks"
               }
             ],
-            "styles": ["projects/frame-ui-local.css", "projects/docs/src/styles.css"],
+            "styles": [
+              "projects/frame-ui-local.css",
+              "projects/docs/src/styles.css"
+            ],
             "server": "projects/docs/src/main.server.ts",
             "outputMode": "server",
             "security": {
-              "allowedHosts": []
+              "allowedHosts": [
+                "localhost",
+                "frame-ui.com",
+                "*.frame-ui.com"
+              ]
             },
             "ssr": {
               "entry": "projects/docs/src/server.ts"
@@ -323,89 +251,6 @@
         },
         "test": {
           "builder": "@angular/build:unit-test"
-        }
-      }
-    },
-    "ai-composer-eval": {
-      "projectType": "application",
-      "schematics": {
-        "@schematics/angular:class": {
-          "skipTests": true
-        },
-        "@schematics/angular:component": {
-          "skipTests": true
-        },
-        "@schematics/angular:directive": {
-          "skipTests": true
-        },
-        "@schematics/angular:guard": {
-          "skipTests": true
-        },
-        "@schematics/angular:interceptor": {
-          "skipTests": true
-        },
-        "@schematics/angular:pipe": {
-          "skipTests": true
-        },
-        "@schematics/angular:resolver": {
-          "skipTests": true
-        },
-        "@schematics/angular:service": {
-          "skipTests": true
-        }
-      },
-      "root": "projects/ai-composer-eval",
-      "sourceRoot": "projects/ai-composer-eval/src",
-      "prefix": "app",
-      "architect": {
-        "build": {
-          "builder": "@angular/build:application",
-          "options": {
-            "browser": "projects/ai-composer-eval/src/main.ts",
-            "tsConfig": "projects/ai-composer-eval/tsconfig.app.json",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "projects/ai-composer-eval/public"
-              }
-            ],
-            "styles": ["projects/frame-ui-local.css", "projects/ai-composer-eval/src/styles.css"]
-          },
-          "configurations": {
-            "production": {
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
-                }
-              ],
-              "outputHashing": "all"
-            },
-            "development": {
-              "optimization": false,
-              "extractLicenses": false,
-              "sourceMap": true
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "serve": {
-          "builder": "@angular/build:dev-server",
-          "configurations": {
-            "production": {
-              "buildTarget": "ai-composer-eval:build:production"
-            },
-            "development": {
-              "buildTarget": "ai-composer-eval:build:development"
-            }
-          },
-          "defaultConfiguration": "development"
         }
       }
     }

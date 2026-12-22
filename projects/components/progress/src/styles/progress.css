@@ -1,49 +1,40 @@
-@import './_vars.css';
-
-[frProgress],
-frame-progress {
+.frame-progress {
   position: relative;
   display: block;
   overflow: hidden;
-  inline-size: var(--frame-progress-width);
-  block-size: var(--frame-progress-height);
-  border: 1px solid var(--frame-progress-border);
-  border-radius: var(--frame-progress-radius);
-  background: var(--frame-progress-bg);
-  box-shadow: var(--frame-progress-shadow);
+  inline-size: 100%;
+  block-size: var(--frame-progress-height, 0.5rem);
+  border-radius: var(--frame-progress-radius, var(--frame-radius-sm));
+  background: var(--frame-progress-bg, color-mix(in srgb, var(--frame-foreground) 8%, transparent));
 }
 
-[frProgressIndicator],
-frame-progress-indicator {
+.frame-progress__indicator {
   display: block;
   inline-size: var(--frame-progress-percent, 0%);
   block-size: 100%;
   margin-inline-start: 0;
   margin-inline-end: auto;
-  border-radius: var(--frame-progress-indicator-radius);
-  background: var(--frame-progress-indicator-bg);
-  box-shadow: var(--frame-progress-indicator-shadow);
+  border-radius: inherit;
+  background: var(--frame-progress-indicator-bg, var(--frame-primary));
   transition:
-    inline-size var(--frame-progress-transition-duration) var(--frame-progress-transition-easing),
-    background-color var(--frame-progress-transition-duration) ease;
+    inline-size 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 300ms ease;
 }
 
-[frProgress][data-state='complete'] [frProgressIndicator],
-frame-progress[data-state='complete'] frame-progress-indicator {
+.frame-progress[data-state='complete'] .frame-progress__indicator {
   inline-size: 100%;
 }
 
-[frProgress][data-state='indeterminate'] [frProgressIndicator],
-frame-progress[data-state='indeterminate'] frame-progress-indicator {
+.frame-progress[data-state='indeterminate'] .frame-progress__indicator {
   position: absolute;
   inset-block: 0;
-  inline-size: var(--frame-progress-indeterminate-size);
-  animation: frame-progress-indeterminate var(--frame-progress-indeterminate-duration) infinite linear;
+  inline-size: 35%;
+  animation: frame-progress-indeterminate 1.25s infinite linear;
 }
 
 @keyframes frame-progress-indeterminate {
   from {
-    inset-inline-start: calc(-1 * var(--frame-progress-indeterminate-size));
+    inset-inline-start: calc(-1 * 35%);
   }
 
   to {
@@ -52,13 +43,11 @@ frame-progress[data-state='indeterminate'] frame-progress-indicator {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [frProgressIndicator],
-  frame-progress-indicator {
+  .frame-progress__indicator {
     transition-duration: 1ms;
   }
 
-  [frProgress][data-state='indeterminate'] [frProgressIndicator],
-  frame-progress[data-state='indeterminate'] frame-progress-indicator {
+  .frame-progress[data-state='indeterminate'] .frame-progress__indicator {
     animation-duration: 3s;
   }
 }

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
@@ -11,18 +11,13 @@ import {
 } from '../input-otp';
 
 @Component({
-  imports: [
-    FrInputOtp,
-    FrInputOtpGroup,
-    FrInputOtpSeparator,
-    FrInputOtpSlot,
-    ReactiveFormsModule,
-  ],
+  imports: [FrInputOtp, FrInputOtpGroup, FrInputOtpSeparator, FrInputOtpSlot, ReactiveFormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <frame-input-otp
       [formControl]="control"
       [maxLength]="maxLength()"
-      [pattern]="pattern()"
+      [charPattern]="pattern()"
       [invalid]="invalid()"
     >
       <div frInputOtpGroup>

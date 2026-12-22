@@ -1,4 +1,5 @@
 import { ComponentDoc } from '../../shared/models/component-doc.model';
+import { DocsTableFeaturesPreviewComponent } from './previews/table-features-preview';
 import { DocsTablePreviewComponent } from './previews/table-preview';
 
 const importsCode = `import { CurrencyPipe } from '@angular/common';
@@ -282,9 +283,7 @@ const virtualHtml = `<div frTableVirtual style="--frame-table-virtual-columns: 8
 const customCss = `.workspace-table {
   --frame-table-radius: var(--frame-radius-lg);
   --frame-table-header-bg: color-mix(in srgb, var(--frame-primary) 12%, var(--frame-surface));
-  --frame-table-row-hover-bg: color-mix(in srgb, var(--frame-primary) 10%, transparent);
-  --frame-table-row-border: color-mix(in srgb, var(--frame-primary) 20%, transparent);
-  --frame-table-shadow: 0 18px 45px rgb(0 0 0 / 0.08);
+  --frame-table-hover-bg: color-mix(in srgb, var(--frame-primary) 10%, transparent);
 }`;
 
 const rtlHtml = `<div dir="rtl">
@@ -309,29 +308,113 @@ const rtlHtml = `<div dir="rtl">
   </table>
 </div>`;
 
-const tokens = `--frame-table-bg: var(--frame-background);
+const sortingTs = `import { computed, signal } from '@angular/core';
+import { FrTableModule, FrTableSortState, frSortRows } from '@frame-ui-ng/components/table';
+
+columns = ['app', 'region', 'cost'];
+sort = signal<FrTableSortState | null>({ column: 'cost', direction: 'desc' });
+
+// For data on a server, send sort() with the request instead.
+sorted = computed(() => frSortRows(this.deployments, this.sort()));`;
+
+const sortingHtml = `<div frTableContainer>
+  <table frTable frTableSort [(sort)]="sort" [dataSource]="sorted()">
+    <ng-container frColumnDef="app">
+      <th frHeaderCell frSortHeader="app" *frHeaderCellDef>Application</th>
+      <td frCell *frCellDef="let deployment">{{ deployment.app }}</td>
+    </ng-container>
+
+    <ng-container frColumnDef="region">
+      <th frHeaderCell frSortHeader="region" *frHeaderCellDef>Region</th>
+      <td frCell *frCellDef="let deployment">{{ deployment.region }}</td>
+    </ng-container>
+
+    <ng-container frColumnDef="cost">
+      <th frHeaderCell frTableNumeric frSortHeader="cost" *frHeaderCellDef>Monthly</th>
+      <td frCell frTableNumeric *frCellDef="let deployment">{{ deployment.cost | currency }}</td>
+    </ng-container>
+
+    <tr frHeaderRow *frHeaderRowDef="columns"></tr>
+    <tr frRow *frRowDef="let row; columns: columns"></tr>
+  </table>
+</div>`;
+
+const selectionTs = `selectColumns = ['select', 'app', 'region'];
+
+// The rows on screen. Selected rows on other pages stay selected.
+ids = this.deployments.map((deployment) => deployment.id);
+selected = signal<readonly string[]>(['DEP-2049']);`;
+
+const selectionHtml = `<p class="table-status">{{ selected().length }} selected</p>
+<div frTableContainer>
+  <table frTable [frTableSelection]="ids" [(selected)]="selected" [dataSource]="deployments">
+    <ng-container frColumnDef="select">
+      <th frHeaderCell *frHeaderCellDef><input type="checkbox" frTableSelectAll /></th>
+      <td frCell *frCellDef="let deployment">
+        <input
+          type="checkbox"
+          [frTableSelectRow]="deployment.id"
+          [aria-label]="'Select ' + deployment.app"
+        />
+      </td>
+    </ng-container>
+
+    <ng-container frColumnDef="app">
+      <th frHeaderCell *frHeaderCellDef>Application</th>
+      <td frCell *frCellDef="let deployment">{{ deployment.app }}</td>
+    </ng-container>
+
+    <ng-container frColumnDef="region">
+      <th frHeaderCell *frHeaderCellDef>Region</th>
+      <td frCell *frCellDef="let deployment">{{ deployment.region }}</td>
+    </ng-container>
+
+    <tr frHeaderRow *frHeaderRowDef="selectColumns"></tr>
+    <tr frRow *frRowDef="let row; columns: selectColumns"></tr>
+  </table>
+</div>`;
+
+const resizingTs = `// Width in pixels, null until the user changes it. Store it to keep it.
+appWidth = signal<number | null>(null);`;
+
+const resizingHtml = `<div frTableContainer>
+  <table frTable [dataSource]="deployments">
+    <ng-container frColumnDef="app">
+      <th frHeaderCell *frHeaderCellDef>
+        Application
+        <span frColumnResize aria-label="Resize application" [(width)]="appWidth"></span>
+      </th>
+      <td frCell *frCellDef="let deployment">{{ deployment.app }}</td>
+    </ng-container>
+
+    <ng-container frColumnDef="region">
+      <th frHeaderCell *frHeaderCellDef>
+        Region
+        <span frColumnResize aria-label="Resize region" [minWidth]="96"></span>
+      </th>
+      <td frCell *frCellDef="let deployment">{{ deployment.region }}</td>
+    </ng-container>
+
+    <ng-container frColumnDef="cost">
+      <th frHeaderCell frTableNumeric *frHeaderCellDef>Monthly</th>
+      <td frCell frTableNumeric *frCellDef="let deployment">{{ deployment.cost | currency }}</td>
+    </ng-container>
+
+    <tr frHeaderRow *frHeaderRowDef="columns"></tr>
+    <tr frRow *frRowDef="let row; columns: columns"></tr>
+  </table>
+</div>`;
+
+const tokens = `--frame-table-bg: var(--frame-surface);
 --frame-table-color: var(--frame-foreground);
 --frame-table-border: var(--frame-border);
---frame-table-radius: var(--frame-radius-md);
---frame-table-shadow: var(--frame-shadow-sm);
---frame-table-caption-color: var(--frame-muted-foreground);
---frame-table-caption-font-size: 0.875rem;
---frame-table-header-bg: transparent;
---frame-table-header-color: var(--frame-muted-foreground);
---frame-table-header-font-size: 0.875rem;
---frame-table-header-font-weight: 500;
---frame-table-row-border: var(--frame-border);
---frame-table-row-hover-bg: var(--frame-accent);
---frame-table-row-selected-bg: color-mix(in srgb, var(--frame-primary) 10%, transparent);
---frame-table-row-striped-bg: color-mix(in srgb, var(--frame-muted) 45%, transparent);
---frame-table-cell-padding-block: 0.75rem;
---frame-table-cell-padding-inline: 1rem;
---frame-table-cell-font-size: 0.875rem;
---frame-table-cell-line-height: 1.5;
---frame-table-footer-bg: transparent;
---frame-table-footer-font-weight: 600;
---frame-table-transition-duration: 150ms;
---frame-table-sticky-shadow: 1px 0 0 var(--frame-table-border);`;
+--frame-table-radius: var(--frame-radius-lg);
+--frame-table-header-bg: var(--frame-table-bg, var(--frame-surface));
+--frame-table-hover-bg: color-mix(in srgb, var(--frame-accent) 72%, var(--frame-table-bg, var(--frame-surface)));
+--frame-table-selected-bg: var(--frame-muted);
+--frame-table-striped-bg: color-mix(in srgb, var(--frame-muted) 36%, var(--frame-table-bg, var(--frame-surface)));
+--frame-table-cell-padding-y: var(--frame-density-gap-lg);
+--frame-table-cell-padding-x: var(--frame-density-gap-xl);`;
 
 export const TABLE_DOC: ComponentDoc = {
   slug: 'table',
@@ -351,7 +434,7 @@ export const TABLE_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add table',
+      code: 'npx @frame-ui-ng/cli info table',
     },
     manual: {
       steps: [
@@ -387,8 +470,6 @@ export const TABLE_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Inspect the container, table root, caption, header cells, body rows, and data cells used by the CDK-backed table.',
     preview: {
       component: DocsTablePreviewComponent,
       inputs: {
@@ -399,66 +480,45 @@ export const TABLE_DOC: ComponentDoc = {
           id: 'container',
           label: 'Container',
           selector: '[data-token-target="table-container"]',
-          description: 'The scroll container clips wide tables and carries the table radius.',
-          tokens: ['--frame-table-radius'],
+          tokens: [
+            '--frame-table-radius',
+          ],
         },
         {
           id: 'root',
           label: 'Table root',
           selector: '[data-token-target="table-root"]',
-          description: 'The table root controls the surface, foreground color, border, radius, shadow, and density.',
           tokens: [
             '--frame-table-bg',
             '--frame-table-color',
             '--frame-table-border',
-            '--frame-table-radius',
-            '--frame-table-shadow',
-            '--frame-table-cell-font-size',
-            '--frame-table-cell-line-height',
           ],
         },
         {
-          id: 'caption',
-          label: 'Caption',
-          selector: '[data-token-target="table-caption"]',
-          description: 'Caption tokens tune supporting table copy beneath the data grid.',
-          tokens: ['--frame-table-caption-color', '--frame-table-caption-font-size'],
-        },
-        {
           id: 'header',
-          label: 'Header cell',
-          selector: '[data-token-target="table-head"]',
-          description: 'Header cells define column labels and inherit the header row surface.',
+          label: 'Header',
+          selector: '[data-token-target="table-root"] .frame-table__header',
           tokens: [
             '--frame-table-header-bg',
-            '--frame-table-header-color',
-            '--frame-table-header-font-size',
-            '--frame-table-header-font-weight',
           ],
         },
         {
           id: 'row',
           label: 'Body row',
           selector: '[data-token-target="table-row"]',
-          description: 'Rows carry the border, hover, selected, striped, and transition styling.',
           tokens: [
-            '--frame-table-row-border',
-            '--frame-table-row-hover-bg',
-            '--frame-table-row-selected-bg',
-            '--frame-table-row-striped-bg',
-            '--frame-table-transition-duration',
+            '--frame-table-hover-bg',
+            '--frame-table-selected-bg',
+            '--frame-table-striped-bg',
           ],
         },
         {
           id: 'cell',
           label: 'Data cell',
           selector: '[data-token-target="table-cell"]',
-          description: 'Cells define the table spacing rhythm and text alignment helpers.',
           tokens: [
-            '--frame-table-cell-padding-block',
-            '--frame-table-cell-padding-inline',
-            '--frame-table-cell-font-size',
-            '--frame-table-cell-line-height',
+            '--frame-table-cell-padding-y',
+            '--frame-table-cell-padding-x',
           ],
         },
       ],
@@ -466,12 +526,11 @@ export const TABLE_DOC: ComponentDoc = {
   },
 
   styling: {
-    description:
-      'Override tokens on the table or a parent wrapper to tune density, surfaces, borders, row hover states, and card treatments locally.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview uses local CSS variables to give the table a stronger workspace-card treatment.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsTablePreviewComponent,
         inputs: {
@@ -507,6 +566,45 @@ export const TABLE_DOC: ComponentDoc = {
           language: 'html',
           code: basicHtml,
         },
+      ],
+    },
+    {
+      id: 'sorting',
+      title: 'Sorting',
+      description: 'Click a header for ascending, descending, and the original order. Works with rows in the browser or on your server.',
+      preview: {
+        component: DocsTableFeaturesPreviewComponent,
+        inputs: { mode: 'sorting' },
+      },
+      code: [
+        { language: 'ts', code: sortingTs },
+        { language: 'html', code: sortingHtml },
+      ],
+    },
+    {
+      id: 'selection',
+      title: 'Row selection',
+      description: 'Checkboxes for single rows and for all rows on screen. The selection is a plain list of your row keys.',
+      preview: {
+        component: DocsTableFeaturesPreviewComponent,
+        inputs: { mode: 'selection' },
+      },
+      code: [
+        { language: 'ts', code: selectionTs },
+        { language: 'html', code: selectionHtml },
+      ],
+    },
+    {
+      id: 'resizing',
+      title: 'Resizable columns',
+      description: 'Drag the line at the end of a header, or focus it and use the arrow keys.',
+      preview: {
+        component: DocsTableFeaturesPreviewComponent,
+        inputs: { mode: 'resizing' },
+      },
+      code: [
+        { language: 'ts', code: resizingTs },
+        { language: 'html', code: resizingHtml },
       ],
     },
     {
@@ -681,7 +779,5 @@ ${basicTs}`,
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune table surfaces, captions, header treatment, row states, cell spacing, footers, and sticky columns.',
   tokens,
 };

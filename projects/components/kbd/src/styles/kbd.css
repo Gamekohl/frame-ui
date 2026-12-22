@@ -1,0 +1,16 @@
+.frame-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: 1.375rem;
+  border: 1px solid var(--frame-kbd-border, var(--frame-border-strong));
+  border-radius: var(--frame-radius-sm);
+  background: var(--frame-kbd-bg, var(--frame-muted));
+  color: var(--frame-kbd-color, var(--frame-foreground));
+  font-family: var(--frame-font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.75rem;
+  line-height: 1;
+  padding: 0.1875rem 0.3125rem;
+  white-space: nowrap;
+}

@@ -1,39 +1,45 @@
-import { Component } from '@angular/core';
-import { FrBadge, FrCornerHandles } from '@frame-ui-ng/components';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
-type McpBenefit = {
-  readonly title: string;
-  readonly description: string;
-};
+import { DocsCodeBlockComponent } from '../shared/components/docs-code-block/docs-code-block';
 
 @Component({
   selector: 'app-mcp-page',
-  imports: [FrBadge, FrCornerHandles],
+  imports: [DocsCodeBlockComponent, RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './mcp.html',
 })
 export class McpPage {
-  protected readonly benefits: McpBenefit[] = [
-    {
-      title: 'Shared component knowledge',
-      description:
-        'The MCP server can expose component specs, selectors, import paths, examples, recipes, and validation rules from the documentation.',
-    },
-    {
-      title: 'Better AI-generated code',
-      description:
-        'AI tools can ask for the exact FrameUI context they need before generating Angular code, instead of guessing component APIs.',
-    },
-    {
-      title: 'Reusable integration point',
-      description:
-        'The same knowledge source can support the docs AI Composer, local agents, external coding tools, and future automation workflows.',
-    },
-  ];
+  protected readonly claudeCode = `claude mcp add frame-ui -- npx -y @frame-ui-ng/cli mcp`;
 
-  protected readonly capabilities = [
-    'Search available components and their documented usage.',
-    'Return selectors, inputs, outputs, imports, and examples for matched components.',
-    'Provide composition recipes for forms, dashboards, menus, modals, and other real UI patterns.',
-    'Validate generated code against known FrameUI and Angular mistakes.',
+  protected readonly configCode = `{
+  "mcpServers": {
+    "frame-ui": {
+      "command": "npx",
+      "args": ["-y", "@frame-ui-ng/cli", "mcp"]
+    }
+  }
+}`;
+
+  protected readonly vsCodeCode = `{
+  "servers": {
+    "frame-ui": {
+      "command": "npx",
+      "args": ["-y", "@frame-ui-ng/cli", "mcp", "--cwd", "\${workspaceFolder}"]
+    }
+  }
+}`;
+
+  protected readonly tools = [
+    {
+      name: 'list_components',
+      description: 'All components and charts that are installed in the project.',
+    },
+    {
+      name: 'get_component',
+      description: 'Import, selectors, inputs, outputs, and an example of one component.',
+    },
+    { name: 'list_blocks', description: 'The ready-made screens with a short description.' },
+    { name: 'get_block', description: 'The full code of one screen.' },
   ];
 }

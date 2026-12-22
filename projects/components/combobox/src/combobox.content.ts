@@ -78,7 +78,8 @@ export class FrComboboxLabel {}
   selector: '[frComboboxSeparator], frame-combobox-separator',
   host: {
     class: 'frame-combobox__separator',
-    role: 'separator',
+    // A listbox may only hold options and groups, so the line is not announced.
+    role: 'none',
   },
 })
 export class FrComboboxSeparator {}

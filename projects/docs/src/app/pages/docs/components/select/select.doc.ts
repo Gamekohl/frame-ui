@@ -146,13 +146,9 @@ const inspectorConfig: SelectPreviewConfig = {
 };
 
 const customStylingConfig: SelectPreviewConfig = {
-  style: `--frame-select-trigger-radius: var(--frame-radius-lg);
---frame-select-trigger-height: 2.75rem;
---frame-select-trigger-border: color-mix(in srgb, var(--frame-primary) 26%, var(--frame-border));
---frame-select-trigger-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-primary) 18%, transparent);
---frame-select-content-popper-shadow: 0 18px 40px -22px rgb(0 0 0 / 0.34);
---frame-select-group-gap: 0.25rem;
---frame-select-item-indicator-offset: 0.75rem;`,
+  style: `--frame-select-radius: var(--frame-radius-lg);
+--frame-select-height: 2.75rem;
+--frame-select-border: color-mix(in srgb, var(--frame-primary) 26%, var(--frame-border));`,
   placeholder: 'Choose a campaign type',
   initialValue: 'launch',
   indicatorPosition: 'end',
@@ -186,7 +182,7 @@ export const SELECT_DOC: ComponentDoc = {
   installation: {
     cli: {
       language: 'bash',
-      code: 'npx your-cli add select',
+      code: 'npx @frame-ui-ng/cli info select',
     },
     manual: {
       steps: [
@@ -211,7 +207,7 @@ frameworkControl = new FormControl<string | null>('angular');`,
     },
     {
       language: 'html',
-      code: `<button [frSelect]="frameworkMenu" [formControl]="frameworkControl" indicatorPosition="end" type="button">
+      code: `<button [frSelect]="frameworkMenu" aria-label="Framework" [formControl]="frameworkControl" indicatorPosition="end" type="button">
   <frame-select-value placeholder="Choose a framework"></frame-select-value>
   <span frSelectIcon>
     <ng-icon name="tablerChevronDown" size="16" />
@@ -236,8 +232,6 @@ frameworkControl = new FormControl<string | null>('angular');`,
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description:
-      'Inspect the trigger, selected value, icon, panel, labels, items, indicator, separator, and error text with the menu kept open for easier comparison.',
     preview: {
       component: DocsSelectPreviewComponent,
       containerClass: 'block',
@@ -249,117 +243,31 @@ frameworkControl = new FormControl<string | null>('angular');`,
           id: 'trigger',
           label: 'Trigger shell',
           selector: '[data-token-target="select-trigger"]',
-          description: 'Trigger tokens define height, spacing, border, focus treatment, invalid state, and disabled opacity.',
           tokens: [
-            '--frame-select-trigger-height',
-            '--frame-select-trigger-min-width',
-            '--frame-select-trigger-gap',
-            '--frame-select-trigger-radius',
-            '--frame-select-trigger-padding-inline',
-            '--frame-select-trigger-font-size',
-            '--frame-select-trigger-font-weight',
-            '--frame-select-trigger-focus-shadow',
-            '--frame-select-trigger-invalid-border',
-            '--frame-select-trigger-invalid-shadow',
-            '--frame-select-trigger-disabled-opacity',
-            '--frame-select-trigger-transition-duration',
+            '--frame-select-height',
+            '--frame-select-min-width',
+            '--frame-select-radius',
+            '--frame-select-padding-x',
           ],
-        },
-        {
-          id: 'value',
-          label: 'Selected value',
-          selector: '[data-token-target="select-value"]',
-          description: 'The selected value inherits trigger typography and uses placeholder styling when no value is selected.',
-          tokens: ['--frame-select-trigger-font-size', '--frame-select-trigger-font-weight'],
-        },
-        {
-          id: 'icon',
-          label: 'Trigger icon',
-          selector: '[data-token-target="select-icon"]',
-          description: 'The trailing icon inherits muted foreground styling and rotates when the panel opens.',
-          tokens: ['--frame-select-trigger-gap'],
-        },
-        {
-          id: 'leading-icon',
-          label: 'Leading icon',
-          selector: '[data-token-target="select-leading-icon"]',
-          description: 'Leading icons share the trigger icon treatment but stay fixed while the trailing affordance rotates.',
-          tokens: ['--frame-select-trigger-gap'],
         },
         {
           id: 'panel',
           label: 'Panel',
           selector: '[data-token-target="select-panel"]',
-          description: 'Panel tokens control the minimum width, maximum height, and popper shadow behavior.',
           tokens: [
-            '--frame-select-content-min-width',
-            '--frame-select-content-max-height',
-            '--frame-select-content-popper-shadow',
+            '--frame-select-panel-max-height',
           ],
-        },
-        {
-          id: 'group',
-          label: 'Group stack',
-          selector: '[data-token-target="select-group"]',
-          description: 'Group tokens define the spacing rhythm between grouped select items.',
-          tokens: ['--frame-select-group-gap'],
-        },
-        {
-          id: 'label',
-          label: 'Group label',
-          selector: '[data-token-target="select-label"]',
-          description: 'Labels inherit the dropdown label treatment and work as structural headings inside the panel.',
-          tokens: ['--frame-select-group-gap'],
-        },
-        {
-          id: 'item',
-          label: 'Select item',
-          selector: '[data-token-target="select-item"]',
-          description: 'Item tokens define padding and reserve space for the built-in or custom selection indicator.',
-          tokens: [
-            '--frame-select-item-padding-start',
-            '--frame-select-item-padding-end',
-            '--frame-select-item-padding-inline',
-            '--frame-select-item-indicator-offset',
-          ],
-        },
-        {
-          id: 'indicator',
-          label: 'Selection indicator',
-          selector: '[data-token-target="select-indicator"]',
-          description: 'Indicator tokens size and position the selection checkmark or custom icon within each item.',
-          tokens: [
-            '--frame-select-item-indicator-size',
-            '--frame-select-item-indicator-offset',
-            '--frame-select-item-indicator-font-size',
-          ],
-        },
-        {
-          id: 'separator',
-          label: 'Separator',
-          selector: '[data-token-target="select-separator"]',
-          description: 'Separators inherit the dropdown menu surface and divide adjacent select groups.',
-          tokens: ['--frame-select-group-gap'],
-        },
-        {
-          id: 'error',
-          label: 'Error text',
-          selector: '[data-token-target="select-error"]',
-          description: 'Error tokens define the color and type scale for validation messaging below the trigger.',
-          tokens: ['--frame-select-error-color', '--frame-select-error-font-size'],
         },
       ],
     },
   },
 
   styling: {
-    description:
-      'Override select tokens on a local wrapper when a section needs a different trigger radius, a deeper panel shadow, or adjusted item spacing without changing the select composition.',
+    description: 'Set the variables on a wrapper, so only the components inside it change.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description:
-        'This preview applies local overrides to the trigger radius, focus ring, panel shadow, and item spacing.',
+      description: 'The same component with a few variables set.',
       preview: {
         component: DocsSelectPreviewComponent,
         inputs: {
@@ -376,7 +284,7 @@ campaignControl = new FormControl<string | null>('launch');`,
         {
           language: 'html',
           code: `<div class="campaign-select">
-  <button [frSelect]="campaignMenu" [formControl]="campaignControl" indicatorPosition="end" [debugVisible]="true" type="button">
+  <button [frSelect]="campaignMenu" aria-label="Campaign type" [formControl]="campaignControl" indicatorPosition="end" [debugVisible]="true" type="button">
     <frame-select-value placeholder="Choose a campaign type"></frame-select-value>
     <span frSelectIcon>
       <ng-icon name="tablerChevronDown" size="16" />
@@ -427,7 +335,7 @@ environmentControl = new FormControl<string | null>('production');`,
         },
         {
           language: 'html',
-          code: `<button [frSelect]="environmentMenu" [formControl]="environmentControl" indicatorPosition="end" type="button">
+          code: `<button [frSelect]="environmentMenu" aria-label="Environment" [formControl]="environmentControl" indicatorPosition="end" type="button">
   <span frSelectIcon position="leading">
     <ng-icon name="tablerStack2" size="16" />
   </span>
@@ -474,7 +382,7 @@ surfaceControl = new FormControl<string | null>('marketing');`,
         },
         {
           language: 'html',
-          code: `<button [frSelect]="surfaceMenu" [formControl]="surfaceControl" type="button">
+          code: `<button [frSelect]="surfaceMenu" aria-label="Surface" [formControl]="surfaceControl" type="button">
   <frame-select-value placeholder="Choose a surface"></frame-select-value>
   <span frSelectIcon>
     <ng-icon name="tablerChevronDown" size="16" />
@@ -530,6 +438,7 @@ channelControl = new FormControl<string | null>(null, {
           language: 'html',
           code: `<button
   [frSelect]="channelMenu"
+  aria-label="Channel"
   [formControl]="channelControl"
   [invalid]="channelControl.invalid && (channelControl.touched || channelControl.dirty)"
   type="button"
@@ -575,7 +484,7 @@ templateControl = new FormControl<string | null>({ value: 'brief', disabled: tru
         },
         {
           language: 'html',
-          code: `<button [frSelect]="templateMenu" [formControl]="templateControl" type="button">
+          code: `<button [frSelect]="templateMenu" aria-label="Template" [formControl]="templateControl" type="button">
   <frame-select-value placeholder="Choose a template"></frame-select-value>
   <span frSelectIcon>
     <ng-icon name="tablerChevronDown" size="16" />
@@ -596,35 +505,15 @@ templateControl = new FormControl<string | null>({ value: 'brief', disabled: tru
   ],
 
   tokensTitle: 'Design Tokens',
-  tokensDescription:
-    'Use these CSS custom properties to tune trigger sizing, panel behavior, grouped item spacing, indicator placement, and validation feedback without changing the select composition.',
   tokens: `
-  --frame-select-trigger-height: 2.5rem;
-  --frame-select-trigger-min-width: 12rem;
-  --frame-select-trigger-gap: 0.5rem;
-  --frame-select-trigger-radius: var(--frame-radius-md);
-  --frame-select-trigger-padding-inline: 1rem;
-  --frame-select-trigger-font-size: 0.875rem;
-  --frame-select-trigger-font-weight: 600;
-  --frame-select-trigger-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-ring) 28%, transparent);
-  --frame-select-trigger-invalid-border: color-mix(in srgb, var(--frame-destructive) 65%, var(--frame-border));
-  --frame-select-trigger-invalid-shadow: 0 0 0 3px color-mix(in srgb, var(--frame-destructive) 14%, transparent);
-  --frame-select-trigger-disabled-opacity: 0.55;
-  --frame-select-trigger-hover-filter: brightness(0.98);
-  --frame-select-trigger-active-filter: brightness(0.96);
-  --frame-select-trigger-transition-duration: 150ms;
-  --frame-select-content-min-width: 12rem;
-  --frame-select-content-max-height: min(18rem, 50vh);
-  --frame-select-content-popper-shadow: 0 16px 32px -18px rgb(0 0 0 / 0.28);
-  --frame-select-group-gap: 0.125rem;
-  --frame-select-item-indicator-size: 1rem;
-  --frame-select-item-indicator-offset: 0.625rem;
-  --frame-select-item-padding-start: 2rem;
-  --frame-select-item-padding-end: 2rem;
-  --frame-select-item-padding-inline: 0.75rem;
-  --frame-select-item-indicator-font-size: 0.875rem;
-  --frame-select-error-color: var(--frame-destructive);
-  --frame-select-error-font-size: 0.8125rem;
+  --frame-select-height: var(--frame-density-control-height-lg);
+  --frame-select-min-width: 12rem;
+  --frame-select-radius: var(--frame-radius-md);
+  --frame-select-padding-x: var(--frame-density-control-padding-x-lg);
+  --frame-select-bg: var(--frame-surface);
+  --frame-select-border: var(--frame-border-strong);
+  --frame-select-color: var(--frame-surface-foreground);
+  --frame-select-panel-max-height: min(18rem, 50vh);
   `,
 };
 

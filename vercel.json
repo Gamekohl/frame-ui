@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build:docs",
+  "outputDirectory": "dist/docs/browser",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.frame-ui.com" }],
+      "destination": "https://frame-ui.com/:path*",
+      "permanent": true
+    },
+    { "source": "/docs", "destination": "/docs/overview", "permanent": true },
+    { "source": "/docs/utilities", "destination": "/docs/utilities/corner-handles", "permanent": true },
+    { "source": "/charts", "destination": "/charts/introduction", "permanent": true },
+    { "source": "/blocks", "destination": "/blocks/authentication", "permanent": true },
+    { "source": "/templates", "destination": "/templates/store/overview", "permanent": true },
+    { "source": "/templates/store", "destination": "/templates/store/overview", "permanent": true },
+    {
+      "source": "/templates/administration",
+      "destination": "/templates/administration/user-management",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)-([\\w-]{8}).(js|css)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}

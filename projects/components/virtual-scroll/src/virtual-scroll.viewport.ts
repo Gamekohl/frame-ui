@@ -2,6 +2,7 @@ import {
   Directive,
   DestroyRef,
   ElementRef,
+  EmbeddedViewRef,
   computed,
   inject,
   input,
@@ -19,7 +20,7 @@ import {
   selector: '[frVirtualViewport], frame-virtual-viewport',
   exportAs: 'frVirtualViewport',
   host: {
-    class: 'frame-virtual-scroll__viewport frame-corner-handles',
+    class: 'frame-virtual-scroll__viewport',
     '(scroll)': 'handleScroll()',
     '[style.block-size]': 'height()',
   },
@@ -65,14 +66,20 @@ export class FrVirtualViewport {
   }
 
   setTotalCount(count: number): void {
-    this.totalCount.set(Math.max(Math.trunc(count), 0));
-    this.measure();
+    const totalCount = Math.max(Math.trunc(count), 0);
+
+    // Called on every change detection, so only read layout when the list actually changed.
+    if (totalCount !== this.totalCount()) {
+      this.totalCount.set(totalCount);
+      this.measure();
+    }
   }
 
   measure(): void {
     const element = this.elementRef.nativeElement;
-    this.viewportSize.set(element.clientHeight);
-    this.scrollTop.set(element.scrollTop);
+    // Undefined on the server, where the overscan rows are still worth rendering.
+    this.viewportSize.set(element.clientHeight || 0);
+    this.scrollTop.set(element.scrollTop || 0);
   }
 
   scrollToIndex(index: number, alignment: FrVirtualScrollAlignment = 'auto'): void {
@@ -89,6 +96,22 @@ export class FrVirtualViewport {
 
     element.scrollTop = nextScrollTop;
     this.scrollTop.set(nextScrollTop);
+  }
+
+  /** Takes the focus over from a row that is about to go, so it does not fall back to the page. */
+  keepFocus(view: EmbeddedViewRef<unknown>): void {
+    const element = this.elementRef.nativeElement;
+    const active = element.ownerDocument.activeElement;
+
+    if (!active || !view.rootNodes.some((node: Node) => node.contains(active))) {
+      return;
+    }
+
+    if (!element.hasAttribute('tabindex')) {
+      element.tabIndex = -1;
+    }
+
+    element.focus({ preventScroll: true });
   }
 
   protected handleScroll(): void {

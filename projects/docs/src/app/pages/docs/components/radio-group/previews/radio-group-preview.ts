@@ -241,13 +241,9 @@ export type RadioGroupPreviewConfig = {
 
     .docs-radio-custom {
       --frame-radio-group-gap: 0.875rem;
-      --frame-radio-group-item-size: 1.125rem;
-      --frame-radio-group-item-dot-size: 0.5625rem;
-      --frame-radio-group-item-border: color-mix(in srgb, var(--frame-primary) 28%, var(--frame-border));
-      --frame-radio-group-item-hover-border: color-mix(in srgb, var(--frame-primary) 68%, var(--frame-border));
-      --frame-radio-group-item-checked-border: var(--frame-primary);
-      --frame-radio-group-item-color: var(--frame-primary);
-      --frame-radio-group-item-focus-shadow: 0 0 0 4px color-mix(in srgb, var(--frame-primary) 18%, transparent);
+      --frame-radio-group-size: 1.125rem;
+      --frame-radio-group-border: color-mix(in srgb, var(--frame-primary) 28%, var(--frame-border));
+      --frame-radio-group-checked-color: var(--frame-primary);
     }
   `,
 })
