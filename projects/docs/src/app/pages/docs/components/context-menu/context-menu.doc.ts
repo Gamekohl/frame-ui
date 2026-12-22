@@ -286,13 +286,11 @@ export const CONTEXT_MENU_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'context-menu-tokens',
     title: 'Token Inspector',
-    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsContextMenuPreviewComponent,
       inputs: {
         config: tokenInspectorConfig,
       },
-      inspectorLayout: 'popover',
       inspectorTargets: [
         {
           id: 'context-menu-panel',

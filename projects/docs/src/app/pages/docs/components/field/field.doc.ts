@@ -146,7 +146,6 @@ export const FIELD_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsFieldPreviewComponent,
       containerClass: 'block',
@@ -169,14 +168,6 @@ export const FIELD_DOC: ComponentDoc = {
           selector: '[data-token-target="field-label"]',
           tokens: [
             '--frame-field-error-color',
-          ],
-        },
-        {
-          id: 'content',
-          label: 'Content stack',
-          selector: '[data-token-target="field-content"]',
-          tokens: [
-            '--frame-field-gap',
           ],
         },
         {

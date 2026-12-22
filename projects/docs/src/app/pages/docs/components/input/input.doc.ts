@@ -203,7 +203,6 @@ emailControl = new FormControl('team@northwind.dev');`,
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsInputPreviewComponent,
       containerClass: 'block',
@@ -214,7 +213,7 @@ emailControl = new FormControl('team@northwind.dev');`,
         {
           id: 'control',
           label: 'Input control',
-          selector: '[data-token-target="input-control"]',
+          selector: '[data-token-target="input-group"]',
           tokens: [
             '--frame-input-height',
             '--frame-input-radius',

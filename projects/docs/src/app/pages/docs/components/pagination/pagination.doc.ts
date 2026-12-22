@@ -193,7 +193,6 @@ export const PAGINATION_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'pagination-tokens',
     title: 'Token Inspector',
-    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsPaginationPreviewComponent,
       inputs: {
@@ -372,6 +371,7 @@ import { FrDropdownMenuModule } from '@frame-ui-ng/components/dropdown-menu';`,
   --frame-pagination-gap: var(--frame-density-gap-sm);
   --frame-pagination-size: var(--frame-density-control-height-md);
   --frame-pagination-radius: var(--frame-radius-md);
+  --frame-pagination-color: var(--frame-muted-foreground);
   --frame-pagination-active-bg: var(--frame-surface);
   --frame-pagination-active-color: var(--frame-foreground);
   --frame-pagination-active-border: var(--frame-border);

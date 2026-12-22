@@ -182,13 +182,11 @@ export const POPOVER_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'popover-tokens',
     title: 'Token Inspector',
-    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsPopoverPreviewComponent,
       inputs: {
         config: { mode: 'inspector' },
       },
-      inspectorLayout: 'popover',
       inspectorTargets: [
         {
           id: 'panel',

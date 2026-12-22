@@ -50,7 +50,6 @@ date = new FormControl<Date | null>(new Date());`,
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsCalendarPreviewComponent,
       inputs: {
@@ -81,19 +80,10 @@ date = new FormControl<Date | null>(new Date());`,
           ],
         },
         {
-          id: 'weekday',
-          label: 'Weekday',
-          selector: '.docs-calendar-inspector-demo .frame-calendar__weekday',
-          tokens: [
-            '--frame-calendar-cell-size',
-          ],
-        },
-        {
           id: 'day',
           label: 'Day Cell',
           selector: '.docs-calendar-inspector-demo .frame-calendar__day',
           tokens: [
-            '--frame-calendar-cell-size',
             '--frame-calendar-cell-radius',
           ],
         },
@@ -112,14 +102,6 @@ date = new FormControl<Date | null>(new Date());`,
           selector: '.docs-calendar-inspector-demo [data-range-middle]',
           tokens: [
             '--frame-calendar-range-bg',
-          ],
-        },
-        {
-          id: 'metadata',
-          label: 'Date Label',
-          selector: '.docs-calendar-inspector-demo .frame-calendar__day-meta',
-          tokens: [
-            '--frame-calendar-cell-size',
           ],
         },
       ],

@@ -199,8 +199,6 @@ export class DocsCodeBlockComponent {
   ): Promise<void> {
     const requestId = ++this.highlightRequestId;
 
-    this.highlightedHtml.set(null);
-
     try {
       const html = await this.highlighter.highlight({
         code,

@@ -215,7 +215,6 @@ export const MENUBAR_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'menubar-tokens',
     title: 'Token Inspector',
-    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsMenubarPreviewComponent,
       containerClass: 'w-full',

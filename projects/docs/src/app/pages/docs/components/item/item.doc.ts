@@ -205,7 +205,6 @@ export const ITEM_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'item-tokens',
     title: 'Token Inspector',
-    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsItemPreviewComponent,
       inputs: {
@@ -221,10 +220,8 @@ export const ITEM_DOC: ComponentDoc = {
           tokens: [
             '--frame-item-gap',
             '--frame-item-padding',
-            '--frame-item-radius',
             '--frame-item-bg',
             '--frame-item-color',
-            '--frame-item-border',
             '--frame-item-hover-bg',
           ],
         },

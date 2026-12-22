@@ -73,15 +73,19 @@ const iconButtonConfig: ButtonPreviewConfig = {
 const inspectorConfig: ButtonPreviewConfig = {
   items: [
     {
+      label: 'New release',
+      icon: 'tablerPlus',
+      tokenPrefix: 'button',
+    },
+    {
       label: 'Publishing',
       icon: 'tablerPlus',
       appearance: 'outline',
-      size: 'lg',
       loading: true,
       loadingDisplay: 'inline',
       loadingLabel: 'Publishing',
       tokenPrefix: 'button',
-    }
+    },
   ],
 };
 
@@ -163,10 +167,8 @@ viewProviders: [provideIcons({ tablerPlus, tablerArrowRight, tablerX })]`,
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsButtonPreviewComponent,
-      containerClass: 'block',
       inputs: {
         config: inspectorConfig,
       },

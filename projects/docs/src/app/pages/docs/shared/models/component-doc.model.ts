@@ -7,6 +7,8 @@ export type DocsTokenInspectorTarget = {
   label: string;
   selector: string;
   description?: string;
+  /** Where changes go when more than the part itself reads the variables. Default: the part. */
+  setOn?: string;
   tokens: string[];
 };
 
@@ -62,7 +64,6 @@ export type DocsExample = {
     inputs?: Record<string, unknown>;
     containerClass?: string;
     inspectorTargets?: DocsTokenInspectorTarget[];
-    inspectorLayout?: 'popover' | 'side-panel';
   };
 
   code?: DocsCodeBlock[];

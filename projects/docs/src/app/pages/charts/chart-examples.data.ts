@@ -351,12 +351,15 @@ export const chartInspectorTargets: DocsTokenInspectorTarget[] = [
     label: 'Lines, bars and slices',
     selector:
       '.frame-chart__series, .frame-chart__bars, .frame-chart__pie, .frame-chart__radial',
+    // The legend and the tooltip use the same colors.
+    setOn: '.frame-chart',
     tokens: palette,
   },
   {
     id: 'chart-heatmap',
     label: 'Heatmap cells',
     selector: '.frame-chart__heatmap',
+    setOn: '.frame-chart',
     tokens: ['--frame-chart-1', '--frame-chart-heatmap-empty-bg'],
   },
   {

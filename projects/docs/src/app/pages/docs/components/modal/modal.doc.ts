@@ -112,7 +112,6 @@ openSettings(): void {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsModalPreviewComponent,
       inputs: {
@@ -151,7 +150,6 @@ openSettings(): void {
           selector: '[data-token-target="modal-body"]',
           tokens: [
             '--frame-modal-padding',
-            '--frame-modal-gap',
           ],
         },
         {
@@ -160,8 +158,6 @@ openSettings(): void {
           selector: '[data-token-target="modal-footer"]',
           tokens: [
             '--frame-modal-padding',
-            '--frame-modal-border',
-            '--frame-modal-bg',
           ],
         },
       ],

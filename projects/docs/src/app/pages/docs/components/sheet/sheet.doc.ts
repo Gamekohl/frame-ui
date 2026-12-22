@@ -241,7 +241,6 @@ FrSheetContent
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsSheetPreviewComponent,
       containerClass: 'block',
@@ -249,16 +248,6 @@ FrSheetContent
         config: { mode: 'basic', tokenPrefix: 'sheet' },
       },
       inspectorTargets: [
-        {
-          id: 'trigger',
-          label: 'Trigger',
-          selector: '[data-token-target="sheet-trigger"]',
-          tokens: [
-            '--frame-sheet-bg',
-            '--frame-sheet-border',
-            '--frame-sheet-width',
-          ],
-        },
         {
           id: 'panel',
           label: 'Panel',

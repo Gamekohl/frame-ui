@@ -191,14 +191,12 @@ viewProviders: [provideIcons({ tablerCheck, tablerCopy, tablerExternalLink, tabl
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsDropdownMenuPreviewComponent,
       containerClass: 'w-full',
       inputs: {
         config: inspectorConfig,
       },
-      inspectorLayout: 'popover',
       inspectorTargets: [
         {
           id: 'trigger',

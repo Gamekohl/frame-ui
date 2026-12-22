@@ -192,7 +192,6 @@ export const TABS_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsTabsPreviewComponent,
       containerClass: 'block',

@@ -213,7 +213,8 @@ import type { ChartCategoryId } from './chart-examples.data';
                     Token Inspector
                   </h3>
                   <p class="mt-1 text-sm leading-6 text-muted-foreground">
-                    Hover a part of the chart to see the variables that style it.
+                    Pick a part of the chart and change its variables. Your changes are ready to
+                    copy as CSS.
                   </p>
                 </div>
 
@@ -223,7 +224,6 @@ import type { ChartCategoryId } from './chart-examples.data';
                   [defaults]="chartTokens"
                   [targets]="chartInspectorTargets"
                   [containerClass]="'flex min-h-85 items-center justify-center px-4 py-6'"
-                  layout="side-panel"
                 />
               </section>
             }
@@ -362,7 +362,7 @@ export class ChartExamplesComponent {
       valueFormatter: example.valueFormatter ?? null,
       max: example.max ?? null,
       height: 260,
-      ariaLabel: example.title,
+      'aria-label': example.title,
     };
   });
 

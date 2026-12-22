@@ -258,10 +258,8 @@ export const AVATAR_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsAvatarPreviewComponent,
-      containerClass: 'block',
       inputs: {
         config: inspectorConfig,
       },
@@ -272,17 +270,8 @@ export const AVATAR_DOC: ComponentDoc = {
           selector: '[data-token-target="hero-root"]',
           tokens: [
             '--frame-avatar-size',
-            '--frame-avatar-radius',
             '--frame-avatar-bg',
             '--frame-avatar-border',
-            '--frame-avatar-color',
-          ],
-        },
-        {
-          id: 'fallback',
-          label: 'Fallback content',
-          selector: '[data-token-target="fallback-fallback"]',
-          tokens: [
             '--frame-avatar-color',
           ],
         },

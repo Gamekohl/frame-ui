@@ -60,7 +60,6 @@ export const CARD_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsCardPreviewComponent,
       inputs: {
@@ -96,7 +95,6 @@ export const CARD_DOC: ComponentDoc = {
           selector: '[data-token-target="card-content"]',
           tokens: [
             '--frame-card-spacing',
-            '--frame-card-color',
           ],
         },
         {

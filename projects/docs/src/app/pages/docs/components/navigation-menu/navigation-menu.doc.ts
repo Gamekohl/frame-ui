@@ -157,7 +157,6 @@ export const NAVIGATION_MENU_DOC: ComponentDoc = {
   tokenInspector: {
     id: 'navigation-menu-tokens',
     title: 'Token Inspector',
-    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsNavigationMenuPreviewComponent,
       containerClass: 'w-full',
@@ -315,6 +314,7 @@ export const NAVIGATION_MENU_DOC: ComponentDoc = {
   tokens: `
   --frame-navigation-menu-color: var(--frame-foreground);
   --frame-navigation-menu-height: var(--frame-density-control-height-md);
+  --frame-navigation-menu-radius: var(--frame-radius-sm);
   --frame-navigation-menu-active-bg: var(--frame-accent);
   --frame-navigation-menu-active-color: var(--frame-accent-foreground);
   `,

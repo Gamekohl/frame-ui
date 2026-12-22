@@ -173,7 +173,6 @@ summaryControl = new FormControl(
   tokenInspector: {
     id: 'token-inspector',
     title: 'Token inspector',
-    description: 'Hover a region to see the variables that style it. Click it to pin the list.',
     preview: {
       component: DocsTextareaPreviewComponent,
       containerClass: 'block',
@@ -185,23 +184,6 @@ summaryControl = new FormControl(
           id: 'field',
           label: 'Field wrapper',
           selector: '[data-token-target="textarea-field"]',
-          tokens: [
-            '--frame-field-gap',
-            '--frame-field-error-color',
-          ],
-        },
-        {
-          id: 'label',
-          label: 'Label',
-          selector: '[data-token-target="textarea-label"]',
-          tokens: [
-            '--frame-field-error-color',
-          ],
-        },
-        {
-          id: 'content',
-          label: 'Content stack',
-          selector: '[data-token-target="textarea-content"]',
           tokens: [
             '--frame-field-gap',
           ],
@@ -217,14 +199,6 @@ summaryControl = new FormControl(
             '--frame-input-color',
             '--frame-input-border',
             '--frame-input-padding-x',
-          ],
-        },
-        {
-          id: 'error',
-          label: 'Error text',
-          selector: '[data-token-target="textarea-error"]',
-          tokens: [
-            '--frame-field-error-color',
           ],
         },
       ],
