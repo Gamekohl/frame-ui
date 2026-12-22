@@ -309,7 +309,7 @@ export class FrConfirmPopover {
 
   private resolvedConfig(): ResolvedConfirmPopoverConfig {
     const config = this.config();
-    const baseConfig: FrConfirmPopoverConfig = typeof config === 'string' ? { title: config } : config;
+    const baseConfig: FrConfirmPopoverConfig = typeof config === 'string' ? { title: config || undefined } : config;
 
     return {
       align: this.align() ?? baseConfig.align ?? 'center',

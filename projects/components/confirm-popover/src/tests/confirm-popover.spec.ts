@@ -59,9 +59,26 @@ class StringTriggerHostComponent {}
 })
 class IndividualInputsHostComponent {}
 
+@Component({
+  imports: [FrConfirmPopover],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `<button frConfirmPopover type="button">Delete</button>`,
+})
+class BareTriggerHostComponent {}
+
 describe('FrConfirmPopover', () => {
   afterEach(() => {
     document.querySelectorAll('.cdk-overlay-container').forEach((element) => element.remove());
+  });
+
+  it('has the default title when the trigger has no value', async () => {
+    const fixture = TestBed.createComponent(BareTriggerHostComponent);
+    fixture.detectChanges();
+    fixture.nativeElement.querySelector('button').click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(document.querySelector('.frame-popover__title')?.textContent?.trim()).toBe('Are you sure?');
   });
 
   it('opens from a non-button host element', async () => {

@@ -56,7 +56,7 @@ export class FrConfirmModalTrigger {
 
   private resolvedConfig(): FrConfirmModalConfig {
     const config = this.config();
-    const baseConfig: FrConfirmModalConfig = typeof config === 'string' ? { title: config } : config;
+    const baseConfig: FrConfirmModalConfig = typeof config === 'string' ? { title: config || undefined } : config;
 
     return {
       ...baseConfig,

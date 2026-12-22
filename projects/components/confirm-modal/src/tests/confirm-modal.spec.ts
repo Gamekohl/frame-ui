@@ -27,6 +27,13 @@ class ConfirmTriggerHostComponent {
   confirmed = false;
 }
 
+@Component({
+  imports: [FrConfirmModalTrigger],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `<button frConfirmModal>Delete</button>`,
+})
+class BareTriggerHostComponent {}
+
 const MODAL_LEAVE_ANIMATION_WAIT_MS = 170;
 
 function waitForModalLeaveAnimation(): Promise<void> {
@@ -79,6 +86,15 @@ describe('FrConfirmModal', () => {
     await waitForModalLeaveAnimation();
 
     expect(closedResults).toEqual(['confirm']);
+  });
+
+  it('has the default title when the trigger has no value', () => {
+    const fixture = TestBed.createComponent(BareTriggerHostComponent);
+    fixture.detectChanges();
+    fixture.nativeElement.querySelector('button').click();
+    fixture.detectChanges();
+
+    expect(document.body.querySelector('.frame-modal__title')?.textContent).toBe('Are you sure?');
   });
 
   it('ignores backdrop clicks by default', async () => {
