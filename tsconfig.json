@@ -83,12 +83,6 @@
   "files": [],
   "references": [
     {
-      "path": "./projects/playground/tsconfig.app.json"
-    },
-    {
-      "path": "./projects/playground/tsconfig.spec.json"
-    },
-    {
       "path": "./projects/components/tsconfig.lib.json"
     },
     {
@@ -105,9 +99,6 @@
     },
     {
       "path": "./projects/docs/tsconfig.spec.json"
-    },
-    {
-      "path": "./projects/ai-composer-eval/tsconfig.app.json"
     }
   ]
 }
