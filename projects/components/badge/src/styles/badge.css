@@ -40,35 +40,41 @@
 }
 
 .frame-badge[data-variant='secondary'] {
-  background: var(--frame-muted);
-  color: var(--frame-foreground);
+  background: var(--frame-badge-bg, var(--frame-muted));
+  color: var(--frame-badge-color, var(--frame-foreground));
 }
 
 .frame-badge[data-variant='success'] {
   border-color: color-mix(in srgb, var(--frame-success) 32%, transparent);
-  background: color-mix(in srgb, var(--frame-success) 16%, var(--frame-surface));
-  color: color-mix(in srgb, var(--frame-success) 78%, var(--frame-foreground));
+  background: var(
+    --frame-badge-bg,
+    color-mix(in srgb, var(--frame-success) 16%, var(--frame-surface))
+  );
+  color: var(
+    --frame-badge-color,
+    color-mix(in srgb, var(--frame-success) 78%, var(--frame-foreground))
+  );
 }
 
 .frame-badge[data-variant='destructive'] {
-  background: var(--frame-destructive);
-  color: var(--frame-destructive-foreground);
+  background: var(--frame-badge-bg, var(--frame-destructive));
+  color: var(--frame-badge-color, var(--frame-destructive-foreground));
 }
 
 .frame-badge[data-variant='outline'] {
   border-color: var(--frame-border);
-  background: transparent;
-  color: var(--frame-foreground);
+  background: var(--frame-badge-bg, transparent);
+  color: var(--frame-badge-color, var(--frame-foreground));
 }
 
 .frame-badge[data-variant='ghost'] {
-  background: transparent;
-  color: var(--frame-foreground);
+  background: var(--frame-badge-bg, transparent);
+  color: var(--frame-badge-color, var(--frame-foreground));
 }
 
 .frame-badge[data-variant='link'] {
-  background: transparent;
-  color: var(--frame-primary);
+  background: var(--frame-badge-bg, transparent);
+  color: var(--frame-badge-color, var(--frame-primary));
   padding-inline: 0;
 }
 
