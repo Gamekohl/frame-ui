@@ -421,14 +421,11 @@ html.dark .docs-ink {
 }
 
 .docs-header--front {
-  --color-foreground: var(--color-primary-foreground);
-  --color-muted-foreground: var(--color-primary-foreground);
-  --color-muted: transparent;
-  --color-border: color-mix(in srgb, var(--color-primary-foreground) 55%, transparent);
   --docs-marker: var(--color-primary-foreground);
   border-color: transparent;
   --docs-recolor: var(--docs-out) linear;
   background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
 }
 
 /* Everything in the header follows its text color, so it all changes together. */
@@ -480,8 +477,16 @@ html.dark .docs-ink {
   align-self: stretch;
 }
 
-.docs-header--front .frame-navigation-menu {
-  --frame-navigation-menu-panel-bg: var(--color-primary);
+/* The panel is inside the header but lies on the page, so it uses the colors of the page. */
+.docs-header--front .frame-navigation-menu__panel {
+  --frame-surface: var(--color-surface);
+  --frame-surface-foreground: var(--color-surface-foreground);
+  --frame-muted-foreground: var(--color-muted-foreground);
+  --frame-accent: var(--color-accent);
+  --frame-accent-foreground: var(--color-accent-foreground);
+  --frame-border: var(--color-border);
+  --frame-ring: var(--color-ring);
+  --frame-frame-accent: var(--color-ring);
 }
 
 .docs-header .frame-navigation-menu > :is(a, button) {
