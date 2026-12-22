@@ -93,7 +93,7 @@ function frameImports(modules: Record<string, boolean>): { names: string[]; code
 
   return {
     names: used.map(nameOf),
-    code: used.map((slug) => `import { ${nameOf(slug)} } from '@frame-ui-ng/components/${slug}';`).join('\n'),
+    code: used.map((slug) => `import { ${nameOf(slug)}${slug === 'table' ? ', FrTableSortState, frSortRows' : ''} } from '@frame-ui-ng/components/${slug}';`).join('\n'),
   };
 }
 
@@ -378,7 +378,7 @@ ${interfaceCode(row, fields, optional)}
     />
 
     <div frTableContainer>
-      <table frTable variant="outline" [dataSource]="visibleRows()">
+      <table frTable frTableSort [(sort)]="sort" variant="outline" [dataSource]="visibleRows()">
 ${indent(fields.map(columnTemplate).join('\n\n'), 8)}
 
         <tr frHeaderRow *frHeaderRowDef="columns"></tr>
@@ -432,23 +432,6 @@ ${indent(fields.map(columnTemplate).join('\n\n'), 8)}
     input {
       max-width: 20rem;
     }
-
-    .sort {
-      border: 0;
-      padding: 0;
-      background: none;
-      color: inherit;
-      font: inherit;
-      cursor: pointer;
-    }
-
-    [aria-sort='ascending'] .sort::after {
-      content: ' \\\\2191';
-    }
-
-    [aria-sort='descending'] .sort::after {
-      content: ' \\\\2193';
-    }
   \`,
 })
 export class ${names.component} {
@@ -458,19 +441,16 @@ export class ${names.component} {
   protected readonly columns: Array<keyof ${row}> = [${fields.map(({ name }) => `'${name}'`).join(', ')}];
   protected readonly query = signal('');
   protected readonly page = signal(1);
-  private readonly sort = signal<{ column: keyof ${row}; direction: 1 | -1 } | null>(null);
+  protected readonly sort = signal<FrTableSortState | null>(null);
 
   // shortcut: filters and sorts in the browser, move both to the server beyond a few thousand rows.
   private readonly matches = computed(() => {
     const query = this.query().trim().toLowerCase();
-    const sort = this.sort();
     const rows = this.rows().filter((row) =>
       this.columns.some((column) => String(row[column] ?? '').toLowerCase().includes(query)),
     );
 
-    return sort
-      ? rows.sort((a, b) => sort.direction * compare(a[sort.column], b[sort.column]))
-      : rows;
+    return frSortRows(rows, this.sort());
   });
   protected readonly totalPages = computed(() =>
     Math.max(1, Math.ceil(this.matches().length / this.pageSize())),
@@ -485,24 +465,6 @@ export class ${names.component} {
     this.query.set(query);
     this.page.set(1);
   }
-
-  protected sortBy(column: keyof ${row}): void {
-    const sort = this.sort();
-    this.sort.set({ column, direction: sort?.column === column && sort.direction === 1 ? -1 : 1 });
-  }
-
-  protected sortState(column: keyof ${row}): 'ascending' | 'descending' | 'none' {
-    const sort = this.sort();
-    return sort?.column !== column ? 'none' : sort.direction === 1 ? 'ascending' : 'descending';
-  }
-}
-
-function compare(a: unknown, b: unknown): number {
-  if (typeof a === 'string' && typeof b === 'string') {
-    return a.localeCompare(b, undefined, { numeric: true });
-  }
-
-  return Number(a ?? 0) - Number(b ?? 0);
 }
 `;
 }
@@ -523,9 +485,7 @@ function columnTemplate(field: Field): string {
             : `{{ ${value} }}`;
 
   return `<ng-container frColumnDef="${name}">
-  <th frHeaderCell${numeric} *frHeaderCellDef [attr.aria-sort]="sortState('${name}')">
-    <button class="sort" type="button" (click)="sortBy('${name}')">${label}</button>
-  </th>
+  <th frHeaderCell${numeric} frSortHeader="${name}" *frHeaderCellDef>${label}</th>
   <td frCell${numeric} *frCellDef="let row">${cell}</td>
 </ng-container>`;
 }

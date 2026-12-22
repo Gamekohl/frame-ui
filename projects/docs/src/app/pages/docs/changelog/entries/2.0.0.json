@@ -97,6 +97,18 @@
       ]
     },
     {
+      "title": "Tables sort, select, and resize",
+      "kind": "Added",
+      "description": "Small directives instead of a data grid: frTableSort with frSortHeader and frSortRows, frTableSelection with checkboxes for rows and for all of them, and frColumnResize for the column width. All of them work with the keyboard and with data from a server.",
+      "code": [
+        {
+          "title": "Sorting",
+          "language": "html",
+          "code": "<table frTable frTableSort [(sort)]=\"sort\" [dataSource]=\"sorted()\">\n  <ng-container frColumnDef=\"name\">\n    <th frHeaderCell frSortHeader=\"name\" *frHeaderCellDef>Name</th>\n    <td frCell *frCellDef=\"let row\">{{ row.name }}</td>\n  </ng-container>\n</table>"
+        }
+      ]
+    },
+    {
       "title": "Your language",
       "kind": "Added",
       "description": "Calendars and date pickers follow the LOCALE_ID of the app, including the first day of the week. All texts that components bring along can be translated in one place.",

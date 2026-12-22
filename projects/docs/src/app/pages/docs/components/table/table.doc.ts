@@ -1,4 +1,5 @@
 import { ComponentDoc } from '../../shared/models/component-doc.model';
+import { DocsTableFeaturesPreviewComponent } from './previews/table-features-preview';
 import { DocsTablePreviewComponent } from './previews/table-preview';
 
 const importsCode = `import { CurrencyPipe } from '@angular/common';
@@ -307,6 +308,103 @@ const rtlHtml = `<div dir="rtl">
   </table>
 </div>`;
 
+const sortingTs = `import { computed, signal } from '@angular/core';
+import { FrTableModule, FrTableSortState, frSortRows } from '@frame-ui-ng/components/table';
+
+columns = ['app', 'region', 'cost'];
+sort = signal<FrTableSortState | null>({ column: 'cost', direction: 'desc' });
+
+// For data on a server, send sort() with the request instead.
+sorted = computed(() => frSortRows(this.deployments, this.sort()));`;
+
+const sortingHtml = `<div frTableContainer>
+  <table frTable frTableSort [(sort)]="sort" [dataSource]="sorted()">
+    <ng-container frColumnDef="app">
+      <th frHeaderCell frSortHeader="app" *frHeaderCellDef>Application</th>
+      <td frCell *frCellDef="let deployment">{{ deployment.app }}</td>
+    </ng-container>
+
+    <ng-container frColumnDef="region">
+      <th frHeaderCell frSortHeader="region" *frHeaderCellDef>Region</th>
+      <td frCell *frCellDef="let deployment">{{ deployment.region }}</td>
+    </ng-container>
+
+    <ng-container frColumnDef="cost">
+      <th frHeaderCell frTableNumeric frSortHeader="cost" *frHeaderCellDef>Monthly</th>
+      <td frCell frTableNumeric *frCellDef="let deployment">{{ deployment.cost | currency }}</td>
+    </ng-container>
+
+    <tr frHeaderRow *frHeaderRowDef="columns"></tr>
+    <tr frRow *frRowDef="let row; columns: columns"></tr>
+  </table>
+</div>`;
+
+const selectionTs = `selectColumns = ['select', 'app', 'region'];
+
+// The rows on screen. Selected rows on other pages stay selected.
+ids = this.deployments.map((deployment) => deployment.id);
+selected = signal<readonly string[]>(['DEP-2049']);`;
+
+const selectionHtml = `<p class="table-status">{{ selected().length }} selected</p>
+<div frTableContainer>
+  <table frTable [frTableSelection]="ids" [(selected)]="selected" [dataSource]="deployments">
+    <ng-container frColumnDef="select">
+      <th frHeaderCell *frHeaderCellDef><input type="checkbox" frTableSelectAll /></th>
+      <td frCell *frCellDef="let deployment">
+        <input
+          type="checkbox"
+          [frTableSelectRow]="deployment.id"
+          [aria-label]="'Select ' + deployment.app"
+        />
+      </td>
+    </ng-container>
+
+    <ng-container frColumnDef="app">
+      <th frHeaderCell *frHeaderCellDef>Application</th>
+      <td frCell *frCellDef="let deployment">{{ deployment.app }}</td>
+    </ng-container>
+
+    <ng-container frColumnDef="region">
+      <th frHeaderCell *frHeaderCellDef>Region</th>
+      <td frCell *frCellDef="let deployment">{{ deployment.region }}</td>
+    </ng-container>
+
+    <tr frHeaderRow *frHeaderRowDef="selectColumns"></tr>
+    <tr frRow *frRowDef="let row; columns: selectColumns"></tr>
+  </table>
+</div>`;
+
+const resizingTs = `// Width in pixels, null until the user changes it. Store it to keep it.
+appWidth = signal<number | null>(null);`;
+
+const resizingHtml = `<div frTableContainer>
+  <table frTable [dataSource]="deployments">
+    <ng-container frColumnDef="app">
+      <th frHeaderCell *frHeaderCellDef>
+        Application
+        <span frColumnResize aria-label="Resize application" [(width)]="appWidth"></span>
+      </th>
+      <td frCell *frCellDef="let deployment">{{ deployment.app }}</td>
+    </ng-container>
+
+    <ng-container frColumnDef="region">
+      <th frHeaderCell *frHeaderCellDef>
+        Region
+        <span frColumnResize aria-label="Resize region" [minWidth]="96"></span>
+      </th>
+      <td frCell *frCellDef="let deployment">{{ deployment.region }}</td>
+    </ng-container>
+
+    <ng-container frColumnDef="cost">
+      <th frHeaderCell frTableNumeric *frHeaderCellDef>Monthly</th>
+      <td frCell frTableNumeric *frCellDef="let deployment">{{ deployment.cost | currency }}</td>
+    </ng-container>
+
+    <tr frHeaderRow *frHeaderRowDef="columns"></tr>
+    <tr frRow *frRowDef="let row; columns: columns"></tr>
+  </table>
+</div>`;
+
 const tokens = `--frame-table-bg: var(--frame-surface);
 --frame-table-color: var(--frame-foreground);
 --frame-table-border: var(--frame-border);
@@ -468,6 +566,45 @@ export const TABLE_DOC: ComponentDoc = {
           language: 'html',
           code: basicHtml,
         },
+      ],
+    },
+    {
+      id: 'sorting',
+      title: 'Sorting',
+      description: 'Click a header for ascending, descending, and the original order. Works with rows in the browser or on your server.',
+      preview: {
+        component: DocsTableFeaturesPreviewComponent,
+        inputs: { mode: 'sorting' },
+      },
+      code: [
+        { language: 'ts', code: sortingTs },
+        { language: 'html', code: sortingHtml },
+      ],
+    },
+    {
+      id: 'selection',
+      title: 'Row selection',
+      description: 'Checkboxes for single rows and for all rows on screen. The selection is a plain list of your row keys.',
+      preview: {
+        component: DocsTableFeaturesPreviewComponent,
+        inputs: { mode: 'selection' },
+      },
+      code: [
+        { language: 'ts', code: selectionTs },
+        { language: 'html', code: selectionHtml },
+      ],
+    },
+    {
+      id: 'resizing',
+      title: 'Resizable columns',
+      description: 'Drag the line at the end of a header, or focus it and use the arrow keys.',
+      preview: {
+        component: DocsTableFeaturesPreviewComponent,
+        inputs: { mode: 'resizing' },
+      },
+      code: [
+        { language: 'ts', code: resizingTs },
+        { language: 'html', code: resizingHtml },
       ],
     },
     {

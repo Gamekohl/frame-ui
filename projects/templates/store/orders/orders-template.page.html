@@ -296,12 +296,12 @@
                 </div>
               </div>
 
-              @if (selection.hasValue()) {
+              @if (selected().length > 0) {
                 <div
                   class="flex flex-col gap-3 border border-border bg-muted p-3 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <p class="m-0 text-sm font-semibold text-foreground">
-                    {{ selection.selected.length }} selected
+                    {{ selected().length }} selected
                   </p>
                   <div class="flex flex-wrap gap-2">
                     <button
@@ -325,31 +325,29 @@
 
             @if (filteredOrders().length > 0) {
               <div frTableContainer class="overflow-x-auto border border-border">
-                <table frTable [dataSource]="filteredOrders()">
+                <table
+                  frTable
+                  frTableSort
+                  [(sort)]="sort"
+                  [frTableSelection]="visibleOrderIds()"
+                  [(selected)]="selected"
+                  [dataSource]="sortedOrders()"
+                >
                   <ng-container frColumnDef="select">
                     <th frHeaderCell *frHeaderCellDef class="w-10">
-                      <input
-                        frCheckbox
-                        type="checkbox"
-                        aria-label="Select visible orders"
-                        [checked]="allVisibleSelected()"
-                        [indeterminate]="headerSelectionIndeterminate()"
-                        (change)="toggleAllVisible()"
-                      />
+                      <input type="checkbox" frTableSelectAll />
                     </th>
                     <td frCell *frCellDef="let order">
                       <input
-                        frCheckbox
                         type="checkbox"
-                        [attr.aria-label]="'Select ' + order.id"
-                        [checked]="selection.isSelected(order.id)"
-                        (change)="selection.toggle(order.id)"
+                        [frTableSelectRow]="order.id"
+                        [aria-label]="'Select ' + order.id"
                       />
                     </td>
                   </ng-container>
 
                   <ng-container frColumnDef="order">
-                    <th frHeaderCell *frHeaderCellDef>Order</th>
+                    <th frHeaderCell frSortHeader="id" *frHeaderCellDef>Order</th>
                     <td frCell *frCellDef="let order">
                       <button
                         type="button"
@@ -365,7 +363,7 @@
                   </ng-container>
 
                   <ng-container frColumnDef="customer">
-                    <th frHeaderCell *frHeaderCellDef>Customer</th>
+                    <th frHeaderCell frSortHeader="customer" *frHeaderCellDef>Customer</th>
                     <td frCell *frCellDef="let order">
                       <div class="flex min-w-48 items-center gap-2">
                         <span frAvatar size="sm"
@@ -384,19 +382,19 @@
                   </ng-container>
 
                   <ng-container frColumnDef="channel">
-                    <th frHeaderCell *frHeaderCellDef>Channel</th>
+                    <th frHeaderCell frSortHeader="channel" *frHeaderCellDef>Channel</th>
                     <td frCell *frCellDef="let order" frTableMuted>{{ order.channel }}</td>
                   </ng-container>
 
                   <ng-container frColumnDef="total">
-                    <th frHeaderCell frTableNumeric *frHeaderCellDef>Total</th>
+                    <th frHeaderCell frTableNumeric frSortHeader="total" *frHeaderCellDef>Total</th>
                     <td frCell frTableNumeric *frCellDef="let order">
                       <strong>{{ orderTotal(order.total) }}</strong>
                     </td>
                   </ng-container>
 
                   <ng-container frColumnDef="payment">
-                    <th frHeaderCell *frHeaderCellDef>Payment</th>
+                    <th frHeaderCell frSortHeader="payment" *frHeaderCellDef>Payment</th>
                     <td frCell *frCellDef="let order">
                       <span frBadge [variant]="paymentVariant(order.payment)">{{
                         order.payment
@@ -405,7 +403,7 @@
                   </ng-container>
 
                   <ng-container frColumnDef="fulfillment">
-                    <th frHeaderCell *frHeaderCellDef>Fulfillment</th>
+                    <th frHeaderCell frSortHeader="status" *frHeaderCellDef>Fulfillment</th>
                     <td frCell *frCellDef="let order">
                       <span frBadge [variant]="statusVariant(order.status)">{{
                         order.status

@@ -556,7 +556,7 @@
                 />
               </div>
 
-              @if (selection.hasValue()) {
+              @if (selected().length > 0) {
                 <section frCollapsible class="border border-border bg-muted p-3">
                   <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <button
@@ -564,7 +564,7 @@
                       type="button"
                       class="flex items-center gap-2 text-left text-sm font-semibold text-foreground"
                     >
-                      <span>{{ selection.selected.length }} selected</span>
+                      <span>{{ selected().length }} selected</span>
                       <ng-icon name="tablerChevronDown" size="16" />
                     </button>
                     <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -591,31 +591,29 @@
               <div class="min-w-0">
                 @if (viewMode() === 'table') {
                   <div frTableContainer class="overflow-x-auto border border-border">
-                    <table frTable [dataSource]="displayedProducts()">
+                    <table
+                      frTable
+                      frTableSort
+                      [(sort)]="sort"
+                      [frTableSelection]="visibleProductIds()"
+                      [(selected)]="selected"
+                      [dataSource]="sortedProducts()"
+                    >
                       <ng-container frColumnDef="select">
                         <th frHeaderCell *frHeaderCellDef class="w-10">
-                          <input
-                            frCheckbox
-                            type="checkbox"
-                            aria-label="Select visible products"
-                            [checked]="allVisibleSelected()"
-                            [indeterminate]="headerSelectionIndeterminate()"
-                            (change)="toggleAllVisible()"
-                          />
+                          <input type="checkbox" frTableSelectAll />
                         </th>
                         <td frCell *frCellDef="let product" class="w-10">
                           <input
-                            frCheckbox
                             type="checkbox"
-                            aria-label="Select product"
-                            [checked]="selection.isSelected(product.id)"
-                            (change)="selection.toggle(product.id)"
+                            [frTableSelectRow]="product.id"
+                            [aria-label]="'Select ' + product.name"
                           />
                         </td>
                       </ng-container>
 
                       <ng-container frColumnDef="product">
-                        <th frHeaderCell *frHeaderCellDef>Product</th>
+                        <th frHeaderCell frSortHeader="name" *frHeaderCellDef>Product</th>
                         <td frCell *frCellDef="let product">
                           <button
                             type="button"
@@ -661,22 +659,22 @@
                       </ng-container>
 
                       <ng-container frColumnDef="sku">
-                        <th frHeaderCell *frHeaderCellDef>SKU</th>
+                        <th frHeaderCell frSortHeader="sku" *frHeaderCellDef>SKU</th>
                         <td frCell *frCellDef="let product" frTableMuted>{{ product.sku }}</td>
                       </ng-container>
 
                       <ng-container frColumnDef="category">
-                        <th frHeaderCell *frHeaderCellDef>Category</th>
+                        <th frHeaderCell frSortHeader="category" *frHeaderCellDef>Category</th>
                         <td frCell *frCellDef="let product">{{ product.category }}</td>
                       </ng-container>
 
                       <ng-container frColumnDef="price">
-                        <th frHeaderCell *frHeaderCellDef>Price</th>
+                        <th frHeaderCell frSortHeader="price" *frHeaderCellDef>Price</th>
                         <td frCell *frCellDef="let product">{{ currency(product.price) }}</td>
                       </ng-container>
 
                       <ng-container frColumnDef="stock">
-                        <th frHeaderCell *frHeaderCellDef>Stock</th>
+                        <th frHeaderCell frSortHeader="stock" *frHeaderCellDef>Stock</th>
                         <td frCell *frCellDef="let product">
                           <div class="grid gap-1">
                             <span frBadge [variant]="stockVariant(product)">
@@ -692,7 +690,7 @@
                       </ng-container>
 
                       <ng-container frColumnDef="status">
-                        <th frHeaderCell *frHeaderCellDef>Status</th>
+                        <th frHeaderCell frSortHeader="status" *frHeaderCellDef>Status</th>
                         <td frCell *frCellDef="let product">
                           <span frBadge [variant]="statusVariant(product.status)">{{
                             product.status
@@ -701,7 +699,7 @@
                       </ng-container>
 
                       <ng-container frColumnDef="visibility">
-                        <th frHeaderCell *frHeaderCellDef>Visibility</th>
+                        <th frHeaderCell frSortHeader="visibility" *frHeaderCellDef>Visibility</th>
                         <td frCell *frCellDef="let product" frTableMuted>
                           {{ product.visibility }}
                         </td>
@@ -801,7 +799,11 @@
                     </table>
                   </div>
                 } @else if (viewMode() === 'grid') {
-                  <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                  <div
+                    class="grid gap-3 md:grid-cols-2 xl:grid-cols-3"
+                    [frTableSelection]="visibleProductIds()"
+                    [(selected)]="selected"
+                  >
                     @for (product of displayedProducts(); track product.id) {
                       <article
                         class="grid gap-4 border border-border bg-background p-4"
@@ -819,11 +821,9 @@
                             <span class="text-xs text-muted-foreground">{{ product.sku }}</span>
                           </button>
                           <input
-                            frCheckbox
                             type="checkbox"
-                            aria-label="Select product"
-                            [checked]="selection.isSelected(product.id)"
-                            (change)="selection.toggle(product.id)"
+                            [frTableSelectRow]="product.id"
+                            [aria-label]="'Select ' + product.name"
                           />
                         </div>
                         <div class="grid gap-2 text-sm text-muted-foreground">
