@@ -166,6 +166,8 @@ describe('FrTooltipDirective', () => {
 
     const trigger = fixture.nativeElement.querySelector('button') as HTMLElement;
 
+    // Without a key press, a click from an earlier test makes :focus-visible false.
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
     trigger.focus();
     fixture.detectChanges();
     await wait(0);
