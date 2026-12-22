@@ -280,4 +280,46 @@ describe('FrDatePicker', () => {
 
     expect(event.defaultPrevented).toBe(false);
   });
+
+  it.each([
+    ['de-DE', '01.02.2026', [2026, 1, 1]],
+    ['de-DE', '24.12.26', [2026, 11, 24]],
+    ['de-DE', '24. Dezember 2026', [2026, 11, 24]],
+    ['de-DE', '24. Dez. 2026', [2026, 11, 24]],
+    ['de-DE', '2026-02-01', [2026, 1, 1]],
+    ['de-DE', '31.02.2026', null],
+    ['de-DE', '12.2026', null],
+    ['en-GB', '01/02/2026', [2026, 1, 1]],
+    ['en-US', '01/02/2026', [2026, 0, 2]],
+    ['en-US', 'Dec 24, 2026', [2026, 11, 24]],
+    ['fr-FR', '24 déc. 2026', [2026, 11, 24]],
+    ['ja-JP', '2026/12/24', [2026, 11, 24]],
+    ['zh-CN', '2026年12月24日', [2026, 11, 24]],
+  ] as const)('reads typed dates the way %s writes them: %s', (locale, text, expected) => {
+    const fixture = TestBed.createComponent(FrDatePicker);
+    fixture.componentRef.setInput('locale', locale);
+    fixture.detectChanges();
+
+    fixture.componentInstance.commitInput(text);
+
+    const [year, month, day] = expected ?? [];
+    expect(fixture.componentInstance.value()).toEqual(expected ? new Date(year!, month!, day!) : null);
+  });
+
+  it('reads back what it displays, for every month', () => {
+    for (const locale of ['de-DE', 'en-US', 'en-GB', 'fr-FR', 'es-ES', 'pl-PL', 'ru-RU', 'pt-BR', 'nl-NL', 'ja-JP']) {
+      const fixture = TestBed.createComponent(FrDatePicker);
+      fixture.componentRef.setInput('locale', locale);
+
+      for (let month = 0; month < 12; month++) {
+        const date = new Date(2026, month, 9);
+        fixture.componentInstance.value.set(date);
+        const text = fixture.componentInstance.displayValue();
+        fixture.componentInstance.value.set(null);
+        fixture.componentInstance.commitInput(text);
+
+        expect(fixture.componentInstance.value(), `${locale}: ${text}`).toEqual(date);
+      }
+    }
+  });
 });

@@ -247,7 +247,7 @@ export const DATE_PICKER_DOC: ComponentDoc = {
     {
       id: 'input',
       title: 'Input',
-      description: 'Set `editable` when users should be able to type a date as well as pick it from the calendar.',
+      description: 'Set `editable` when users should be able to type a date as well as pick it from the calendar. Typed dates follow the order of the locale: 03/04/2026 is the 4th of March in en-US and the 3rd of April in en-GB.',
       preview: {
         component: DocsDatePickerPreviewComponent,
         inputs: { config: { mode: 'input' } },

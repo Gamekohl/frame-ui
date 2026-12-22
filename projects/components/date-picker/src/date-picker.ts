@@ -514,21 +514,71 @@ function defaultFormatter(value: FrDatePickerValue, locale: string): string {
   return value.from ? formatter.format(value.from) : '';
 }
 
-function defaultParser(value: string): FrDatePickerValue | undefined {
+/** Reads ISO dates, numbers in the order of the locale, and month names. */
+function defaultParser(value: string, locale: string): FrDatePickerValue | undefined {
   const trimmed = value.trim();
 
   if (!trimmed) {
     return null;
   }
 
-  const isoDate = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+  const numbers: string[] = trimmed.match(/\d+/g) ?? [];
+  const words: string[] = trimmed.toLocaleLowerCase(locale).match(/\p{L}+/gu) ?? [];
+  const month = monthNames(locale).findIndex((names) => names.some((name) => words.includes(name)));
 
-  if (isoDate) {
-    return new Date(Number(isoDate[1]), Number(isoDate[2]) - 1, Number(isoDate[3]));
+  if (month >= 0 && numbers.length === 2) {
+    const [day, year] = numbers[0].length === 4 ? [numbers[1], numbers[0]] : numbers;
+    return createDate(year, month + 1, day);
+  }
+
+  if (month < 0 && numbers.length === 3) {
+    const order = numbers[0].length === 4 ? ['year', 'month', 'day'] : dateOrder(locale);
+    const part = (type: string) => numbers[order.indexOf(type)];
+
+    return createDate(part('year'), Number(part('month')), part('day'));
+  }
+
+  // `Date` reads plain numbers the American way, whatever the locale is.
+  if (words.length === 0) {
+    return undefined;
   }
 
   const parsed = new Date(trimmed);
   return Number.isNaN(parsed.getTime()) ? undefined : parsed;
+}
+
+function dateOrder(locale: string): string[] {
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'short' })
+    .formatToParts(new Date(2026, 0, 2))
+    .map((part) => part.type)
+    .filter((type) => type === 'day' || type === 'month' || type === 'year');
+}
+
+function monthNames(locale: string): string[][] {
+  const formats = [
+    new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }),
+    new Intl.DateTimeFormat(locale, { dateStyle: 'long' }),
+    new Intl.DateTimeFormat(locale, { month: 'short' }),
+  ];
+
+  return Array.from({ length: 12 }, (_, month) =>
+    formats.flatMap((format) =>
+      format
+        .formatToParts(new Date(2026, month, 1))
+        .filter((part) => part.type === 'month' && !/\d/.test(part.value))
+        .flatMap((part) => part.value.toLocaleLowerCase(locale).match(/\p{L}+/gu) ?? []),
+    ),
+  );
+}
+
+/** Undefined for days that do not exist, which `Date` would silently move to the next month. */
+function createDate(yearText: string, month: number, dayText: string): Date | undefined {
+  const day = Number(dayText);
+  // Same rule browsers use for two digits: 49 is 2049, 50 is 1950.
+  const year = Number(yearText) + (yearText.length > 2 ? 0 : Number(yearText) < 50 ? 2000 : 1900);
+  const date = new Date(year, month - 1, day);
+
+  return date.getMonth() === month - 1 && date.getDate() === day ? date : undefined;
 }
 
 function isRange(value: unknown): value is FrCalendarDateRange {

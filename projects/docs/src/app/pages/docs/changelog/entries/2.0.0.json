@@ -131,6 +131,11 @@
       ]
     },
     {
+      "title": "Typed dates follow the locale",
+      "kind": "Changed",
+      "description": "The editable date picker reads 03/04/2026 in the order of the locale and understands its month names. Before, the browser guessed, usually with the month first. Dates that do not exist, such as February 30, are rejected."
+    },
+    {
       "title": "Overlays work inside each other",
       "kind": "Changed",
       "description": "Escape closes only the innermost select, menu, combobox, date picker, or popover instead of the modal around it. Menu items can open modals and sheets, popovers take and return focus, and toasts stay visible above modals."
