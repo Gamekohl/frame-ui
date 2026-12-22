@@ -25,6 +25,10 @@ export default [
         loadComponent: () => import('./installation/installation').then((m) => m.Installation),
       },
       {
+        path: 'cli',
+        loadComponent: () => import('./cli/cli').then((m) => m.CliPage),
+      },
+      {
         path: 'theming',
         loadComponent: () => import('./theming/theming').then((m) => m.Theming),
       },

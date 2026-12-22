@@ -1,0 +1,174 @@
+<div class="docs-page">
+  <article class="docs-article">
+    <header>
+      <h1 class="docs-title">CLI</h1>
+      <p class="docs-lead">
+        The FrameUI CLI sets up your Angular app and writes the code you would otherwise type by
+        hand: finished screens, forms, tables, and modals. The code lands in your project and is
+        yours to change.
+      </p>
+    </header>
+
+    <section id="installation">
+      <h2>Installation</h2>
+      <p>
+        You do not have to install anything. <code>npx</code> downloads the CLI and runs it in the
+        folder with your <code>angular.json</code>. It needs Angular 22 and Node.js 22 or newer.
+      </p>
+
+      <docs-code-block [code]="npxCode" language="bash" title="Terminal" rounded />
+
+      <p>
+        Install it in the project to pin the version for your team and to use the short name
+        <code>frame</code>. The examples on this page use the short name. Without the install, write
+        <code>npx &#64;frame-ui-ng/cli</code> instead of <code>npx frame</code>.
+      </p>
+
+      <docs-code-block [code]="installCode" language="bash" title="Terminal" rounded />
+    </section>
+
+    <section id="commands">
+      <h2>Commands</h2>
+      <dl class="docs-defs">
+        @for (command of commands; track command.id) {
+          <div>
+            <dt>
+              <a class="underline" [routerLink]="[]" [fragment]="command.id">{{ command.id }}</a>
+            </dt>
+            <dd>{{ command.description }}</dd>
+          </div>
+        }
+      </dl>
+    </section>
+
+    <section id="init">
+      <h2>init: set up an app</h2>
+      <p>
+        Installs the packages, registers <code>provideFrameUI()</code>, loads the styles, and
+        connects the Tailwind colors if the app uses Tailwind CSS 4. It works with standalone and
+        NgModule apps, CSS and Sass. You see every change and confirm it before anything is written,
+        and you can run the command again at any time.
+      </p>
+
+      <docs-code-block [code]="initCode" language="bash" title="Terminal" rounded />
+      <docs-code-block [code]="initOutput" language="text" title="Output of --dry-run" rounded />
+    </section>
+
+    <section id="add">
+      <h2>add: copy finished screens</h2>
+      <p>
+        Copies <a class="underline" routerLink="/blocks/authentication">blocks</a> such as a login
+        page into the app and prints the route for each one. Without a name, it lists all blocks.
+        Blocks use Tailwind CSS for their layout.
+      </p>
+
+      <docs-code-block [code]="addCode" language="bash" title="Terminal" rounded />
+      <docs-code-block [code]="addOutput" language="text" title="Output" rounded />
+    </section>
+
+    <section id="generate">
+      <h2>generate: forms, tables, and modals</h2>
+      <p>
+        Writes typed, accessible components from a list of fields. Folders in front of the name are
+        kept, like with <code>ng generate</code>.
+      </p>
+
+      <docs-code-block [code]="generateCode" language="bash" title="Terminal" rounded />
+
+      <dl class="docs-defs">
+        <div>
+          <dt>form</dt>
+          <dd>Reactive form with labels, errors, a typed submitted output, and an edit mode.</dd>
+        </div>
+        <div>
+          <dt>table</dt>
+          <dd>Search, sorting, pagination, and an empty state.</dd>
+        </div>
+        <div>
+          <dt>modal</dt>
+          <dd>The form in a modal that you open with one typed function.</dd>
+        </div>
+      </dl>
+
+      <p>
+        Used together, the table shows the records and the modal creates new ones. With the same
+        fields, the saved value fits straight into the table:
+      </p>
+
+      <docs-code-block [code]="customersCode" language="ts" title="customers.ts" rounded />
+    </section>
+
+    <section id="fields">
+      <h2>Fields</h2>
+      <p>
+        Write each field as <code>name:type</code> and separate fields with commas. Without a type
+        it is a text field. Fields are required unless <code>:optional</code> follows, and a select
+        lists its options separated by <code>/</code>.
+      </p>
+
+      <docs-code-block [code]="fieldsCode" language="bash" title="Terminal" rounded />
+
+      <p>
+        Types: <code>text</code>, <code>email</code>, <code>password</code>, <code>url</code>,
+        <code>tel</code>, <code>number</code>, <code>textarea</code>, <code>select</code>,
+        <code>checkbox</code>, <code>switch</code>, and <code>date</code>.
+      </p>
+    </section>
+
+    <section id="styles">
+      <h2>styles: load only the CSS you use</h2>
+      <p>
+        Replaces the full stylesheet with a <code>frame-ui.css</code> that holds just the components
+        your app imports. <code>add</code>, <code>generate</code>, and <code>doctor --fix</code>
+        keep the file up to date. For components you import yourself, run it before every build:
+      </p>
+
+      <docs-code-block [code]="stylesCode" language="bash" title="Terminal" rounded />
+      <docs-code-block [code]="prebuildCode" language="json" title="package.json" rounded />
+    </section>
+
+    <section id="info">
+      <h2>info: look up a component</h2>
+      <p>
+        Shows the import, selectors, inputs, and outputs of a component, read from the version you
+        have installed. Without a name, it lists all components.
+      </p>
+
+      <docs-code-block [code]="infoCode" language="bash" title="Terminal" rounded />
+      <docs-code-block [code]="infoOutput" language="text" title="Output" rounded />
+    </section>
+
+    <section id="doctor">
+      <h2>doctor: find mistakes</h2>
+      <p>
+        Checks versions, provider, and styles, and finds templates that use a FrameUI directive
+        without importing it. Angular does not report those: the button just stays unstyled. It also
+        finds CSS variables from FrameUI 1 that were renamed or removed.
+      </p>
+
+      <docs-code-block [code]="doctorCode" language="bash" title="Terminal" rounded />
+      <docs-code-block [code]="doctorOutput" language="text" title="Output" rounded />
+
+      <p>
+        <code>--fix</code> adds missing setup and imports and renames old variables. Without it, the
+        command ends with an error when it finds a problem, so it can guard your CI builds.
+      </p>
+    </section>
+
+    <section id="options">
+      <h2>Options</h2>
+      <dl class="docs-defs">
+        @for (option of options; track option.name) {
+          <div>
+            <dt>
+              <code>{{ option.name }}</code>
+            </dt>
+            <dd>{{ option.description }}</dd>
+          </div>
+        }
+      </dl>
+    </section>
+  </article>
+
+  <docs-toc [items]="toc" />
+</div>

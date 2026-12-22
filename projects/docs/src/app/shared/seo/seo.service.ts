@@ -219,8 +219,8 @@ export class SeoService {
       return 'Docs';
     }
 
-    if (segment === 'mcp') {
-      return 'MCP';
+    if (segment === 'cli' || segment === 'mcp') {
+      return segment.toUpperCase();
     }
 
     return segment

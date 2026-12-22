@@ -6,6 +6,8 @@ Sets up FrameUI in an Angular 22 app and writes the code you would otherwise typ
 npx @frame-ui-ng/cli init
 ```
 
+The full guide with examples is on [frame-ui.com/docs/cli](https://frame-ui.com/docs/cli).
+
 Install it in the project to use the short name `frame`:
 
 ```sh

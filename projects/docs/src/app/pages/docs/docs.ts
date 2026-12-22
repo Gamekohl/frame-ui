@@ -20,6 +20,7 @@ export class DocsComponent {
   protected readonly start = [
     { label: 'Overview', path: '/docs/overview' },
     { label: 'Installation', path: '/docs/installation' },
+    { label: 'CLI', path: '/docs/cli' },
     { label: 'Theming', path: '/docs/theming' },
     { label: 'Theme tokens', path: '/docs/theme-tokens' },
     { label: 'Corner handles', path: '/docs/utilities/corner-handles' },

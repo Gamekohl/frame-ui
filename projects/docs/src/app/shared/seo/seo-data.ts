@@ -48,6 +48,12 @@ const STATIC_ROUTES = {
       'Install FrameUI packages and configure styles, providers, and imports in an Angular application.',
     path: '/docs/installation',
   },
+  '/docs/cli': {
+    title: `Angular CLI Tool for Setup, Blocks, and Forms | ${SITE_NAME}`,
+    description:
+      'Set up FrameUI in an Angular app, copy finished screens, generate typed forms, tables, and modals, and find missing imports from the command line.',
+    path: '/docs/cli',
+  },
   '/docs/theming': {
     title: `Theming Angular Components with CSS Variables | ${SITE_NAME}`,
     description:
