@@ -211,7 +211,7 @@ export const TOAST_DOC: ComponentDoc = {
     {
       id: 'basic',
       title: 'Basic',
-      description: 'Trigger a short notification from any component that can inject the service.',
+      description: 'Trigger a short notification from any component that can inject the service. It waits while the pointer or the keyboard focus is on it.',
       preview: {
         component: DocsToastPreviewComponent,
         inputs: {

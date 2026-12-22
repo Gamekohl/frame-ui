@@ -90,7 +90,7 @@ describe('FrToast', () => {
     expect(fixture.nativeElement.querySelector('.frame-toast__description').textContent).toContain(
       'local version',
     );
-    expect(fixture.nativeElement.querySelector('.frame-toast__close')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.frame-toast__close')).not.toBeNull();
 
     fixture.nativeElement.querySelector('.frame-toast__action').click();
     vi.advanceTimersByTime(180);
@@ -164,5 +164,39 @@ describe('FrToast', () => {
 
     service.dismissAll();
     expect(service.toasts()).toEqual([]);
+  });
+
+  it('stays while the pointer or focus is on it and can be closed next to an action', () => {
+    vi.useFakeTimers();
+    const fixture = TestBed.createComponent(ToastHostComponent);
+    const viewport = fixture.nativeElement.querySelector('.frame-toast-viewport') as HTMLElement;
+    document.body.append(fixture.nativeElement);
+
+    service.show('Archived', { duration: 250, action: { label: 'Undo' } });
+    fixture.detectChanges();
+    const close = viewport.querySelector('.frame-toast__close') as HTMLButtonElement;
+
+    viewport.dispatchEvent(new MouseEvent('mouseenter'));
+    vi.advanceTimersByTime(5000);
+    expect(service.toasts()[0].state).toBe('visible');
+
+    viewport.dispatchEvent(new MouseEvent('mouseleave'));
+    vi.advanceTimersByTime(249);
+    expect(service.toasts()[0].state).toBe('visible');
+
+    close.focus();
+    vi.advanceTimersByTime(5000);
+    expect(service.toasts()[0].state).toBe('visible');
+
+    close.click();
+    vi.advanceTimersByTime(180);
+    fixture.detectChanges();
+    expect(service.toasts()).toEqual([]);
+
+    // The focused toast is gone, so the next one runs on time again.
+    service.show('Next', { duration: 250 });
+    vi.advanceTimersByTime(250);
+    expect(service.toasts()[0].state).toBe('dismissing');
+    fixture.nativeElement.remove();
   });
 });

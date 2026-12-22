@@ -24,6 +24,10 @@ import { FR_TOAST_POSITIONS, FrToastPosition, FrToastRecord } from './toast.type
     '[attr.popover]': 'strategy() === "fixed" ? "manual" : null',
     '[attr.aria-live]': 'politeness()',
     '[attr.aria-label]': 'label()',
+    '(mouseenter)': 'toast.pause()',
+    '(focusin)': 'toast.pause()',
+    '(mouseleave)': 'resumeWhenLeft()',
+    '(focusout)': 'resumeWhenLeft()',
   },
   imports: [NgTemplateOutlet, FrSpinner],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -83,7 +87,7 @@ import { FR_TOAST_POSITIONS, FrToastPosition, FrToastRecord } from './toast.type
                 </button>
               }
 
-              @if (toast.dismissible && !toast.action) {
+              @if (toast.dismissible) {
                 <button
                   class="frame-toast__close"
                   type="button"
@@ -106,7 +110,8 @@ import { FR_TOAST_POSITIONS, FrToastPosition, FrToastRecord } from './toast.type
   `,
 })
 export class FrToastViewport {
-  private readonly toast = inject(FrToastService);
+  protected readonly toast = inject(FrToastService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   readonly strategy = input<'fixed' | 'inline'>('fixed');
   readonly label = input('Notifications');
@@ -127,11 +132,14 @@ export class FrToastViewport {
   });
 
   constructor() {
-    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const host = this.host;
 
     // Modals live in the browser's top layer, which no z-index can beat, so toasts join it on top.
     afterRenderEffect(() => {
       const count = this.toast.toasts().length;
+
+      // Removing the toast under the pointer or focus fires no leave event.
+      this.resumeWhenLeft();
 
       if (this.strategy() !== 'fixed' || typeof host.showPopover !== 'function') {
         return;
@@ -147,6 +155,12 @@ export class FrToastViewport {
         host.showPopover();
       }
     });
+  }
+
+  protected resumeWhenLeft(): void {
+    if (!this.host.matches(':hover') && !this.host.contains(this.host.ownerDocument.activeElement)) {
+      this.toast.resume();
+    }
   }
 
   protected dismiss(id: string): void {
