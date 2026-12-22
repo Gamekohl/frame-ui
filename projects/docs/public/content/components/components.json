@@ -199,7 +199,7 @@
     "slug": "navigation-menu",
     "name": "Navigation Menu",
     "status": "Stable",
-    "summary": "Website navigation primitive with dropdown-backed panels, rich links, indicators, viewport styling, direct links, and RTL support.",
+    "summary": "Mega menu for site navigation with links, multi-column panels that size themselves, hover, touch, keyboard, and RTL support.",
     "category": "Navigation"
   },
   {

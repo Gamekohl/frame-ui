@@ -121,7 +121,7 @@
   .frame-virtual-scroll__list,
   .frame-combobox__panel,
   .frame-dropdown-menu__content,
-  .frame-navigation-menu__viewport,
+  .frame-navigation-menu__panel,
   .frame-select__content
 )::before,
 .frame-corner-handles.frame-tabs__list[data-variant='line']::before,
@@ -135,7 +135,7 @@
   .frame-virtual-scroll__viewport,
   .frame-virtual-scroll__list,
   .frame-combobox__panel,
-  .frame-navigation-menu__viewport
+  .frame-navigation-menu__panel
 ) {
   --frame-corner-handle-offset: var(--frame-corner-handle-inset, 0px);
   --frame-corner-handle-active-size: var(--frame-corner-handle-size, var(--frame-frame-tick-size, 0.375rem));
@@ -165,7 +165,7 @@
     .frame-virtual-scroll__viewport,
     .frame-virtual-scroll__list,
     .frame-combobox__panel,
-    .frame-navigation-menu__viewport
+    .frame-navigation-menu__panel
   ) {
   background-image: none;
 }
@@ -176,7 +176,7 @@
   .frame-virtual-scroll__viewport,
   .frame-virtual-scroll__list,
   .frame-combobox__panel,
-  .frame-navigation-menu__viewport
+  .frame-navigation-menu__panel
 )[data-frame-corner-handles='false'] {
   background-image: none;
 }
@@ -187,7 +187,7 @@
   .frame-dropdown-menu__content,
   .frame-hover-card__content,
   .frame-modal__panel,
-  .frame-navigation-menu__viewport,
+  .frame-navigation-menu__panel,
   .frame-popover__content,
   .frame-sheet__panel,
   .frame-toast,
@@ -202,7 +202,7 @@
   .frame-dropdown-menu__content,
   .frame-hover-card__content,
   .frame-modal__panel,
-  .frame-navigation-menu__viewport,
+  .frame-navigation-menu__panel,
   .frame-popover__content,
   .frame-sheet__panel,
   .frame-toast

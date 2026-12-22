@@ -17,7 +17,6 @@ import {
   FrCommandDialog,
   FrCommandDialogRef,
   FrCommandService,
-  FrCornerHandles,
   FrIconButton,
 } from '@frame-ui-ng/components';
 import { FrCommandModule } from '@frame-ui-ng/components/command';
@@ -63,7 +62,6 @@ import {
     FrTooltipModule,
     NgOptimizedImage,
     FrSeparator,
-    FrCornerHandles,
   ],
   templateUrl: './docs-header.component.html',
   host: {

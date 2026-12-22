@@ -29,7 +29,7 @@
     {
       "title": "A quarter of the CSS variables",
       "kind": "Breaking",
-      "description": "Components now have 289 variables instead of 1,063, and all follow one pattern: --frame-button-bg, not --frame-button-root-bg. The theme needs 48 tokens instead of 70. Variables can be set on any element and reach the components inside it. The CLI renames yours and lists the ones that are gone.",
+      "description": "Components now have 291 variables instead of 1,063, and all follow one pattern: --frame-button-bg, not --frame-button-root-bg. The theme needs 48 tokens instead of 70. Variables can be set on any element and reach the components inside it. The CLI renames yours and lists the ones that are gone.",
       "code": [
         {
           "title": "Rename variables",
@@ -110,6 +110,18 @@
           "title": "Status classes for signal forms",
           "language": "ts",
           "code": "import { provideSignalFormsConfig } from '@angular/forms/signals';\nimport { NG_STATUS_CLASSES } from '@angular/forms/signals/compat';\n\nprovideSignalFormsConfig({ classes: NG_STATUS_CLASSES });"
+        }
+      ]
+    },
+    {
+      "title": "Navigation menu is a mega menu",
+      "kind": "Breaking",
+      "description": "Three directives replace fourteen: frNavigationMenu, frNavigationMenuTrigger, and frNavigationMenuLink. Each trigger points at a plain ng-template, and every section inside it becomes a column. The panel sets its own width, and triggers draw their own arrow. Remove the list, item, content, panel, grid, feature, title, description, separator, indicator, and viewport directives.",
+      "code": [
+        {
+          "title": "New markup",
+          "language": "html",
+          "code": "<nav frNavigationMenu aria-label=\"Main\">\n  <button [frNavigationMenuTrigger]=\"products\">Products</button>\n  <a frNavigationMenuLink routerLink=\"/pricing\">Pricing</a>\n\n  <ng-template #products>\n    <section>\n      <h3>Platform</h3>\n      <a frNavigationMenuLink routerLink=\"/hosting\">\n        Hosting <small>Fast and close to your users.</small>\n      </a>\n    </section>\n  </ng-template>\n</nav>"
         }
       ]
     },

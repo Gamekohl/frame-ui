@@ -287,7 +287,7 @@ const COMPONENTS = {
   'navigation-menu': {
     name: 'Navigation Menu',
     summary:
-      'Website navigation primitive with dropdown-backed panels, rich links, indicators, viewport styling, direct links, and RTL support.',
+      'Mega menu for site navigation with links, multi-column panels that size themselves, hover, touch, keyboard, and RTL support.',
   },
   pagination: {
     name: 'Pagination',

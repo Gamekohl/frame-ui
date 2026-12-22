@@ -1,124 +1,166 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
+import { Component, signal } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import {
-  FrNavigationLinkSeparator,
-  FrNavigationMenu,
-  FrNavigationMenuContent,
-  FrNavigationMenuFeature,
-  FrNavigationMenuGrid,
-  FrNavigationMenuIndicator,
-  FrNavigationMenuItem,
-  FrNavigationMenuLink,
-  FrNavigationMenuLinkDescription,
-  FrNavigationMenuLinkTitle,
-  FrNavigationMenuList,
-  FrNavigationMenuPanel,
-  FrNavigationMenuTrigger,
-  FrNavigationMenuViewport,
-} from '../navigation-menu';
+import { FrNavigationMenuModule } from '../../navigation-menu.module';
 
 @Component({
-  imports: [
-    FrNavigationMenu,
-    FrNavigationLinkSeparator,
-    FrNavigationMenuContent,
-    FrNavigationMenuFeature,
-    FrNavigationMenuGrid,
-    FrNavigationMenuIndicator,
-    FrNavigationMenuItem,
-    FrNavigationMenuLink,
-    FrNavigationMenuLinkDescription,
-    FrNavigationMenuLinkTitle,
-    FrNavigationMenuList,
-    FrNavigationMenuPanel,
-    FrNavigationMenuTrigger,
-    FrNavigationMenuViewport,
-  ],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [FrNavigationMenuModule],
   template: `
-    <nav frNavigationMenu>
-      <ul frNavigationMenuList>
-        <li frNavigationMenuItem>
-          <button [frNavigationMenuTrigger]="componentsMenu" type="button">Components</button>
+    <nav frNavigationMenu [openOnHover]="hover()">
+      @if (products()) {
+        <button id="products" [frNavigationMenuTrigger]="productsPanel">Products</button>
+      }
+      <button id="docs" [frNavigationMenuTrigger]="docsPanel">Docs</button>
+      <a frNavigationMenuLink href="#pricing">Pricing</a>
 
-          <ng-template #componentsMenu="frNavigationMenuContent" frNavigationMenuContent>
-            <div frNavigationMenuPanel>
-              <div frNavigationMenuGrid [columns]="2">
-                <a frNavigationMenuLink frNavigationMenuFeature href="/docs/components/button">
-                  <span frNavigationMenuLinkTitle>Button</span>
-                  <span frNavigationMenuLinkDescription>Action primitive.</span>
-                </a>
-              </div>
-              <a frNavigationMenuLink href="/docs/components/card">
-                <span frNavigationMenuLinkTitle>Card</span>
-                <span frNavigationMenuLinkDescription>Composable surface.</span>
-              </a>
-              <div frNavigationLinkSeparator></div>
-            </div>
-          </ng-template>
-        </li>
-        <li frNavigationMenuItem>
-          <a frNavigationMenuLink active href="/docs">Docs</a>
-        </li>
-      </ul>
-      <div frNavigationMenuIndicator></div>
-      <div frNavigationMenuViewport></div>
+      <ng-template #productsPanel>
+        <section>
+          <h3>Platform</h3>
+          <a id="button-link" frNavigationMenuLink href="#button">Button</a>
+        </section>
+      </ng-template>
+      <ng-template #docsPanel>
+        <a frNavigationMenuLink href="#intro">Introduction</a>
+      </ng-template>
     </nav>
+    <button id="outside">Outside</button>
   `,
 })
-class TestHostComponent {}
+class Host {
+  readonly hover = signal(true);
+  readonly products = signal(true);
+}
 
 describe('FrNavigationMenu', () => {
+  let fixture: ComponentFixture<Host>;
+  const nativePopover = 'showPopover' in document.body;
+
+  const get = (selector: string) => document.querySelector<HTMLElement>(selector)!;
+  const panels = () => [...document.querySelectorAll('.frame-navigation-menu__panel')];
+  const pointer = (selector: string, type: string, pointerType = 'mouse') => {
+    get(selector).dispatchEvent(
+      Object.assign(new Event(type, { bubbles: false }), { pointerType }),
+    );
+  };
+
+  beforeAll(() => {
+    if (!nativePopover) {
+      Object.assign(HTMLElement.prototype, { showPopover() {}, hidePopover() {} });
+    }
+  });
+
+  afterAll(() => {
+    if (!nativePopover) {
+      delete (HTMLElement.prototype as Partial<HTMLElement>).showPopover;
+      delete (HTMLElement.prototype as Partial<HTMLElement>).hidePopover;
+    }
+  });
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    fixture = TestBed.createComponent(Host);
+    document.body.append(fixture.nativeElement);
+    fixture.detectChanges();
+  });
+
   afterEach(() => {
-    document.body.querySelector('.cdk-overlay-container')?.remove();
+    vi.useRealTimers();
   });
 
-  it('opens navigation content through the dropdown foundation', async () => {
-    const fixture = TestBed.createComponent(TestHostComponent);
-    fixture.detectChanges();
+  it('toggles a panel on click and links it to its trigger', () => {
+    const trigger = get('#products');
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
 
-    const trigger = fixture.nativeElement.querySelector(
-      '.frame-navigation-menu__trigger',
-    ) as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
-    await fixture.whenStable();
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(trigger.getAttribute('aria-controls')).toBe(panels()[0].id);
+    // Tab order follows the DOM.
+    expect(trigger.nextElementSibling?.contains(panels()[0])).toBe(true);
 
-    const panel = document.body.querySelector(
-      '.frame-navigation-menu__content',
-    ) as HTMLElement | null;
-
-    expect(panel).not.toBeNull();
-    expect(trigger.getAttribute('data-state')).toBe('open');
+    trigger.click();
+    fixture.detectChanges();
+    expect(panels()).toHaveLength(0);
+    expect(trigger.hasAttribute('aria-controls')).toBe(false);
   });
 
-  it('adds active state and structural classes', async () => {
-    const fixture = TestBed.createComponent(TestHostComponent);
+  it('shows one panel at a time', () => {
+    get('#products').click();
+    get('#docs').click();
+
+    expect(panels().map((panel) => panel.textContent?.trim())).toEqual(['Introduction']);
+  });
+
+  it('opens on hover, stays after a click, and closes on leave only when hover opened it', () => {
+    pointer('#products', 'pointerenter');
+    vi.advanceTimersByTime(100);
+    expect(panels()).toHaveLength(1);
+
+    pointer('nav', 'pointerleave');
+    vi.advanceTimersByTime(200);
+    expect(panels()).toHaveLength(0);
+
+    pointer('#products', 'pointerenter');
+    vi.advanceTimersByTime(100);
+    get('#products').click();
+    pointer('nav', 'pointerleave');
+    vi.advanceTimersByTime(200);
+    expect(panels()).toHaveLength(1);
+  });
+
+  it('ignores hover from touch and when it is turned off', () => {
+    pointer('#products', 'pointerenter', 'touch');
+    vi.advanceTimersByTime(500);
+    expect(panels()).toHaveLength(0);
+
+    fixture.componentInstance.hover.set(false);
+    fixture.detectChanges();
+    pointer('#products', 'pointerenter');
+    vi.advanceTimersByTime(500);
+    expect(panels()).toHaveLength(0);
+  });
+
+  it('returns focus to the trigger on Escape', () => {
+    get('#products').click();
+    get('#button-link').focus();
+    get('#button-link').dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+    );
+
+    expect(panels()).toHaveLength(0);
+    expect(document.activeElement?.id).toBe('products');
+  });
+
+  it('closes on a link, an outside click, and when focus leaves', () => {
+    get('#products').click();
+    get('#button-link').click();
+    expect(panels()).toHaveLength(0);
+
+    get('#products').click();
+    get('#outside').click();
+    expect(panels()).toHaveLength(0);
+
+    get('#products').click();
+    get('#button-link').focus();
+    get('#outside').focus();
+    expect(panels()).toHaveLength(0);
+    expect(document.activeElement?.id).toBe('outside');
+  });
+
+  it('closes on browser back', () => {
+    get('#products').click();
+    window.dispatchEvent(new PopStateEvent('popstate'));
     fixture.detectChanges();
 
-    const trigger = fixture.nativeElement.querySelector(
-      '.frame-navigation-menu__trigger',
-    ) as HTMLButtonElement;
-    trigger.click();
+    expect(panels()).toHaveLength(0);
+    expect(get('#products').getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('closes when its trigger is removed', () => {
+    get('#products').click();
+    fixture.componentInstance.products.set(false);
     fixture.detectChanges();
-    await fixture.whenStable();
 
-    const activeLink = fixture.nativeElement.querySelector(
-      '[frNavigationMenuLink][data-active]',
-    ) as HTMLElement | null;
-    const panel = document.body.querySelector(
-      '.frame-navigation-menu__content',
-    ) as HTMLElement | null;
-
-    expect(fixture.nativeElement.querySelector('.frame-navigation-menu__list')).not.toBeNull();
-    expect(panel?.querySelector('.frame-navigation-menu__grid')).not.toBeNull();
-    expect(panel?.querySelector('.frame-navigation-menu__feature')).not.toBeNull();
-    expect(panel?.querySelector('.frame-navigation-menu__link-title')).not.toBeNull();
-    expect(panel?.querySelector('.frame-navigation-menu__link-description')).not.toBeNull();
-    expect(panel?.querySelector('.frame-navigation-menu__link-separator')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('.frame-navigation-menu__indicator')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('.frame-navigation-menu__viewport')).not.toBeNull();
-    expect(activeLink).not.toBeNull();
+    expect(panels()).toHaveLength(0);
   });
 });

@@ -8,71 +8,35 @@
         height="24"
       />
     </a>
-    <nav frNavigationMenu [frCornerHandles]="false" aria-label="Main navigation">
-      <ul frNavigationMenuList>
-        <li frNavigationMenuItem>
-          <a frNavigationMenuLink routerLink="/docs/overview"> Docs </a>
-        </li>
-        <li frNavigationMenuItem>
-          <a frNavigationMenuLink routerLink="/docs/components"> Components </a>
-        </li>
-        <li frNavigationMenuItem>
-          <a frNavigationMenuLink routerLink="/charts/introduction"> Charts </a>
-        </li>
-        <li frNavigationMenuItem>
-          <a frNavigationMenuLink routerLink="/blocks/authentication"> Blocks </a>
-        </li>
-        <li frNavigationMenuItem>
-          <button [frNavigationMenuTrigger]="templatesMenu" type="button">
-            Templates
-            <ng-icon name="tablerChevronDown" size="14" aria-hidden="true" />
-          </button>
+    <nav frNavigationMenu aria-label="Main navigation">
+      <a frNavigationMenuLink routerLink="/docs/overview">Docs</a>
+      <a frNavigationMenuLink routerLink="/docs/components">Components</a>
+      <a frNavigationMenuLink routerLink="/charts/introduction">Charts</a>
+      <a frNavigationMenuLink routerLink="/blocks/authentication">Blocks</a>
+      <button [frNavigationMenuTrigger]="templatesMenu">Templates</button>
 
-          <ng-template #templatesMenu="frNavigationMenuContent" frNavigationMenuContent>
-            <div frNavigationMenuPanel>
-              <div frNavigationMenuGrid>
-                <section class="grid content-start gap-2">
-                  <span class="px-3 font-mono text-xs font-bold uppercase text-primary">
-                    Store
-                  </span>
-                  @for (page of templateStorePages; track page.id) {
-                    <a
-                      frNavigationMenuLink
-                      [routerLink]="page.path"
-                      class="grid! grid-cols-[auto_1fr] items-start gap-3!"
-                    >
-                      <ng-icon [name]="page.icon" size="18" class="mt-0.5" aria-hidden="true" />
-                      <span class="grid gap-1">
-                        <span frNavigationMenuLinkTitle>{{ page.label }}</span>
-                        <span frNavigationMenuLinkDescription>{{ page.description }}</span>
-                      </span>
-                    </a>
-                  }
-                </section>
-
-                <section class="grid content-start gap-2">
-                  <span class="px-3 font-mono text-xs font-bold uppercase text-primary">
-                    Administration
-                  </span>
-                  @for (page of templateAdministrationPages; track page.id) {
-                    <a
-                      frNavigationMenuLink
-                      [routerLink]="page.path"
-                      class="grid! grid-cols-[auto_1fr] items-start gap-3!"
-                    >
-                      <ng-icon [name]="page.icon" size="18" class="mt-0.5" aria-hidden="true" />
-                      <span class="grid gap-1">
-                        <span frNavigationMenuLinkTitle>{{ page.label }}</span>
-                        <span frNavigationMenuLinkDescription>{{ page.description }}</span>
-                      </span>
-                    </a>
-                  }
-                </section>
-              </div>
-            </div>
-          </ng-template>
-        </li>
-      </ul>
+      <ng-template #templatesMenu>
+        <section>
+          <h3>Store</h3>
+          @for (page of templateStorePages; track page.id) {
+            <a frNavigationMenuLink [routerLink]="page.path">
+              <ng-icon [name]="page.icon" size="18" aria-hidden="true" />
+              {{ page.label }}
+              <small>{{ page.description }}</small>
+            </a>
+          }
+        </section>
+        <section>
+          <h3>Administration</h3>
+          @for (page of templateAdministrationPages; track page.id) {
+            <a frNavigationMenuLink [routerLink]="page.path">
+              <ng-icon [name]="page.icon" size="18" aria-hidden="true" />
+              {{ page.label }}
+              <small>{{ page.description }}</small>
+            </a>
+          }
+        </section>
+      </ng-template>
     </nav>
 
     <div class="ml-auto flex items-center gap-2">
