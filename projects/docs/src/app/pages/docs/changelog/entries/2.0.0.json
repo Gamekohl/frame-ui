@@ -75,7 +75,7 @@
     {
       "title": "Load only the styles you use",
       "kind": "Added",
-      "description": "Every component has its own stylesheet, and the CLI writes a file with just the ones your app needs. An app with a single button loads 20 kB of CSS instead of 176 kB.",
+      "description": "Every component has its own stylesheet, and the CLI writes a file with just the ones your app needs. An app with a single button loads 14 kB of CSS instead of 178 kB.",
       "code": [
         {
           "title": "Terminal",
