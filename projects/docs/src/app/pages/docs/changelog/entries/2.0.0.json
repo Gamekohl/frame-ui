@@ -190,6 +190,8 @@
         "Disabled and loading links no longer navigate.",
         "The mobile sidebar has a backdrop, closes with Escape, and closes after following a link.",
         "Themes scoped to a part of the page now reach the components inside it.",
+        "Select and combobox close when they are disabled while open and no longer take a selection. Date picker presets and the clear button of a combobox are disabled with the control.",
+        "Buttons find a custom loading indicator when no Angular linker runs, for example in unit tests. Before, importing the button could fail there.",
         "Slider keeps its form value when min or max change, and a disabled radio group disables its items.",
         "Calendars open in the month of the selected date.",
         "Dialogs are named after their title for screen readers.",

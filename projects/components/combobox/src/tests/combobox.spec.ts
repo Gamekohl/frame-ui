@@ -8,6 +8,7 @@ import {
   FrComboboxChip,
   FrComboboxChips,
   FrComboboxChipsInput,
+  FrComboboxClear,
   FrComboboxContent,
   FrComboboxEmpty,
   FrComboboxGroup,
@@ -488,6 +489,28 @@ describe('FrCombobox', () => {
     fixture.detectChanges();
 
     expect(input.disabled).toBe(true);
+  });
+
+  it('does not clear a disabled combobox', async () => {
+    @Component({
+      imports: [FrCombobox, FrComboboxClear, FrComboboxInput],
+      template: `
+        <div frCombobox [(value)]="value" disabled showClear>
+          <input frComboboxInput />
+          <button frComboboxClear aria-label="Clear"></button>
+        </div>
+      `,
+    })
+    class ClearHostComponent {
+      readonly value = signal<unknown>('svelte');
+    }
+
+    const fixture = TestBed.createComponent(ClearHostComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.nativeElement.querySelector('button').click();
+
+    expect(fixture.componentInstance.value()).toBe('svelte');
   });
 
   it('closes an open list when the combobox becomes disabled', async () => {

@@ -179,6 +179,11 @@
   outline: none;
 }
 
+.frame-date-picker__preset:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 .frame-date-picker__time {
   display: flex;
   align-items: center;

@@ -80,6 +80,7 @@ export class FrComboboxTrigger {
   selector: 'button[frComboboxClear]',
   host: {
     class: 'frame-combobox__clear',
+    '[attr.disabled]': 'root.disabled() ? "" : null',
     '[attr.hidden]': 'hidden() ? "" : null',
     type: 'button',
     '(click)': 'root.clear()',
