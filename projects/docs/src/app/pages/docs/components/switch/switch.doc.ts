@@ -392,7 +392,7 @@ confirmationControl = new FormControl(true, {
   tokens: `
   --frame-switch-height: 1.25rem;
   --frame-switch-radius: var(--frame-radius-sm);
-  --frame-switch-bg: var(--frame-border);
+  --frame-switch-bg: var(--frame-muted-foreground);
   --frame-switch-checked-bg: var(--frame-primary);
   --frame-switch-thumb-bg: var(--frame-background);
   `,

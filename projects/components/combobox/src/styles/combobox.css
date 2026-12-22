@@ -11,7 +11,7 @@
   box-sizing: border-box;
   width: 100%;
   min-block-size: var(--frame-combobox-height, var(--frame-density-control-height-lg));
-  border: 1px solid var(--frame-combobox-border, var(--frame-border));
+  border: 1px solid var(--frame-combobox-border, var(--frame-border-strong));
   border-radius: var(--frame-combobox-radius, var(--frame-radius-md));
   background: var(--frame-combobox-bg, var(--frame-surface));
   color: var(--frame-combobox-color, var(--frame-surface-foreground));
@@ -22,8 +22,7 @@
     background-color 150ms ease,
     border-color 150ms ease,
     box-shadow 150ms ease,
-    color 150ms ease,
-    transform 150ms ease;
+    color 150ms ease;
 }
 
 .frame-combobox[data-disabled] {
@@ -59,8 +58,6 @@
 .frame-combobox__trigger[aria-expanded='true'] {
   border-color: var(--frame-frame-accent, color-mix(in srgb, var(--frame-ring) 70%, var(--frame-border)));
   background: color-mix(in srgb, var(--frame-combobox-bg, var(--frame-surface)) 68%, var(--frame-muted));
-  transform: translate(-1px, -1px);
-  box-shadow: 2px 2px 0 color-mix(in srgb, var(--frame-frame-line-muted, var(--frame-border)) 82%, transparent);
 }
 
 .frame-combobox__input[aria-invalid='true'],
@@ -181,8 +178,13 @@
 
 .frame-combobox__item[data-highlighted],
 .frame-combobox__item:hover {
-  background: var(--frame-accent);
-  color: var(--frame-accent-foreground);
+  background: var(--frame-foreground);
+  color: var(--frame-background);
+}
+
+/* Muted text inside the item would vanish on the filled row. */
+.frame-combobox__item:is([data-highlighted], :hover) * {
+  color: inherit;
 }
 
 .frame-combobox__item[disabled] {
@@ -223,9 +225,7 @@
 }
 
 .frame-combobox__label {
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .frame-combobox__separator {
@@ -257,8 +257,8 @@
   min-block-size: calc(1.125rem + var(--frame-density-gap-sm));
   border: 1px solid transparent;
   border-radius: var(--frame-radius-sm);
-  background: var(--frame-primary);
-  color: var(--frame-primary-foreground);
+  background: color-mix(in srgb, var(--frame-foreground) 8%, transparent);
+  color: var(--frame-foreground);
   box-sizing: border-box;
   font-size: 0.75rem;
   font-weight: 600;

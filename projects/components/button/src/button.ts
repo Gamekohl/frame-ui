@@ -18,7 +18,7 @@ export type FrButtonSize = (typeof FR_BUTTON_SIZES)[number];
 @Directive({
   selector: 'a[frButton], button[frButton]',
   host: {
-    class: 'frame-button frame-corner-handles',
+    class: 'frame-button',
     '[attr.data-appearance]': 'appearance()',
     '[attr.data-disabled]': 'disabled() ? "" : null',
     '[attr.data-has-custom-loading]': 'hasCustomLoadingIndicator() ? "" : null',

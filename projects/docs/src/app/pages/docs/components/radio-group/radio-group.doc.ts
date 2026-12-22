@@ -112,7 +112,7 @@ const customCss = `.accent-radios {
 const tokens = `--frame-radio-group-gap: var(--frame-density-gap-lg);
 --frame-radio-group-size: 1rem;
 --frame-radio-group-bg: var(--frame-surface);
---frame-radio-group-border: var(--frame-border);
+--frame-radio-group-border: var(--frame-border-strong);
 --frame-radio-group-checked-color: var(--frame-primary);
 --frame-radio-group-card-padding: var(--frame-density-panel-padding-md);
 --frame-radio-group-card-radius: var(--frame-radius-lg);

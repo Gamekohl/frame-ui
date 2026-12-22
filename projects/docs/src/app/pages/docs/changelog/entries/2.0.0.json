@@ -53,7 +53,7 @@
     {
       "title": "Load only the styles you use",
       "kind": "Added",
-      "description": "Every component has its own stylesheet, and the CLI writes a file with just the ones your app needs. An app with a single button loads 12 kB of CSS instead of 270 kB.",
+      "description": "Every component has its own stylesheet, and the CLI writes a file with just the ones your app needs. An app with a single button loads 20 kB of CSS instead of 176 kB.",
       "code": [
         {
           "title": "Terminal",
@@ -71,6 +71,18 @@
           "title": "CLI",
           "language": "bash",
           "code": "npx @frame-ui-ng/cli init\nnpx @frame-ui-ng/cli add login\nnpx @frame-ui-ng/cli generate form customer --fields \"name,email:email\"\nnpx @frame-ui-ng/cli doctor --fix"
+        }
+      ]
+    },
+    {
+      "title": "A clearer look",
+      "kind": "Changed",
+      "description": "A red bar marks where you are, a filled row or button marks what is selected, and status is one strong color on a neutral background. Lines are thin and gray. Corner handles are larger and stay on cards, dialogs, sheets, and popovers; add frCornerHandles to put them on anything else. If you only set the active background of a component, set its active text color too, because the default text is now light on dark.",
+      "code": [
+        {
+          "title": "Keep the light highlight in menus",
+          "language": "css",
+          "code": ":root {\n  --frame-dropdown-menu-active-bg: var(--frame-accent);\n  --frame-dropdown-menu-active-color: var(--frame-accent-foreground);\n}"
         }
       ]
     },
@@ -145,7 +157,11 @@
     {
       "title": "Changed",
       "items": [
-        "The switch has a new look: an even gap around the thumb, a pill shape as soon as the theme has rounded corners, and a clear difference between on and off. --frame-switch-radius sets another shape.",
+        "The switch has a new look: an even gap around the thumb, a pill shape as soon as the theme has rounded corners, and a filled track when it is off. --frame-switch-radius sets another shape.",
+        "Corner handles have a line width: --frame-frame-tick-width for the theme, --frame-corner-handle-width for one element. --frame-frame-tick-inset and --frame-corner-handle-radius are gone.",
+        "Tabs and the sidebar move one marker from item to item in browsers with CSS anchor positioning.",
+        "Charts and sliders use square ends that follow the radius of the theme.",
+        "The light and dark destructive colors changed to #d71920 and #ff4a4f.",
         "Charts have 12 CSS variables instead of 24, and --frame-chart-height works without the height input.",
         "Raised the Angular peer dependency range to >=22.0.0 <23.0.0.",
         "Accordion, breadcrumb, combobox, field, modal, pagination, and sheet primitives now use OnPush change detection.",

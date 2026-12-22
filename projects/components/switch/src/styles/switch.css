@@ -45,10 +45,10 @@
   inline-size: calc(var(--frame-switch-height, 1.25rem) * 1.75);
   block-size: var(--frame-switch-height, 1.25rem);
   margin: 0;
-  border: 1px solid var(--frame-border-strong);
+  border: 1px solid transparent;
   /* Square themes stay square. Any other radius gives a pill, because a slightly rounded one looks off. */
   border-radius: var(--frame-switch-radius, calc(var(--frame-radius-sm) * 999));
-  background: var(--frame-switch-bg, var(--frame-muted));
+  background: var(--frame-switch-bg, color-mix(in srgb, var(--frame-muted-foreground) 72%, var(--frame-background)));
   cursor: pointer;
   vertical-align: middle;
   transition:
@@ -67,7 +67,7 @@
   inset-inline-start: 2px;
   aspect-ratio: 1;
   border-radius: max(0px, calc(var(--frame-switch-radius, calc(var(--frame-radius-sm) * 999)) - 3px));
-  background: var(--frame-muted-foreground);
+  background: var(--frame-switch-thumb-bg, var(--frame-background));
   transform: scale(0.7);
   transition:
     background-color 160ms ease,
@@ -75,7 +75,7 @@
 }
 
 .frame-switch:where(:not(:disabled)):hover {
-  border-color: var(--frame-muted-foreground);
+  background: var(--frame-switch-bg, var(--frame-muted-foreground));
 }
 
 .frame-switch:where(:not(:disabled)):hover::before {
@@ -83,7 +83,6 @@
 }
 
 .frame-switch:checked {
-  border-color: transparent;
   background: var(--frame-switch-checked-bg, var(--frame-primary));
 }
 

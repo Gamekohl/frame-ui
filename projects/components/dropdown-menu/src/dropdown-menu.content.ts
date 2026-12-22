@@ -77,7 +77,7 @@ export function keepEscapeInMenu(): void {
   selector: '[frDropdownMenuPanel]',
   hostDirectives: [CdkMenu, CdkTargetMenuAim],
   host: {
-    class: 'frame-dropdown-menu__content frame-corner-handles',
+    class: 'frame-dropdown-menu__content',
     '[attr.data-side]': 'side()',
     tabindex: '-1',
     '(mouseenter)': 'handleMouseEnter()',

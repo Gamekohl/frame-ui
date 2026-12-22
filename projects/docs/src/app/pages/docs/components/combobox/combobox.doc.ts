@@ -500,7 +500,7 @@ frameworkControl = new FormControl<string | null>(null, {
   --frame-combobox-radius: var(--frame-radius-md);
   --frame-combobox-bg: var(--frame-surface);
   --frame-combobox-color: var(--frame-surface-foreground);
-  --frame-combobox-border: var(--frame-border);
+  --frame-combobox-border: var(--frame-border-strong);
   --frame-combobox-padding-x: var(--frame-density-control-padding-x-md);
   --frame-combobox-panel-max-height: min(18rem, 50vh);
   --frame-combobox-panel-bg: var(--frame-surface);

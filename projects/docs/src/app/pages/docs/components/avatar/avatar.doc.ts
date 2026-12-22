@@ -496,7 +496,7 @@ ${customStylingConfig.style}
   tokens: `
   --frame-avatar-size: 2.5rem;
   --frame-avatar-radius: var(--frame-radius-full);
-  --frame-avatar-bg: var(--frame-muted);
+  --frame-avatar-bg: color-mix(in srgb, var(--frame-foreground) 8%, var(--frame-surface));
   --frame-avatar-color: var(--frame-muted-foreground);
   --frame-avatar-border: transparent;
   --frame-avatar-group-overlap: 0.625rem;

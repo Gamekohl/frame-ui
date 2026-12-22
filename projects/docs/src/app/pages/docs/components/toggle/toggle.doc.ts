@@ -96,8 +96,8 @@ const tokens = `--frame-toggle-height: var(--frame-density-control-height-md);
 --frame-toggle-color: var(--frame-foreground);
 --frame-toggle-border: transparent;
 --frame-toggle-hover-bg: var(--frame-muted);
---frame-toggle-pressed-bg: var(--frame-accent);
---frame-toggle-pressed-color: var(--frame-accent-foreground);`;
+--frame-toggle-pressed-bg: var(--frame-foreground);
+--frame-toggle-pressed-color: var(--frame-background);`;
 
 export const TOGGLE_DOC: ComponentDoc = {
   slug: 'toggle',

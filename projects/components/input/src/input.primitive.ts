@@ -31,7 +31,7 @@ export class FrInputHeader {}
 @Directive({
   selector: '[frInputControl], frame-input-control',
   host: {
-    class: 'frame-input-control frame-corner-handles',
+    class: 'frame-input-control',
   },
 })
 export class FrInputControl {}

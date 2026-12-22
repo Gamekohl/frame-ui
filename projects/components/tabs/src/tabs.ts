@@ -79,7 +79,7 @@ export class FrTabs {
 @Directive({
   selector: '[frTabsList], frame-tabs-list',
   host: {
-    class: 'frame-tabs__list frame-corner-handles',
+    class: 'frame-tabs__list',
     role: 'tablist',
     '[attr.aria-orientation]': 'root?.orientation() ?? "horizontal"',
     '[attr.data-orientation]': 'root?.orientation() ?? "horizontal"',

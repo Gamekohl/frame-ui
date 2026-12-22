@@ -52,7 +52,7 @@
 .frame-calendar__select {
   min-width: 5rem;
   min-height: var(--frame-density-control-height-sm);
-  border: 1px solid var(--frame-border);
+  border: 1px solid var(--frame-border-strong);
   border-radius: var(--frame-radius-md);
   background: var(--frame-background);
   color: var(--frame-calendar-color, var(--frame-surface-foreground));
@@ -71,8 +71,6 @@
 .frame-calendar__day:focus-visible {
   outline: none;
   border-color: var(--frame-frame-accent, var(--frame-ring));
-  box-shadow: 2px 2px 0 color-mix(in srgb, var(--frame-frame-line-muted, var(--frame-border)) 82%, transparent);
-  transform: translate(-1px, -1px);
 }
 
 .frame-calendar__nav-button {
@@ -92,17 +90,13 @@
   transition:
     background-color 150ms ease,
     border-color 150ms ease,
-    color 150ms ease,
-    transform 150ms ease,
-    box-shadow 150ms ease;
+    color 150ms ease;
 }
 
 .frame-calendar__nav-button:hover:not(:disabled) {
   background: var(--frame-muted);
   border-color: var(--frame-frame-accent, var(--frame-primary));
   color: var(--frame-calendar-color, var(--frame-surface-foreground));
-  transform: translate(-1px, -1px);
-  box-shadow: 2px 2px 0 color-mix(in srgb, var(--frame-frame-line-muted, var(--frame-border)) 82%, transparent);
 }
 
 .frame-calendar__nav-icon {
@@ -192,17 +186,13 @@
     background-color 150ms ease,
     border-color 150ms ease,
     color 150ms ease,
-    opacity 150ms ease,
-    transform 150ms ease,
-    box-shadow 150ms ease;
+    opacity 150ms ease;
 }
 
 .frame-calendar__day:hover:not(:disabled) {
   background: var(--frame-muted);
   border-color: var(--frame-frame-accent, var(--frame-primary));
   color: var(--frame-foreground);
-  transform: translate(-1px, -1px);
-  box-shadow: 2px 2px 0 color-mix(in srgb, var(--frame-frame-line-muted, var(--frame-border)) 82%, transparent);
 }
 
 .frame-calendar__cell[data-outside] .frame-calendar__day {
@@ -217,6 +207,7 @@
   border-color: var(--frame-frame-accent, var(--frame-primary));
   background: var(--frame-calendar-selected-bg, var(--frame-primary));
   color: var(--frame-calendar-selected-color, var(--frame-primary-foreground));
+  font-weight: 700;
 }
 
 .frame-calendar__cell[data-range-middle]::before,
@@ -226,10 +217,11 @@
   position: absolute;
   inset-block: 0.125rem;
   inset-inline: 0;
-  background: var(--frame-calendar-range-bg, color-mix(in srgb, var(--frame-primary) 14%, transparent));
+  background: var(--frame-calendar-range-bg, color-mix(in srgb, var(--frame-foreground) 8%, transparent));
 }
 
 .frame-calendar__cell[data-range-middle] .frame-calendar__day {
+  border-color: transparent;
   background: transparent;
   color: var(--frame-calendar-color, var(--frame-surface-foreground));
 }

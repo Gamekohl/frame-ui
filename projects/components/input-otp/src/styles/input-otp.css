@@ -41,7 +41,7 @@
   justify-content: center;
   inline-size: var(--frame-input-otp-slot-size, var(--frame-density-control-height-lg));
   block-size: var(--frame-input-otp-slot-size, var(--frame-density-control-height-lg));
-  border: 1px solid var(--frame-input-border, var(--frame-border));
+  border: 1px solid var(--frame-input-border, var(--frame-border-strong));
   border-radius: 0;
   background: var(--frame-input-bg, var(--frame-surface));
   color: var(--frame-input-color, var(--frame-surface-foreground));
@@ -105,6 +105,6 @@
   content: '';
   inline-size: 0.375rem;
   block-size: 0.375rem;
-  border-radius: var(--frame-radius-full);
+  border-radius: var(--frame-radius-sm);
   background: currentColor;
 }

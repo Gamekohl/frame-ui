@@ -3,9 +3,10 @@
   grid-template-columns: auto minmax(0, 1fr);
   gap: var(--frame-density-gap-sm);
   align-items: start;
-  border: 1px solid var(--frame-alert-border, var(--frame-border));
+  border: 1px solid var(--frame-alert-border, transparent);
+  border-inline-start: 5px solid var(--frame-alert-border, var(--frame-foreground));
   border-radius: var(--frame-alert-radius, var(--frame-radius-md));
-  background: var(--frame-alert-bg, var(--frame-surface));
+  background: var(--frame-alert-bg, color-mix(in srgb, var(--frame-foreground) 5%, var(--frame-surface)));
   color: var(--frame-alert-color, var(--frame-surface-foreground));
   padding-block: var(--frame-alert-padding, var(--frame-density-panel-padding-md));
   padding-inline: var(--frame-alert-padding, var(--frame-density-panel-padding-md));
@@ -32,53 +33,25 @@
 }
 
 .frame-alert[data-variant='destructive'] {
-  background: var(
-    --frame-alert-bg,
-    color-mix(in srgb, var(--frame-destructive) 10%, var(--frame-surface))
-  );
-  border-color: var(
-    --frame-alert-border,
-    color-mix(in srgb, var(--frame-destructive) 28%, var(--frame-border))
-  );
+  border-inline-start-color: var(--frame-alert-border, var(--frame-destructive));
 }
 
 .frame-alert[data-variant='success'] {
-  background: var(
-    --frame-alert-bg,
-    color-mix(in srgb, var(--frame-success) 10%, var(--frame-surface))
-  );
-  border-color: var(
-    --frame-alert-border,
-    color-mix(in srgb, var(--frame-success) 28%, var(--frame-border))
-  );
+  border-inline-start-color: var(--frame-alert-border, var(--frame-success));
 }
 
 .frame-alert[data-variant='danger'] {
-  background: var(
-    --frame-alert-bg,
-    color-mix(in srgb, var(--frame-warning) 10%, var(--frame-surface))
-  );
-  border-color: var(
-    --frame-alert-border,
-    color-mix(in srgb, var(--frame-warning) 30%, var(--frame-border))
-  );
+  border-inline-start-color: var(--frame-alert-border, var(--frame-warning));
 }
 
 .frame-alert[data-variant='info'] {
-  background: var(
-    --frame-alert-bg,
-    color-mix(in srgb, var(--frame-info) 10%, var(--frame-surface))
-  );
-  border-color: var(
-    --frame-alert-border,
-    color-mix(in srgb, var(--frame-info) 28%, var(--frame-border))
-  );
+  border-inline-start-color: var(--frame-alert-border, var(--frame-info));
 }
 
 .frame-alert__title {
   margin: 0;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
 }
 

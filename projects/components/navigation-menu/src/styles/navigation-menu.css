@@ -49,10 +49,14 @@
 
 .frame-navigation-menu__trigger:where(:not(:disabled)):hover,
 .frame-navigation-menu__trigger[data-state='open'],
-.frame-navigation-menu__link:hover,
-.frame-navigation-menu__link:where([aria-current]:not([aria-current='false'])) {
+.frame-navigation-menu__link:hover {
   background: var(--frame-navigation-menu-active-bg, var(--frame-accent));
   color: var(--frame-navigation-menu-active-color, var(--frame-accent-foreground));
+}
+
+.frame-navigation-menu__link:where([aria-current]:not([aria-current='false'])) {
+  box-shadow: inset 0 -4px 0 var(--frame-frame-accent);
+  font-weight: 700;
 }
 
 .frame-navigation-menu__trigger:focus-visible,
@@ -128,6 +132,10 @@
   font-weight: 600;
   line-height: 1.3;
   white-space: normal;
+}
+
+.frame-navigation-menu__panel .frame-navigation-menu__link:where([aria-current]:not([aria-current='false'])) {
+  box-shadow: inset 4px 0 0 var(--frame-frame-accent);
 }
 
 .frame-navigation-menu__panel .frame-navigation-menu__link:has(> :is(ng-icon, svg, img)) {

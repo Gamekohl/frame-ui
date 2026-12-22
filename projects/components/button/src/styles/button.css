@@ -3,7 +3,7 @@
 
 .frame-button {
   --frame-button-bg: var(--frame-primary);
-  --frame-button-border: color-mix(in srgb, var(--frame-primary) 84%, var(--frame-primary-foreground));
+  --frame-button-border: transparent;
   --frame-button-color: var(--frame-primary-foreground);
   --frame-button-hover-bg: color-mix(in srgb, var(--frame-button-bg) 88%, var(--frame-foreground));
   --frame-button-hover-border: var(--frame-button-border);
@@ -138,10 +138,10 @@
 
 .frame-button:where([data-appearance='outline']) {
   --frame-button-bg: var(--frame-surface);
-  --frame-button-border: var(--frame-border);
+  --frame-button-border: var(--frame-border-strong);
   --frame-button-color: var(--frame-surface-foreground);
   --frame-button-hover-bg: color-mix(in srgb, var(--frame-surface) 76%, var(--frame-muted));
-  --frame-button-hover-border: var(--frame-border-strong);
+  --frame-button-hover-border: var(--frame-muted-foreground);
   --frame-button-active-bg: color-mix(in srgb, var(--frame-surface) 65%, var(--frame-muted));
 }
 

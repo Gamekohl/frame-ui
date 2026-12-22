@@ -124,7 +124,7 @@ export class FrNavigationMenu implements OnDestroy {
       // A taller panel scrolls instead of covering its trigger. It opens above only near the bottom.
       // 40 is the 8px gap plus the viewport margin on both sides, which CDK subtracts.
       maxHeight: Math.min(640, (below > 320 ? below : Math.max(below, top)) - 40),
-      panelClass: ['frame-navigation-menu__panel', 'frame-corner-handles'],
+      panelClass: 'frame-navigation-menu__panel',
       positionStrategy: createFlexibleConnectedPositionStrategy(this.injector, trigger.element)
         // Next to its trigger in the DOM, so Tab moves from the trigger straight into the panel.
         .withPopoverLocation('inline')

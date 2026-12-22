@@ -338,8 +338,8 @@ ${customStylingConfig.style}
 
   tokensTitle: 'Design Tokens',
   tokens: `
-  --frame-alert-bg: var(--frame-surface);
-  --frame-alert-border: var(--frame-border);
+  --frame-alert-bg: color-mix(in srgb, var(--frame-foreground) 5%, var(--frame-surface));
+  --frame-alert-border: transparent;
   --frame-alert-color: var(--frame-surface-foreground);
   --frame-alert-radius: var(--frame-radius-md);
   --frame-alert-padding: var(--frame-density-panel-padding-md);

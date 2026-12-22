@@ -4,9 +4,8 @@
   overflow: hidden;
   inline-size: 100%;
   block-size: var(--frame-progress-height, 0.5rem);
-  border: 1px solid transparent;
   border-radius: var(--frame-progress-radius, var(--frame-radius-sm));
-  background: var(--frame-progress-bg, var(--frame-accent));
+  background: var(--frame-progress-bg, color-mix(in srgb, var(--frame-foreground) 8%, transparent));
 }
 
 .frame-progress__indicator {

@@ -164,8 +164,6 @@ export type SpinnerPreviewConfig = {
       min-inline-size: 3.5rem;
       color: var(--frame-muted-foreground);
       font-size: 0.8125rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
     }
 
     .docs-spinner-input-group {

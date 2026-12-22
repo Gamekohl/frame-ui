@@ -41,7 +41,7 @@
   flex: 0 0 var(--frame-resizable-handle-size, 0.625rem);
   align-self: stretch;
   border: 0;
-  background: transparent;
+  background: linear-gradient(var(--frame-border)) center / 1px 100% no-repeat;
   cursor: col-resize;
   outline: none;
   touch-action: none;
@@ -61,6 +61,7 @@
   flex-basis: var(--frame-resizable-handle-size, 0.625rem);
   inline-size: auto;
   block-size: var(--frame-resizable-handle-size, 0.625rem);
+  background-size: 100% 1px;
   cursor: row-resize;
 }
 
@@ -76,8 +77,8 @@
   display: block;
   inline-size: 0.25rem;
   block-size: 2rem;
-  border-radius: var(--frame-radius-full);
-  background: var(--frame-border);
+  border-radius: var(--frame-radius-sm);
+  background: var(--frame-border-strong);
   opacity: 0;
   transition:
     opacity 150ms ease,
@@ -94,11 +95,11 @@
 }
 
 .frame-resizable__handle:where(:hover, [data-dragging]) {
-  background: color-mix(in srgb, var(--frame-primary) 16%, transparent);
+  background-color: color-mix(in srgb, var(--frame-foreground) 8%, transparent);
 }
 
 .frame-resizable__handle[data-dragging] {
-  background: var(--frame-resizable-handle-active-bg, color-mix(in srgb, var(--frame-primary) 24%, transparent));
+  background-color: var(--frame-resizable-handle-active-bg, color-mix(in srgb, var(--frame-foreground) 14%, transparent));
 }
 
 .frame-resizable__handle[data-disabled] {

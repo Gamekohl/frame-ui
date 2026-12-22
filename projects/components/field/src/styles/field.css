@@ -97,7 +97,6 @@ frame-field[data-disabled] .frame-field-label {
   color: var(--frame-muted-foreground);
   font-size: 0.75rem;
   line-height: 1;
-  text-transform: uppercase;
 }
 
 .frame-field-separator::before,

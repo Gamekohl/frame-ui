@@ -62,7 +62,7 @@ const VALUE_ACCESSOR = {
   providers: [VALUE_ACCESSOR],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'frame-calendar frame-corner-handles',
+    class: 'frame-calendar',
     '[attr.data-mode]': 'mode()',
     '[attr.data-caption-layout]': 'captionLayout()',
     '[attr.data-disabled]': 'isDisabled() ? "" : null',

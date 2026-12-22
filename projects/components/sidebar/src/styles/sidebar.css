@@ -158,11 +158,9 @@
   align-items: center;
   gap: 0.5rem;
   padding-inline: 0.625rem;
-  color: var(--frame-frame-accent);
-  font-size: 0.6875rem;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  color: var(--frame-sidebar-muted-color, var(--frame-muted-foreground));
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .frame-sidebar__group-action {
@@ -207,6 +205,7 @@
 
 .frame-sidebar__menu-button,
 .frame-sidebar__menu-sub-button {
+  position: relative;
   display: flex;
   min-width: 0;
   align-items: center;
@@ -250,25 +249,52 @@
 
 .frame-sidebar__menu-button:not([data-disabled]):hover,
 .frame-sidebar__menu-sub-button:not([data-disabled]):hover {
-  border-color: var(--frame-frame-line-muted);
   background: var(--frame-sidebar-active-bg, var(--frame-accent));
   color: var(--frame-sidebar-active-color, var(--frame-accent-foreground));
 }
 
 .frame-sidebar__menu-button[data-active],
 .frame-sidebar__menu-sub-button[data-active] {
-  border-color: color-mix(in srgb, var(--frame-frame-accent) 55%, var(--frame-sidebar-border, var(--frame-border)));
-  background: color-mix(in srgb, var(--frame-frame-accent) 9%, var(--frame-sidebar-bg, var(--frame-background)));
   color: var(--frame-sidebar-color, var(--frame-foreground));
-  font-weight: 650;
+  font-weight: 700;
 }
 
 .frame-sidebar__menu-button[data-active]::before,
 .frame-sidebar__menu-sub-button[data-active]::before {
-  inline-size: 2px;
-  align-self: stretch;
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 4px;
   background: var(--frame-frame-accent);
   content: "";
+}
+
+/* One bar for the whole list, so it glides to the next entry. */
+@supports (anchor-name: --a) {
+  .frame-sidebar__content {
+    position: relative;
+    anchor-scope: --frame-sidebar-active;
+  }
+
+  .frame-sidebar__content [data-active]:is(.frame-sidebar__menu-button, .frame-sidebar__menu-sub-button) {
+    anchor-name: --frame-sidebar-active;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  .frame-sidebar__content:has([data-active]:is(.frame-sidebar__menu-button, .frame-sidebar__menu-sub-button))::after {
+    position: absolute;
+    position-anchor: --frame-sidebar-active;
+    inset-block: anchor(start) anchor(end);
+    inset-inline-start: anchor(start);
+    inline-size: 4px;
+    background: var(--frame-frame-accent);
+    content: "";
+    pointer-events: none;
+    transition: inset 240ms cubic-bezier(0.2, 0, 0, 1);
+  }
 }
 
 .frame-sidebar__menu-button[data-disabled],
@@ -477,5 +503,9 @@
 @media (prefers-reduced-motion: reduce) {
   .frame-sidebar {
     transition-duration: 1ms;
+  }
+
+  .frame-sidebar__content::after {
+    transition: none;
   }
 }

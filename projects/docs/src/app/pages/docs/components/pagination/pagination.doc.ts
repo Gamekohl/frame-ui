@@ -372,9 +372,9 @@ import { FrDropdownMenuModule } from '@frame-ui-ng/components/dropdown-menu';`,
   --frame-pagination-size: var(--frame-density-control-height-md);
   --frame-pagination-radius: var(--frame-radius-md);
   --frame-pagination-color: var(--frame-muted-foreground);
-  --frame-pagination-active-bg: var(--frame-surface);
-  --frame-pagination-active-color: var(--frame-foreground);
-  --frame-pagination-active-border: var(--frame-border);
+  --frame-pagination-active-bg: var(--frame-foreground);
+  --frame-pagination-active-color: var(--frame-background);
+  --frame-pagination-active-border: var(--frame-foreground);
   `,
 };
 

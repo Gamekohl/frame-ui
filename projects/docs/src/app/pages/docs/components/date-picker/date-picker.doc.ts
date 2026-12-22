@@ -332,7 +332,7 @@ export const DATE_PICKER_DOC: ComponentDoc = {
   --frame-date-picker-width: 17.5rem;
   --frame-date-picker-radius: var(--frame-radius-md);
   --frame-date-picker-bg: var(--frame-background);
-  --frame-date-picker-border: var(--frame-border);
+  --frame-date-picker-border: var(--frame-border-strong);
   --frame-date-picker-color: var(--frame-foreground);
   --frame-date-picker-panel-bg: var(--frame-surface);
   `,

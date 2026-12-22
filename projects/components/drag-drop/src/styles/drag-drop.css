@@ -33,7 +33,7 @@
 }
 
 .frame-drop-list.cdk-drop-list-dragging {
-  border-color: color-mix(in srgb, var(--frame-primary) 45%, var(--frame-border));
+  border-color: var(--frame-border-strong);
 }
 
 .frame-drop-list[data-disabled] {
@@ -84,8 +84,8 @@
 .cdk-drag-placeholder.frame-drag {
   opacity: 0.24;
   border-style: dashed;
-  border-color: color-mix(in srgb, var(--frame-primary) 45%, transparent);
-  background: color-mix(in srgb, var(--frame-primary) 12%, transparent);
+  border-color: var(--frame-foreground);
+  background: color-mix(in srgb, var(--frame-foreground) 8%, transparent);
   box-shadow: none;
 }
 

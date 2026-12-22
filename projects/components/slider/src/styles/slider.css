@@ -22,7 +22,7 @@
 .frame-slider__track {
   position: absolute;
   border-radius: var(--frame-slider-radius, var(--frame-radius-sm));
-  background: var(--frame-slider-track-bg, var(--frame-muted));
+  background: var(--frame-slider-track-bg, color-mix(in srgb, var(--frame-foreground) 8%, transparent));
   pointer-events: none;
 }
 
@@ -90,11 +90,11 @@
   position: absolute;
   z-index: 1;
   display: block;
-  inline-size: var(--frame-slider-thumb-size, 1.25rem);
+  inline-size: calc(var(--frame-slider-thumb-size, 1.25rem) / 2);
   block-size: var(--frame-slider-thumb-size, 1.25rem);
   border: 2px solid var(--frame-slider-thumb-border, var(--frame-primary));
-  border-radius: var(--frame-radius-full);
-  background: var(--frame-slider-thumb-bg, var(--frame-background));
+  border-radius: var(--frame-radius-sm);
+  background: var(--frame-slider-thumb-bg, var(--frame-primary));
   cursor: grab;
 }
 
@@ -117,6 +117,8 @@
 }
 
 .frame-slider[data-orientation='vertical'] .frame-slider__thumb {
+  inline-size: var(--frame-slider-thumb-size, 1.25rem);
+  block-size: calc(var(--frame-slider-thumb-size, 1.25rem) / 2);
   inset-inline-start: 50%;
   inset-block-end: var(--frame-slider-thumb-percent);
   transform: translate(-50%, 50%);
@@ -140,5 +142,6 @@
 
 .frame-slider:where([data-invalid]) {
   --frame-slider-range-bg: var(--frame-destructive);
+  --frame-slider-thumb-bg: var(--frame-destructive);
   --frame-slider-thumb-border: var(--frame-destructive);
 }

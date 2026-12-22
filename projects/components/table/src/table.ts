@@ -42,7 +42,6 @@ export type FrTableVariant = (typeof FR_TABLE_VARIANTS)[number];
   imports: [DataRowOutlet, FooterRowOutlet, HeaderRowOutlet, NoDataRowOutlet],
   host: {
     class: 'cdk-table frame-table',
-    '[class.frame-corner-handles]': 'variant() === "outline" || variant() === "card"',
     '[class.cdk-table-fixed-layout]': 'fixedLayout',
     '[attr.data-density]': 'density()',
     '[attr.data-variant]': 'variant()',
@@ -103,7 +102,7 @@ export class FrTable<T> extends CdkTable<T> {
 @Directive({
   selector: '[frTableContainer], frame-table-container',
   host: {
-    class: 'frame-table-container frame-corner-handles',
+    class: 'frame-table-container',
   },
 })
 export class FrTableContainer {}
@@ -329,7 +328,7 @@ export class FrTableMuted {}
 @Directive({
   selector: '[frTableVirtual], frame-table-virtual',
   host: {
-    class: 'frame-table-virtual frame-corner-handles',
+    class: 'frame-table-virtual',
   },
 })
 export class FrTableVirtual {}

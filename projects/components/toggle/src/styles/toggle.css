@@ -43,15 +43,14 @@
 }
 
 .frame-toggle[data-state='on'] {
-  background: var(--frame-toggle-pressed-bg, var(--frame-accent));
-  color: var(--frame-toggle-pressed-color, var(--frame-accent-foreground));
+  background: var(--frame-toggle-pressed-bg, var(--frame-foreground));
+  color: var(--frame-toggle-pressed-color, var(--frame-background));
 }
 
 .frame-toggle:where([data-variant='outline']) {
   --frame-toggle-bg: var(--frame-background);
-  --frame-toggle-border: var(--frame-border);
+  --frame-toggle-border: var(--frame-border-strong);
   --frame-toggle-hover-bg: var(--frame-muted);
-  --frame-toggle-pressed-bg: var(--frame-muted);
 }
 
 .frame-toggle:where([data-size='sm']) {

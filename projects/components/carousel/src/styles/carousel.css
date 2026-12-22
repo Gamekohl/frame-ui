@@ -1,5 +1,4 @@
 .frame-carousel {
-  --frame-corner-handle-radius: var(--frame-carousel-radius, var(--frame-radius-lg));
   position: relative;
   display: block;
   width: 100%;
@@ -119,20 +118,18 @@
   align-items: center;
   justify-content: center;
   border: 0;
-  border-radius: var(--frame-radius-full);
+  border-radius: var(--frame-radius-sm);
   background: color-mix(in srgb, var(--frame-muted-foreground) 42%, transparent);
   cursor: pointer;
   padding: 0;
   transition:
     background-color 160ms ease,
     inline-size 160ms ease,
-    opacity 160ms ease,
-    transform 160ms ease;
+    opacity 160ms ease;
 }
 
 .frame-carousel__dot:hover {
   opacity: 0.78;
-  transform: translateY(-1px);
 }
 
 .frame-carousel__dot[data-active] {
@@ -169,12 +166,11 @@
   transition:
     border-color 150ms ease,
     box-shadow 150ms ease,
-    color 150ms ease,
-    transform 150ms ease;
+    color 150ms ease;
 }
 
 .frame-carousel__thumb:hover {
-  transform: translateY(-1px);
+  border-color: var(--frame-border-strong);
 }
 
 .frame-carousel__thumb[data-active] {

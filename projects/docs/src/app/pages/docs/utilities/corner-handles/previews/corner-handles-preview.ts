@@ -53,7 +53,7 @@ export type CornerHandlesPreviewConfig = {
           <section frCornerHandles class="docs-corner-custom">
             <span>Custom tokens</span>
             <strong>Release frame</strong>
-            <p>Local token overrides tune color, inset, and visible handle length.</p>
+            <p>Local token overrides tune color, length, width, and inset.</p>
           </section>
         }
 
@@ -105,7 +105,8 @@ export type CornerHandlesPreviewConfig = {
     .docs-corner-custom {
       --frame-corner-handle-color: var(--frame-primary);
       --frame-corner-handle-inset: 0.5rem;
-      --frame-corner-handle-size: 0.875rem;
+      --frame-corner-handle-size: 1.5rem;
+      --frame-corner-handle-width: 2px;
       width: min(100%, 30rem);
       border-color: color-mix(in srgb, var(--frame-primary) 42%, var(--frame-border));
     }
@@ -116,8 +117,6 @@ export type CornerHandlesPreviewConfig = {
       color: var(--frame-muted-foreground);
       font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
     }
 
     .docs-corner-surface strong,

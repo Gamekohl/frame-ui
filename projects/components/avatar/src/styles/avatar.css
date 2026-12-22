@@ -9,7 +9,7 @@
   flex: 0 0 auto;
   border: 1px solid var(--frame-avatar-border, transparent);
   border-radius: var(--frame-avatar-radius, var(--frame-radius-full));
-  background: var(--frame-avatar-bg, var(--frame-muted));
+  background: var(--frame-avatar-bg, color-mix(in srgb, var(--frame-foreground) 8%, var(--frame-surface)));
   box-shadow: none;
   color: var(--frame-avatar-color, var(--frame-muted-foreground));
   font-size: var(--frame-avatar-font-size, 0.875rem);

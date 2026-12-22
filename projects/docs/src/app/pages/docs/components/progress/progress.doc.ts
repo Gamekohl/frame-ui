@@ -64,7 +64,7 @@ const customCss = `.storage-progress {
 
 const tokens = `--frame-progress-height: 0.5rem;
 --frame-progress-radius: var(--frame-radius-sm);
---frame-progress-bg: var(--frame-accent);
+--frame-progress-bg: color-mix(in srgb, var(--frame-foreground) 8%, transparent);
 --frame-progress-indicator-bg: var(--frame-primary);`;
 
 export const PROGRESS_DOC: ComponentDoc = {

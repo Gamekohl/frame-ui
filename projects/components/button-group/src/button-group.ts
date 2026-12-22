@@ -7,7 +7,7 @@ export type FrButtonGroupOrientation = (typeof FR_BUTTON_GROUP_ORIENTATIONS)[num
 @Directive({
   selector: '[frButtonGroup], frame-button-group',
   host: {
-    class: 'frame-button-group frame-corner-handles',
+    class: 'frame-button-group',
     '[attr.data-orientation]': 'orientation()',
     role: 'group',
   },

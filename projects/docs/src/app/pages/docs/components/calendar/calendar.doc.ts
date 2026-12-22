@@ -446,7 +446,7 @@ date: Date | null = new Date();`,
   --frame-calendar-cell-radius: var(--frame-radius-md);
   --frame-calendar-selected-bg: var(--frame-primary);
   --frame-calendar-selected-color: var(--frame-primary-foreground);
-  --frame-calendar-range-bg: color-mix(in srgb, var(--frame-primary) 14%, transparent);
+  --frame-calendar-range-bg: color-mix(in srgb, var(--frame-foreground) 8%, transparent);
   `,
 };
 

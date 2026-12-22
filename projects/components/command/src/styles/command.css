@@ -16,7 +16,7 @@
   box-sizing: border-box;
   inline-size: 100%;
   min-block-size: var(--frame-density-control-height-xl);
-  border: 1px solid var(--frame-border);
+  border: 1px solid var(--frame-border-strong);
   border-radius: var(--frame-radius-md);
   background: transparent;
   color: var(--frame-foreground);
@@ -75,12 +75,9 @@
   align-items: center;
   gap: 0.5rem;
   color: var(--frame-muted-foreground);
-  font-family: var(--frame-font-mono, ui-monospace, SFMono-Regular, Consolas, monospace), sans-serif;
   font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0;
+  font-weight: 600;
   padding: var(--frame-density-gap-md) 0 var(--frame-density-gap-sm);
-  text-transform: uppercase;
 }
 
 .frame-command__group-heading::after {
@@ -111,18 +108,23 @@
   transition:
     background-color 140ms ease,
     border-color 140ms ease,
-    color 140ms ease,
-    transform 140ms ease,
-    box-shadow 140ms ease;
+    color 140ms ease;
 }
 
 .frame-command__item[data-highlighted],
 .frame-command__item:where(:not(:disabled, [data-disabled])):hover {
-  background: var(--frame-command-active-bg, var(--frame-accent));
-  border-color: var(--frame-frame-line-muted, var(--frame-border));
-  color: var(--frame-command-active-color, var(--frame-accent-foreground));
-  transform: translate(-1px, -1px);
-  box-shadow: none;
+  background: var(--frame-command-active-bg, var(--frame-foreground));
+  color: var(--frame-command-active-color, var(--frame-background));
+}
+
+/* Muted text inside the item would vanish on the filled row. */
+.frame-command__item:is([data-highlighted], :hover) * {
+  color: inherit;
+}
+
+.frame-command__item:is([data-highlighted], :hover) .frame-command__shortcut {
+  border-color: currentColor;
+  background: transparent;
 }
 
 .frame-command__item:where(:disabled, [data-disabled]) {

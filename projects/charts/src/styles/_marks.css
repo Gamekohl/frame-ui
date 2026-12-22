@@ -19,9 +19,9 @@
 
 .frame-chart__line {
   fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2.25;
+  /* Square instead of butt: a single value without neighbors stays visible. */
+  stroke-linecap: square;
+  stroke-width: 3;
 }
 
 .frame-chart[data-sparkline] .frame-chart__line {
@@ -39,17 +39,12 @@
 }
 
 .frame-chart__bar {
-  rx: 5px;
-}
-
-.frame-chart[data-sparkline] .frame-chart__bar {
-  rx: 3px;
+  rx: var(--frame-radius-sm);
 }
 
 .frame-chart__pie-slice {
   fill-rule: evenodd;
   stroke: var(--frame-background);
-  stroke-linejoin: round;
   stroke-width: 2;
 }
 
@@ -84,12 +79,12 @@
 }
 
 .frame-chart__heatmap-cell {
-  rx: 0.35rem;
+  rx: var(--frame-radius-sm);
   stroke: color-mix(in srgb, var(--frame-border) 72%, transparent);
 }
 
 .frame-chart__heatmap-active {
-  rx: 0.35rem;
+  rx: var(--frame-radius-sm);
   fill: none;
   stroke: var(--frame-foreground);
   stroke-width: 2;

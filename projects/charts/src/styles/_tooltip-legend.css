@@ -32,7 +32,7 @@
 
 .frame-chart__tooltip-row strong {
   margin-inline-start: auto;
-  font-weight: 650;
+  font-weight: 700;
 }
 
 .frame-chart__tooltip-marker,
@@ -40,7 +40,7 @@
   flex: 0 0 auto;
   inline-size: 0.625rem;
   block-size: 0.625rem;
-  border-radius: 999px;
+  border-radius: var(--frame-radius-sm);
 }
 
 .frame-chart__legend {
@@ -94,5 +94,5 @@
   inline-size: 0.875rem;
   block-size: 0.875rem;
   border: 1px solid color-mix(in srgb, var(--frame-border) 72%, transparent);
-  border-radius: 0.25rem;
+  border-radius: var(--frame-radius-sm);
 }

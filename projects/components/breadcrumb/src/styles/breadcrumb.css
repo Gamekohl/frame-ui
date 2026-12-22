@@ -33,31 +33,24 @@ nav.frame-breadcrumb {
   text-underline-offset: 0.25rem;
   transition:
     border-color 150ms ease,
-    color 150ms ease,
-    box-shadow 150ms ease,
-    transform 150ms ease;
+    color 150ms ease;
 }
 
 .frame-breadcrumb__link:hover {
   border-color: var(--frame-frame-line-muted, var(--frame-border));
   color: var(--frame-breadcrumb-active-color, var(--frame-foreground));
   text-decoration: none;
-  transform: translate(-1px, -1px);
-  box-shadow: 2px 2px 0 color-mix(in srgb, var(--frame-frame-line-muted, var(--frame-border)) 82%, transparent);
 }
 
 .frame-breadcrumb__link:focus-visible {
   outline: none;
   border-color: var(--frame-frame-accent, var(--frame-ring));
-  box-shadow: none;
-  transform: translate(-1px, -1px);
 }
 
 .frame-breadcrumb__page {
   min-width: 0;
-  border-block-end: 1px solid var(--frame-frame-accent, var(--frame-primary));
   color: var(--frame-breadcrumb-active-color, var(--frame-foreground));
-  font-weight: 500;
+  font-weight: 700;
   padding: 0.1875rem 0.375rem;
 }
 
@@ -75,7 +68,7 @@ nav.frame-breadcrumb {
 .frame-breadcrumb__separator:empty::before {
   inline-size: 0.875rem;
   block-size: 0.875rem;
-  background: var(--frame-frame-accent, var(--frame-primary));
+  background: var(--frame-border-strong);
   content: "";
   mask: url("data:image/svg+xml,%3Csvg%20viewBox%3D%270%200%2024%2024%27%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M16%203%208%2021%27/%3E%3C/svg%3E") center / contain no-repeat;
   -webkit-mask: url("data:image/svg+xml,%3Csvg%20viewBox%3D%270%200%2024%2024%27%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M16%203%208%2021%27/%3E%3C/svg%3E") center / contain no-repeat;

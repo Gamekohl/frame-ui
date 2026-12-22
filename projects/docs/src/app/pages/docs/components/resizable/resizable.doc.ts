@@ -45,7 +45,7 @@ const tokens = `--frame-resizable-bg: var(--frame-surface);
 --frame-resizable-border: var(--frame-border);
 --frame-resizable-radius: var(--frame-radius-lg);
 --frame-resizable-handle-size: 0.625rem;
---frame-resizable-handle-active-bg: color-mix(in srgb, var(--frame-primary) 24%, transparent);`;
+--frame-resizable-handle-active-bg: color-mix(in srgb, var(--frame-foreground) 14%, transparent);`;
 
 export const RESIZABLE_DOC: ComponentDoc = {
   slug: 'resizable',

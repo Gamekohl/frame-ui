@@ -135,13 +135,13 @@ const rtlHtml = `<div frTabs defaultValue="overview" dir="rtl" lang="ar">
 </div>`;
 
 const tokens = `--frame-tabs-gap: var(--frame-density-gap-xl);
---frame-tabs-bg: var(--frame-muted);
+--frame-tabs-bg: transparent;
 --frame-tabs-radius: var(--frame-radius-lg);
 --frame-tabs-height: var(--frame-density-control-height-md);
 --frame-tabs-padding-x: var(--frame-density-control-padding-x-md);
 --frame-tabs-color: var(--frame-muted-foreground);
---frame-tabs-active-bg: var(--frame-background);
---frame-tabs-active-color: var(--frame-foreground);
+--frame-tabs-active-bg: var(--frame-foreground);
+--frame-tabs-active-color: var(--frame-background);
 --frame-tabs-indicator: var(--frame-primary);`;
 
 export const TABS_DOC: ComponentDoc = {

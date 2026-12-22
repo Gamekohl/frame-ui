@@ -402,8 +402,8 @@ ${basicHtml}
   --frame-menubar-radius: var(--frame-radius-md);
   --frame-menubar-padding: var(--frame-density-panel-padding-sm);
   --frame-menubar-height: var(--frame-density-control-height-sm);
-  --frame-menubar-active-bg: var(--frame-accent);
-  --frame-menubar-active-color: var(--frame-accent-foreground);
+  --frame-menubar-active-bg: var(--frame-foreground);
+  --frame-menubar-active-color: var(--frame-background);
   `,
 };
 

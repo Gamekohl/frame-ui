@@ -452,7 +452,7 @@ export class FrTooltipShortcut {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
       <div
-        class="frame-tooltip__content frame-corner-handles"
+        class="frame-tooltip__content"
         role="tooltip"
       [id]="id()"
       [attr.data-side]="side()"

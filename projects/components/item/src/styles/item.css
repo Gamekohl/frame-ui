@@ -24,7 +24,7 @@
 }
 
 .frame-item:where([data-variant='muted']) {
-  --frame-item-bg: var(--frame-muted);
+  --frame-item-bg: color-mix(in srgb, var(--frame-foreground) 5%, transparent);
 }
 
 .frame-item:where([data-size='sm']) {

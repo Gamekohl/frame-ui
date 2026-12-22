@@ -44,10 +44,8 @@ nav.frame-pagination {
   transition:
     background-color 140ms ease,
     border-color 140ms ease,
-    box-shadow 140ms ease,
     color 140ms ease,
-    opacity 140ms ease,
-    transform 140ms ease;
+    opacity 140ms ease;
   user-select: none;
   white-space: nowrap;
 }
@@ -60,45 +58,18 @@ nav.frame-pagination {
 
 .frame-pagination__link:where(:not([data-disabled])):hover {
   background: var(--frame-accent);
-  border-color: var(--frame-frame-accent, var(--frame-primary));
   color: var(--frame-accent-foreground);
-  transform: translate(-1px, -1px);
-  box-shadow: 2px 2px 0 color-mix(in srgb, var(--frame-frame-line-muted, var(--frame-border)) 82%, transparent);
 }
 
 .frame-pagination__link:focus-visible {
   outline: none;
   border-color: var(--frame-frame-accent, var(--frame-ring));
-  box-shadow: none;
-  transform: translate(-1px, -1px);
 }
 
 .frame-pagination__link[data-active] {
-  border-color: var(--frame-pagination-active-border, var(--frame-border));
-  background: var(--frame-pagination-active-bg, var(--frame-surface));
-  color: var(--frame-pagination-active-color, var(--frame-foreground));
-}
-
-.frame-pagination__link[data-active]::before {
-  --frame-pagination-link-corner-size: clamp(
-    0px,
-    calc((1px - var(--frame-pagination-radius, var(--frame-radius-md))) * 9999),
-    0.3125rem
-  );
-  --frame-pagination-link-corner-border-width: clamp(
-    0px,
-    calc((1px - var(--frame-pagination-radius, var(--frame-radius-md))) * 9999),
-    1px
-  );
-  position: absolute;
-  inset-block-start: 0.1875rem;
-  inset-inline-start: 0.1875rem;
-  inline-size: var(--frame-pagination-link-corner-size);
-  block-size: var(--frame-pagination-link-corner-size);
-  border-block-start: var(--frame-pagination-link-corner-border-width) solid currentColor;
-  border-inline-start: var(--frame-pagination-link-corner-border-width) solid currentColor;
-  content: "";
-  pointer-events: none;
+  border-color: var(--frame-pagination-active-border, var(--frame-foreground));
+  background: var(--frame-pagination-active-bg, var(--frame-foreground));
+  color: var(--frame-pagination-active-color, var(--frame-background));
 }
 
 .frame-pagination__link[data-disabled] {

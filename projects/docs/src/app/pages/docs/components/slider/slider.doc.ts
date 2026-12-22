@@ -88,10 +88,10 @@ const rtlHtml = `<section dir="rtl" lang="ar">
 </section>`;
 
 const tokens = `--frame-slider-track-size: 0.5rem;
---frame-slider-track-bg: var(--frame-muted);
+--frame-slider-track-bg: color-mix(in srgb, var(--frame-foreground) 8%, transparent);
 --frame-slider-range-bg: var(--frame-primary);
 --frame-slider-thumb-size: 1.25rem;
---frame-slider-thumb-bg: var(--frame-background);
+--frame-slider-thumb-bg: var(--frame-primary);
 --frame-slider-thumb-border: var(--frame-primary);
 --frame-slider-radius: var(--frame-radius-sm);`;
 

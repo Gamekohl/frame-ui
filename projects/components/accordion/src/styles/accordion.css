@@ -44,7 +44,7 @@ button[frameAccordionTrigger] {
   cursor: pointer;
   font: inherit;
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
   padding-block: var(--frame-accordion-padding, var(--frame-density-panel-padding-md));
   padding-inline: var(--frame-accordion-padding, var(--frame-density-panel-padding-md));
@@ -62,10 +62,6 @@ button[frameAccordionTrigger]:where(:not([data-disabled])):hover {
 button[frameAccordionTrigger]:focus-visible {
   outline: 1px solid var(--frame-frame-accent, var(--frame-ring));
   outline-offset: -1px;
-}
-
-button[frameAccordionTrigger][data-state='open'] {
-  color: var(--frame-frame-accent, var(--frame-primary));
 }
 
 button[frameAccordionTrigger]:where(:disabled, [data-disabled]) {

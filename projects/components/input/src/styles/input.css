@@ -12,7 +12,6 @@
 }
 
 .frame-input-control {
-  --frame-input-frame-color: var(--frame-frame-line-muted);
   position: relative;
   display: flex;
   align-items: center;
@@ -51,12 +50,9 @@
   width: 100%;
   min-width: 0;
   height: var(--frame-input-height, var(--frame-density-control-height-lg));
-  border: 1px solid var(--frame-input-border, var(--frame-border));
+  border: 1px solid var(--frame-input-border, var(--frame-border-strong));
   border-radius: var(--frame-input-radius, var(--frame-radius-md));
-  background:
-    linear-gradient(var(--frame-input-bg, var(--frame-surface)), var(--frame-input-bg, var(--frame-surface))) padding-box,
-    linear-gradient(135deg, color-mix(in srgb, var(--frame-frame-line-muted) 70%, transparent), transparent 42%)
-      border-box;
+  background: var(--frame-input-bg, var(--frame-surface));
   color: var(--frame-input-color, var(--frame-surface-foreground));
   cursor: text;
   font: inherit;
@@ -79,7 +75,7 @@
 }
 
 .frame-input:where(:not(:disabled)):hover {
-  border-color: color-mix(in srgb, var(--frame-border) 80%, var(--frame-foreground));
+  border-color: var(--frame-muted-foreground);
 }
 
 .frame-input:focus-visible {
@@ -116,7 +112,7 @@
 }
 
 .frame-input[type='file']::file-selector-button {
-  border: 1px solid var(--frame-border);
+  border: 1px solid var(--frame-border-strong);
   border-radius: var(--frame-radius-sm);
   background: color-mix(in srgb, var(--frame-surface) 80%, var(--frame-muted));
   color: var(--frame-foreground);
@@ -134,7 +130,7 @@
 
 .frame-input[type='file']:where(:not(:disabled))::file-selector-button:hover {
   background: color-mix(in srgb, var(--frame-surface) 65%, var(--frame-muted));
-  border-color: color-mix(in srgb, var(--frame-border) 80%, var(--frame-foreground));
+  border-color: var(--frame-muted-foreground);
 }
 
 .frame-input-badge {
@@ -145,9 +141,9 @@
   padding-inline: calc(var(--frame-density-gap-md) * 1.25);
   block-size: calc(1.125rem + var(--frame-density-gap-sm));
   border-radius: var(--frame-radius-sm);
-  border: 1px solid color-mix(in srgb, var(--frame-primary) 24%, transparent);
-  background: color-mix(in srgb, var(--frame-primary) 12%, transparent);
-  color: var(--frame-primary);
+  border: 1px solid transparent;
+  background: color-mix(in srgb, var(--frame-foreground) 8%, transparent);
+  color: var(--frame-foreground);
   font-size: 0.6875rem;
   font-weight: 700;
   line-height: 1;

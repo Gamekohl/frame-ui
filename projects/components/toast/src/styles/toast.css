@@ -128,6 +128,7 @@
   gap: var(--frame-density-gap-lg);
   width: 100%;
   border: 1px solid var(--frame-toast-border, var(--frame-border));
+  border-inline-start: 5px solid var(--frame-toast-status-color, var(--frame-foreground));
   border-radius: var(--frame-toast-radius, var(--frame-radius-lg));
   background: var(--frame-toast-bg, var(--frame-surface));
   box-shadow: var(--frame-toast-shadow, var(--frame-shadow-md));
@@ -148,26 +149,18 @@
 }
 
 .frame-toast:where([data-variant='success']) {
-  --frame-toast-bg: color-mix(in srgb, var(--frame-success) 10%, var(--frame-surface));
-  --frame-toast-border: color-mix(in srgb, var(--frame-success) 26%, var(--frame-border));
   --frame-toast-status-color: var(--frame-success);
 }
 
 .frame-toast:where([data-variant='info']) {
-  --frame-toast-bg: color-mix(in srgb, var(--frame-info) 10%, var(--frame-surface));
-  --frame-toast-border: color-mix(in srgb, var(--frame-info) 26%, var(--frame-border));
   --frame-toast-status-color: var(--frame-info);
 }
 
 .frame-toast:where([data-variant='warning']) {
-  --frame-toast-bg: color-mix(in srgb, var(--frame-warning) 12%, var(--frame-surface));
-  --frame-toast-border: color-mix(in srgb, var(--frame-warning) 30%, var(--frame-border));
   --frame-toast-status-color: var(--frame-warning);
 }
 
 .frame-toast:where([data-variant='error']) {
-  --frame-toast-bg: color-mix(in srgb, var(--frame-destructive) 10%, var(--frame-surface));
-  --frame-toast-border: color-mix(in srgb, var(--frame-destructive) 30%, var(--frame-border));
   --frame-toast-status-color: var(--frame-destructive);
 }
 
@@ -181,7 +174,7 @@
   inline-size: 0.625rem;
   block-size: 0.625rem;
   margin-block-start: 0.25rem;
-  border-radius: var(--frame-radius-full);
+  border-radius: var(--frame-radius-sm);
   background: var(--frame-toast-status-color, var(--frame-muted-foreground));
 }
 
@@ -209,7 +202,7 @@
   margin: 0;
   color: var(--frame-toast-color, var(--frame-foreground));
   font-size: 0.875rem;
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.35;
 }
 
@@ -247,7 +240,7 @@
   block-size: var(--frame-density-control-height-sm);
   align-items: center;
   justify-content: center;
-  border-radius: var(--frame-radius-full);
+  border-radius: var(--frame-radius-sm);
   background: transparent;
   color: var(--frame-muted-foreground);
   line-height: 1;

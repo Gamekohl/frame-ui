@@ -465,7 +465,7 @@ disabledPasswordControl = new FormControl({ value: 'password', disabled: true })
   --frame-input-radius: var(--frame-radius-md);
   --frame-input-bg: var(--frame-surface);
   --frame-input-color: var(--frame-surface-foreground);
-  --frame-input-border: var(--frame-border);
+  --frame-input-border: var(--frame-border-strong);
   --frame-input-padding-x: var(--frame-density-control-padding-x-md);
   `,
 };

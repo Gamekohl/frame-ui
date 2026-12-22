@@ -56,7 +56,7 @@ caption.frame-table__caption {
 
 .frame-table__header,
 thead.frame-table__header {
-  background: var(--frame-table-header-bg, color-mix(in srgb, var(--frame-muted) 70%, var(--frame-table-bg, var(--frame-surface))));
+  background: var(--frame-table-header-bg, var(--frame-table-bg, var(--frame-surface)));
 }
 
 .frame-table__footer,
@@ -79,6 +79,11 @@ tr[frFooterRow] > *,
   border-block-end: 1px solid color-mix(in srgb, var(--frame-table-border, var(--frame-border)) 78%, var(--frame-table-bg, var(--frame-surface)));
 }
 
+tr[frHeaderRow] > *,
+.frame-table__header-row > * {
+  border-block-end-color: var(--frame-border-strong);
+}
+
 tbody.frame-table__body tr:last-child > *,
 .frame-table__body .frame-table__row:last-child > * {
   border-block-end: 0;
@@ -98,7 +103,16 @@ tbody.frame-table__body tr:last-child > *,
 
 tr[frRow][data-selected='true'],
 .frame-table__row[data-selected='true'] {
-  background: var(--frame-table-selected-bg, color-mix(in srgb, var(--frame-primary) 10%, var(--frame-table-bg, var(--frame-surface))));
+  background: var(--frame-table-selected-bg, var(--frame-muted));
+}
+
+tr[frRow][data-selected='true'] > :first-child,
+.frame-table__row[data-selected='true'] > :first-child {
+  box-shadow: inset 4px 0 0 var(--frame-frame-accent);
+
+  &:dir(rtl) {
+    box-shadow: inset -4px 0 0 var(--frame-frame-accent);
+  }
 }
 
 th.frame-table__head,
@@ -114,11 +128,10 @@ td[frFooterCell],
 
 th.frame-table__head,
 .frame-table__head {
-  color: var(--frame-muted-foreground);
+  color: var(--frame-foreground);
   font-size: 0.8125rem;
-  font-weight: 650;
+  font-weight: 700;
   text-align: start;
-  text-transform: none;
 }
 
 td[frFooterCell],
@@ -164,7 +177,7 @@ tr[frFooterRow].cdk-table-sticky,
 .frame-table__header-row .cdk-table-sticky,
 .frame-table__footer-row .cdk-table-sticky {
   z-index: 3;
-  background: var(--frame-table-header-bg, color-mix(in srgb, var(--frame-muted) 70%, var(--frame-table-bg, var(--frame-surface))));
+  background: var(--frame-table-header-bg, var(--frame-table-bg, var(--frame-surface)));
 }
 
 thead .cdk-table-sticky.cdk-table-sticky-border-elem-left,
@@ -202,10 +215,11 @@ tr[frFooterRow].cdk-table-sticky,
 }
 
 .frame-table-virtual__header {
-  background: var(--frame-table-header-bg, color-mix(in srgb, var(--frame-muted) 70%, var(--frame-table-bg, var(--frame-surface))));
-  color: var(--frame-muted-foreground);
+  border-block-end: 1px solid var(--frame-border-strong);
+  background: var(--frame-table-header-bg, var(--frame-table-bg, var(--frame-surface)));
+  color: var(--frame-foreground);
   font-size: 0.8125rem;
-  font-weight: 650;
+  font-weight: 700;
 }
 
 .frame-table-virtual__row {

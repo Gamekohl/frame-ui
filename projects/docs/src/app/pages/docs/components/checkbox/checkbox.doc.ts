@@ -319,7 +319,7 @@ ${customStylingConfig.style}
   --frame-checkbox-size: 1rem;
   --frame-checkbox-radius: var(--frame-radius-sm);
   --frame-checkbox-bg: var(--frame-surface);
-  --frame-checkbox-border: var(--frame-border);
+  --frame-checkbox-border: var(--frame-border-strong);
   --frame-checkbox-checked-bg: var(--frame-primary);
   --frame-checkbox-checked-color: var(--frame-primary-foreground);
   `,

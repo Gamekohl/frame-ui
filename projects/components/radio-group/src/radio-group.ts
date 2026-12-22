@@ -70,7 +70,7 @@ export class FrRadioGroupField {
 @Directive({
   selector: 'label[frRadioGroupCard]',
   host: {
-    class: 'frame-radio-group__card frame-corner-handles',
+    class: 'frame-radio-group__card',
   },
 })
 export class FrRadioGroupCard {}

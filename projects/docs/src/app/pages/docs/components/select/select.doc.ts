@@ -510,7 +510,7 @@ templateControl = new FormControl<string | null>({ value: 'brief', disabled: tru
   --frame-select-radius: var(--frame-radius-md);
   --frame-select-padding-x: var(--frame-density-control-padding-x-lg);
   --frame-select-bg: var(--frame-surface);
-  --frame-select-border: var(--frame-border);
+  --frame-select-border: var(--frame-border-strong);
   --frame-select-color: var(--frame-surface-foreground);
   --frame-select-panel-max-height: min(18rem, 50vh);
   `,

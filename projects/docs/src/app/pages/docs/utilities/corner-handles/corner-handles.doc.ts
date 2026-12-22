@@ -115,11 +115,11 @@ export const CORNER_HANDLES_DOC: ComponentDoc = {
 
   styling: {
     description:
-      'Override the corner handle tokens locally when a host needs a different accent, inset, or handle length.',
+      'Override the corner handle tokens locally when a host needs a different color, length, width, or inset.',
     preview: {
       id: 'custom-styling-preview',
       title: 'Custom Styling Preview',
-      description: 'This preview customizes the handle color, size, and inset on one container.',
+      description: 'This preview customizes the handle color, size, width, and inset on one container.',
       preview: {
         component: DocsCornerHandlesPreviewComponent,
         inputs: {
@@ -143,7 +143,8 @@ export const CORNER_HANDLES_DOC: ComponentDoc = {
           language: 'css',
           code: `.release-frame {
   --frame-corner-handle-color: var(--frame-primary);
-  --frame-corner-handle-size: 0.875rem;
+  --frame-corner-handle-size: 1.5rem;
+  --frame-corner-handle-width: 2px;
   --frame-corner-handle-inset: 0.5rem;
 }`,
         },
@@ -155,9 +156,9 @@ export const CORNER_HANDLES_DOC: ComponentDoc = {
   tokensDescription:
     'Use these CSS custom properties on any host with frCornerHandles to tune the local handle treatment.',
   tokens: `
-  --frame-corner-handle-size: var(--frame-frame-tick-size, 0.375rem);
+  --frame-corner-handle-size: var(--frame-frame-tick-size, 1rem);
+  --frame-corner-handle-width: var(--frame-frame-tick-width, 4px);
   --frame-corner-handle-inset: 0px;
   --frame-corner-handle-color: var(--frame-frame-accent);
-  --frame-corner-handle-radius: 0px;
   `,
 };

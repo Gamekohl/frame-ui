@@ -251,7 +251,8 @@ export const COMMAND_DOC: ComponentDoc = {
           config: {
             style: `--frame-command-radius: var(--frame-radius-lg);
 --frame-command-shadow: 0 24px 60px rgb(0 0 0 / 0.18);
---frame-command-active-bg: color-mix(in srgb, var(--frame-primary) 14%, transparent);`,
+--frame-command-active-bg: color-mix(in srgb, var(--frame-primary) 14%, transparent);
+--frame-command-active-color: var(--frame-foreground);`,
           },
         },
       },
@@ -282,6 +283,7 @@ export const COMMAND_DOC: ComponentDoc = {
   --frame-command-radius: var(--frame-radius-lg);
   --frame-command-shadow: 0 24px 60px rgb(0 0 0 / 0.18);
   --frame-command-active-bg: color-mix(in srgb, var(--frame-primary) 14%, transparent);
+  --frame-command-active-color: var(--frame-foreground);
 }`,
         },
       ],
@@ -486,8 +488,8 @@ readonly components = [
   --frame-command-shadow: var(--frame-shadow-sm);
   --frame-command-list-max-height: 20rem;
   --frame-command-item-height: var(--frame-density-control-height-sm);
-  --frame-command-active-bg: var(--frame-accent);
-  --frame-command-active-color: var(--frame-accent-foreground);
+  --frame-command-active-bg: var(--frame-foreground);
+  --frame-command-active-color: var(--frame-background);
   `,
 };
 

@@ -28,7 +28,7 @@
   inline-size: var(--frame-radio-group-size, 1rem);
   block-size: var(--frame-radio-group-size, 1rem);
   margin: 0;
-  border: 1px solid var(--frame-radio-group-border, var(--frame-border));
+  border: 1px solid var(--frame-radio-group-border, var(--frame-border-strong));
   border-radius: var(--frame-radius-full);
   background: var(--frame-radio-group-bg, var(--frame-surface));
   color: var(--frame-radio-group-checked-color, var(--frame-primary));
@@ -38,9 +38,7 @@
   transition:
     background-color 150ms ease,
     border-color 150ms ease,
-    box-shadow 150ms ease,
-    opacity 150ms ease,
-    transform 150ms ease;
+    opacity 150ms ease;
 }
 
 .frame-radio-group__item::before {
@@ -56,15 +54,12 @@
 }
 
 .frame-radio-group__item:where(:not(:disabled)):hover {
-  border-color: color-mix(in srgb, var(--frame-border) 72%, var(--frame-foreground));
-  transform: translate(-1px, -1px);
-  box-shadow: 2px 2px 0 color-mix(in srgb, var(--frame-frame-line-muted, var(--frame-border)) 82%, transparent);
+  border-color: var(--frame-muted-foreground);
 }
 
 .frame-radio-group__item:focus-visible {
   outline: 1px solid var(--frame-ring);
   outline-offset: 2px;
-  transform: translate(-1px, -1px);
 }
 
 .frame-radio-group__item:checked {
@@ -106,9 +101,7 @@
   cursor: pointer;
   transition:
     border-color 150ms ease,
-    box-shadow 150ms ease,
-    opacity 150ms ease,
-    transform 150ms ease;
+    opacity 150ms ease;
 }
 
 .frame-radio-group__card:has(.frame-radio-group__card-meta) {
@@ -118,14 +111,11 @@
 }
 
 .frame-radio-group__card:has(.frame-radio-group__item:where(:not(:disabled)):hover) {
-  border-color: color-mix(in srgb, var(--frame-border) 70%, var(--frame-foreground));
-  transform: translate(-1px, -1px);
-  box-shadow: 2px 2px 0 color-mix(in srgb, var(--frame-frame-line-muted, var(--frame-border)) 82%, transparent);
+  border-color: var(--frame-border-strong);
 }
 
 .frame-radio-group__card:has(.frame-radio-group__item:checked) {
   border-color: var(--frame-radio-group-checked-color, var(--frame-primary));
-  box-shadow: none;
 }
 
 .frame-radio-group__card:has(.frame-radio-group__item:disabled) {

@@ -566,8 +566,8 @@ ${customStylingConfig.style}
   --frame-dropdown-menu-padding: var(--frame-density-panel-padding-sm);
   --frame-dropdown-menu-min-width: 13rem;
   --frame-dropdown-menu-item-height: var(--frame-density-control-height-sm);
-  --frame-dropdown-menu-active-bg: var(--frame-accent);
-  --frame-dropdown-menu-active-color: var(--frame-accent-foreground);
+  --frame-dropdown-menu-active-bg: var(--frame-foreground);
+  --frame-dropdown-menu-active-color: var(--frame-background);
   `,
 };
 
