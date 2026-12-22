@@ -345,6 +345,26 @@ test('doctor finds directives that do not exist', () => {
   assert.deepEqual(unknown, ['a.ts:7 uses frButon, which', 'a.ts:8 uses frNavigationMenuList, which']);
 });
 
+test('doctor finds buttons that lost frButton', () => {
+  const template = `
+    <button type="button" appearance="outline" [disabled]="busy" (click)="go()">x</button>
+    <a routerLink="/x" #link><span frButtonLabel>x</span></a>
+    <button frButton appearance="outline"><span frButtonLabel>x</span></button>
+    <button type="submit" disabled>plain</button>
+    <button mat-button appearance="outline">x</button>
+    <button [appPrimary]="true"><i frButtonIcon></i></button>`;
+  const app = workspace({
+    files: {
+      'src/app/a.ts': `import { Component } from '@angular/core';\nimport { FrButtonModule } from '@frame-ui-ng/components/button';\n\n@Component({\n  imports: [FrButtonModule],\n  template: \`${template}\`,\n})\nexport class A {}\n`,
+      'src/app/own.ts': "import { Directive } from '@angular/core';\n@Directive({ selector: 'button[appPrimary]' })\nexport class Own {}\n",
+    },
+  });
+  assert.deepEqual(app.run('doctor').output.match(/a\.ts:\d+ has a .* but/g), [
+    'a.ts:7 has a <button> with appearance but',
+    'a.ts:8 has a <a> with frButtonLabel but',
+  ]);
+});
+
 test('doctor --fix loads the chart styles with the import', () => {
   const charts = 'node_modules/@frame-ui-ng/charts';
   const app = workspace({

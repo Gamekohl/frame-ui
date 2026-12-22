@@ -49,6 +49,7 @@ interface Template {
   /** The component or its HTML file. */
   file: string;
   tokens: Token[];
+  buttons: PlainButton[];
   component: string;
   className?: string;
   /** Undefined when the imports cannot be read reliably. */
@@ -60,6 +61,15 @@ interface Token {
   line: number;
   /** Written without brackets, so Angular does not complain when nothing matches. */
   plain: boolean;
+}
+
+/** A native button or link that was clearly meant to be a FrameUI button. */
+interface PlainButton {
+  line: number;
+  tag: string;
+  /** What gives it away: `appearance`, `frButtonLabel`, or `frButtonIcon`. */
+  sign: string;
+  attributes: string[];
 }
 
 interface MissingImport {
@@ -157,6 +167,13 @@ export function runDoctor(options: Options, isRecheck = false): void {
     ...findUnknown(workspace, app, templates, catalog).map(
       ({ file, line, token }) =>
         `${path.relative(options.cwd, file)}:${line} uses ${token}, which FrameUI 2 does not have. Angular ignores it silently.`,
+    ),
+  );
+
+  problems.push(
+    ...findPlainButtons(workspace, app, templates).map(
+      ({ file, line, tag, sign }) =>
+        `${path.relative(options.cwd, file)}:${line} has a <${tag}> with ${sign} but without frButton or frIconButton, so it looks unstyled.`,
     ),
   );
 
@@ -284,6 +301,19 @@ function findUnknown(
 
   const others = otherLibraries(workspace);
   return unknown.filter(({ token }) => !others.some((types) => new RegExp(`\\b${token}\\b`).test(types)));
+}
+
+/** Leaves out buttons with a directive of the app, which may bring FrButton along. */
+function findPlainButtons(workspace: Workspace, app: App, templates: Template[]): Array<PlainButton & { file: string }> {
+  const own = new Set(
+    sources(workspace, app)
+      .flatMap((text) => [...text.matchAll(/selector:\s*(['"`])([^'"`]*)\1/g)])
+      .flatMap((match) => [...match[2].matchAll(/\[([\w-]+)/g)].map(([, name]) => name)),
+  );
+
+  return templates.flatMap(({ file, buttons }) =>
+    buttons.filter(({ attributes }) => !attributes.some((name) => own.has(name))).map((item) => ({ ...item, file })),
+  );
 }
 
 /** Type definitions of the other Angular libraries the app lists, which may have directives named `fr…` too. */
@@ -489,35 +519,44 @@ function readTemplate(
   file: string,
   metadata: ts.ObjectLiteralExpression,
   source: ts.SourceFile,
-): { file: string; tokens: Token[] } {
+): Pick<Template, 'file' | 'tokens' | 'buttons'> {
   const inline = findProperty(metadata, 'template')?.initializer;
 
   if (inline) {
     const start = source.getLineAndCharacterOfPosition(inline.getStart()).line;
-    return { file, tokens: templateTokens(inline.getText(), start + 1) };
+    return { file, ...parseTemplate(inline.getText(), start + 1) };
   }
 
   const url = findProperty(metadata, 'templateUrl')?.initializer;
   const html = url && ts.isStringLiteralLike(url) ? path.join(path.dirname(file), url.text) : '';
 
   return html && fs.existsSync(html)
-    ? { file: html, tokens: templateTokens(fs.readFileSync(html, 'utf8'), 1) }
-    : { file, tokens: [] };
+    ? { file: html, ...parseTemplate(fs.readFileSync(html, 'utf8'), 1) }
+    : { file, tokens: [], buttons: [] };
 }
 
-function templateTokens(html: string, firstLine: number): Token[] {
+function parseTemplate(html: string, firstLine: number): Pick<Template, 'tokens' | 'buttons'> {
   const text = html.replace(/<!--[\s\S]*?-->/g, (comment) => comment.replace(/[^\n]/g, ' '));
   const tokens: Token[] = [];
+  const buttons: PlainButton[] = [];
 
   for (const tag of text.matchAll(/<([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^"'>])*)>/g)) {
-    const attributes = tag[2].replace(/"[^"]*"|'[^']*'/g, '').matchAll(/[\s[(*]((?:fr|frame)[A-Z]\w*)/g);
+    const names = tag[2].replace(/"[^"]*"|'[^']*'/g, '');
+    const attributes = names.matchAll(/[\s[(*]((?:fr|frame)[A-Z]\w*)/g);
     const line = firstLine + text.slice(0, tag.index).split('\n').length - 1;
 
     if (tag[1].startsWith('frame-')) tokens.push({ token: tag[1], line, plain: false });
     tokens.push(...[...attributes].map(([text, token]) => ({ token, line, plain: /^\s/.test(text) })));
+
+    // A name without a value is a directive, for example of another library, or a boolean attribute.
+    if (/^(a|button)$/.test(tag[1]) && !/[\s[(*]fr[A-Z]|\s(?!(?:disabled|hidden|autofocus|inert|download)\b)[a-zA-Z][\w-]*(?=[\s/]|$)/.test(names)) {
+      const content = text.slice(tag.index + tag[0].length).split(`</${tag[1]}>`)[0];
+      const sign = names.match(/[\s[](appearance)\b/)?.[1] ?? content.match(/\s(frButton(?:Label|Icon))\b/)?.[1];
+      if (sign) buttons.push({ line, tag: tag[1], sign, attributes: names.match(/[a-zA-Z][\w-]*/g) ?? [] });
+    }
   }
 
-  return tokens;
+  return { tokens, buttons };
 }
 
 function selectorTokens(selector: string): string[] {

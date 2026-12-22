@@ -86,7 +86,7 @@ frame info date-picker
 
 Checks versions, provider, and styles, and finds templates that use a FrameUI directive without
 importing it. Angular does not report those: `<button frButton>` just stays unstyled. It also finds
-directives that do not exist and CSS variables from FrameUI 1 that were renamed or removed. `--fix`
+buttons that lost their `frButton`, directives that do not exist, and CSS variables from FrameUI 1 that were renamed or removed. `--fix`
 updates FrameUI 1, solves missing setup and imports, and renames the variables. It exits with an error when it finds a problem, so it can run in CI.
 
 ### `frame mcp`
