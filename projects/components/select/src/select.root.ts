@@ -87,7 +87,8 @@ export class FrSelect<T = string>
       return null;
     }
 
-    return this.selectedLabel() ?? this.labels.get(value) ?? String(value);
+    // An empty string without an item of its own is the usual start value of a form, not a choice.
+    return this.selectedLabel() ?? this.labels.get(value) ?? (String(value) || null);
   });
 
   constructor() {

@@ -231,6 +231,7 @@
     {
       "title": "Fixed",
       "items": [
+        "Select shows its placeholder for an empty string, the usual start value of a form, unless an item has that value.",
         "A select with virtual scroll stays open when the focused option scrolls out of view.",
         "Slider, badge, checkbox, item, menubar, navigation menu, radio group, tabs, and toggle show a visible keyboard focus.",
         "Icons in small and large icon buttons are no longer squeezed.",

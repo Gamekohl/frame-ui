@@ -136,6 +136,19 @@ describe('FrSelect', () => {
     expect(value.getAttribute('data-placeholder')).toBe('');
   });
 
+  it('shows the placeholder for an empty string without an item', async () => {
+    const fixture = TestBed.createComponent(ReactiveFormsHostComponent);
+    fixture.componentInstance.control.setValue('');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const value = fixture.debugElement.query(By.directive(FrSelectValue))
+      .nativeElement as HTMLElement;
+
+    expect(value.textContent?.trim()).toBe('Select a fruit');
+    expect(value.getAttribute('data-placeholder')).toBe('');
+  });
+
   it('supports leading and trailing trigger icons', async () => {
     const fixture = TestBed.createComponent(TestHostComponent);
     fixture.detectChanges();
