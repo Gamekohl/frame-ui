@@ -3,6 +3,11 @@ import { DocsFileUploadPreviewComponent } from './previews/file-upload-preview';
 
 const importsCode = `import { FrFileUploadModule } from '@frame-ui-ng/components/file-upload';`;
 
+const usageTs = `import { signal } from '@angular/core';
+${importsCode}
+
+files = signal<readonly File[] | null>([]);`;
+
 const usageHtml = `<frame-file-upload multiple accept="image/*,.pdf" [(value)]="files" />`;
 
 const multipleTs = `import { signal } from '@angular/core';
@@ -81,7 +86,7 @@ export const FILE_UPLOAD_DOC: ComponentDoc = {
   },
 
   usage: [
-    { language: 'ts', code: importsCode },
+    { language: 'ts', code: usageTs },
     { language: 'html', code: usageHtml },
   ],
 

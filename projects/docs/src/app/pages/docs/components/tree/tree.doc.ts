@@ -98,7 +98,7 @@ export const TREE_DOC: ComponentDoc = {
   },
 
   usage: [
-    { language: 'ts', code: importsCode },
+    { language: 'ts', code: basicTs },
     { language: 'html', code: usageHtml },
   ],
 

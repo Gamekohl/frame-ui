@@ -13,7 +13,7 @@ const basicHtml = `<frame-date-picker [formControl]="date" />`;
 const rangeTs = `import { FormControl } from '@angular/forms';
 import { FrCalendarDateRange } from '@frame-ui-ng/components/calendar';
 
-readonly range = new FormControl<frCalendarDateRange>({
+readonly range = new FormControl<FrCalendarDateRange>({
   from: new Date(2026, 0, 20),
   to: new Date(2026, 1, 9),
 });`;
@@ -162,6 +162,7 @@ export const DATE_PICKER_DOC: ComponentDoc = {
   },
 
   usage: [
+    { language: 'ts', code: importsCode },
     { language: 'ts', code: formCode },
     { language: 'html', code: basicHtml },
   ],

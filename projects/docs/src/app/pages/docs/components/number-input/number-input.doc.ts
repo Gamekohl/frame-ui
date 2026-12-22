@@ -3,6 +3,11 @@ import { DocsNumberInputPreviewComponent } from './previews/number-input-preview
 
 const importsCode = `import { FrNumberInputModule } from '@frame-ui-ng/components/number-input';`;
 
+const usageTs = `import { signal } from '@angular/core';
+${importsCode}
+
+seats = signal<number | null>(5);`;
+
 const usageHtml = `<frame-number-input aria-label="Seats" [min]="1" [max]="50" [(value)]="seats" />`;
 
 const basicTs = `import { signal } from '@angular/core';
@@ -74,7 +79,7 @@ export const NUMBER_INPUT_DOC: ComponentDoc = {
   },
 
   usage: [
-    { language: 'ts', code: importsCode },
+    { language: 'ts', code: usageTs },
     { language: 'html', code: usageHtml },
   ],
 

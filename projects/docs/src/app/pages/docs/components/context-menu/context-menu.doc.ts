@@ -265,10 +265,8 @@ export const CONTEXT_MENU_DOC: ComponentDoc = {
   },
 
   usage: [
-    {
-      language: 'html',
-      code: basicHtml,
-    },
+    { language: 'ts', code: importsCode },
+    { language: 'html', code: basicHtml },
   ],
 
   composition: `ContextMenu

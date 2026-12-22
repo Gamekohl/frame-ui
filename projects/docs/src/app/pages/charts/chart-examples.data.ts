@@ -304,8 +304,8 @@ deploymentSeries = [{ key: 'deploys', label: 'Deploys' }];`;
 const supportLoadTs = `supportLoadDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 supportLoadHours = ['08:00', '10:00', '12:00', '14:00', '16:00', '18:00'];
 
-supportLoadData = supportLoadDays.flatMap((day, dayIndex) =>
-  supportLoadHours.map((hour, hourIndex) => ({
+supportLoadData = this.supportLoadDays.flatMap((day, dayIndex) =>
+  this.supportLoadHours.map((hour, hourIndex) => ({
     day,
     hour,
     tickets: 4 + ((dayIndex + 2) * (hourIndex + 3) + dayIndex * 5) % 31,

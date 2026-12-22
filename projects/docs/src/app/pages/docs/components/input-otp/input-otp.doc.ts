@@ -3,7 +3,7 @@ import { DocsInputOtpPreviewComponent } from './previews/input-otp-preview';
 
 const importsCode = `import { FR_INPUT_OTP_PATTERN_DIGITS_AND_CHARS, FrInputOtpModule } from '@frame-ui-ng/components/input-otp';`;
 
-const formImportsCode = `import { FormControl, Validators } from '@angular/forms';
+const formImportsCode = `import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FrButtonModule } from '@frame-ui-ng/components/button';
 import { FrFieldModule } from '@frame-ui-ng/components/field';
 
@@ -11,7 +11,7 @@ readonly code = new FormControl('', {
   validators: [Validators.required, Validators.minLength(6)],
 });`;
 
-const basicTs = `import { FormControl } from '@angular/forms';
+const basicTs = `import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 readonly code = new FormControl('');`;
 
