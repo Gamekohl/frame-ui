@@ -1,0 +1,64 @@
+.frame-chip {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: var(--frame-chip-height, 1.75rem);
+  border: 1px solid var(--frame-chip-border, var(--frame-border-strong));
+  border-radius: var(--frame-chip-radius, var(--frame-radius-sm));
+  background: var(--frame-chip-bg, var(--frame-muted));
+  color: var(--frame-chip-color, var(--frame-foreground));
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.frame-chip__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--frame-density-gap-sm);
+  min-inline-size: 0;
+  overflow: hidden;
+  padding-inline: 0.625rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frame-chip__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  align-self: stretch;
+  inline-size: 1.75rem;
+  margin-inline-start: -0.375rem;
+  border: 0;
+  border-radius: var(--frame-radius-sm);
+  padding: 0;
+  background: none;
+  color: var(--frame-muted-foreground);
+  cursor: pointer;
+}
+
+.frame-chip__remove svg {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+
+.frame-chip__remove:hover {
+  color: var(--frame-foreground);
+}
+
+.frame-chip__remove:focus-visible {
+  outline: 1px solid var(--frame-ring);
+  outline-offset: -2px;
+}
+
+.frame-chip[data-disabled] {
+  opacity: 0.55;
+}
+
+.frame-chip[data-disabled] .frame-chip__remove {
+  cursor: not-allowed;
+}

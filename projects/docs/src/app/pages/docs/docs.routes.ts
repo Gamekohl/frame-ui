@@ -121,6 +121,11 @@ export default [
           import('./components/checkbox/checkbox.page').then((m) => m.CheckboxPageComponent),
       },
       {
+        path: 'components/chip',
+        loadComponent: () =>
+          import('./components/chip/chip.page').then((m) => m.ChipPageComponent),
+      },
+      {
         path: 'components/collapsible',
         loadComponent: () =>
           import('./components/collapsible/collapsible.page').then(
@@ -193,6 +198,11 @@ export default [
           import('./components/field/field.page').then((m) => m.FieldPageComponent),
       },
       {
+        path: 'components/file-upload',
+        loadComponent: () =>
+          import('./components/file-upload/file-upload.page').then((m) => m.FileUploadPageComponent),
+      },
+      {
         path: 'components/input',
         loadComponent: () =>
           import('./components/input/input.page').then((m) => m.InputPageComponent),
@@ -207,6 +217,11 @@ export default [
         loadComponent: () => import('./components/item/item.page').then((m) => m.ItemPageComponent),
       },
       {
+        path: 'components/kbd',
+        loadComponent: () =>
+          import('./components/kbd/kbd.page').then((m) => m.KbdPageComponent),
+      },
+      {
         path: 'components/menubar',
         loadComponent: () =>
           import('./components/menubar/menubar.page').then((m) => m.MenubarPageComponent),
@@ -217,6 +232,11 @@ export default [
           import('./components/navigation-menu/navigation-menu.page').then(
             (m) => m.NavigationMenuPageComponent,
           ),
+      },
+      {
+        path: 'components/number-input',
+        loadComponent: () =>
+          import('./components/number-input/number-input.page').then((m) => m.NumberInputPageComponent),
       },
       {
         path: 'components/pagination',
@@ -271,6 +291,11 @@ export default [
           import('./components/spinner/spinner.page').then((m) => m.SpinnerPageComponent),
       },
       {
+        path: 'components/stepper',
+        loadComponent: () =>
+          import('./components/stepper/stepper.page').then((m) => m.StepperPageComponent),
+      },
+      {
         path: 'components/slider',
         loadComponent: () =>
           import('./components/slider/slider.page').then((m) => m.SliderPageComponent),
@@ -313,6 +338,11 @@ export default [
         path: 'components/tooltip',
         loadComponent: () =>
           import('./components/tooltip/tooltip.page').then((m) => m.TooltipPageComponent),
+      },
+      {
+        path: 'components/tree',
+        loadComponent: () =>
+          import('./components/tree/tree.page').then((m) => m.TreePageComponent),
       },
       {
         path: 'components/toast',

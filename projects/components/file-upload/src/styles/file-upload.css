@@ -1,0 +1,155 @@
+.frame-file-upload {
+  display: grid;
+  gap: var(--frame-density-gap-md);
+  inline-size: 100%;
+}
+
+.frame-file-upload__zone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--frame-file-upload-height, 8rem);
+  border: 1px dashed var(--frame-file-upload-border, var(--frame-border-strong));
+  border-radius: var(--frame-file-upload-radius, var(--frame-radius-md));
+  background: var(--frame-file-upload-bg, var(--frame-surface));
+  color: var(--frame-muted-foreground);
+  padding: var(--frame-density-gap-xl);
+  text-align: center;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.frame-file-upload__content {
+  display: grid;
+  justify-items: center;
+  gap: var(--frame-density-gap-md);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.frame-file-upload__content > svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.frame-file-upload__input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.frame-file-upload__input::file-selector-button {
+  cursor: pointer;
+}
+
+.frame-file-upload__zone:hover,
+.frame-file-upload[data-dragging] .frame-file-upload__zone {
+  border-color: var(--frame-foreground);
+  background: var(--frame-accent);
+  color: var(--frame-foreground);
+}
+
+.frame-file-upload[data-dragging] .frame-file-upload__zone {
+  border-style: solid;
+}
+
+.frame-file-upload__zone:has(:focus-visible) {
+  outline: 1px solid var(--frame-ring);
+  outline-offset: 2px;
+}
+
+.frame-file-upload[data-invalid] .frame-file-upload__zone {
+  border-color: color-mix(in srgb, var(--frame-destructive) 65%, var(--frame-border));
+}
+
+.frame-file-upload[data-disabled] .frame-file-upload__zone {
+  border-color: var(--frame-border);
+  background: var(--frame-muted);
+  opacity: 0.55;
+}
+
+.frame-file-upload[data-disabled] .frame-file-upload__input {
+  cursor: not-allowed;
+}
+
+.frame-file-upload__list {
+  display: grid;
+  margin: 0;
+  border: 1px solid var(--frame-border);
+  border-radius: var(--frame-file-upload-radius, var(--frame-radius-md));
+  padding: 0;
+  list-style: none;
+}
+
+.frame-file-upload__file {
+  display: flex;
+  align-items: center;
+  gap: var(--frame-density-gap-lg);
+  padding-inline-start: var(--frame-density-gap-lg);
+  color: var(--frame-foreground);
+  font-size: 0.875rem;
+}
+
+.frame-file-upload__file + .frame-file-upload__file {
+  border-block-start: 1px solid var(--frame-border);
+}
+
+.frame-file-upload__name {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frame-file-upload__size {
+  color: var(--frame-muted-foreground);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.frame-file-upload__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--frame-density-control-height-md);
+  block-size: var(--frame-density-control-height-md);
+  border: 0;
+  border-radius: var(--frame-radius-sm);
+  padding: 0;
+  background: none;
+  color: var(--frame-muted-foreground);
+  cursor: pointer;
+}
+
+.frame-file-upload__remove svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.frame-file-upload__remove:not(:disabled):hover {
+  background: var(--frame-accent);
+  color: var(--frame-foreground);
+}
+
+.frame-file-upload__remove:focus-visible {
+  outline: 1px solid var(--frame-ring);
+  outline-offset: -2px;
+}
+
+.frame-file-upload__remove:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame-file-upload__zone {
+    transition: none;
+  }
+}

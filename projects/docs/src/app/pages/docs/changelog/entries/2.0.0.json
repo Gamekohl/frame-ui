@@ -109,6 +109,11 @@
       ]
     },
     {
+      "title": "Six new components",
+      "kind": "Added",
+      "description": "File upload, number input, stepper, tree, chip, and kbd. File upload and number input work in reactive and signal forms."
+    },
+    {
       "title": "Your language",
       "kind": "Added",
       "description": "Calendars and date pickers follow the LOCALE_ID of the app, including the first day of the week. All texts that components bring along can be translated in one place.",

@@ -62,6 +62,12 @@
       ,"@frame-ui-ng/components/toast": [         "./projects/components/toast/public-api.ts",         "./dist/components/toast"       ]
       ,"@frame-ui-ng/components/utils": [         "./projects/components/utils/public-api.ts",         "./dist/components/utils"       ]
       ,"@frame-ui-ng/components/virtual-scroll": [         "./projects/components/virtual-scroll/public-api.ts",         "./dist/components/virtual-scroll"       ]
+      ,"@frame-ui-ng/components/chip": [         "./projects/components/chip/public-api.ts",         "./dist/components/chip"       ]
+      ,"@frame-ui-ng/components/file-upload": [         "./projects/components/file-upload/public-api.ts",         "./dist/components/file-upload"       ]
+      ,"@frame-ui-ng/components/kbd": [         "./projects/components/kbd/public-api.ts",         "./dist/components/kbd"       ]
+      ,"@frame-ui-ng/components/number-input": [         "./projects/components/number-input/public-api.ts",         "./dist/components/number-input"       ]
+      ,"@frame-ui-ng/components/stepper": [         "./projects/components/stepper/public-api.ts",         "./dist/components/stepper"       ]
+      ,"@frame-ui-ng/components/tree": [         "./projects/components/tree/public-api.ts",         "./dist/components/tree"       ]
     },
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,

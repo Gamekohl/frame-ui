@@ -1,15 +1,17 @@
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { FormField, form, maxLength, required } from '@angular/forms/signals';
+import { FormField, form, max, maxLength, required } from '@angular/forms/signals';
 
 import {
   FrComboboxModule,
   FrDatePickerModule,
   FrFieldModule,
+  FrFileUploadModule,
   FrInputModule,
   FrInputOtpModule,
   FrModalModule,
+  FrNumberInputModule,
   FrRadioGroupModule,
   FrSelectModule,
   FrSliderModule,
@@ -78,7 +80,9 @@ class ReactiveHost {
   imports: [
     FormField,
     FrDatePickerModule,
+    FrFileUploadModule,
     FrInputOtpModule,
+    FrNumberInputModule,
     FrSelectModule,
     FrSliderModule,
     FrToggleModule,
@@ -92,6 +96,8 @@ class ReactiveHost {
     </button>
     <frame-date-picker [formField]="form.due" />
     <frame-input-otp [formField]="form.code" />
+    <frame-number-input [formField]="form.seats" />
+    <frame-file-upload [formField]="form.files" />
     ${SELECT_MENU}
   `,
 })
@@ -102,11 +108,14 @@ class SignalFormHost {
     plan: null as number | null,
     due: null as Date | null,
     code: '12a45678',
+    seats: 3 as number | null,
+    files: [] as readonly File[],
   });
   readonly form = form(this.model, (path) => {
     required(path.plan);
     required(path.due);
     maxLength(path.code, 8);
+    max(path.seats, 5);
   });
 }
 
@@ -239,6 +248,13 @@ describe('form controls working together', () => {
     expect(root.querySelector('.frame-toggle')!.getAttribute('data-state')).toBe('on');
     expect(root.querySelector<HTMLInputElement>('.frame-input-otp__native')!.value).toBe('1245678');
     expect(root.querySelectorAll('[aria-invalid="true"]').length).toBe(0);
+
+    const seats = root.querySelector<HTMLInputElement>('.frame-number-input__field')!;
+    expect(seats.value).toBe('3');
+    expect(seats.max).toBe('5');
+    seats.value = '4';
+    seats.dispatchEvent(new Event('input'));
+    expect(fixture.componentInstance.model().seats).toBe(4);
 
     fixture.componentInstance.form().markAsTouched();
     fixture.componentInstance.form.plan().markAsTouched();

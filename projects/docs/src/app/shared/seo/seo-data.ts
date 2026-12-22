@@ -218,6 +218,11 @@ const COMPONENTS = {
     name: 'Checkbox',
     summary: 'Native form-compatible boolean input with token-based styling.',
   },
+  chip: {
+    name: 'Chip',
+    summary:
+      'Compact entries for filters, tags, and selected values, with an optional remove button.',
+  },
   collapsible: {
     name: 'Collapsible',
     summary: 'Single-panel disclosure primitive for toggling additional content.',
@@ -272,6 +277,11 @@ const COMPONENTS = {
     name: 'Field',
     summary: 'Layout composition primitives for labels, descriptions, and errors.',
   },
+  'file-upload': {
+    name: 'File Upload',
+    summary:
+      'Drop zone and file list with type, size, and count limits and Angular forms support.',
+  },
   input: {
     name: 'Input',
     summary: 'Native text input primitives with labeling and feedback patterns.',
@@ -285,6 +295,11 @@ const COMPONENTS = {
     name: 'Item',
     summary: 'Composable row primitive with media, content, descriptions, actions, grouping, links, sizing, and RTL support.',
   },
+  kbd: {
+    name: 'Kbd',
+    summary:
+      'Keys and key combinations for help texts and shortcut lists.',
+  },
   menubar: {
     name: 'Menubar',
     summary:
@@ -294,6 +309,11 @@ const COMPONENTS = {
     name: 'Navigation Menu',
     summary:
       'Mega menu for site navigation with links, multi-column panels that size themselves, hover, touch, keyboard, and RTL support.',
+  },
+  'number-input': {
+    name: 'Number Input',
+    summary:
+      'Number field with step buttons, limits, decimal steps, and Angular forms support.',
   },
   pagination: {
     name: 'Pagination',
@@ -343,6 +363,11 @@ const COMPONENTS = {
     summary:
       'Portable loading indicator primitive with accessible status, decorative mode, size presets, token styling, and composition examples.',
   },
+  stepper: {
+    name: 'Stepper',
+    summary:
+      'Processes in several steps with numbered progress, panels, linear mode, and vertical layout.',
+  },
   slider: {
     name: 'Slider',
     summary: 'Range input primitive with single, range, multiple thumb, vertical, controlled, RTL, and reactive forms support.',
@@ -379,6 +404,11 @@ const COMPONENTS = {
   tooltip: {
     name: 'Tooltip',
     summary: 'Hover and focus hints with side, alignment, delay, keyboard dismissal, arrow variants, and RTL support.',
+  },
+  tree: {
+    name: 'Tree',
+    summary:
+      'Nested data such as folders, with selection, keyboard support, custom nodes, and loading on demand.',
   },
   toast: {
     name: 'Toast',

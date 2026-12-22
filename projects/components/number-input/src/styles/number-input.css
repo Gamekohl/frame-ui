@@ -1,0 +1,55 @@
+.frame-number-input {
+  display: block;
+  inline-size: var(--frame-number-input-width, 100%);
+}
+
+.frame-number-input__field {
+  appearance: textfield;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.frame-number-input__field::-webkit-inner-spin-button,
+.frame-number-input__field::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.frame-number-input__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: var(--frame-density-control-height-lg);
+  border: 0;
+  border-inline-end: 1px solid var(--frame-border-strong);
+  padding: 0;
+  background: color-mix(in srgb, var(--frame-surface) 80%, var(--frame-muted));
+  color: var(--frame-foreground);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 150ms ease;
+}
+
+.frame-number-input__step:last-child {
+  border-inline-start: 1px solid var(--frame-border-strong);
+  border-inline-end: 0;
+}
+
+.frame-number-input__step svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.frame-number-input__step:not(:disabled):hover {
+  background: var(--frame-accent);
+}
+
+.frame-number-input__step:disabled {
+  color: var(--frame-muted-foreground);
+  cursor: not-allowed;
+}
+
+.frame-number-input__step:disabled svg {
+  opacity: 0.45;
+}
