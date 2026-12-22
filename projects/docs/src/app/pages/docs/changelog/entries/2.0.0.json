@@ -189,7 +189,7 @@
     {
       "title": "Reactive and signal forms behave alike",
       "kind": "Changed",
-      "description": "All form controls show errors after markAllAsTouched() and support [formField]. For native inputs in signal forms, provide the Angular status classes.",
+      "description": "All form controls show errors after markAllAsTouched() and support [formField]. Native inputs, textareas, checkboxes, and switches set aria-invalid on their own. For their red border in signal forms, provide the Angular status classes.",
       "code": [
         {
           "title": "Status classes for signal forms",

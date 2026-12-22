@@ -4,6 +4,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { FormField, form, max, maxLength, required } from '@angular/forms/signals';
 
 import {
+  FrCheckboxModule,
   FrComboboxModule,
   FrDatePickerModule,
   FrFieldModule,
@@ -15,6 +16,8 @@ import {
   FrRadioGroupModule,
   FrSelectModule,
   FrSliderModule,
+  FrSwitchModule,
+  FrTextareaModule,
   FrToggleModule,
 } from '../public-api';
 
@@ -120,6 +123,32 @@ class SignalFormHost {
 }
 
 @Component({
+  imports: [
+    FormField,
+    ReactiveFormsModule,
+    FrCheckboxModule,
+    FrInputModule,
+    FrSwitchModule,
+    FrTextareaModule,
+  ],
+  // Signals must be enough to update the attribute, without a check of this view.
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <input frInput class="native" [formControl]="control" />
+    <textarea frTextarea class="native" [formControl]="control"></textarea>
+    <input frCheckbox class="native" type="checkbox" [formControl]="control" />
+    <input frSwitch class="native" type="checkbox" [formControl]="control" />
+    <input frInput id="signal" [formField]="form.name" />
+    <input frInput id="own" aria-invalid="false" [formControl]="control" />
+    <input frInput id="plain" aria-invalid="true" />
+  `,
+})
+class NativeHost {
+  readonly control = new FormControl<unknown>(null, Validators.required);
+  readonly form = form(signal({ name: '' }), (path) => required(path.name));
+}
+
+@Component({
   imports: [ReactiveFormsModule, FrSliderModule],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `<frame-slider [formControl]="control" [max]="max()" />`,
@@ -205,6 +234,27 @@ describe('form controls working together', () => {
     fixture.componentInstance.group.reset();
     await settle(fixture);
     expect(root.querySelectorAll('[aria-invalid="true"], [data-invalid]').length).toBe(0);
+  });
+
+  it('tells screen readers when a native control is shown as invalid', async () => {
+    const fixture = TestBed.createComponent(NativeHost);
+    const { control, form } = fixture.componentInstance;
+    const root = fixture.nativeElement as HTMLElement;
+    const invalid = (selector: string) =>
+      [...root.querySelectorAll(selector)].map((element) => element.getAttribute('aria-invalid'));
+    await fixture.whenStable();
+    expect(invalid('.native, #signal')).toEqual([null, null, null, null, null]);
+
+    control.markAsTouched();
+    form.name().markAsTouched();
+    await fixture.whenStable();
+    expect(invalid('.native, #signal')).toEqual(['true', 'true', 'true', 'true', 'true']);
+
+    control.setValue(true);
+    form.name().value.set('Ada');
+    await fixture.whenStable();
+    expect(invalid('.native, #signal')).toEqual([null, null, null, null, null]);
+    expect(invalid('#own, #plain')).toEqual(['false', 'true']);
   });
 
   it('connects a field label, description and error with the control inside', async () => {

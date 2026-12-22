@@ -1,4 +1,5 @@
 import { Directive, input } from '@angular/core';
+import { FrInvalidState } from '@frame-ui-ng/components/forms';
 
 export const FR_SWITCH_SIZES = ['sm', 'default'] as const;
 export type FrSwitchSize = (typeof FR_SWITCH_SIZES)[number];
@@ -6,6 +7,7 @@ export type FrSwitchSize = (typeof FR_SWITCH_SIZES)[number];
 /** Switch input styled as a FrameUI control. */
 @Directive({
   selector: 'input[type=checkbox][frSwitch]',
+  hostDirectives: [FrInvalidState],
   host: {
     class: 'frame-switch',
     '[attr.data-size]': 'size()',

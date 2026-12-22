@@ -1,8 +1,10 @@
 import { Directive } from '@angular/core';
+import { FrInvalidState } from '@frame-ui-ng/components/forms';
 
 /** Input wrapper for labels, controls, and validation text. */
 @Directive({
   selector: 'input[frInput]',
+  hostDirectives: [FrInvalidState],
   host: {
     class: 'frame-input',
   },
