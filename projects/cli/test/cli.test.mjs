@@ -199,7 +199,28 @@ test('info reads the installed types', () => {
   assert.match(output, /\ntype FrTone = "calm" \| "loud";\n/);
   assert.doesNotMatch(output, /Unused/);
   assert.match(output, /Example\n\n<button frButton>/);
+  assert.equal(workspace().run('info', 'frame-button').output, output);
   assert.match(workspace().run('info', 'buttons').output, /Did you mean button\?/);
+
+  const service = workspace({
+    files: {
+      'node_modules/@frame-ui-ng/components/types/frame-ui-ng-components-theme.d.ts': `export type FrTone = "calm" | "loud";
+/** Reads and changes the theme. */
+export declare class ThemeService {
+  private readonly root;
+  readonly tone: import("@angular/core").Signal<FrTone>;
+  setTone(tone: FrTone): void;
+  ngOnDestroy(): void;
+  static ɵprov: i0.ɵɵInjectableDeclaration<any>;
+}
+export declare function provideFrameUI(options?: object): EnvironmentProviders;
+export declare function internal(): void;`,
+    },
+  }).run('info', 'ThemeService').output;
+  assert.match(service, /import \{ ThemeService, provideFrameUI \} from '@frame-ui-ng\/components\/theme';/);
+  assert.match(service, /inject\(ThemeService\)\n  Reads and changes the theme\.\n  tone: Signal<FrTone>\n  setTone\(tone: FrTone\): void\n/);
+  assert.match(service, /type FrTone = [^]*docs\/theming/);
+  assert.doesNotMatch(service, /root|ngOnDestroy|internal/);
 });
 
 test('mcp answers one JSON message per line', () => {

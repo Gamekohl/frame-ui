@@ -75,8 +75,8 @@ It reads the app and the libraries listed in `angular.json`.
 
 ### `frame info`
 
-Shows the import, selectors, inputs, and outputs of a component, read from the installed version,
-and an example.
+Shows the import, selectors, inputs, outputs, and services of a component, read from the installed
+version, and an example. `frame info theme` shows `ThemeService` and `provideFrameUI()`.
 
 ```sh
 frame info date-picker

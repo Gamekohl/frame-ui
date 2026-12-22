@@ -16,8 +16,8 @@ const HELP = `FrameUI CLI. Run it with "npx @frame-ui-ng/cli <command>".
   generate form|table|modal <name> --fields <list>
                                     Write a typed form, table, or form modal
   styles                            Load only the CSS of the components in use
-  info [component]                  Show imports, selectors, inputs, and outputs
-  doctor [--fix]                    Find setup mistakes and missing component imports
+  info [component]                  Show imports, selectors, inputs, outputs, and services
+  doctor [--fix]                    Find setup mistakes, missing imports, and old names
   mcp                               Serve component APIs and blocks to AI tools
 
 Fields

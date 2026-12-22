@@ -17,12 +17,12 @@ export function listComponents(cwd: string): string {
 
 export function describeComponent(cwd: string, name: string): string {
   const catalog = readCatalog(cwd);
-  const normalize = (value: string) => value.toLowerCase().replaceAll('-', '');
+  const normalize = (value: string) => value.toLowerCase().replace(/^frame-|[-\s]/g, '');
   const query = normalize(name);
-  // `date-picker`, `DatePicker`, and `FrDatePicker` all work.
+  // `date-picker`, `DatePicker`, `FrDatePicker`, and `frame-date-picker` all work.
   const entry =
     catalog.find((item) => normalize(item.slug) === query) ??
-    catalog.find((item) => item.primitives.some((primitive) => [query, `fr${query}`].includes(normalize(primitive.name))));
+    catalog.find((item) => [...item.primitives, ...item.helpers].some(({ name }) => [query, `fr${query}`].includes(normalize(name))));
 
   if (!entry) {
     const similar = catalog.filter((item) => normalize(item.slug).includes(query) || query.includes(normalize(item.slug)));
@@ -32,9 +32,8 @@ export function describeComponent(cwd: string, name: string): string {
     );
   }
 
-  const lines = [
-    `import { ${entry.module ?? entry.primitives.map((item) => item.name).join(', ')} } from '${entry.importPath}';`,
-  ];
+  const names = [...(entry.module ? [entry.module] : entry.primitives.map((item) => item.name)), ...entry.helpers.map((item) => item.name)];
+  const lines = [`import { ${names.join(', ')} } from '${entry.importPath}';`];
 
   for (const primitive of entry.primitives) {
     lines.push(`\n${primitive.name}  ${primitive.selector}`);
@@ -42,6 +41,12 @@ export function describeComponent(cwd: string, name: string): string {
     if (primitive.exportAs) lines.push(`  #ref="${primitive.exportAs}"`);
     lines.push(...primitive.inputs.map((input) => `  [${input.name}]${input.required ? '*' : ''}${typeOf(input)}`));
     lines.push(...primitive.outputs.map((output) => `  (${output.name})${typeOf(output)}`));
+  }
+
+  for (const helper of entry.helpers) {
+    lines.push(`\n${helper.name}${helper.name.endsWith('Service') ? `  inject(${helper.name})` : ''}`);
+    if (helper.description) lines.push(`  ${helper.description}`);
+    lines.push(...helper.members.map((member) => `  ${member}`));
   }
 
   if (entry.types.length > 0) {
@@ -56,8 +61,8 @@ export function describeComponent(cwd: string, name: string): string {
     }
   }
 
-  const isChart = entry.importPath.endsWith('/charts');
-  lines.push(`\nhttps://frame-ui.com/${isChart ? 'charts' : `docs/components/${entry.slug}`}`);
+  const pages: Record<string, string> = { charts: 'charts', theme: 'docs/theming' };
+  lines.push(`\nhttps://frame-ui.com/${pages[entry.slug] ?? `docs/components/${entry.slug}`}`);
 
   return lines.join('\n');
 }

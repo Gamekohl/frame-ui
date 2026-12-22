@@ -23,15 +23,15 @@ interface Tool {
 const TOOLS: Record<string, Tool> = {
   list_components: {
     description:
-      'Lists all FrameUI components and charts for Angular that are installed in this project.',
+      'Lists all FrameUI components and charts for Angular that are installed in this project, and the theme setup.',
     run: (_, options) => listComponents(options.cwd),
   },
   get_component: {
     description:
-      'Shows how to use a FrameUI component: import, selectors, inputs, and outputs from the installed version, and an example. Call it before you write a template with the component.',
+      'Shows how to use a FrameUI component: import, selectors, inputs, outputs, and services from the installed version, and an example. Call it before you write a template with the component.',
     argument: {
       name: 'name',
-      description: 'Component or directive, e.g. date-picker or FrButton.',
+      description: 'Component, directive, or service, e.g. date-picker, FrButton, or FrToastService.',
     },
     run: (name, options) => describeComponent(options.cwd, name),
   },

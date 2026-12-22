@@ -20,13 +20,22 @@ export interface Primitive {
   outputs: Member[];
 }
 
+/** A service to inject or a function to call. */
+export interface Helper {
+  name: string;
+  description: string;
+  /** Public members of a service, or the signature of a function. */
+  members: string[];
+}
+
 export interface Entry {
   /** Folder name, e.g. `date-picker`. */
   slug: string;
   importPath: string;
   module?: string;
   primitives: Primitive[];
-  /** Declarations of the types that inputs and outputs mention, e.g. `type FrChartCurve = …`. */
+  helpers: Helper[];
+  /** Declarations of the types that the API mentions, e.g. `type FrChartCurve = …`. */
   types: string[];
   /** From the docs. Missing in packages that were published without examples. */
   example?: string;
@@ -66,8 +75,8 @@ export function readCatalog(cwd: string): Entry[] {
           ...readTypes(fs.readFileSync(path.join(types, file), 'utf8'), declared),
         };
       })
-      .filter((entry) => entry.primitives.length > 0)
-      .map((entry) => ({ ...entry, types: usedTypes(entry.primitives, declared) }));
+      .filter((entry) => entry.primitives.length > 0 || entry.helpers.length > 0)
+      .map((entry) => ({ ...entry, types: usedTypes(entry, declared) }));
   });
 }
 
@@ -75,9 +84,10 @@ export function readCatalog(cwd: string): Entry[] {
 export function readTypes(
   text: string,
   declared: Map<string, string>,
-): Pick<Entry, 'module' | 'primitives'> {
+): Pick<Entry, 'module' | 'primitives' | 'helpers'> {
   const source = ts.createSourceFile('types.d.ts', text, ts.ScriptTarget.Latest, true);
   const primitives: Primitive[] = [];
+  const helpers: Helper[] = [];
   let module: string | undefined;
 
   for (const node of source.statements) {
@@ -85,11 +95,21 @@ export function readTypes(
       declared.set(node.name.text, node.getText().replace(/^(export |declare )+/, ''));
     }
 
+    // The other exported functions are used by the components themselves.
+    if (ts.isFunctionDeclaration(node) && /^(provideFrameUI|fr[A-Z]\w*)$/.test(node.name?.text ?? '')) {
+      const signature = plainType(node).replace(/^export declare function /, '');
+      helpers.push({ name: node.name!.text, description: describe(node), members: [signature] });
+    }
+
     if (!ts.isClassDeclaration(node) || !node.name) {
       continue;
     }
 
     const name = node.name.text;
+
+    if (node.members.some((member) => member.name && nameOf(member.name) === 'ɵprov')) {
+      helpers.push({ name, description: describe(node), members: publicMembers(node) });
+    }
 
     for (const member of node.members) {
       if (!ts.isPropertyDeclaration(member) || !member.type || !ts.isTypeReferenceNode(member.type)) {
@@ -113,7 +133,7 @@ export function readTypes(
           name,
           selector,
           exportAs: args[2] && ts.isTupleTypeNode(args[2]) ? args[2].elements.map(literalText).join(', ') : '',
-          description: ts.getJSDocCommentsAndTags(node).map((doc) => ts.getTextOfJSDocComment(doc.comment) ?? '').join(' ').trim(),
+          description: describe(node),
           inputs: [...readMembers(args[3], node), ...forwarded.inputs],
           outputs: [...readMembers(args[4], node), ...forwarded.outputs],
         });
@@ -121,10 +141,30 @@ export function readTypes(
     }
   }
 
-  return { module, primitives };
+  return { module, primitives, helpers };
 }
 
-function usedTypes(primitives: Primitive[], declared: Map<string, string>): string[] {
+function describe(node: ts.Node): string {
+  return ts.getJSDocCommentsAndTags(node).map((doc) => ts.getTextOfJSDocComment(doc.comment) ?? '').join(' ').replace(/\s+/g, ' ').trim();
+}
+
+function publicMembers(node: ts.ClassDeclaration): string[] {
+  return node.members
+    .filter(
+      (member) =>
+        member.name &&
+        !/^(ng[A-Z]|ɵ)/.test(nameOf(member.name)) &&
+        !(ts.getCombinedModifierFlags(member) & (ts.ModifierFlags.Private | ts.ModifierFlags.Protected)),
+    )
+    .map((member) => plainType(member).replace(/^readonly /, ''));
+}
+
+/** Source text on one line and without the paths of imported types. */
+function plainType(node: ts.Node): string {
+  return node.getText().replace(/import\("[^"]+"\)\./g, '').replace(/\s+/g, ' ').replace(/;$/, '');
+}
+
+function usedTypes({ primitives, helpers }: Pick<Entry, 'primitives' | 'helpers'>, declared: Map<string, string>): string[] {
   const used = new Set<string>();
   const visit = (text: string) => {
     for (const name of text.match(/\w+/g) ?? []) {
@@ -138,6 +178,7 @@ function usedTypes(primitives: Primitive[], declared: Map<string, string>): stri
   };
 
   primitives.flatMap((item) => [...item.inputs, ...item.outputs]).forEach((member) => visit(member.type));
+  helpers.flatMap((item) => item.members).forEach(visit);
 
   return [...used];
 }
@@ -202,7 +243,7 @@ function memberType(owner: ts.ClassDeclaration, property: string): string {
 
   const type = ts.isTypeReferenceNode(member.type) || ts.isImportTypeNode(member.type) ? (member.type.typeArguments?.[0] ?? member.type) : member.type;
 
-  return type.getText().replace(/import\("[^"]+"\)\./g, '').replace(/\s+/g, ' ');
+  return plainType(type);
 }
 
 function nameOf(name: ts.PropertyName): string {
