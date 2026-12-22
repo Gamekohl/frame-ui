@@ -53,11 +53,7 @@ export default [
         path: 'changelog',
         loadComponent: () => import('./changelog/changelog').then((m) => m.Changelog),
       },
-      /*{
-        path: 'ai-composer',
-        loadComponent: () => import('./ai-composer/ai-composer').then((m) => m.AiComposer),
-      },*/
-      {
+     {
         path: 'components/accordion',
         loadComponent: () =>
           import('./components/accordion/accordion.page').then((m) => m.AccordionPageComponent),
