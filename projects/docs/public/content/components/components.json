@@ -380,7 +380,7 @@
   {
     "slug": "virtual-scroll",
     "name": "Virtual Scroll",
-    "status": "Preview",
+    "status": "Stable",
     "summary": "Reusable fixed-row virtualization primitives for large data sets.",
     "category": "Data display"
   }
