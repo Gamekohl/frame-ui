@@ -237,6 +237,16 @@ const zeroRadialData = [
 
 const importsCode = `import { FrChartModule } from '@frame-ui-ng/charts';`;
 
+/** Writes sample data the way one would type it: one row per line. */
+const assign = (name: string, rows: readonly object[]): string => {
+  const row = (item: object) =>
+    Object.entries(item)
+      .map(([key, value]) => `${key}: ${typeof value === 'string' ? `'${value}'` : value}`)
+      .join(', ');
+
+  return `${name} = [\n${rows.map((item) => `  { ${row(item)} },`).join('\n')}\n];`;
+};
+
 const trafficTs = `trafficData = [
   { month: 'Jan', desktop: 186, mobile: 80 },
   { month: 'Feb', desktop: 305, mobile: 200 },
@@ -454,7 +464,7 @@ export const chartExamples: readonly ChartExample[] = [
       { key: 'warning', label: 'Warning' },
     ],
     code: [
-      { language: 'ts', code: `${importsCode}\n\nincidentData = ${JSON.stringify(incidentData, null, 2)};` },
+      { language: 'ts', code: `${importsCode}\n\n${assign('incidentData', incidentData)}\n\n${assign('incidentSeries', [{ key: 'critical', label: 'Critical' }, { key: 'warning', label: 'Warning' }])}` },
       { language: 'html', code: `<frame-chart type="bar" xKey="month" [data]="incidentData" [series]="incidentSeries" />` },
     ],
   },
@@ -471,7 +481,7 @@ export const chartExamples: readonly ChartExample[] = [
     ],
     valueFormatter: (value) => `$${value.toFixed(0)}k`,
     code: [
-      { language: 'ts', code: `${importsCode}\n\nrevenueData = ${JSON.stringify(revenueData, null, 2)};` },
+      { language: 'ts', code: `${importsCode}\n\n${assign('revenueData', revenueData)}\n\ncurrencyFormatter = (value: number) => \`$\${value.toFixed(0)}k\`;` },
       { language: 'html', code: `<frame-chart type="bar" xKey="month" [data]="revenueData" [valueFormatter]="currencyFormatter" />` },
     ],
   },
@@ -488,7 +498,7 @@ export const chartExamples: readonly ChartExample[] = [
       { key: 'warning', label: 'Warning' },
     ],
     code: [
-      { language: 'ts', code: `${importsCode}\n\nincidentData = ${JSON.stringify(incidentData, null, 2)};` },
+      { language: 'ts', code: `${importsCode}\n\n${assign('incidentData', incidentData)}\n\n${assign('incidentSeries', [{ key: 'critical', label: 'Critical' }, { key: 'warning', label: 'Warning' }])}` },
       {
         language: 'html',
         code: `<frame-chart
@@ -515,7 +525,7 @@ export const chartExamples: readonly ChartExample[] = [
       { key: 'errors', label: 'Errors' },
     ],
     code: [
-      { language: 'ts', code: `${importsCode}\n\nserviceVolumeData = ${JSON.stringify(serviceVolumeData, null, 2)};` },
+      { language: 'ts', code: `${importsCode}\n\n${assign('serviceVolumeData', serviceVolumeData)}\n\n${assign('serviceSeries', [{ key: 'requests', label: 'Requests' }, { key: 'errors', label: 'Errors' }])}` },
       {
         language: 'html',
         code: `<frame-chart
@@ -545,7 +555,7 @@ export const chartExamples: readonly ChartExample[] = [
     code: [
       {
         language: 'ts',
-        code: `${importsCode}\n\nperformanceData = ${JSON.stringify(performanceData, null, 2)};\n\nperformanceSeries = [\n  { key: 'forecast', label: 'Forecast', type: 'area' },\n  { key: 'revenue', label: 'Revenue', type: 'bar' },\n  { key: 'conversion', label: 'Conversion', type: 'line' },\n];`,
+        code: `import { FrChartModule, FrChartSeries } from '@frame-ui-ng/charts';\n\n${assign('performanceData', performanceData)}\n\nperformanceSeries: FrChartSeries[] = [\n  { key: 'forecast', label: 'Forecast', type: 'area' },\n  { key: 'revenue', label: 'Revenue', type: 'bar' },\n  { key: 'conversion', label: 'Conversion', type: 'line' },\n];`,
       },
       {
         language: 'html',
@@ -573,7 +583,7 @@ export const chartExamples: readonly ChartExample[] = [
     ],
     valueFormatter: (value) => `$${value.toFixed(0)}k`,
     code: [
-      { language: 'ts', code: `${importsCode}\n\nrevenueData = ${JSON.stringify(revenueData, null, 2)};` },
+      { language: 'ts', code: `${importsCode}\n\n${assign('revenueData', revenueData)}\n\n${assign('revenueSeries', [{ key: 'revenue', label: 'Revenue' }, { key: 'pipeline', label: 'Pipeline' }])}` },
       { language: 'html', code: `<frame-chart type="line" xKey="month" [data]="revenueData" [series]="revenueSeries" />` },
     ],
   },
@@ -602,7 +612,7 @@ export const chartExamples: readonly ChartExample[] = [
     data: acquisitionData,
     series: [{ key: 'visitors', label: 'Visitors' }],
     code: [
-      { language: 'ts', code: `${importsCode}\n\nacquisitionData = ${JSON.stringify(acquisitionData, null, 2)};` },
+      { language: 'ts', code: `${importsCode}\n\n${assign('acquisitionData', acquisitionData)}\n\n${assign('visitorSeries', [{ key: 'visitors', label: 'Visitors' }])}` },
       { language: 'html', code: `<frame-chart type="pie" xKey="channel" [data]="acquisitionData" [series]="visitorSeries" />` },
     ],
   },
@@ -616,7 +626,7 @@ export const chartExamples: readonly ChartExample[] = [
     data: runtimeData,
     series: [{ key: 'services', label: 'Services' }],
     code: [
-      { language: 'ts', code: `${importsCode}\n\nruntimeData = ${JSON.stringify(runtimeData, null, 2)};` },
+      { language: 'ts', code: `${importsCode}\n\n${assign('runtimeData', runtimeData)}\n\n${assign('runtimeSeries', [{ key: 'services', label: 'Services' }])}` },
       { language: 'html', code: `<frame-chart type="pie" xKey="runtime" [data]="runtimeData" [series]="runtimeSeries" />` },
     ],
   },
@@ -631,7 +641,7 @@ export const chartExamples: readonly ChartExample[] = [
     data: deploymentData,
     series: [{ key: 'services', label: 'Services' }],
     code: [
-      { language: 'ts', code: `${importsCode}\n\ndeploymentData = ${JSON.stringify(deploymentData, null, 2)};` },
+      { language: 'ts', code: `${importsCode}\n\n${assign('deploymentData', deploymentData)}\n\n${assign('serviceSeries', [{ key: 'services', label: 'Services' }])}` },
       { language: 'html', code: `<frame-chart type="donut" xKey="status" [data]="deploymentData" [series]="serviceSeries" />` },
     ],
   },
@@ -645,7 +655,7 @@ export const chartExamples: readonly ChartExample[] = [
     data: runtimeData,
     series: [{ key: 'services', label: 'Services' }],
     code: [
-      { language: 'ts', code: `${importsCode}\n\nruntimeData = ${JSON.stringify(runtimeData, null, 2)};` },
+      { language: 'ts', code: `${importsCode}\n\n${assign('runtimeData', runtimeData)}\n\n${assign('runtimeSeries', [{ key: 'services', label: 'Services' }])}` },
       { language: 'html', code: `<frame-chart type="donut" xKey="runtime" [data]="runtimeData" [series]="runtimeSeries" />` },
     ],
   },
@@ -760,7 +770,7 @@ export const chartExamples: readonly ChartExample[] = [
     code: [
       {
         language: 'ts',
-        code: `${importsCode}\n\nprogressData = ${JSON.stringify(sparklineBarData, null, 2)};\n\nprogressSeries = [{ key: 'value', label: 'Progress' }];\n\npercent = (value: number) => \`\${value}%\`;`,
+        code: `${importsCode}\n\n${assign('progressData', sparklineBarData)}\n\nprogressSeries = [{ key: 'value', label: 'Progress' }];\n\npercent = (value: number) => \`\${value}%\`;`,
       },
       {
         language: 'html',
@@ -860,7 +870,7 @@ deploymentFormatter = (value: number) => \`\${value.toFixed(0)} deploys\`;`,
         language: 'ts',
         code: `${importsCode}
 
-readinessData = ${JSON.stringify(readinessData, null, 2)};
+${assign('readinessData', readinessData)}
 
 progressSeries = [
   { key: 'value', label: 'Progress' },
@@ -895,7 +905,7 @@ percentFormatter = (value: number) => \`\${value.toFixed(value % 1 ? 1 : 0)}%\`;
         language: 'ts',
         code: `${importsCode}
 
-capacityData = ${JSON.stringify(capacityData, null, 2)};
+${assign('capacityData', capacityData)}
 
 hoursSeries = [
   { key: 'value', label: 'Hours used' },
@@ -929,7 +939,7 @@ hoursFormatter = (value: number) => \`\${value.toFixed(0)}h\`;`,
         language: 'ts',
         code: `${importsCode}
 
-zeroRadialData = ${JSON.stringify(zeroRadialData, null, 2)};
+${assign('zeroRadialData', zeroRadialData)}
 
 progressSeries = [
   { key: 'value', label: 'Progress' },
