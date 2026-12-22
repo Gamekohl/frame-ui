@@ -131,6 +131,18 @@
       "description": "Set [filter]=\"false\" and load the items for (queryChange) yourself, or pass your own filter function."
     },
     {
+      "title": "AI tools know FrameUI",
+      "kind": "Added",
+      "description": "The CLI has an MCP server that gives tools such as Claude Code, Cursor, and VS Code the real component APIs and blocks.",
+      "code": [
+        {
+          "title": "Claude Code",
+          "language": "bash",
+          "code": "claude mcp add frame-ui -- npx -y @frame-ui-ng/cli mcp"
+        }
+      ]
+    },
+    {
       "title": "Fields connect themselves",
       "kind": "Added",
       "description": "frField links its label, description, and errors to the control inside and shows invalid and disabled states on its own. IDs are no longer needed, and attributes you set yourself are kept."

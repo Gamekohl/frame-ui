@@ -68,6 +68,7 @@ function workspace({ files = {}, angular = '^22.0.0', installed = true, styles =
     write: (file, content) => fs.writeFileSync(path.join(cwd, file), content),
     read: (file) => fs.readFileSync(path.join(cwd, file), 'utf8'),
     exists: (file) => fs.existsSync(path.join(cwd, file)),
+    cwd,
     run: (...args) => {
       const result = spawnSync(process.execPath, [CLI, ...args, '--cwd', cwd, '--skip-install'], { encoding: 'utf8' });
       return { code: result.status, output: result.stdout + result.stderr };
@@ -191,6 +192,35 @@ test('info reads the installed types', () => {
   assert.match(output, /\[size\] {2}"sm" \| "md"/);
   assert.match(output, /\(pressed\)/);
   assert.match(workspace().run('info', 'buttons').output, /Did you mean button\?/);
+});
+
+test('mcp answers one JSON message per line', () => {
+  const messages = [
+    { id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18' } },
+    { method: 'notifications/initialized' },
+    { id: 2, method: 'tools/list' },
+    { id: 3, method: 'tools/call', params: { name: 'get_component', arguments: { name: 'button' } } },
+    { id: 4, method: 'tools/call', params: { name: 'get_component', arguments: { name: 'nope' } } },
+    { id: 5, method: 'tools/call', params: { name: 'get_block', arguments: { name: 'login' } } },
+    { id: 6, method: 'tools/call', params: { name: 'toString' } },
+    { id: 7, method: 'nope' },
+  ].map((message) => JSON.stringify({ jsonrpc: '2.0', ...message }));
+  const { stdout, stderr, status } = spawnSync(process.execPath, [CLI, 'mcp', '--cwd', workspace().cwd], {
+    encoding: 'utf8',
+    input: [...messages, '{broken', ''].join('\n'),
+  });
+  const answers = stdout.trim().split('\n').map((line) => JSON.parse(line));
+
+  assert.equal(status, 0, stderr);
+  assert.deepEqual(answers.map(({ id }) => id), [1, 2, 3, 4, 5, 6, 7, null]);
+  assert.equal(answers[0].result.protocolVersion, '2025-06-18');
+  assert.ok(answers[1].result.tools.every(({ inputSchema }) => inputSchema.type === 'object'));
+  assert.match(answers[2].result.content[0].text, /import \{ FrButtonModule \}/);
+  assert.equal(answers[3].result.isError, true);
+  assert.match(answers[4].result.content[0].text, /export class Login/);
+  assert.equal(answers[5].error.code, -32602);
+  assert.equal(answers[6].error.code, -32601);
+  assert.equal(answers[7].error.code, -32700);
 });
 
 test('doctor finds and fixes missing imports', () => {

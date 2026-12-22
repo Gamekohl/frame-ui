@@ -2,14 +2,21 @@ import type { Options } from '../args.js';
 import { readCatalog, type Member } from '../catalog.js';
 
 export function runInfo(name: string | undefined, options: Options): void {
-  const catalog = readCatalog(options.cwd);
+  console.log(
+    name
+      ? describeComponent(options.cwd, name)
+      : `${listComponents(options.cwd)}\n\nDetails: npx @frame-ui-ng/cli info <component>`,
+  );
+}
 
-  if (!name) {
-    console.log(catalog.map((entry) => entry.slug).join('\n'));
-    console.log('\nDetails: npx @frame-ui-ng/cli info <component>');
-    return;
-  }
+export function listComponents(cwd: string): string {
+  return readCatalog(cwd)
+    .map((entry) => entry.slug)
+    .join('\n');
+}
 
+export function describeComponent(cwd: string, name: string): string {
+  const catalog = readCatalog(cwd);
   const normalize = (value: string) => value.toLowerCase().replaceAll('-', '');
   const query = normalize(name);
   // `date-picker`, `DatePicker`, and `FrDatePicker` all work.
@@ -25,18 +32,22 @@ export function runInfo(name: string | undefined, options: Options): void {
     );
   }
 
-  console.log(`import { ${entry.module ?? entry.primitives.map((item) => item.name).join(', ')} } from '${entry.importPath}';`);
+  const lines = [
+    `import { ${entry.module ?? entry.primitives.map((item) => item.name).join(', ')} } from '${entry.importPath}';`,
+  ];
 
   for (const primitive of entry.primitives) {
-    console.log(`\n${primitive.name}  ${primitive.selector}`);
-    if (primitive.description) console.log(`  ${primitive.description}`);
-    if (primitive.exportAs) console.log(`  #ref="${primitive.exportAs}"`);
-    primitive.inputs.forEach((input) => console.log(`  [${input.name}]${input.required ? '*' : ''}${typeOf(input)}`));
-    primitive.outputs.forEach((output) => console.log(`  (${output.name})${typeOf(output)}`));
+    lines.push(`\n${primitive.name}  ${primitive.selector}`);
+    if (primitive.description) lines.push(`  ${primitive.description}`);
+    if (primitive.exportAs) lines.push(`  #ref="${primitive.exportAs}"`);
+    lines.push(...primitive.inputs.map((input) => `  [${input.name}]${input.required ? '*' : ''}${typeOf(input)}`));
+    lines.push(...primitive.outputs.map((output) => `  (${output.name})${typeOf(output)}`));
   }
 
   const isChart = entry.importPath.endsWith('/charts');
-  console.log(`\nhttps://frame-ui.com/${isChart ? 'charts' : `docs/components/${entry.slug}`}`);
+  lines.push(`\nhttps://frame-ui.com/${isChart ? 'charts' : `docs/components/${entry.slug}`}`);
+
+  return lines.join('\n');
 }
 
 function typeOf(member: Member): string {

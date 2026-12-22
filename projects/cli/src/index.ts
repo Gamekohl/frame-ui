@@ -6,6 +6,7 @@ import { runDoctor } from './commands/doctor.js';
 import { runGenerate } from './commands/generate.js';
 import { runInfo } from './commands/info.js';
 import { runInit } from './commands/init.js';
+import { runMcp } from './commands/mcp.js';
 import { runStyles, updateStyles } from './commands/styles.js';
 
 const HELP = `FrameUI CLI. Run it with "npx @frame-ui-ng/cli <command>".
@@ -17,6 +18,7 @@ const HELP = `FrameUI CLI. Run it with "npx @frame-ui-ng/cli <command>".
   styles                            Load only the CSS of the components in use
   info [component]                  Show imports, selectors, inputs, and outputs
   doctor [--fix]                    Find setup mistakes and missing component imports
+  mcp                               Serve component APIs and blocks to AI tools
 
 Fields
   name:type[:options][:optional], separated by commas. Types: text (default), email,
@@ -59,6 +61,8 @@ async function main(): Promise<void> {
       return runInfo(args[0], options);
     case 'doctor':
       return runDoctor(options);
+    case 'mcp':
+      return runMcp(options);
     default:
       throw new Error(`Unknown command "${command}". Run "npx @frame-ui-ng/cli help".`);
   }

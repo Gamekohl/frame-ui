@@ -88,4 +88,15 @@ importing it. Angular does not report those: `<button frButton>` just stays unst
 CSS variables from FrameUI 1 that were renamed or removed. `--fix` solves missing setup and imports
 and renames the variables. It exits with an error when it finds a problem, so it can run in CI.
 
+### `frame mcp`
+
+Starts an MCP server, so AI tools can look up the installed components and the blocks. Your tool
+starts it for you, for example in Claude Code:
+
+```sh
+claude mcp add frame-ui -- npx -y @frame-ui-ng/cli mcp
+```
+
+Other tools are covered on [frame-ui.com/docs/mcp](https://frame-ui.com/docs/mcp).
+
 Run `npx @frame-ui-ng/cli help` for all options.

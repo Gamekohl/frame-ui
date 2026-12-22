@@ -75,7 +75,7 @@ const STATIC_ROUTES = {
   '/docs/mcp': {
     title: `MCP Server for Angular Components | ${SITE_NAME}`,
     description:
-      'Use the FrameUI MCP workflow to generate Angular component snippets, inspect APIs, and compose UI patterns faster.',
+      'Connect Claude Code, Cursor, or VS Code to FrameUI, so AI tools read the real Angular component APIs and ready-made screens.',
     path: '/docs/mcp',
   },
   '/docs/roadmap': {

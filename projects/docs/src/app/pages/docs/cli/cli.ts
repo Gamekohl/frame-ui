@@ -22,6 +22,7 @@ export class CliPage {
     { id: 'styles', title: 'styles' },
     { id: 'info', title: 'info' },
     { id: 'doctor', title: 'doctor' },
+    { id: 'mcp', title: 'mcp' },
     { id: 'options', title: 'Options' },
   ];
 
@@ -32,6 +33,7 @@ export class CliPage {
     { id: 'styles', description: 'Load only the CSS of the components in use.' },
     { id: 'info', description: 'Show how to import and use a component.' },
     { id: 'doctor', description: 'Find setup mistakes and missing imports.' },
+    { id: 'mcp', description: 'Let AI tools look up components and blocks.' },
   ];
 
   protected readonly options = [

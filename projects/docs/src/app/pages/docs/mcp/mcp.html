@@ -3,46 +3,47 @@
     <header>
       <h1 class="docs-title">MCP server</h1>
       <p class="docs-lead">
-        <span frBadge variant="secondary" class="mr-2 align-middle">Planned</span> The MCP (Model
-        Context Protocol) server is planned as a bridge between this documentation and AI tools, so
-        code generators, agents, and editor assistants produce Angular code that follows the
-        documented component APIs.
+        Lets AI tools look up FrameUI instead of guessing. They read the components of the version
+        you have installed, so the code they write uses selectors and inputs that exist.
       </p>
     </header>
 
-    <section>
-      <h2>Component documentation should be usable by humans and AI tools</h2>
+    <section id="setup">
+      <h2>Setup</h2>
       <p>
-        A component library contains more than package exports. It includes design intent, usage
-        rules, composition patterns, tokens, valid variants, accessibility expectations, and
-        examples. MCP gives us a structured way to expose that knowledge to tools that generate or
-        review UI code.
+        The server is part of the <a class="underline" routerLink="/docs/cli">CLI</a> and runs on
+        your computer. For Claude Code, run this in your project:
       </p>
+
+      <docs-code-block [code]="claudeCode" language="bash" title="Terminal" rounded />
+
+      <p>Cursor and most other tools take this configuration:</p>
+
+      <docs-code-block [code]="configCode" language="json" title=".cursor/mcp.json" rounded />
+
+      <p>VS Code uses its own format:</p>
+
+      <docs-code-block [code]="vsCodeCode" language="json" title=".vscode/mcp.json" rounded />
+
+      <p>
+        The server reads the packages in the folder it is started in. If your tool starts it
+        somewhere else, add <code>--cwd</code> and the path to your project.
+      </p>
+    </section>
+
+    <section id="tools">
+      <h2>Tools</h2>
       <dl class="docs-defs">
-        @for (benefit of benefits; track benefit.title) {
+        @for (tool of tools; track tool.name) {
           <div>
-            <dt>{{ benefit.title }}</dt>
-            <dd>{{ benefit.description }}</dd>
+            <dt>
+              <code>{{ tool.name }}</code>
+            </dt>
+            <dd>{{ tool.description }}</dd>
           </div>
         }
       </dl>
-    </section>
-
-    <section>
-      <h2>A structured knowledge layer for the component library</h2>
-      <ul class="docs-rows">
-        @for (capability of capabilities; track capability) {
-          <li>{{ capability }}</li>
-        }
-      </ul>
-    </section>
-
-    <section>
-      <h2>Coming soon</h2>
-      <p>
-        The MCP integration is planned. This page is a preview of the intended direction rather than
-        a finished feature.
-      </p>
+      <p>The tools only read. They never change files and send nothing over the network.</p>
     </section>
   </article>
 </div>

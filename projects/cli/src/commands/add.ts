@@ -16,15 +16,17 @@ interface Block {
   code: string;
 }
 
-const { blocks, iconsVersion } = readJson<{ blocks: Block[]; iconsVersion: string }>(
+export const { blocks, iconsVersion } = readJson<{ blocks: Block[]; iconsVersion: string }>(
   path.join(import.meta.dirname, '../blocks.json'),
 );
 
+export function listBlocks(): string {
+  return blocks.map((block) => `${block.id.padEnd(20)} ${block.description}`).join('\n');
+}
+
 export function runAdd(ids: string[], options: Options): void {
   if (ids.length === 0) {
-    for (const block of blocks) {
-      console.log(`${block.id.padEnd(20)} ${block.description}`);
-    }
+    console.log(listBlocks());
     console.log('\nAdd one with "npx @frame-ui-ng/cli add <name>". Previews: https://frame-ui.com/blocks');
     return;
   }
