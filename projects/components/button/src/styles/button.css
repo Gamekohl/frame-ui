@@ -62,9 +62,17 @@
   inset-inline-start: 50%;
   inline-size: var(--frame-spinner-size, 1rem);
   block-size: var(--frame-spinner-size, 1rem);
-  border: var(--frame-spinner-stroke, 2px) solid var(--frame-spinner-track-color, color-mix(in srgb, currentColor 24%, transparent));
+  /* The arc comes first: Tailwind repeats color-mix() declarations in a later rule. */
+  border: var(--frame-spinner-stroke, 2px) solid var(--frame-spinner-color, currentColor);
+  border-inline-color: var(
+    --frame-spinner-track-color,
+    color-mix(in srgb, currentColor 24%, transparent)
+  );
+  border-block-end-color: var(
+    --frame-spinner-track-color,
+    color-mix(in srgb, currentColor 24%, transparent)
+  );
   border-radius: var(--frame-radius-full);
-  border-top-color: var(--frame-spinner-color, currentColor);
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, -50%);
