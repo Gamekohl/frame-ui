@@ -176,6 +176,7 @@ test('generate writes valid forms, tables, and modals for every field type', () 
     assert.match(code, /plan: 'free' \| 'pro';/);
     assert.match(code, /born: Date \| null;/);
     assert.match(code, />First name</);
+    assert.doesNotMatch(code, /frCheckboxContent/);
   }
 });
 

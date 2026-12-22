@@ -132,7 +132,7 @@ function fieldTemplate(field: Field): string {
   if (type === 'checkbox') {
     return `<label frCheckboxField>
   <input frCheckbox type="checkbox" formControlName="${name}" />
-  <span frCheckboxContent><span frCheckboxLabel>${label}</span></span>
+  <span frCheckboxLabel>${label}</span>
 </label>`;
   }
 
