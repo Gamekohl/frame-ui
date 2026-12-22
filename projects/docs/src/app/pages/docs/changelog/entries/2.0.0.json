@@ -10,19 +10,19 @@
         {
           "title": "Upgrade",
           "language": "bash",
-          "code": "ng update @angular/core@22 @angular/cli@22 @angular/cdk@22\nnpm install @frame-ui-ng/components@2 @frame-ui-ng/charts@2"
+          "code": "# --force, because FrameUI 1 does not allow Angular 22\nng update @angular/core@22 @angular/cli@22 @angular/cdk@22 --force\nnpx @frame-ui-ng/cli doctor --fix"
         }
       ]
     },
     {
       "title": "No foundation package",
       "kind": "Breaking",
-      "description": "Tokens and theme service are part of @frame-ui-ng/components, so there is one package and one version to keep. The unused cx and withClassOverrides helpers are gone. The CLI rewrites the imports.",
+      "description": "Tokens and theme service are part of @frame-ui-ng/components, so there is one package and one version to keep. The unused cx and withClassOverrides helpers are gone. The CLI removes the package, rewrites the imports, and names the files that still use the helpers.",
       "code": [
         {
           "title": "Move to the new import",
           "language": "bash",
-          "code": "npm uninstall @frame-ui-ng/foundation\nnpx @frame-ui-ng/cli doctor --fix\n\n# provideFrameUI and ThemeService now come from\n# @frame-ui-ng/components/theme"
+          "code": "npx @frame-ui-ng/cli doctor --fix\n\n# provideFrameUI and ThemeService now come from\n# @frame-ui-ng/components/theme"
         }
       ]
     },

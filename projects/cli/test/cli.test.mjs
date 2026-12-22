@@ -131,11 +131,42 @@ test('init handles NgModule apps and Sass', () => {
   assertParses(module);
   assert.match(module, /from "@frame-ui-ng\/components\/theme"/);
   assert.match(module, /declarations: \[App\],\n  providers: \[provideFrameUI\(\)\]/);
-  assert.equal(app.read('src/styles.scss'), "@use 'theme';\n");
+  assert.match(app.read('src/styles.scss'), /^@use 'theme';\n[^]*body \{\n  background: var\(--frame-background\);/);
   assert.deepEqual(JSON.parse(app.read('angular.json')).projects.shop.architect.build.options.styles, [
     '@frame-ui-ng/components/styles.css',
     'src/styles.scss',
   ]);
+});
+
+test('init leaves the page colors to Bootstrap and says so', () => {
+  const app = workspace({
+    styles: 'src/styles.scss',
+    files: {
+      'src/styles.scss': "@import 'bootstrap/scss/bootstrap';\n",
+      'package.json': '{ "dependencies": { "@angular/core": "^22.0.0", "bootstrap": "^5.3.0" } }',
+    },
+  });
+  assert.match(app.run('init', '--yes').output, /theming#bootstrap/);
+  assert.equal(app.read('src/styles.scss'), "@import 'bootstrap/scss/bootstrap';\n");
+});
+
+test('init and doctor replace version 1 before they touch the code', () => {
+  const app = workspace({
+    files: {
+      'package.json': '{ "dependencies": { "@angular/core": "^22.0.0", "@frame-ui-ng/components": "^1.1.0", "@frame-ui-ng/charts": "^1.1.0", "@frame-ui-ng/foundation": "^1.1.0" } }',
+      'node_modules/@frame-ui-ng/components/package.json': '{ "name": "@frame-ui-ng/components", "version": "1.1.0" }',
+      'src/app/app.config.ts': `import { provideFrameUI } from '@frame-ui-ng/foundation';\n${CONFIG.replace('provideRouter([])', 'provideFrameUI()')}`,
+    },
+  });
+  const run = (...args) => spawnSync(process.execPath, [CLI, ...args, '--cwd', app.cwd], { encoding: 'utf8' });
+
+  assert.match(run('init', '--dry-run').stdout, /npm install @frame-ui-ng\/components@2 @frame-ui-ng\/charts@2[^]*doctor --fix/);
+  assert.match(run('doctor', '--fix', '--dry-run').stdout, /1\.1\.0 is installed[^]*remove  @frame-ui-ng\/foundation[^]*npm install @frame-ui-ng\/components@2/);
+
+  const { code, output } = app.run('doctor', '--fix');
+  assert.equal(code, 1);
+  assert.doesNotMatch(output, /No problems/);
+  assert.match(app.read('src/app/app.config.ts'), /foundation/);
 });
 
 test('init refuses other Angular versions and writes nothing on a dry run', () => {
@@ -273,13 +304,64 @@ test('doctor finds and fixes missing imports', () => {
   assert.match(output, /external\.html:2 uses frButton/);
   assert.doesNotMatch(output, /shared\.ts|plain\.ts/);
 
-  app.run('doctor', '--fix');
+  assert.match(app.run('doctor', '--fix').output, /import the components it uses[^]*2 problem\(s\) left to solve by hand/);
   for (const file of ['inline', 'external']) {
     const text = app.read(`src/app/${file}.ts`);
     assertParses(text);
     assert.match(text, /imports: \[FrButtonModule\]/);
   }
   assert.doesNotMatch(app.run('doctor').output, /without importing/);
+});
+
+test('doctor names the way from Angular 21 instead of installing', () => {
+  const app = workspace({
+    files: {
+      'package.json': '{ "dependencies": { "@angular/core": "^21.2.0", "@angular/cdk": "^21.2.0", "@frame-ui-ng/components": "^1.1.0" } }',
+      'node_modules/@frame-ui-ng/components/package.json': '{ "name": "@frame-ui-ng/components", "version": "1.1.0" }',
+    },
+  });
+  for (const command of [['doctor', '--fix'], ['init', '--yes']]) {
+    const { code, output } = app.run(...command);
+    assert.equal(code, 1);
+    assert.match(output, /Run "ng update @angular\/core@22 @angular\/cdk@22 --force" first/);
+  }
+});
+
+test('doctor finds directives that do not exist', () => {
+  const template = `
+    <button frButton frButon (frButtonGone)="x()">x</button>
+    <ul frNavigationMenuList frButon></ul>
+    <p frOwn frText="a" frOther title="frNope" [frBound]="1"></p>`;
+  const app = workspace({
+    files: {
+      'src/app/a.ts': `import { Component } from '@angular/core';\nimport { FrButtonModule } from '@frame-ui-ng/components/button';\n\n@Component({\n  imports: [FrButtonModule],\n  template: \`${template}\`,\n})\nexport class A {}\n`,
+      'src/app/own.ts': "import { Directive } from '@angular/core';\n@Directive({ selector: '[frOwn]' })\nexport class Own { frText = input(''); }\n",
+      'package.json': '{ "dependencies": { "@angular/core": "^22.0.0", "@frame-ui-ng/components": "2.0.0", "other": "1.0.0" } }',
+      'node_modules/other/package.json': '{ "name": "other", "version": "1.0.0", "peerDependencies": { "@angular/core": "22" } }',
+      'node_modules/other/index.d.ts': 'static ɵdir: i0.ɵɵDirectiveDeclaration<Other, "[frOther]", never, {}, {}, never, never, true, never>;',
+    },
+  });
+  const unknown = app.run('doctor').output.match(/a\.ts:\d+ uses \w+, which/g);
+  assert.deepEqual(unknown, ['a.ts:7 uses frButon, which', 'a.ts:8 uses frNavigationMenuList, which']);
+});
+
+test('doctor --fix loads the chart styles with the import', () => {
+  const charts = 'node_modules/@frame-ui-ng/charts';
+  const app = workspace({
+    files: {
+      [`${charts}/package.json`]: '{ "name": "@frame-ui-ng/charts", "version": "2.0.0" }',
+      [`${charts}/types/frame-ui-ng-charts.d.ts`]:
+        'export declare class FrChart {\n  static ɵcmp: i0.ɵɵComponentDeclaration<FrChart, "frame-chart", never, {}, {}, never, never, true, never>;\n}',
+      'src/app/a.ts': "import { Component } from '@angular/core';\n\n@Component({\n  template: '<frame-chart />',\n})\nexport class A {}\n",
+    },
+  });
+  app.run('init', '--yes');
+  app.run('doctor', '--fix');
+  assert.match(app.read('src/app/a.ts'), /imports: \[FrChart\]/);
+  assert.match(app.read('src/styles.css'), /charts\/styles\.css/);
+
+  app.write('src/styles.css', app.read('src/styles.css').replace(/.*charts.*\n/, ''));
+  assert.match(app.run('doctor').output, /do not load @frame-ui-ng\/charts\/styles\.css/);
 });
 
 test('styles loads only what the app uses and stays current', () => {
@@ -300,7 +382,7 @@ test('styles loads only what the app uses and stays current', () => {
   assert.match(app.run('init', '--yes').output, /Nothing to change/);
 
   app.write('src/app/c.ts', "import { FrTable } from '@frame-ui-ng/components/table';\nimport '@frame-ui-ng/charts';\n");
-  assert.match(app.run('doctor').output, /lacks table\. Run/);
+  assert.match(app.run('doctor').output, /lacks table, charts\. Run/);
   app.run('doctor', '--fix');
   assert.ok(names().includes('table'));
   assert.match(app.read('src/frame-ui.css'), /charts\/styles\.css/);
@@ -349,14 +431,31 @@ test('doctor moves apps from the foundation package', () => {
   assert.doesNotMatch(app.read('src/styles.css'), /foundation/);
 });
 
+test('doctor keeps imports without a successor and names them', () => {
+  const app = workspace({
+    files: { 'src/app/a.ts': "import { cx, ThemeService as Theme } from '@frame-ui-ng/foundation';\nimport type { ClassValue } from '@frame-ui-ng/foundation';\n" },
+  });
+  app.run('doctor', '--fix');
+  assert.equal(
+    app.read('src/app/a.ts'),
+    "import { ThemeService as Theme } from '@frame-ui-ng/components/theme';\nimport { cx } from '@frame-ui-ng/foundation';\nimport type { ClassValue } from '@frame-ui-ng/foundation';\n",
+  );
+  const { output } = app.run('doctor');
+  assert.match(output, /a\.ts imports cx, ClassValue, which FrameUI 2 does not have/);
+  assert.doesNotMatch(output, /still uses names/);
+});
+
 test('doctor renames variables and reports removed ones', () => {
   const app = workspace({
     files: {
-      'src/app/page.css': '.a { --frame-button-root-height: 3rem; --frame-button-loading-size: 2rem; --frame-button-bg: red; }',
+      'src/app/page.css': '.a { --frame-button-root-height: 3rem; --frame-button-loading-size: 2rem; --frame-button-bg: red; --frame-spacing-md: 1rem; --frame-chart-1: red; --frame-own: 1; }',
       'node_modules/@frame-ui-ng/components/styles/button.css': '.frame-button{height:var(--frame-button-height);background:var(--frame-button-bg)}',
     },
   });
-  assert.match(app.run('doctor').output, /page\.css: --frame-button-loading-size no longer exists/);
+  const { output } = app.run('doctor');
+  assert.match(output, /page\.css: --frame-button-loading-size no longer exists/);
+  assert.match(output, /--frame-spacing-md no longer exists\. Use your own value/);
+  assert.doesNotMatch(output, /--frame-(chart-1|own)/);
   app.run('doctor', '--fix');
   assert.match(app.read('src/app/page.css'), /--frame-button-height: 3rem; --frame-button-loading-size: 2rem; --frame-button-bg: red/);
 });

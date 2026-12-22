@@ -31,6 +31,7 @@ export function newFile(file: string, content: string, summary: string, options:
 
 export function printPlan(plan: Plan, options: Options): void {
   if (plan.install) {
+    if (plan.install.replaces) console.log(`  remove  ${plan.install.replaces}  part of @frame-ui-ng/components now`);
     console.log(`  run     ${plan.install.display}`);
   }
 

@@ -21,7 +21,7 @@ npx frame doctor
 
 Installs the packages, registers `provideFrameUI()`, loads the styles, and connects the Tailwind
 colors if the app uses Tailwind CSS 4. Works with standalone and NgModule apps, CSS and Sass. It
-shows every change first and can be run again at any time.
+replaces FrameUI 1, shows every change first, and can be run again at any time.
 
 ```sh
 frame init --charts          # with @frame-ui-ng/charts
@@ -86,8 +86,8 @@ frame info date-picker
 
 Checks versions, provider, and styles, and finds templates that use a FrameUI directive without
 importing it. Angular does not report those: `<button frButton>` just stays unstyled. It also finds
-CSS variables from FrameUI 1 that were renamed or removed. `--fix` solves missing setup and imports
-and renames the variables. It exits with an error when it finds a problem, so it can run in CI.
+directives that do not exist and CSS variables from FrameUI 1 that were renamed or removed. `--fix`
+updates FrameUI 1, solves missing setup and imports, and renames the variables. It exits with an error when it finds a problem, so it can run in CI.
 
 ### `frame mcp`
 

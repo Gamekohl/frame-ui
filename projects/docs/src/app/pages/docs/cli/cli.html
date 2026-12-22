@@ -46,7 +46,7 @@
       <p>
         Installs the packages, registers <code>provideFrameUI()</code>, loads the styles, and
         connects the Tailwind colors if the app uses Tailwind CSS 4. It works with standalone and
-        NgModule apps, CSS and Sass. You see every change and confirm it before anything is written,
+        NgModule apps, CSS and Sass, and replaces FrameUI 1. You see every change and confirm it before anything is written,
         and you can run the command again at any time.
       </p>
 
@@ -143,14 +143,16 @@
       <p>
         Checks versions, provider, and styles, and finds templates that use a FrameUI directive
         without importing it. Angular does not report those: the button just stays unstyled. It also
-        finds CSS variables from FrameUI 1 that were renamed or removed.
+        finds directives that do not exist, such as typos, and CSS variables from FrameUI 1 that were
+        renamed or removed.
       </p>
 
       <docs-code-block [code]="doctorCode" language="bash" title="Terminal" rounded />
       <docs-code-block [code]="doctorOutput" language="text" title="Output" rounded />
 
       <p>
-        <code>--fix</code> adds missing setup and imports and renames old variables. Without it, the
+        <code>--fix</code> updates FrameUI 1, adds missing setup and imports, and renames old
+        variables. Without it, the
         command ends with an error when it finds a problem, so it can guard your CI builds.
       </p>
     </section>

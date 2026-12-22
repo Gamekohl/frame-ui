@@ -112,7 +112,10 @@ export function missingStyles(workspace: Workspace, app: App): string[] {
   }
 
   const css = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
-  return usedStyles(workspace, app).filter((name) => !css.includes(`/styles/${name}.css'`));
+  return [
+    ...usedStyles(workspace, app).filter((name) => !css.includes(`/styles/${name}.css'`)),
+    ...(usesCharts(workspace, app) && !css.includes(CHART_STYLES) && !hasStyles(app, CHART_STYLES) ? ['charts'] : []),
+  ];
 }
 
 function usedStyles(workspace: Workspace, app: App): string[] {
@@ -147,12 +150,12 @@ function usedStyles(workspace: Workspace, app: App): string[] {
   return [...order].map((match) => match[1]).filter((name) => names.has(name));
 }
 
-function usesCharts(workspace: Workspace, app: App): boolean {
+export function usesCharts(workspace: Workspace, app: App): boolean {
   return sources(workspace, app).some((text) => /['"]@frame-ui-ng\/charts['"]/.test(text));
 }
 
 /** The app and the workspace libraries it may use. */
-function sources(workspace: Workspace, app: App): string[] {
+export function sources(workspace: Workspace, app: App): string[] {
   const libraries = Object.values(workspace.projects)
     .filter((project) => project.projectType === 'library')
     .map((project) => path.join(workspace.cwd, project.sourceRoot ?? project.root ?? ''));

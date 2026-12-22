@@ -63,7 +63,7 @@ export function addTheme(css: string): string {
     blocks.push('body {\n  background: var(--frame-background);\n  color: var(--frame-foreground);\n}');
   }
 
-  return blocks.length > 1 ? `${css.trimEnd()}\n\n${blocks.join('\n\n')}\n` : css;
+  return blocks.length > 1 ? `${css.trim() ? `${css.trimEnd()}\n\n` : ''}${blocks.join('\n\n')}\n` : css;
 }
 
 function tailwindBlocks(css: string): string[] {

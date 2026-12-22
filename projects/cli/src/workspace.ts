@@ -20,10 +20,14 @@ export interface AngularProject {
   targets?: Record<string, Target>;
 }
 
+/** Part of @frame-ui-ng/components since FrameUI 2. */
+export const FOUNDATION = '@frame-ui-ng/foundation';
+
 export interface PackageJson {
   packageManager?: string;
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
+  peerDependencies?: Record<string, string>;
 }
 
 export interface Workspace {
@@ -152,6 +156,11 @@ export function dependencyRange(workspace: Workspace, name: string): string | un
 export function majorVersion(range: string | undefined): number | undefined {
   const match = range?.match(/\d+/);
   return match ? Number(match[0]) : undefined;
+}
+
+export function installedVersion(cwd: string, name: string): string | undefined {
+  const folder = packageFolder(cwd, name);
+  return folder && readJson<{ version: string }>(path.join(folder, 'package.json')).version;
 }
 
 /** Folder of an installed package, also when it is hoisted to a parent folder. */
