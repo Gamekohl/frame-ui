@@ -31,6 +31,10 @@ import { FrComboboxItem } from './combobox.items';
 
 export type FrComboboxValue = unknown;
 export type FrComboboxStringifier = (item: FrComboboxValue) => string;
+export type FrComboboxFilter = (query: string, label: string) => boolean;
+
+const defaultComboboxFilter: FrComboboxFilter = (query, label) =>
+  label.toLowerCase().includes(query.trim().toLowerCase());
 
 const defaultComboboxStringifier: FrComboboxStringifier = (item) => {
   if (typeof item === 'object' && item !== null && 'label' in item) {
@@ -127,7 +131,9 @@ export class FrCombobox
   readonly debugVisible = input(false, { transform: booleanAttribute });
   readonly disabledInput = input(false, { alias: 'disabled', transform: booleanAttribute });
   readonly invalidInput = input(false, { alias: 'invalid', transform: booleanAttribute });
-  /** @deprecated Item labels are resolved automatically. */
+  /** Decides which items match the query. `false` shows all, for lists that a server filters. */
+  readonly filter = input<FrComboboxFilter | false>(defaultComboboxFilter);
+  /** Text for a selected value that is not in the list, for example with results from a server. */
   readonly itemToStringValue = input<FrComboboxStringifier>(defaultComboboxStringifier);
   readonly multiple = input(false, { transform: booleanAttribute });
   readonly showClear = input(false, { transform: booleanAttribute });
@@ -137,7 +143,7 @@ export class FrCombobox
   readonly disabled = computed(() => this.disabledInput() || this.formDisabled());
   readonly invalid = computed(() => this.showInvalid(this.invalidInput()));
   readonly isOpen = signal(false);
-  readonly query = signal('');
+  readonly query = model('');
   readonly queryActive = signal(false);
   readonly anchorWidth = signal<number | null>(null);
   readonly highlightedIndex = signal(0);
@@ -276,8 +282,10 @@ export class FrCombobox
   }
 
   itemVisible(label: string): boolean {
-    const query = this.query().trim().toLowerCase();
-    return !query || label.toLowerCase().includes(query);
+    const query = this.query();
+    const filter = this.filter();
+
+    return !filter || !query.trim() || filter(query, label);
   }
 
   open(): void {

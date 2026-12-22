@@ -290,6 +290,35 @@ class ChipsNavigationHostComponent {
 })
 class GroupedComboboxHostComponent {}
 
+@Component({
+  imports: [FrCombobox, FrComboboxContent, FrComboboxInput, FrComboboxItem, FrComboboxList, FrComboboxPanel],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <div frCombobox [filter]="false" [(value)]="value" (queryChange)="search($event)">
+      <input frComboboxInput />
+      <ng-template frComboboxContent>
+        <div frComboboxPanel>
+          <div frComboboxList>
+            @for (city of cities(); track city) {
+              <button frComboboxItem [value]="city">{{ city }}</button>
+            }
+          </div>
+        </div>
+      </ng-template>
+    </div>
+  `,
+})
+class ServerSearchHostComponent {
+  readonly value = signal<unknown>(null);
+  readonly cities = signal<string[]>([]);
+  readonly queries: string[] = [];
+
+  search(query: string): void {
+    this.queries.push(query);
+    this.cities.set(query ? ['Munich', 'Nuremberg'] : []);
+  }
+}
+
 describe('FrCombobox', () => {
   afterEach(() => {
     document.body.querySelector('.cdk-overlay-container')?.remove();
@@ -607,5 +636,27 @@ describe('FrCombobox', () => {
     fixture.detectChanges();
 
     expect(fixture.componentInstance.value()).toEqual([]);
+  });
+
+  it('reports the query and leaves filtering to a server', () => {
+    const fixture = TestBed.createComponent(ServerSearchHostComponent);
+    fixture.detectChanges();
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+
+    input.dispatchEvent(new FocusEvent('focus'));
+    input.value = 'Bavaria';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    fixture.detectChanges();
+
+    const items = document.querySelectorAll<HTMLButtonElement>('.frame-combobox__item:not([data-hidden])');
+    expect([...items].map((item) => item.textContent?.trim())).toEqual(['Munich', 'Nuremberg']);
+
+    items[1].click();
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.value()).toBe('Nuremberg');
+    expect(fixture.componentInstance.queries).toEqual(['Bavaria', '']);
+    expect(input.value).toBe('Nuremberg');
   });
 });

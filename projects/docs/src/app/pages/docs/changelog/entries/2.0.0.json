@@ -97,6 +97,11 @@
       ]
     },
     {
+      "title": "Combobox searches on your server",
+      "kind": "Added",
+      "description": "Set [filter]=\"false\" and load the items for (queryChange) yourself, or pass your own filter function."
+    },
+    {
       "title": "Fields connect themselves",
       "kind": "Added",
       "description": "frField links its label, description, and errors to the control inside and shows invalid and disabled states on its own. IDs are no longer needed, and attributes you set yourself are kept."

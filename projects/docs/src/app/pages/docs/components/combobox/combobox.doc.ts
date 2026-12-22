@@ -3,6 +3,7 @@ import {
   ComboboxPreviewConfig,
   DocsComboboxPreviewComponent,
 } from './previews/combobox-preview';
+import { DocsComboboxServerPreviewComponent } from './previews/combobox-server-preview';
 
 const comboboxImportsCode = `import { FrComboboxModule } from '@frame-ui-ng/components/combobox';`;
 
@@ -361,6 +362,48 @@ ${customStylingConfig.style}
     </div>
   </div>
 </ng-template>`,
+        },
+      ],
+    },
+    {
+      id: 'server-search',
+      title: 'Search on a server',
+      description:
+        'Turn the built-in filter off and load the items for the query yourself. The panel shows them in the order you return them.',
+      preview: {
+        component: DocsComboboxServerPreviewComponent,
+      },
+      code: [
+        {
+          language: 'ts',
+          code: `import { httpResource } from '@angular/common/http';
+import { signal } from '@angular/core';
+
+query = signal('');
+selected = signal<string | string[] | null>(null);
+cities = httpResource<City[]>(() => ({ url: '/api/cities', params: { q: this.query() } }), {
+  defaultValue: [],
+});
+
+// Text for a selected value that is not in the current results.
+nameOf = (id: unknown) => this.knownCities.get(id as string) ?? '';`,
+        },
+        {
+          language: 'html',
+          code: `<div frCombobox showClear [filter]="false" [itemToStringValue]="nameOf" [(value)]="selected" [(query)]="query">
+  <input frComboboxInput aria-label="City" placeholder="Search cities" />
+
+  <ng-template frComboboxContent>
+    <div frComboboxPanel>
+      <p frComboboxEmpty>{{ cities.isLoading() ? 'Searching…' : 'No cities found.' }}</p>
+      <div frComboboxList>
+        @for (city of cities.value(); track city.id) {
+          <button frComboboxItem [value]="city.id">{{ city.name }}</button>
+        }
+      </div>
+    </div>
+  </ng-template>
+</div>`,
         },
       ],
     },
