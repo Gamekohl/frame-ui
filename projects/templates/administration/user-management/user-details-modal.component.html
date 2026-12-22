@@ -14,27 +14,27 @@
   <div frModalBody>
     <div class="grid gap-3 sm:grid-cols-2">
       <div class="rounded-lg border border-border bg-muted p-3">
-        <span class="text-xs uppercase text-muted-foreground">Role</span>
+        <span class="text-xs text-muted-foreground">Role</span>
         <strong class="mt-1 flex items-center gap-2 text-foreground">
           <ng-icon name="tablerBriefcase" size="16" />
           {{ user.role }}
         </strong>
       </div>
       <div class="rounded-lg border border-border bg-muted p-3">
-        <span class="text-xs uppercase text-muted-foreground">Status</span>
+        <span class="text-xs text-muted-foreground">Status</span>
         <span class="mt-1 block">
           <span frBadge [variant]="statusVariant(user.status)">{{ user.status }}</span>
         </span>
       </div>
       <div class="rounded-lg border border-border bg-muted p-3">
-        <span class="text-xs uppercase text-muted-foreground">Team</span>
+        <span class="text-xs text-muted-foreground">Team</span>
         <strong class="mt-1 flex items-center gap-2 text-foreground">
           <ng-icon name="tablerUsers" size="16" />
           {{ user.team }}
         </strong>
       </div>
       <div class="rounded-lg border border-border bg-muted p-3">
-        <span class="text-xs uppercase text-muted-foreground">2F Auth</span>
+        <span class="text-xs text-muted-foreground">2F Auth</span>
         <span class="mt-1 block">
           <span frBadge [variant]="user.twoFactor ? 'success' : 'secondary'">
             {{ user.twoFactor ? 'Enabled' : 'Pending' }}

@@ -7,7 +7,7 @@
   <ng-template #productDetailsSheet frSheetContent width="24rem" aria-label="Product details">
     <div frSheetPanel scrollable>
       <div frSheetHeader>
-        <span class="font-mono text-xs font-bold uppercase tracking-wider text-primary">
+        <span class="text-xs font-bold text-primary">
           Selection
         </span>
         <h2 frSheetTitle class="text-current">{{ selectedProduct().name }}</h2>
@@ -194,13 +194,13 @@
 
           <div class="grid gap-3 sm:grid-cols-2">
             <div class="border border-border bg-muted p-3">
-              <span class="text-xs uppercase text-muted-foreground">Sell-through</span>
+              <span class="text-xs text-muted-foreground">Sell-through</span>
               <strong class="mt-1 block text-xl text-current"
                 >{{ sellThroughRate(selectedProduct()) }}%</strong
               >
             </div>
             <div class="border border-border bg-muted p-3">
-              <span class="text-xs uppercase text-muted-foreground">Return rate</span>
+              <span class="text-xs text-muted-foreground">Return rate</span>
               <strong class="mt-1 block text-xl text-current"
                 >{{ returnRate(selectedProduct()) }}%</strong
               >
@@ -259,9 +259,6 @@
   <section class="mx-auto grid max-w-350 gap-4">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="grid gap-1">
-        <p class="m-0 font-mono text-xs font-bold uppercase tracking-wider text-primary">
-          Template preview
-        </p>
         <h1 class="m-0 text-2xl font-semibold leading-tight text-foreground">Product catalog</h1>
         <p class="m-0 max-w-3xl text-sm leading-6 text-muted-foreground">
           Manage SKUs, pricing, stock, visibility, and the product records support teams rely on.
@@ -413,7 +410,7 @@
             <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               @for (metric of metrics(); track metric.label) {
                 <div class="rounded-lg border border-border bg-muted p-4">
-                  <span class="text-xs uppercase text-muted-foreground">{{ metric.label }}</span>
+                  <span class="text-xs text-muted-foreground">{{ metric.label }}</span>
                   <strong class="mt-2 block text-2xl text-foreground">{{ metric.value }}</strong>
                 </div>
               }

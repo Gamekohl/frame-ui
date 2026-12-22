@@ -1,3 +1,30 @@
 :host {
   display: block;
 }
+
+/* A reviewed task fades, then the rows below close the gap. */
+.task-leave {
+  overflow: hidden;
+  animation: task-leave 320ms cubic-bezier(0.2, 0, 0, 1) both;
+  interpolate-size: allow-keywords;
+}
+
+@keyframes task-leave {
+  35% {
+    block-size: auto;
+    opacity: 0;
+  }
+
+  to {
+    block-size: 0;
+    border-width: 0;
+    opacity: 0;
+    padding-block: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task-leave {
+    animation: none;
+  }
+}

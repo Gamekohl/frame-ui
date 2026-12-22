@@ -6,7 +6,7 @@
     <div frSheetPanel scrollable>
       <div frSheetHeader>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="font-mono text-xs font-bold uppercase text-primary">Order details</span>
+          <span class="text-xs font-bold text-primary">Order details</span>
           @if (selectedOrder().priority === 'Priority') {
             <span frBadge variant="destructive">Priority</span>
           }
@@ -70,7 +70,7 @@
           </div>
           @if (selectedOrder().tracking) {
             <div class="border border-border bg-muted p-3">
-              <span class="block text-xs uppercase text-muted-foreground">Tracking</span>
+              <span class="block text-xs text-muted-foreground">Tracking</span>
               <strong class="mt-1 block break-all font-mono text-sm text-current">
                 {{ selectedOrder().carrier }} · {{ selectedOrder().tracking }}
               </strong>
@@ -122,7 +122,6 @@
   <section class="mx-auto grid max-w-350 gap-4">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="grid gap-1">
-        <p class="m-0 font-mono text-xs font-bold uppercase text-primary">Template preview</p>
         <h1 class="m-0 text-2xl font-semibold leading-tight text-foreground">
           Orders & fulfillment
         </h1>
@@ -256,7 +255,7 @@
               <div class="grid items-stretch gap-2 sm:grid-cols-3">
                 @for (metric of queueMetrics(); track metric.label) {
                   <div class="flex flex-col rounded-lg border border-border bg-muted p-4">
-                    <span class="text-xs uppercase leading-5 text-muted-foreground">{{
+                    <span class="text-xs leading-5 text-muted-foreground">{{
                       metric.label
                     }}</span>
                     <strong class="block text-xl text-foreground">{{ metric.value }}</strong>
