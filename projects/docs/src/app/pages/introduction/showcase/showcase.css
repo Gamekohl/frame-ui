@@ -1,91 +1,149 @@
 :host {
+  position: relative;
   display: block;
-}
-
-.showcase {
-  display: grid;
-  border: 1px solid var(--frame-border-strong);
-  background: var(--color-background);
+  /* Unlike hidden, clip does not scroll when a field at the edge gets the focus. */
+  overflow: clip;
+  background: var(--color-muted);
   color: var(--color-foreground);
 }
 
-.showcase__screen {
+/* Lies tilted behind the edges of the host, which cut it off. */
+.showcase__plane {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
   display: grid;
-  min-inline-size: 0;
+  grid-template-columns: repeat(4, 21rem);
+  gap: 1.75rem;
+  transform: translate(-53%, -50%) scale(var(--showcase-scale, 0.7)) rotateX(48deg) rotateZ(32deg);
 }
 
-.showcase__sidebar {
-  display: none;
-  padding: 1.25rem 1rem;
-  background: var(--color-muted);
+@media (min-width: 64rem) {
+  .showcase__plane {
+    --showcase-scale: 1;
+  }
 }
 
-.showcase__main {
+@media (min-width: 110rem) {
+  .showcase__plane {
+    --showcase-scale: 1.4;
+  }
+}
+
+.showcase__column {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 1.75rem;
-  min-inline-size: 0;
-  padding: 1.5rem;
+  animation: showcase-drift 16s ease-in-out infinite alternate;
 }
 
-.showcase__inspector {
-  display: flex;
-  min-inline-size: 0;
-  flex-direction: column;
-  gap: 1.25rem;
-  padding: 1.5rem;
+/* Neighbours run against each other. */
+.showcase__column:nth-child(even) {
+  animation-direction: alternate-reverse;
 }
 
-/* Keeps the panel from jumping when the snippet length changes. */
-.showcase__code {
-  flex: 1;
-  min-block-size: 27.25rem;
+/* Nobody should have to click on a moving target. */
+:host(:is(:hover, :focus-within)) .showcase__column {
+  animation-play-state: paused;
 }
 
-.part {
-  position: relative;
+@keyframes showcase-drift {
+  from {
+    transform: translateY(-3.5rem);
+  }
+
+  to {
+    transform: translateY(3.5rem);
+  }
 }
 
-.part::before,
-.part::after {
-  position: absolute;
-  z-index: 2;
-  inline-size: 0.875rem;
-  block-size: 0.875rem;
-  border: 0 solid var(--color-primary);
-  content: '';
-  opacity: 0;
+/* The columns start at different heights, so the cards do not line up in rows. */
+.showcase__column:nth-child(2) {
+  margin-block-start: -5rem;
+}
+
+.showcase__column:nth-child(4) {
+  margin-block-start: 4rem;
+}
+
+/* Lets a face rise out of the tilted plane. */
+.showcase__plane,
+.showcase__column,
+.showcase__card {
+  transform-style: preserve-3d;
+}
+
+/* In one 3D plane, rounding decides which layer the pointer hits, and the hover would flicker. */
+.showcase__plane {
   pointer-events: none;
 }
 
-.part::before {
-  inset: -0.5rem auto auto -0.5rem;
-  border-width: 0.25rem 0 0 0.25rem;
+.showcase__card {
+  pointer-events: auto;
 }
 
-.part::after {
-  inset: auto -0.5rem -0.5rem auto;
-  border-width: 0 0.25rem 0.25rem 0;
+/* Only the face lifts. The card keeps its place, so the pointer does not fall off it. */
+.showcase__face {
+  position: relative;
+  background: var(--color-background);
+  box-shadow: 0.75rem 0.75rem 2rem rgb(0 0 0 / 0.14);
+  padding: 1.75rem;
+  transform: translateZ(1px);
+  transition: transform 200ms var(--docs-ease);
 }
 
-.part.is-selected::before,
-.part.is-selected::after {
+/* The deeper shadow fades in, which is smoother than animating the shadow itself. */
+.showcase__face::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  box-shadow: 1.25rem 1.25rem 2rem rgb(0 0 0 / 0.14);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--docs-ease);
+}
+
+/* Lower than the gap is wide, so a lifted face never covers the next card. */
+.showcase__card:is(:hover, :has(:focus-visible)) .showcase__face {
+  transform: translateZ(0.625rem);
+}
+
+.showcase__card:is(:hover, :has(:focus-visible)) .showcase__face::before {
   opacity: 1;
 }
 
-@media (min-width: 48rem) {
-  .showcase__screen {
-    grid-template-columns: 12.5rem minmax(0, 1fr);
-  }
-
-  .showcase__sidebar {
-    display: block;
-  }
+/* Cards that the pointer only passes over stay down. */
+.showcase__card:hover .showcase__face,
+.showcase__card:hover .showcase__face::before {
+  transition-delay: 70ms;
 }
 
-@media (min-width: 75rem) {
-  .showcase {
-    grid-template-columns: minmax(0, 1fr) 25.5rem;
+.showcase__face.docs-ink {
+  background: oklch(0.145 0 0);
+}
+
+/* The panel inside brings its own frame. */
+.showcase__face--bare {
+  --frame-popover-width: 100%;
+
+  padding: 0;
+}
+
+.showcase__face--bare > * {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  animation: none;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase__column {
+    animation: none;
+  }
+
+  .showcase__face,
+  .showcase__face::before {
+    transition: none;
   }
 }

@@ -1,157 +1,238 @@
-<div class="showcase">
-  <div class="showcase__screen">
-    <div class="showcase__sidebar">
-      <div
-        class="part"
-        [class.is-selected]="selected().id === 'sidebar'"
-        (mouseover)="point('sidebar', $event)"
-      >
-        <p class="px-2 pb-3 font-semibold">Atlas Studio</p>
+<div class="showcase__plane">
+  <div class="showcase__column">
+    <div class="showcase__card">
+      <div class="showcase__face" inert>
+        <frame-number-input aria-label="Seats" [min]="1" [max]="50" [(value)]="seats" />
+      </div>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face grid gap-6" inert>
+        <div>
+          <p class="mb-2 flex justify-between text-sm font-semibold">
+            <span>Release checks</span><span>7 of 10</span>
+          </p>
+          <div frProgress aria-label="Release checks" [value]="70">
+            <div frProgressIndicator></div>
+          </div>
+        </div>
+        <frame-slider aria-label="Budget" [defaultValue]="[24, 76]" />
+      </div>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face" inert>
+        <div frField>
+          <label frFieldLabel>Workspace name</label>
+          <input frInput type="text" value="Northwind" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="showcase__column">
+    <div class="showcase__card">
+      <div class="showcase__face" inert>
+        <div frAvatarGroup expandOnHover size="lg">
+          @for (initials of members; track initials) {
+            <span frAvatar size="lg"
+              ><span frAvatarFallback>{{ initials }}</span></span
+            >
+          }
+          <span frAvatarGroupCount>+5</span>
+        </div>
+      </div>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face docs-ink dark" inert>
         <ul frSidebarMenu>
-          @for (item of navigation; track item.label) {
+          @for (entry of menu; track entry.label) {
             <li frSidebarMenuItem>
-              <button frSidebarMenuButton type="button" [active]="item.active">
-                <ng-icon [name]="item.icon" size="17" aria-hidden="true" />
-                <span>{{ item.label }}</span>
+              <button
+                frSidebarMenuButton
+                type="button"
+                [active]="entry === current()"
+                (click)="current.set(entry)"
+              >
+                <ng-icon [name]="entry.icon" size="18" aria-hidden="true" />
+                <span>{{ entry.label }}</span>
               </button>
-              @if (item.badge) {
-                <span frSidebarMenuBadge>{{ item.badge }}</span>
+              @if (entry.badge) {
+                <span frSidebarMenuBadge>{{ entry.badge }}</span>
               }
             </li>
           }
         </ul>
       </div>
     </div>
-
-    <div class="showcase__main">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <p class="text-xl font-bold">Deployments</p>
-        <div
-          class="part"
-          [class.is-selected]="selected().id === 'button'"
-          (mouseover)="point('button', $event)"
-        >
-          <button frButton type="button">
-            <ng-icon frButtonIcon name="tablerPlus" size="16" aria-hidden="true" />
-            <span frButtonLabel>New release</span>
+    <div class="showcase__card">
+      <div class="showcase__face grid grid-cols-2 gap-6" inert>
+        <div class="grid content-start gap-3">
+          <label frCheckboxField>
+            <input frCheckbox type="checkbox" checked />
+            <span frCheckboxLabel>Run tests</span>
+          </label>
+          <label frCheckboxField>
+            <input frCheckbox type="checkbox" />
+            <span frCheckboxLabel>Skip cache</span>
+          </label>
+        </div>
+        <div frRadioGroup aria-label="Notification channel">
+          <label frRadioGroupField>
+            <input frRadioGroupItem type="radio" name="showcase-channel" value="email" checked />
+            <span frFieldLabel>Email</span>
+          </label>
+          <label frRadioGroupField>
+            <input frRadioGroupItem type="radio" name="showcase-channel" value="slack" />
+            <span frFieldLabel>Slack</span>
+          </label>
+        </div>
+        <label class="col-span-2" frSwitchField>
+          <input frSwitch type="checkbox" checked />
+          <span frSwitchContent>
+            <span frSwitchLabel>Release notifications</span>
+            <span frSwitchDescription>Tell the team when it is live.</span>
+          </span>
+        </label>
+      </div>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face" inert>
+        <!-- Its menu would open flat above the tilted plane, so the select stays a picture. -->
+        <div frField inert>
+          <label frFieldLabel>Plan</label>
+          <button type="button" [frSelect]="planOptions" [formControl]="plan">
+            <frame-select-value />
+            <span frSelectIcon
+              ><ng-icon name="tablerChevronDown" size="16" aria-hidden="true"
+            /></span>
           </button>
+          <ng-template #planOptions="frSelectContent" frSelectContent>
+            <frame-select-panel>
+              <button type="button" frSelectItem value="pro">Pro</button>
+            </frame-select-panel>
+          </ng-template>
         </div>
       </div>
-
-      <div
-        class="part"
-        [class.is-selected]="selected().id === 'table'"
-        (mouseover)="point('table', $event)"
-      >
-        <div frTableContainer>
-          <table frTable variant="outline" [dataSource]="deployments" aria-label="Deployments">
-            <ng-container frColumnDef="app">
-              <th frHeaderCell *frHeaderCellDef>Application</th>
-              <td frCell *frCellDef="let row" class="font-semibold">{{ row.app }}</td>
-            </ng-container>
-            <ng-container frColumnDef="status">
-              <th frHeaderCell *frHeaderCellDef>Status</th>
-              <td frCell *frCellDef="let row">
-                @if (row === deployments[0]) {
-                  <span
-                    class="part inline-block"
-                    [class.is-selected]="selected().id === 'badge'"
-                    (mouseover)="point('badge', $event)"
-                  >
-                    <span frBadge [variant]="row.variant">{{ row.status }}</span>
-                  </span>
-                } @else {
-                  <span frBadge [variant]="row.variant">{{ row.status }}</span>
-                }
-              </td>
-            </ng-container>
-            <ng-container frColumnDef="region">
-              <th frHeaderCell *frHeaderCellDef>Region</th>
-              <td frCell frTableMuted *frCellDef="let row">{{ row.region }}</td>
-            </ng-container>
-            <ng-container frColumnDef="cost">
-              <th frHeaderCell frTableNumeric *frHeaderCellDef>Monthly</th>
-              <td frCell frTableNumeric *frCellDef="let row">
-                {{ row.cost | currency: 'USD' : 'symbol' : '1.0-0' }}
-              </td>
-            </ng-container>
-            <tr frHeaderRow *frHeaderRowDef="columns"></tr>
-            <tr frRow *frRowDef="let row; columns: columns"></tr>
-          </table>
-        </div>
-      </div>
-
-      <div class="grid gap-7 sm:grid-cols-2">
-        <div
-          class="part"
-          [class.is-selected]="selected().id === 'chart'"
-          (mouseover)="point('chart', $event)"
-        >
-          <frame-chart
-            type="bar"
-            xKey="month"
-            aria-label="Releases per month"
-            [data]="releases"
-            [series]="releaseSeries"
-            [height]="170"
-            [showLegend]="false"
-            [showYAxis]="false"
-          />
-        </div>
-        <div class="grid content-start gap-7">
-          <div
-            class="part"
-            [class.is-selected]="selected().id === 'progress'"
-            (mouseover)="point('progress', $event)"
-          >
-            <p class="mb-2 flex justify-between text-sm font-semibold">
-              <span>Release checks</span><span>7 of 10</span>
-            </p>
-            <div frProgress aria-label="Release checks" [value]="70">
-              <div frProgressIndicator></div>
-            </div>
-          </div>
-          <div
-            class="part"
-            [class.is-selected]="selected().id === 'switch'"
-            (mouseover)="point('switch', $event)"
-          >
-            <label frSwitchField>
-              <input frSwitch type="checkbox" checked />
-              <span frSwitchContent>
-                <span frSwitchLabel>Release notifications</span>
-                <span frSwitchDescription>Tell the team when a rollout completes.</span>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face" inert>
+        <div frItemGroup>
+          @for (project of projects; track project.name) {
+            <div frItem interactive>
+              <span frItemMedia variant="icon"
+                ><ng-icon [name]="project.icon" aria-hidden="true"
+              /></span>
+              <span frItemContent>
+                <span frItemTitle>{{ project.name }}</span>
+                <span frItemDescription>{{ project.detail }}</span>
               </span>
-            </label>
-          </div>
+            </div>
+          }
         </div>
       </div>
     </div>
   </div>
 
-  <div class="showcase__inspector docs-ink dark">
-    <div class="flex flex-wrap gap-1.5" role="group" aria-label="Component">
-      @for (part of parts; track part.id) {
-        <button
-          frButton
-          type="button"
-          [appearance]="part === selected() ? 'primary' : 'outline'"
-          [attr.aria-pressed]="part === selected()"
-          (click)="selected.set(part)"
-        >
-          {{ part.name }}
-        </button>
-      }
+  <div class="showcase__column">
+    <div class="showcase__card">
+      <div class="showcase__face" inert>
+        <frame-input-otp aria-label="Verification code" [maxLength]="6" [formControl]="code">
+          <div frInputOtpGroup>
+            @for (index of [0, 1, 2, 3, 4, 5]; track index) {
+              <div frInputOtpSlot [index]="index"></div>
+            }
+          </div>
+        </frame-input-otp>
+      </div>
     </div>
-    <docs-code-block
-      class="showcase__code"
-      language="html"
-      [title]="selected().name"
-      [code]="selected().code"
-      [showLineNumbers]="false"
-    />
-    <a class="text-sm font-semibold underline underline-offset-4" [routerLink]="selected().path">
-      Open the {{ selected().name }} docs
-    </a>
+    <div class="showcase__card">
+      <div class="showcase__face showcase__face--bare" inert>
+        <div frModalPanel>
+          <div frModalHeader>
+            <p frModalTitle>Deploy to production?</p>
+            <p frModalDescription>Release 2.4 replaces the live version.</p>
+          </div>
+          <div frModalFooter>
+            <button frButton type="button" appearance="outline">Cancel</button>
+            <button frButton type="button">Deploy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face flex flex-wrap gap-3" inert>
+        <button frButton type="button" size="lg">
+          <ng-icon frButtonIcon name="tablerPlus" size="18" aria-hidden="true" />
+          <span frButtonLabel>New release</span>
+        </button>
+        <button frButton type="button" size="lg" appearance="outline">Preview</button>
+      </div>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face docs-ink dark grid gap-4" inert>
+        <div frAlert variant="success">
+          <ng-icon frAlertIcon name="tablerCircleCheck" aria-hidden="true" />
+          <p frAlertTitle>Release 2.4 is live</p>
+          <p frAlertDescription>All 10 checks passed.</p>
+        </div>
+        <div frAlert variant="destructive">
+          <ng-icon frAlertIcon name="tablerAlertTriangle" aria-hidden="true" />
+          <p frAlertTitle>Beacon API failed</p>
+          <p frAlertDescription>Open the log to see why.</p>
+        </div>
+      </div>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face" inert>
+        <frame-file-upload multiple aria-label="Attachments" [(value)]="files" />
+      </div>
+    </div>
+  </div>
+
+  <div class="showcase__column">
+    <div class="showcase__card">
+      <div class="showcase__face showcase__face--bare" inert>
+        <div class="frame-popover__content frame-corner-handles">
+          <div frPopoverHeader>
+            <p frPopoverTitle>Share this preview</p>
+            <p frPopoverDescription>Anyone with the link can open it for 7 days.</p>
+          </div>
+          <div frPopoverFooter>
+            <button frButton type="button">Copy link</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face showcase__face--bare" inert>
+        <div class="frame-dropdown-menu__content">
+          <div class="frame-dropdown-menu__item">Rename</div>
+          <div class="frame-dropdown-menu__item">Duplicate</div>
+          <div class="frame-dropdown-menu__separator"></div>
+          <div class="frame-dropdown-menu__item" data-variant="destructive">Delete</div>
+        </div>
+      </div>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face flex flex-wrap gap-3" inert>
+        <span frBadge>New</span>
+        <span frBadge variant="success">Ready</span>
+        <span frBadge variant="secondary">Queued</span>
+        <span frBadge variant="destructive">Failed</span>
+      </div>
+    </div>
+    <div class="showcase__card">
+      <div class="showcase__face" inert>
+        <div frTabs defaultValue="day">
+          <div frTabsList aria-label="Period">
+            <button frTabsTrigger type="button" value="day">Day</button>
+            <button frTabsTrigger type="button" value="week">Week</button>
+            <button frTabsTrigger type="button" value="month">Month</button>
+          </div>
+          <p frTabsContent value="day">14 deployments today.</p>
+          <p frTabsContent value="week">86 deployments this week.</p>
+          <p frTabsContent value="month">341 deployments this month.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </div>

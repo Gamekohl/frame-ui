@@ -9,21 +9,18 @@
 </ng-template>
 
 <main>
-  <section class="intro-hero docs-signal">
-    <div class="intro-wrap">
-      <h1 class="intro-display">The frame for your Angular app.</h1>
-      <div class="mt-8 flex flex-wrap items-end justify-between gap-x-16 gap-y-7">
-        <p class="max-w-2xl flex-[1_1_20rem] text-lg leading-7 sm:text-xl sm:leading-8">
+  <div class="intro-top">
+    <section class="intro-hero docs-signal">
+      <div>
+        <h1 class="intro-display">The frame for your Angular app.</h1>
+        <p class="mt-8 mb-10 max-w-xl text-lg leading-7 sm:text-xl sm:leading-8">
           Components for the screens people work in all day: forms, tables, overlays, navigation and
           charts. Built for Angular 22 and themed with CSS variables.
         </p>
         <ng-container [ngTemplateOutlet]="install" />
       </div>
-      <p class="mt-12 mb-5 font-medium">Pick any part of this screen to see its template.</p>
-    </div>
-  </section>
-  <div class="intro-wrap intro-showcase">
-    <app-showcase />
+    </section>
+    <app-showcase class="intro-showcase" />
   </div>
 
   <section class="intro-wrap intro-section grid items-center gap-x-20 gap-y-12 lg:grid-cols-2">

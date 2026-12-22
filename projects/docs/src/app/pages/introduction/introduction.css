@@ -13,20 +13,38 @@
   padding-block: clamp(4.5rem, 9vw, 8rem);
 }
 
-/* The showcase below overlaps the end of the colored area. */
+.intro-top {
+  display: grid;
+}
+
 .intro-hero {
-  padding-block: clamp(2.5rem, 6vw, 5.5rem) 18rem;
+  display: grid;
+  align-content: center;
+  padding: clamp(2.5rem, 6vw, 5.5rem) var(--docs-gutter);
   view-transition-name: docs-mast;
 }
 
-.intro-hero > .intro-wrap {
+.intro-hero > div {
   view-transition-class: docs-over;
   view-transition-name: docs-mast-copy;
 }
 
+/* Next to the hero, not inside: the components on it need the normal tokens. */
 .intro-showcase {
-  margin-block-start: -18rem;
+  min-block-size: 26rem;
   view-transition-name: docs-lift;
+}
+
+/* The text keeps the left edge of the page, the components run to the edge of the window. */
+@media (min-width: 64rem) {
+  .intro-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-block-size: min(46rem, 100svh - var(--docs-header-height));
+  }
+
+  .intro-hero {
+    padding-inline: max(var(--docs-gutter), (100vw - 87.5rem) / 2) 3rem;
+  }
 }
 
 .intro-display,
@@ -38,7 +56,7 @@
 
 .intro-display {
   max-inline-size: 17ch;
-  font-size: clamp(2.625rem, 7vw, 6rem);
+  font-size: clamp(2.625rem, 5.4vw, 5.5rem);
   letter-spacing: -0.035em;
   line-height: 0.98;
   view-transition-name: docs-title;
@@ -151,10 +169,4 @@
 
 .intro-footer a {
   padding-block: 0.625rem;
-}
-
-@media (max-width: 39.99rem) {
-  .intro-showcase {
-    inline-size: 100%;
-  }
 }

@@ -1,185 +1,109 @@
-import { CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { FrChartModule } from '@frame-ui-ng/charts';
-import { FrBadgeModule, FrBadgeVariant } from '@frame-ui-ng/components/badge';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FrAlertModule } from '@frame-ui-ng/components/alert';
+import { FrAvatarModule } from '@frame-ui-ng/components/avatar';
+import { FrBadgeModule } from '@frame-ui-ng/components/badge';
 import { FrButtonModule } from '@frame-ui-ng/components/button';
+import { FrCheckboxModule } from '@frame-ui-ng/components/checkbox';
+import { FrFieldModule } from '@frame-ui-ng/components/field';
+import { FrFileUploadModule } from '@frame-ui-ng/components/file-upload';
+import { FrInputModule } from '@frame-ui-ng/components/input';
+import { FrInputOtpModule } from '@frame-ui-ng/components/input-otp';
+import { FrItemModule } from '@frame-ui-ng/components/item';
+import { FrModalModule } from '@frame-ui-ng/components/modal';
+import { FrNumberInputModule } from '@frame-ui-ng/components/number-input';
+import { FrPopoverModule } from '@frame-ui-ng/components/popover';
 import { FrProgressModule } from '@frame-ui-ng/components/progress';
+import { FrRadioGroupModule } from '@frame-ui-ng/components/radio-group';
+import { FrSelectModule } from '@frame-ui-ng/components/select';
 import { FrSidebarModule } from '@frame-ui-ng/components/sidebar';
+import { FrSliderModule } from '@frame-ui-ng/components/slider';
 import { FrSwitchModule } from '@frame-ui-ng/components/switch';
-import { FrTableModule } from '@frame-ui-ng/components/table';
+import { FrTabsModule } from '@frame-ui-ng/components/tabs';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
+  tablerAlertTriangle,
   tablerBell,
+  tablerChevronDown,
+  tablerCircleCheck,
+  tablerCode,
   tablerFolder,
-  tablerHome,
   tablerPlus,
+  tablerSettings,
   tablerUsers,
+  tablerWorld,
 } from '@ng-icons/tabler-icons';
 
-import { DocsCodeBlockComponent } from '../../docs/shared/components/docs-code-block/docs-code-block';
-
-const PARTS = [
-  {
-    id: 'button',
-    name: 'Button',
-    path: '/docs/components/button',
-    code: `<button frButton type="button">
-  <ng-icon frButtonIcon name="tablerPlus" />
-  <span frButtonLabel>New release</span>
-</button>`,
-  },
-  {
-    id: 'table',
-    name: 'Table',
-    path: '/docs/components/table',
-    code: `<table frTable [dataSource]="deployments">
-  <ng-container frColumnDef="app">
-    <th frHeaderCell *frHeaderCellDef>
-      Application
-    </th>
-    <td frCell *frCellDef="let row">
-      {{ row.app }}
-    </td>
-  </ng-container>
-  …
-</table>`,
-  },
-  {
-    id: 'badge',
-    name: 'Badge',
-    path: '/docs/components/badge',
-    code: `<span frBadge variant="success">
-  Ready
-</span>`,
-  },
-  {
-    id: 'chart',
-    name: 'Chart',
-    path: '/charts/bar',
-    code: `<frame-chart
-  type="bar"
-  xKey="month"
-  aria-label="Releases per month"
-  [data]="releases"
-  [series]="releaseSeries"
-/>`,
-  },
-  {
-    id: 'progress',
-    name: 'Progress',
-    path: '/docs/components/progress',
-    code: `<div
-  frProgress
-  aria-label="Release checks"
-  [value]="70"
->
-  <div frProgressIndicator></div>
-</div>`,
-  },
-  {
-    id: 'switch',
-    name: 'Switch',
-    path: '/docs/components/switch',
-    code: `<label frSwitchField>
-  <input frSwitch type="checkbox" checked />
-  <span frSwitchContent>
-    <span frSwitchLabel>
-      Release notifications
-    </span>
-    <span frSwitchDescription>
-      Tell the team when a rollout completes.
-    </span>
-  </span>
-</label>`,
-  },
-  {
-    id: 'sidebar',
-    name: 'Sidebar',
-    path: '/docs/components/sidebar',
-    code: `<ul frSidebarMenu>
-  @for (item of navigation; track item.label) {
-    <li frSidebarMenuItem>
-      <button
-        frSidebarMenuButton
-        [active]="item.active"
-      >
-        <ng-icon [name]="item.icon" />
-        <span>{{ item.label }}</span>
-      </button>
-    </li>
-  }
-</ul>`,
-  },
-] as const;
-
-type PartId = (typeof PARTS)[number]['id'];
-
+/**
+ * A picture made of real components. A card can be used once the pointer has been over it. Until
+ * then it is inert, so the keyboard does not walk through cards that the edge cuts off.
+ */
 @Component({
   selector: 'app-showcase',
   imports: [
-    CurrencyPipe,
-    DocsCodeBlockComponent,
+    FrAlertModule,
+    FrAvatarModule,
     FrBadgeModule,
     FrButtonModule,
-    FrChartModule,
+    FrCheckboxModule,
+    FrFieldModule,
+    FrFileUploadModule,
+    FrInputModule,
+    FrInputOtpModule,
+    FrItemModule,
+    FrModalModule,
+    FrNumberInputModule,
+    FrPopoverModule,
     FrProgressModule,
+    FrRadioGroupModule,
+    FrSelectModule,
     FrSidebarModule,
+    FrSliderModule,
     FrSwitchModule,
-    FrTableModule,
+    FrTabsModule,
     NgIcon,
-    RouterLink,
+    ReactiveFormsModule,
   ],
   templateUrl: './showcase.html',
   styleUrl: './showcase.css',
+  host: { '(pointerover)': 'activate($event)' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  viewProviders: [provideIcons({ tablerBell, tablerFolder, tablerHome, tablerPlus, tablerUsers })],
+  viewProviders: [
+    provideIcons({
+      tablerAlertTriangle,
+      tablerBell,
+      tablerChevronDown,
+      tablerCircleCheck,
+      tablerCode,
+      tablerFolder,
+      tablerPlus,
+      tablerSettings,
+      tablerUsers,
+      tablerWorld,
+    }),
+  ],
 })
 export class ShowcaseComponent {
-  protected readonly parts = PARTS;
-  protected readonly selected = signal<(typeof PARTS)[number]>(PARTS[1]);
-
-  protected readonly navigation = [
-    { label: 'Dashboard', icon: 'tablerHome', active: true, badge: null },
-    { label: 'Projects', icon: 'tablerFolder', active: false, badge: '12' },
-    { label: 'Members', icon: 'tablerUsers', active: false, badge: null },
-    { label: 'Alerts', icon: 'tablerBell', active: false, badge: '3' },
+  protected readonly projects = [
+    { name: 'Atlas Studio', detail: 'Deployed 2 hours ago', icon: 'tablerFolder' },
+    { name: 'Northwind Portal', detail: 'Waiting for review', icon: 'tablerWorld' },
+    { name: 'Beacon API', detail: 'Build failed', icon: 'tablerCode' },
   ];
-
-  protected readonly deployments: {
-    app: string;
-    status: string;
-    variant: FrBadgeVariant;
-    region: string;
-    cost: number;
-  }[] = [
-    { app: 'Atlas Studio', status: 'Ready', variant: 'success', region: 'EU Central', cost: 1280 },
-    {
-      app: 'Northwind Portal',
-      status: 'Queued',
-      variant: 'secondary',
-      region: 'US East',
-      cost: 860,
-    },
-    { app: 'Signal Desk', status: 'Ready', variant: 'success', region: 'AP South', cost: 1440 },
-    { app: 'Beacon API', status: 'Failed', variant: 'destructive', region: 'EU West', cost: 520 },
+  protected readonly menu = [
+    { label: 'Members', icon: 'tablerUsers', badge: '12' },
+    { label: 'Alerts', icon: 'tablerBell', badge: '3' },
+    { label: 'Settings', icon: 'tablerSettings', badge: null },
   ];
+  protected readonly current = signal(this.menu[0]);
+  protected readonly files = signal<readonly File[]>([]);
+  protected readonly members = ['JV', 'MK', 'AS'];
+  protected readonly plan = new FormControl('pro');
+  protected readonly code = new FormControl('4071');
+  protected readonly seats = signal<number | null>(12);
 
-  protected readonly columns = ['app', 'status', 'region', 'cost'];
+  protected activate(event: Event): void {
+    const card = (event.target as Element).closest('.showcase__card');
 
-  protected readonly releases = [
-    { month: 'Jan', count: 42 },
-    { month: 'Feb', count: 58 },
-    { month: 'Mar', count: 49 },
-    { month: 'Apr', count: 71 },
-    { month: 'May', count: 64 },
-    { month: 'Jun', count: 88 },
-  ];
-  protected readonly releaseSeries = [{ key: 'count', label: 'Releases' }];
-
-  /** Stops at the innermost part, so a badge inside the table wins over the table. */
-  protected point(id: PartId, event: Event): void {
-    event.stopPropagation();
-    this.selected.set(PARTS.find((part) => part.id === id)!);
+    card?.querySelector('.showcase__face')?.removeAttribute('inert');
   }
 }
