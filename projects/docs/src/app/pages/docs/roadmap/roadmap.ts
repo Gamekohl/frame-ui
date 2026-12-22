@@ -25,33 +25,17 @@ type RoadmapGroup = {
 export class Roadmap {
   protected readonly groups: readonly RoadmapGroup[] = [
     {
-      title: 'In Progress',
-      description: 'Work that is actively being shaped, implemented, or refined.',
-      items: [
-        {
-          title: 'Templates and Blocks',
-          description:
-            'Building ready-to-use UI patterns and composed blocks on top of the component primitives.',
-        },
-      ],
-    },
-    {
       title: 'Planned',
       description: 'Items that are part of the current direction but not finished yet.',
       items: [
         {
-          title: 'Select Component Advanced Features',
-          description: 'Support for Lazy/Async Loading, Search',
+          title: 'Screen reader review',
+          description:
+            'Automated checks run on every component. Next is a manual pass with NVDA and VoiceOver.',
         },
         {
-          title: 'Extend Accessibility',
-          description:
-            'A focused review of keyboard behavior, labels, roles, focus states, and screen reader output.',
-        },
-        {
-          title: 'MCP Integration',
-          description:
-            'A structured way for AI tools to read component APIs, examples, and usage rules.',
+          title: 'More blocks',
+          description: 'Further ready-made screens for the CLI, built from the same components.',
         },
       ],
     },
