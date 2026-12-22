@@ -1,4 +1,11 @@
-import { Directive, ElementRef, contentChild, inject, input } from '@angular/core';
+import {
+  AfterViewInit,
+  contentChild,
+  Directive,
+  ElementRef,
+  inject,
+  input,
+} from '@angular/core';
 
 import {
   FrDropdownMenuItem,
@@ -53,7 +60,7 @@ export class FrSelectSeparator {}
     '(click)': 'handleClick()',
   },
 })
-export class FrSelectItem {
+export class FrSelectItem implements AfterViewInit {
   private readonly elementRef = inject(ElementRef<HTMLElement>);
   private readonly content = inject(FrSelectContent);
   protected readonly customIndicator = contentChild(FrSelectItemIndicator);

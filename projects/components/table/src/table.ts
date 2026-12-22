@@ -285,6 +285,7 @@ export class FrHeaderRowDef {}
     },
   ],
 })
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- CdkRowDef<T> has it as well
 export class FrRowDef<T> {}
 
 /** Footer row definition bridge to CDK table. */

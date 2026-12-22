@@ -1,4 +1,4 @@
-import { Directive, booleanAttribute, computed, inject, input, signal } from '@angular/core';
+import { Directive, booleanAttribute, computed, input, signal } from '@angular/core';
 
 import { FrCommandItem } from './command.item';
 import { FR_COMMAND_GROUP } from './command.tokens';

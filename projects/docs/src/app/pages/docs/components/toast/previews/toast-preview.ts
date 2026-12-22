@@ -251,7 +251,7 @@ export class DocsToastPreviewComponent {
 
   constructor() {
     effect(() => {
-      this.config().mode;
+      this.config();
       this.toast.dismissAll();
     });
   }

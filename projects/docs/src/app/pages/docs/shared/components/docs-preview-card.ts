@@ -1,5 +1,12 @@
 import { NgComponentOutlet } from '@angular/common';
-import { booleanAttribute, ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { DocsExample } from '../models/component-doc.model';
 import { DocsCodeBlockComponent } from './docs-code-block/docs-code-block';
 
@@ -45,7 +52,7 @@ import { DocsCodeBlockComponent } from './docs-code-block/docs-code-block';
     </div>
   `,
 })
-export class DocsPreviewCardComponent {
+export class DocsPreviewCardComponent implements OnInit {
   readonly example = input.required<DocsExample>();
   /** The preview the component index shows too. It moves over when the page opens. */
   readonly shared = input(false, { transform: booleanAttribute });

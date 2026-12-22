@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   input,
+  OnInit,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -161,7 +162,7 @@ export type FieldPreviewConfig = {
     </div>
   `,
 })
-export class DocsFieldPreviewComponent {
+export class DocsFieldPreviewComponent implements OnInit {
   readonly config = input.required<FieldPreviewConfig>();
   protected readonly invalidDemoControl = new FormControl('', {
     validators: [Validators.required],

@@ -5,15 +5,6 @@ const importsCode = `import { FrSkeletonModule } from '@frame-ui-ng/components/s
 const fieldImportsCode = `import { FrFieldModule } from '@frame-ui-ng/components/field';
 ${importsCode}`;
 
-const basicHtml = `<div class="loading-user">
-  <div frSkeleton width="3rem" height="3rem" radius="var(--frame-radius-full)"></div>
-
-  <div class="loading-user__content">
-    <div frSkeleton width="12rem" height="1rem"></div>
-    <div frSkeleton width="8rem" height="0.875rem"></div>
-  </div>
-</div>`;
-
 const avatarHtml = `<div class="profile-placeholder">
   <div frSkeleton width="4rem" height="4rem" radius="var(--frame-radius-full)"></div>
   <div>

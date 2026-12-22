@@ -204,6 +204,7 @@ export class FrDrag<T = unknown> implements DoCheck, OnDestroy {
 
   readonly started = output<CdkDragStart<T>>({ alias: 'frDragStarted' });
   readonly released = output<CdkDragRelease<T>>({ alias: 'frDragReleased' });
+  // eslint-disable-next-line @angular-eslint/no-output-native -- the binding is frDragEnded
   readonly ended = output<CdkDragEnd<T>>({ alias: 'frDragEnded' });
   readonly entered = output<CdkDragEnter<T>>({ alias: 'frDragEntered' });
   readonly exited = output<CdkDragExit<T>>({ alias: 'frDragExited' });

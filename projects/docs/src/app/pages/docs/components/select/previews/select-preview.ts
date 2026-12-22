@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+  inject,
+  input,
+  OnChanges,
+  OnInit,
+} from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FrSelectModule, FrSelectIndicatorPosition, FrSelectPosition } from '@frame-ui-ng/components/select';
@@ -254,7 +263,7 @@ export type SelectPreviewConfig = {
     </div>
   `,
 })
-export class DocsSelectPreviewComponent {
+export class DocsSelectPreviewComponent implements OnChanges, OnInit {
   readonly config = input.required<SelectPreviewConfig>();
 
   private readonly cdr = inject(ChangeDetectorRef);

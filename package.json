@@ -12,6 +12,7 @@
     "build:docs": "ng build docs && node projects/docs/postbuild.mjs",
     "build:templates": "ng build template-store && ng build template-administration",
     "test": "ng test components --watch=false && ng test charts --watch=false && ng test docs --watch=false && npm run test:cli",
+    "lint": "eslint projects",
     "test:cli": "npm run build:cli && node --test projects/cli/test/*.test.mjs",
     "publish:packages": "npm run build:packages && npm run build:cli && npm publish ./dist/components --access public && npm publish ./dist/charts --access public && npm publish ./projects/cli --access public"
   },
@@ -45,14 +46,17 @@
     "@tailwindcss/postcss": "^4.3.3",
     "@types/express": "^5.0.6",
     "@types/node": "^26.2.0",
+    "angular-eslint": "^22.9.0",
     "axe-core": "^4.14.1",
     "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
     "jsdom": "^30.0.1",
     "ng-packagr": "^22.3.0",
     "postcss": "^8.5.26",
     "prettier": "^3.9.6",
     "tailwindcss": "^4.3.3",
     "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
     "vitest": "^4.1.10"
   }
 }
