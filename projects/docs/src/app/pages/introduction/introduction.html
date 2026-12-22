@@ -26,6 +26,28 @@
     <app-showcase />
   </div>
 
+  <section class="intro-wrap intro-section grid items-center gap-x-20 gap-y-12 lg:grid-cols-2">
+    <div class="min-w-0">
+      <h2 class="intro-heading">Your AI tool looks it up instead of guessing.</h2>
+      <p class="intro-lead">
+        The MCP server gives Claude Code, Cursor and VS Code the selectors and inputs of the version
+        you have installed, and the code of every block. It runs on your computer and only reads.
+      </p>
+      <a frButton size="lg" class="mt-8" routerLink="/docs/mcp">Set up the MCP server</a>
+    </div>
+    <pre class="docs-ink intro-terminal"><code>&gt; Add a field for the number of seats, 1 to 50.
+
+  get_component  number-input
+
+  frame-number-input
+    [value]  number | null
+    [min]  number | undefined
+    [max]  number | undefined
+    …
+
+&lt;frame-number-input [min]="1" [max]="50" [(value)]="seats" /&gt;</code></pre>
+  </section>
+
   <section class="intro-wrap intro-section">
     <h2 class="intro-heading max-w-[18ch]">One command writes the form you were about to type.</h2>
     <p class="intro-lead">
