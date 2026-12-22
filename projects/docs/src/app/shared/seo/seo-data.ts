@@ -69,7 +69,7 @@ const STATIC_ROUTES = {
   '/docs/theme-tokens': {
     title: `Design Tokens Reference | ${SITE_NAME}`,
     description:
-      'Explore the FrameUI design token system for colors, typography, spacing, radii, shadows, motion, and component styling.',
+      'Look up the FrameUI design tokens for colors, density, radii, shadows, and component styling, with their default values.',
     path: '/docs/theme-tokens',
   },
   '/docs/mcp': {

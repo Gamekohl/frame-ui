@@ -3,8 +3,8 @@
     <header>
       <h1 class="docs-title">Theme Tokens</h1>
       <p class="docs-lead">
-        Theme tokens are the CSS variables the components read. In Tailwind projects, define the
-        Tailwind color tokens first, then map the FrameUI tokens to those values.
+        Theme tokens are the CSS variables the components read. This page lists the shared ones with
+        their default values.
       </p>
     </header>
 
@@ -29,16 +29,13 @@
     <section id="shared-tokens">
       <h2>Shared tokens</h2>
       <p>
-        Shared tokens cover the values many components reuse. In the preferred Tailwind setup,
-        <code>--color-*</code> owns the palette and <code>--frame-*</code> follows it.
+        Shared tokens cover the values many components reuse. These are the defaults for light and
+        dark. Set only the ones you want to change;
+        <a class="underline" routerLink="/docs/theming">Theming</a> shows how to connect them to
+        Tailwind CSS or Bootstrap.
       </p>
 
-      <docs-code-block
-        [code]="sharedTokensCode"
-        language="css"
-        title="App-level shared tokens"
-        rounded
-      />
+      <docs-code-block [code]="sharedTokensCode" language="css" title="Default values" rounded />
     </section>
 
     <section id="component-tokens">

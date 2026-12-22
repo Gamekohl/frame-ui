@@ -1,4 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { DocsCodeBlockComponent } from '../shared/components/docs-code-block/docs-code-block';
 import { DocsTocComponent } from '../shared/components/docs-toc/docs-toc';
@@ -6,7 +7,7 @@ import { DocsTocItem } from '../shared/components/docs-toc/docs-toc.types';
 
 @Component({
   selector: 'app-theming',
-  imports: [DocsCodeBlockComponent, DocsTocComponent],
+  imports: [DocsCodeBlockComponent, DocsTocComponent, RouterLink],
   templateUrl: './theming.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -20,6 +21,22 @@ export class Theming {
     { id: 'bootstrap-and-other-css-frameworks', title: 'Bootstrap and other CSS frameworks' },
     { id: 'local-overrides', title: 'Local overrides' },
   ];
+
+  protected readonly brandCode = `:root {
+  --frame-primary: oklch(0.5 0.2 255);
+  --frame-primary-foreground: oklch(0.985 0 0);
+  --frame-ring: var(--frame-primary);
+}
+
+.dark {
+  --frame-primary: oklch(0.72 0.15 255);
+  --frame-primary-foreground: oklch(0.145 0 0);
+}`;
+
+  protected readonly pageColorsCode = `body {
+  background: var(--frame-background);
+  color: var(--frame-foreground);
+}`;
 
   protected readonly themeToggleCode = `import { Component, inject } from '@angular/core';
 import { FrButton } from '@frame-ui-ng/components/button';
@@ -43,137 +60,88 @@ export class ThemeToggle {
 }`;
 
   protected readonly restoreThemeCode = `<script>
-  document.documentElement.dataset.theme =
+  const theme =
     localStorage.getItem('theme') ??
     (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.classList.toggle('dark', theme === 'dark');
 </script>`;
 
-  protected readonly globalAppearanceCode = `import { provideFrameUI } from '@frame-ui-ng/components/theme';
+  protected readonly globalAppearanceCode = `import { ApplicationConfig } from '@angular/core';
+import { provideFrameUI } from '@frame-ui-ng/components/theme';
 
-export const appConfig = {
+export const appConfig: ApplicationConfig = {
   providers: [
     provideFrameUI({
-      density: 'compact',
-      shadow: 'flat',
+      defaultTheme: 'dark', // light, dark
+      density: 'compact', // compact, default, comfortable
+      shadow: 'flat', // flat, default, raised
       disableCornerHandles: true,
     }),
   ],
 };`;
 
-  protected readonly tailwindCode = `@import "tailwindcss";
+  protected readonly tailwindCode = `@import 'tailwindcss';
+@import '@frame-ui-ng/components/styles.css' layer(components);
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --color-background: oklch(0.99 0 0);
-  --color-foreground: oklch(0.15 0 0);
-  --color-muted: oklch(0.96 0 0);
-  --color-muted-foreground: oklch(0.45 0 0);
-  --color-surface: oklch(1 0 0);
-  --color-surface-foreground: oklch(0.15 0 0);
-  --color-border: oklch(0.92 0 0);
-  --color-border-strong: oklch(0.72 0 0);
-  --color-primary: oklch(0.21 0 0);
-  --color-primary-foreground: oklch(0.98 0 0);
-  --color-destructive: oklch(0.58 0.2 25);
-  --color-destructive-foreground: oklch(0.98 0 0);
-  --color-success: oklch(0.62 0.18 149);
-  --color-success-foreground: oklch(0.98 0 0);
-  --color-warning: oklch(0.68 0.16 65);
-  --color-warning-foreground: oklch(0.15 0 0);
-  --color-info: oklch(0.58 0.19 255);
-  --color-info-foreground: oklch(0.98 0 0);
-  --color-accent: oklch(0.96 0 0);
-  --color-accent-foreground: oklch(0.15 0 0);
-  --color-ring: oklch(0.7 0 0);
-  --shadow-frame-sm: none;
-  --shadow-frame-md: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-  --shadow-frame-lg: 0 24px 80px rgb(0 0 0 / 0.18), 0 8px 24px rgb(0 0 0 / 0.12);
-}
+@theme inline {
+  --color-background: var(--frame-background);
+  --color-foreground: var(--frame-foreground);
+  --color-muted: var(--frame-muted);
+  --color-muted-foreground: var(--frame-muted-foreground);
+  --color-border: var(--frame-border);
+  --color-surface: var(--frame-surface);
+  --color-surface-foreground: var(--frame-surface-foreground);
+  --color-primary: var(--frame-primary);
+  --color-primary-foreground: var(--frame-primary-foreground);
+  --color-accent: var(--frame-accent);
+  --color-accent-foreground: var(--frame-accent-foreground);
+  --color-destructive: var(--frame-destructive);
+  --color-destructive-foreground: var(--frame-destructive-foreground);
+  --color-ring: var(--frame-ring);
+}`;
 
-:root {
+  protected readonly tailwindOwnCode = `:root {
   --frame-background: var(--color-background);
   --frame-foreground: var(--color-foreground);
-  --frame-muted: var(--color-muted);
-  --frame-muted-foreground: var(--color-muted-foreground);
-  --frame-surface: var(--color-surface);
-  --frame-surface-foreground: var(--color-surface-foreground);
-  --frame-border: var(--color-border);
-  --frame-border-strong: var(--color-border-strong);
   --frame-primary: var(--color-primary);
   --frame-primary-foreground: var(--color-primary-foreground);
-  --frame-destructive: var(--color-destructive);
-  --frame-destructive-foreground: var(--color-destructive-foreground);
-  --frame-success: var(--color-success);
-  --frame-success-foreground: var(--color-success-foreground);
-  --frame-warning: var(--color-warning);
-  --frame-warning-foreground: var(--color-warning-foreground);
-  --frame-info: var(--color-info);
-  --frame-info-foreground: var(--color-info-foreground);
-  --frame-accent: var(--color-accent);
-  --frame-accent-foreground: var(--color-accent-foreground);
-  --frame-ring: var(--color-ring);
-  --frame-shadow-sm: var(--shadow-frame-sm);
-  --frame-shadow-md: var(--shadow-frame-md);
-  --frame-shadow-lg: var(--shadow-frame-lg);
-}
-
-.dark {
-  --color-background: oklch(0.15 0 0);
-  --color-foreground: oklch(0.98 0 0);
-  --color-muted: oklch(0.27 0 0);
-  --color-muted-foreground: oklch(0.71 0 0);
-  --color-surface: oklch(0.2 0 0);
-  --color-surface-foreground: oklch(0.98 0 0);
-  --color-border: oklch(1 0 0 / 0.12);
-  --color-border-strong: oklch(1 0 0 / 0.24);
-  --color-primary: oklch(0.92 0 0);
-  --color-primary-foreground: oklch(0.2 0 0);
-  --color-destructive: oklch(0.7 0.19 22);
-  --color-destructive-foreground: oklch(0.98 0 0);
-  --color-success: oklch(0.72 0.17 149);
-  --color-success-foreground: oklch(0.15 0 0);
-  --color-warning: oklch(0.78 0.16 75);
-  --color-warning-foreground: oklch(0.15 0 0);
-  --color-info: oklch(0.72 0.15 255);
-  --color-info-foreground: oklch(0.15 0 0);
-  --color-accent: oklch(0.27 0 0);
-  --color-accent-foreground: oklch(0.98 0 0);
-  --color-ring: oklch(0.56 0 0);
-  --shadow-frame-md: 0 10px 15px -3px rgb(0 0 0 / 0.35);
-  --shadow-frame-lg: 0 24px 80px rgb(0 0 0 / 0.38), 0 8px 24px rgb(0 0 0 / 0.24);
+  --frame-ring: var(--color-primary);
 }`;
 
   protected readonly bootstrapCode = `:root {
-  --bs-body-bg: #ffffff;
-  --bs-body-color: #18181b;
-  --bs-border-color: #e4e4e7;
-  --bs-primary: #18181b;
-  --bs-primary-text-emphasis: #ffffff;
-  --bs-secondary-bg: #f4f4f5;
-  --bs-secondary-color: #18181b;
   --frame-background: var(--bs-body-bg);
   --frame-foreground: var(--bs-body-color);
+  --frame-surface: var(--bs-body-bg);
+  --frame-surface-foreground: var(--bs-body-color);
+  --frame-muted: var(--bs-tertiary-bg);
+  --frame-muted-foreground: var(--bs-secondary-color);
+  --frame-accent: var(--bs-secondary-bg);
+  --frame-accent-foreground: var(--bs-body-color);
   --frame-border: var(--bs-border-color);
   --frame-primary: var(--bs-primary);
-  --frame-primary-foreground: var(--bs-primary-text-emphasis);
-  --frame-surface: var(--bs-secondary-bg);
-  --frame-surface-foreground: var(--bs-secondary-color);
-}
+  --frame-primary-foreground: var(--bs-white);
+  --frame-ring: var(--bs-primary);
+}`;
 
-[data-bs-theme='dark'] {
-  --bs-body-bg: #18181b;
-  --bs-body-color: #fafafa;
-  --bs-border-color: rgba(255, 255, 255, 0.12);
-  --bs-primary: #fafafa;
-  --bs-primary-text-emphasis: #18181b;
-  --bs-secondary-bg: #27272a;
-  --bs-secondary-color: #fafafa;
+  protected readonly bootstrapThemeCode = `protected toggle(): void {
+  document.documentElement.dataset['bsTheme'] = this.theme.toggleTheme();
 }`;
 
   protected readonly scopedOverrideCode = `.marketing-hero {
-  --frame-primary: oklch(0.69 0.19 38);
-  --frame-primary-foreground: oklch(0.99 0.01 95);
+  --frame-primary: oklch(0.45 0.15 150);
+  --frame-primary-foreground: oklch(0.985 0 0);
+  --frame-ring: var(--frame-primary);
+  --frame-frame-accent: var(--frame-primary);
   --frame-radius-lg: 1rem;
 }`;
+
+  protected readonly scopedThemeCode = `<section data-theme="dark" data-density="compact">
+  <div frCard>
+    <div frCardContent>Always dark</div>
+  </div>
+</section>`;
 }

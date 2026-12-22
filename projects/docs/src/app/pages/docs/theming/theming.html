@@ -29,7 +29,9 @@
       <p>
         Start with the shared values below. They cover the parts users usually expect to adjust
         without breaking the FrameUI style. Component-specific variables are still available for
-        precise cases, but most apps should not need to start there.
+        precise cases, but most apps should not need to start there. The
+        <a class="underline" routerLink="/docs/theme-tokens">theme tokens</a> page lists all names
+        and defaults.
       </p>
 
       <dl class="docs-defs">
@@ -47,7 +49,7 @@
         </div>
         <div>
           <dt>Focus color</dt>
-          <dd>Keyboard focus and technical frame accents.</dd>
+          <dd>Keyboard focus, corner handles, and other accents.</dd>
         </div>
         <div>
           <dt>Status colors</dt>
@@ -70,6 +72,14 @@
           <dd>Controlled elevation for overlays and raised surfaces.</dd>
         </div>
       </dl>
+
+      <p>
+        For a brand color, set the primary color, the text on it, and the focus color together. The
+        focus color is red by default and does not follow the primary color. Your values win over
+        the defaults, no matter which stylesheet loads first.
+      </p>
+
+      <docs-code-block [code]="brandCode" language="css" title="styles.css" rounded />
     </section>
 
     <section id="light-and-dark">
@@ -83,8 +93,15 @@
       <docs-code-block [code]="themeToggleCode" language="ts" title="theme-toggle.ts" rounded />
 
       <p>
+        FrameUI does not color the page itself. Without this rule, the page behind the components
+        stays white in dark mode:
+      </p>
+
+      <docs-code-block [code]="pageColorsCode" language="css" title="styles.css" rounded />
+
+      <p>
         A theme that is already on the page wins over <code>defaultTheme</code>. To restore a saved
-        choice without a flash, set the attribute before the app starts:
+        choice without a flash, set it before the app starts:
       </p>
 
       <docs-code-block [code]="restoreThemeCode" language="html" title="index.html" rounded />
@@ -93,11 +110,10 @@
     <section id="global-appearance-options">
       <h2>Global appearance options</h2>
       <p>
-        Use <code>provideFrameUI</code> for appearance choices that should apply to every component
-        in the app. Density belongs here because it changes the feel of controls, menus, panels, and
-        tables across the app. Cards, dialogs, sheets, and popovers carry corner handles by default.
-        Disable them once in the provider when your product should use quieter
-        surfaces without editing each component.
+        Use <code>provideFrameUI</code> for choices that apply to the whole app. Every option is
+        optional. Density changes the size and spacing of controls, menus, panels, and tables.
+        Cards, dialogs, sheets, and popovers carry corner handles by default; turn them off here for
+        quieter surfaces.
       </p>
 
       <docs-code-block [code]="globalAppearanceCode" language="ts" title="App config" rounded />
@@ -106,52 +122,75 @@
     <section id="tailwind-css">
       <h2>Tailwind CSS</h2>
       <p>
-        Tailwind works best as the primary token system. In an existing app, map the FrameUI tokens
-        to your Tailwind tokens so custom layouts and library components stay visually aligned
-        instead of drifting apart.
+        Keep one palette and let the other side read it. In a new app, the FrameUI tokens hold the
+        colors and Tailwind gets utilities such as <code>bg-primary</code> from them. The
+        <a class="underline" routerLink="/docs/cli">CLI</a> writes this setup for you:
       </p>
 
-      <docs-code-block [code]="tailwindCode" language="css" title="Tailwind token bridge" rounded />
+      <docs-code-block [code]="tailwindCode" language="css" title="styles.css" rounded />
 
       <p>
-        Tailwind owns the palette and the components read the same values. The theme service sets
-        the
-        <code>.dark</code> class, so Tailwind's <code>dark:</code> utilities switch with it.
+        If your app already defines Tailwind colors, connect them the other way around, one line per
+        color. Dark mode then needs no extra work, because your own dark values arrive in the
+        components, too.
+      </p>
+
+      <docs-code-block
+        [code]="tailwindOwnCode"
+        language="css"
+        title="Use existing Tailwind colors"
+        rounded
+      />
+
+      <p>
+        The theme service sets the <code>.dark</code> class, so Tailwind's <code>dark:</code>
+        utilities switch with it.
       </p>
     </section>
 
     <section id="bootstrap-and-other-css-frameworks">
       <h2>Bootstrap and other CSS frameworks</h2>
       <p>
-        The same principle applies outside Tailwind: let the framework or app-level token system
-        stay in charge, and map the FrameUI tokens to that existing palette instead of maintaining a
-        second one.
+        The same principle applies outside Tailwind: let the framework stay in charge of the palette
+        and point the FrameUI tokens at its variables. Everything you do not map keeps the FrameUI
+        default.
       </p>
 
-      <docs-code-block
-        [code]="bootstrapCode"
-        language="css"
-        title="Bootstrap variable bridge"
-        rounded
-      />
+      <docs-code-block [code]="bootstrapCode" language="css" title="Bootstrap 5.3" rounded />
 
       <p>
-        Bootstrap switches with <code>data-bs-theme</code>. The components follow through the mapped
-        variables, so FrameUI does not need to know about that attribute.
+        Bootstrap switches with its own attribute, <code>data-bs-theme</code>. Change both together,
+        so the tokens you did not map switch as well:
       </p>
+
+      <docs-code-block [code]="bootstrapThemeCode" language="ts" title="theme-toggle.ts" rounded />
     </section>
 
     <section id="local-overrides">
       <h2>Local overrides</h2>
       <p>
-        Use scoped token overrides for brand, campaign, or product-specific moments. They stay
-        inside the current light or dark mode instead of becoming additional registered themes.
+        Variables also work on a single section and reach every component inside it. Inside a
+        section, set <code>--frame-frame-accent</code> next to the focus color to recolor corner
+        handles and accents, too.
       </p>
 
       <docs-code-block
         [code]="scopedOverrideCode"
         language="css"
         title="Scoped token override"
+        rounded
+      />
+
+      <p>
+        A section can have its own theme, density, or shadows with the same attributes the provider
+        sets on <code>&lt;html&gt;</code>. Menus, dialogs, and other overlays open outside the
+        section and keep the theme of the page.
+      </p>
+
+      <docs-code-block
+        [code]="scopedThemeCode"
+        language="html"
+        title="Dark, compact section"
         rounded
       />
     </section>

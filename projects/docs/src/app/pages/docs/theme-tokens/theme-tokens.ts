@@ -24,58 +24,74 @@ export class ThemeTokens {
     { id: 'where-to-look', title: 'Where to look' },
   ];
 
-  protected readonly sharedTokensCode = `@theme {
-  --color-background: oklch(0.99 0 0);
-  --color-foreground: oklch(0.15 0 0);
-  --color-surface: oklch(1 0 0);
-  --color-surface-foreground: oklch(0.15 0 0);
-  --color-border: oklch(0.92 0 0);
-  --color-border-strong: oklch(0.72 0 0);
-  --color-primary: oklch(0.21 0 0);
-  --color-primary-foreground: oklch(0.98 0 0);
-  --color-destructive: oklch(0.58 0.2 25);
-  --color-destructive-foreground: oklch(0.98 0 0);
-  --color-success: oklch(0.62 0.18 149);
-  --color-success-foreground: oklch(0.98 0 0);
-  --color-warning: oklch(0.68 0.16 65);
-  --color-warning-foreground: oklch(0.15 0 0);
-  --color-info: oklch(0.58 0.19 255);
-  --color-info-foreground: oklch(0.98 0 0);
-  --color-muted: oklch(0.96 0 0);
-  --color-muted-foreground: oklch(0.45 0 0);
-  --color-accent: oklch(0.96 0 0);
-  --color-accent-foreground: oklch(0.15 0 0);
-  --color-ring: oklch(0.7 0 0);
-  --shadow-frame-sm: none;
-  --shadow-frame-md: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-  --shadow-frame-lg: 0 24px 80px rgb(0 0 0 / 0.18), 0 8px 24px rgb(0 0 0 / 0.12);
+  protected readonly sharedTokensCode = `:root {
+  /* Surfaces */
+  --frame-background: oklch(1 0 0);
+  --frame-foreground: oklch(0.145 0 0);
+  --frame-surface: oklch(1 0 0);
+  --frame-surface-foreground: oklch(0.145 0 0);
+
+  /* Supporting surfaces */
+  --frame-muted: oklch(0.965 0.003 247);
+  --frame-muted-foreground: oklch(0.42 0.012 247);
+
+  /* Actions */
+  --frame-primary: #d71920;
+  --frame-primary-foreground: oklch(0.985 0 0);
+  --frame-accent: oklch(0.97 0 0);
+  --frame-accent-foreground: oklch(0.205 0 0);
+  --frame-destructive: #d71920;
+  --frame-destructive-foreground: oklch(0.985 0 0);
+  --frame-success: oklch(0.62 0.18 149);
+  --frame-success-foreground: oklch(0.985 0 0);
+  --frame-warning: oklch(0.68 0.16 65);
+  --frame-warning-foreground: oklch(0.145 0 0);
+  --frame-info: oklch(0.58 0.19 255);
+  --frame-info-foreground: oklch(0.985 0 0);
+
+  /* Structure and focus */
+  --frame-border: oklch(0.87 0.006 247);
+  --frame-border-strong: oklch(0.68 0.012 247);
+  --frame-ring: #d71920;
+  --frame-frame-line: color-mix(in srgb, var(--frame-border-strong) 48%, transparent);
+  --frame-frame-line-muted: color-mix(in srgb, var(--frame-border) 54%, transparent);
+  --frame-frame-accent: var(--frame-ring);
+  --frame-frame-tick-size: 1rem;
+  --frame-frame-tick-width: 4px;
 }
 
-:root {
-  --frame-background: var(--color-background);
-  --frame-foreground: var(--color-foreground);
-  --frame-surface: var(--color-surface);
-  --frame-surface-foreground: var(--color-surface-foreground);
-  --frame-border: var(--color-border);
-  --frame-border-strong: var(--color-border-strong);
-  --frame-primary: var(--color-primary);
-  --frame-primary-foreground: var(--color-primary-foreground);
-  --frame-destructive: var(--color-destructive);
-  --frame-destructive-foreground: var(--color-destructive-foreground);
-  --frame-success: var(--color-success);
-  --frame-success-foreground: var(--color-success-foreground);
-  --frame-warning: var(--color-warning);
-  --frame-warning-foreground: var(--color-warning-foreground);
-  --frame-info: var(--color-info);
-  --frame-info-foreground: var(--color-info-foreground);
-  --frame-muted: var(--color-muted);
-  --frame-muted-foreground: var(--color-muted-foreground);
-  --frame-accent: var(--color-accent);
-  --frame-accent-foreground: var(--color-accent-foreground);
-  --frame-ring: var(--color-ring);
-  --frame-shadow-sm: var(--shadow-frame-sm);
-  --frame-shadow-md: var(--shadow-frame-md);
-  --frame-shadow-lg: var(--shadow-frame-lg);
+.dark {
+  /* Surfaces */
+  --frame-background: oklch(0.145 0 0);
+  --frame-foreground: oklch(0.985 0 0);
+  --frame-surface: oklch(0.205 0 0);
+  --frame-surface-foreground: oklch(0.985 0 0);
+
+  /* Supporting surfaces */
+  --frame-muted: oklch(0.269 0 0);
+  --frame-muted-foreground: oklch(0.708 0 0);
+
+  /* Actions */
+  --frame-primary: oklch(0.922 0 0);
+  --frame-primary-foreground: oklch(0.205 0 0);
+  --frame-accent: oklch(0.269 0 0);
+  --frame-accent-foreground: oklch(0.985 0 0);
+  --frame-destructive: #ff4a4f;
+  --frame-destructive-foreground: oklch(0.145 0 0);
+  --frame-success: oklch(0.72 0.17 149);
+  --frame-success-foreground: oklch(0.145 0 0);
+  --frame-warning: oklch(0.78 0.16 75);
+  --frame-warning-foreground: oklch(0.145 0 0);
+  --frame-info: oklch(0.72 0.15 255);
+  --frame-info-foreground: oklch(0.145 0 0);
+
+  /* Structure and focus */
+  --frame-border: oklch(1 0 0 / 0.08);
+  --frame-border-strong: oklch(1 0 0 / 0.24);
+  --frame-ring: #ff4a4f;
+  --frame-frame-line: color-mix(in srgb, var(--frame-border-strong) 54%, transparent);
+  --frame-frame-line-muted: color-mix(in srgb, var(--frame-border) 62%, transparent);
+  --frame-frame-accent: var(--frame-ring);
 }`;
 
   protected readonly radiusTokensCode = `:root {
