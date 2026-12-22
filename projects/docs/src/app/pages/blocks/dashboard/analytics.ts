@@ -80,7 +80,7 @@ export type AnalyticsRange = '7d' | '30d' | '90d';
         <span frButtonLabel>Try again</span>
       </button>
     } @else {
-      <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         @if (loading()) {
           @for (placeholder of [1, 2, 3, 4]; track placeholder) {
             <div frCard>
@@ -94,7 +94,7 @@ export type AnalyticsRange = '7d' | '30d' | '90d';
         } @else {
           @for (metric of metrics(); track metric.label) {
             <div frCard>
-              <div frCardContent class="grid gap-1">
+              <dl frCardContent class="grid gap-1">
                 <dt class="text-sm text-muted-foreground">{{ metric.label }}</dt>
                 <dd class="text-2xl font-semibold tracking-tight tabular-nums">
                   {{ metric.value }}
@@ -112,11 +112,11 @@ export type AnalyticsRange = '7d' | '30d' | '90d';
                     {{ percent.format(metric.change) }}
                   </dd>
                 }
-              </div>
+              </dl>
             </div>
           }
         }
-      </dl>
+      </div>
 
       <section frCard aria-labelledby="analytics-chart-title">
         <div frCardHeader>
