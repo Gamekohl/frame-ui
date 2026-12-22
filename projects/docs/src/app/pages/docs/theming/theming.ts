@@ -1,7 +1,4 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { FrCornerHandles } from '@frame-ui-ng/components';
-import { NgIcon, provideIcons } from '@ng-icons/core';
-import { tablerArrowRight } from '@ng-icons/tabler-icons';
 
 import { DocsCodeBlockComponent } from '../shared/components/docs-code-block/docs-code-block';
 import { DocsTocComponent } from '../shared/components/docs-toc/docs-toc';
@@ -9,11 +6,9 @@ import { DocsTocItem } from '../shared/components/docs-toc/docs-toc.types';
 
 @Component({
   selector: 'app-theming',
-  imports: [DocsCodeBlockComponent, DocsTocComponent, NgIcon, FrCornerHandles],
+  imports: [DocsCodeBlockComponent, DocsTocComponent],
   templateUrl: './theming.html',
-  styleUrl: './theming.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  viewProviders: [provideIcons({ tablerArrowRight })],
 })
 export class Theming {
   protected readonly toc: DocsTocItem[] = [

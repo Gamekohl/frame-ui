@@ -8,9 +8,8 @@ import { FrButton, FrButtonLabel } from '@frame-ui-ng/components/button';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="mx-auto grid max-w-350 justify-items-center gap-5 px-4 py-24 text-center">
-      <p class="docs-blueprint-meta">404</p>
-      <h1 class="docs-mono text-4xl font-semibold uppercase text-foreground">Page not found</h1>
-      <p class="max-w-xl text-base leading-8 text-muted-foreground">
+      <h1 class="docs-title">Page not found</h1>
+      <p class="docs-lead">
         This page does not exist or has moved. The component catalog and the search in the header
         are the quickest way back.
       </p>

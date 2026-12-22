@@ -158,7 +158,7 @@
     "name": "Hover Card",
     "status": "Stable",
     "summary": "Delayed hover previews for links and actions with configurable timing, positioning, styling, and RTL support.",
-    "category": "Overlay"
+    "category": "Overlays"
   },
   {
     "slug": "input",

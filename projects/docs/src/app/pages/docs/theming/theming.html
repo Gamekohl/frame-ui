@@ -1,125 +1,88 @@
-<div class="grid grid-cols-1 gap-12 xl:grid-cols-[minmax(0,1fr)_14rem]">
-  <article class="docs-article min-w-0 space-y-12">
-    <header frCornerHandles animate.enter="slide-in-enter" style="--docs-enter-delay: 90ms" class="space-y-4">
-      <p class="text-sm font-medium text-foreground">Getting Started</p>
-      <div class="space-y-3">
-        <h1 class="text-4xl font-semibold tracking-tight text-foreground">Theming</h1>
-        <p class="max-w-3xl text-base leading-8 text-foreground">
-          FrameUI components read CSS variables. Change the variables and the components follow.
-          The main values are primary color, background, text, surfaces, borders, focus color,
-          status colors, radius, density, and shadows.
-        </p>
-      </div>
+<div class="docs-page">
+  <article class="docs-article">
+    <header>
+      <h1 class="docs-title">Theming</h1>
+      <p class="docs-lead">
+        FrameUI components read CSS variables. Change the variables and the components follow. The
+        main values are primary color, background, text, surfaces, borders, focus color, status
+        colors, radius, density, and shadows.
+      </p>
     </header>
 
-    <section frCornerHandles animate.enter="slide-in-enter" style="--docs-enter-delay: 150ms" id="how-it-works" class="scroll-mt-24 space-y-5">
-      <div class="space-y-3">
-        <h2 class="text-2xl font-semibold tracking-tight text-foreground">How it works</h2>
-        <p class="text-base leading-8 text-foreground">
-          The design tokens are CSS variables. Light and dark provide different values for
-          those variables. Components read the variables and do not need to know whether Tailwind,
-          Bootstrap, your app, or FrameUI changed them.
-        </p>
-      </div>
+    <section id="how-it-works">
+      <h2>How it works</h2>
+      <p>
+        The design tokens are CSS variables. Light and dark provide different values for those
+        variables. Components read the variables and do not need to know whether Tailwind,
+        Bootstrap, your app, or FrameUI changed them.
+      </p>
 
-      <div class="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] md:items-stretch">
-        <section class="rounded-xl border border-border bg-surface p-5">
-          <p class="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">1. Theme owner</p>
-          <h3 class="mt-2 text-sm font-semibold uppercase tracking-wide text-foreground">Host app</h3>
-          <p class="mt-3 text-sm leading-7 text-foreground">
-            Usually owns brand colors, dark mode, and app-level CSS variables.
-          </p>
-        </section>
-
-        <div class="hidden items-center justify-center text-muted-foreground md:flex" aria-hidden="true">
-          <ng-icon name="tablerArrowRight" size="16" />
-        </div>
-
-        <section class="rounded-xl border border-border bg-surface p-5">
-          <p class="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">2. Bridge layer</p>
-          <h3 class="mt-2 text-sm font-semibold uppercase tracking-wide text-foreground">Design tokens</h3>
-          <p class="mt-3 text-sm leading-7 text-foreground">
-            Provides FrameUI variables, density, radii and shadow layers.
-          </p>
-        </section>
-
-        <div class="hidden items-center justify-center text-muted-foreground md:flex" aria-hidden="true">
-          <ng-icon name="tablerArrowRight" size="16" />
-        </div>
-
-        <section class="rounded-xl border border-border bg-surface p-5">
-          <p class="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">3. Consumption</p>
-          <h3 class="mt-2 text-sm font-semibold uppercase tracking-wide text-foreground">Components</h3>
-          <p class="mt-3 text-sm leading-7 text-foreground">
-            Read token values and stay visually consistent.
-          </p>
-        </section>
-      </div>
+      <ol class="docs-bars">
+        <li><b>Your app</b> Owns brand colors, dark mode, and app-level CSS variables.</li>
+        <li><b>Design tokens</b> Carry color, density, radius, and shadow.</li>
+        <li><b>Components</b> Read the values.</li>
+      </ol>
     </section>
 
-    <section frCornerHandles animate.enter="slide-in-enter" style="--docs-enter-delay: 190ms" id="what-you-can-change" class="scroll-mt-24 space-y-5">
-      <div class="space-y-3">
-        <h2 class="text-2xl font-semibold tracking-tight text-foreground">What you can change</h2>
-        <p class="text-base leading-8 text-foreground">
-          Start with the shared values below. They cover the parts users usually expect to adjust
-          without breaking the FrameUI style. Component-specific variables are still available for
-          precise cases, but most apps should not need to start there.
-        </p>
-      </div>
+    <section id="what-you-can-change">
+      <h2>What you can change</h2>
+      <p>
+        Start with the shared values below. They cover the parts users usually expect to adjust
+        without breaking the FrameUI style. Component-specific variables are still available for
+        precise cases, but most apps should not need to start there.
+      </p>
 
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <div class="border border-border bg-surface p-4">
-          <h3 class="text-sm font-semibold text-foreground">Primary color</h3>
-          <p class="mt-2 text-sm leading-6 text-muted-foreground">Action color and active states.</p>
+      <dl class="docs-defs">
+        <div>
+          <dt>Primary color</dt>
+          <dd>Action color and active states.</dd>
         </div>
-        <div class="border border-border bg-surface p-4">
-          <h3 class="text-sm font-semibold text-foreground">Background and text</h3>
-          <p class="mt-2 text-sm leading-6 text-muted-foreground">Page background and readable foreground color.</p>
+        <div>
+          <dt>Background and text</dt>
+          <dd>Page background and readable foreground color.</dd>
         </div>
-        <div class="border border-border bg-surface p-4">
-          <h3 class="text-sm font-semibold text-foreground">Surfaces and borders</h3>
-          <p class="mt-2 text-sm leading-6 text-muted-foreground">Cards, panels, inputs, overlays, and lines.</p>
+        <div>
+          <dt>Surfaces and borders</dt>
+          <dd>Cards, panels, inputs, overlays, and lines.</dd>
         </div>
-        <div class="border border-border bg-surface p-4">
-          <h3 class="text-sm font-semibold text-foreground">Focus color</h3>
-          <p class="mt-2 text-sm leading-6 text-muted-foreground">Keyboard focus and technical frame accents.</p>
+        <div>
+          <dt>Focus color</dt>
+          <dd>Keyboard focus and technical frame accents.</dd>
         </div>
-        <div class="border border-border bg-surface p-4">
-          <h3 class="text-sm font-semibold text-foreground">Status colors</h3>
-          <p class="mt-2 text-sm leading-6 text-muted-foreground">Success, warning, info, and destructive states.</p>
+        <div>
+          <dt>Status colors</dt>
+          <dd>Success, warning, info, and destructive states.</dd>
         </div>
-        <div class="border border-border bg-surface p-4">
-          <h3 class="text-sm font-semibold text-foreground">Light and dark</h3>
-          <p class="mt-2 text-sm leading-6 text-muted-foreground">One service that works with your own switch, too.</p>
+        <div>
+          <dt>Light and dark</dt>
+          <dd>One service that works with your own switch, too.</dd>
         </div>
-        <div class="border border-border bg-surface p-4">
-          <h3 class="text-sm font-semibold text-foreground">Radius</h3>
-          <p class="mt-2 text-sm leading-6 text-muted-foreground">Square by default, with shared softer steps when needed.</p>
+        <div>
+          <dt>Radius</dt>
+          <dd>Square by default, with shared softer steps when needed.</dd>
         </div>
-        <div class="border border-border bg-surface p-4">
-          <h3 class="text-sm font-semibold text-foreground">Density</h3>
-          <p class="mt-2 text-sm leading-6 text-muted-foreground">Compact, default, or comfortable spacing.</p>
+        <div>
+          <dt>Density</dt>
+          <dd>Compact, default, or comfortable spacing.</dd>
         </div>
-        <div class="border border-border bg-surface p-4">
-          <h3 class="text-sm font-semibold text-foreground">Shadows</h3>
-          <p class="mt-2 text-sm leading-6 text-muted-foreground">Controlled elevation for overlays and raised surfaces.</p>
+        <div>
+          <dt>Shadows</dt>
+          <dd>Controlled elevation for overlays and raised surfaces.</dd>
         </div>
-      </div>
+      </dl>
     </section>
 
-    <section frCornerHandles animate.enter="slide-in-enter" style="--docs-enter-delay: 220ms" id="light-and-dark" class="scroll-mt-24 space-y-5">
-      <div class="space-y-3">
-        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Light and dark</h2>
-        <p class="text-base leading-8 text-foreground">
-          <code>ThemeService</code> reads and switches the theme. There is nothing to configure: it
-          sets <code>data-theme</code> and the <code>.dark</code> class on <code>&lt;html&gt;</code>,
-          and it follows when your app, Tailwind, or another library changes one of them.
-        </p>
-      </div>
+    <section id="light-and-dark">
+      <h2>Light and dark</h2>
+      <p>
+        <code>ThemeService</code> reads and switches the theme. There is nothing to configure: it
+        sets <code>data-theme</code> and the <code>.dark</code> class on <code>&lt;html&gt;</code>,
+        and it follows when your app, Tailwind, or another library changes one of them.
+      </p>
 
       <docs-code-block [code]="themeToggleCode" language="ts" title="theme-toggle.ts" rounded />
 
-      <p class="text-base leading-8 text-foreground">
+      <p>
         A theme that is already on the page wins over <code>defaultTheme</code>. To restore a saved
         choice without a flash, set the attribute before the app starts:
       </p>
@@ -127,58 +90,43 @@
       <docs-code-block [code]="restoreThemeCode" language="html" title="index.html" rounded />
     </section>
 
-    <section frCornerHandles id="global-appearance-options" class="scroll-mt-24 space-y-6">
-      <div class="space-y-3">
-        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Global appearance options</h2>
-        <p class="text-base leading-8 text-foreground">
-          Use <code>provideFrameUI</code> for appearance choices that should apply to every
-          component in the app. Density belongs here because it changes the feel of controls, menus,
-          panels, and tables across the app. Corner handles are enabled by default as part of the
-          FrameUI technical style. Disable them once in the provider when your product should
-          use quieter surfaces without editing each component.
-        </p>
-      </div>
+    <section id="global-appearance-options">
+      <h2>Global appearance options</h2>
+      <p>
+        Use <code>provideFrameUI</code> for appearance choices that should apply to every component
+        in the app. Density belongs here because it changes the feel of controls, menus, panels, and
+        tables across the app. Cards, dialogs, sheets, and popovers carry corner handles by default.
+        Disable them once in the provider when your product should use quieter
+        surfaces without editing each component.
+      </p>
 
-      <docs-code-block
-        [code]="globalAppearanceCode"
-        language="ts"
-        title="App config"
-        rounded
-      />
+      <docs-code-block [code]="globalAppearanceCode" language="ts" title="App config" rounded />
     </section>
 
-    <section frCornerHandles id="tailwind-css" class="scroll-mt-24 space-y-6">
-      <div class="space-y-3">
-        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Tailwind CSS</h2>
-        <p class="text-base leading-8 text-foreground">
-          Tailwind works best as the primary token system. In an existing app, map the FrameUI
-          tokens to your Tailwind tokens so custom layouts and library components stay visually aligned
-          instead of drifting apart.
-        </p>
-      </div>
+    <section id="tailwind-css">
+      <h2>Tailwind CSS</h2>
+      <p>
+        Tailwind works best as the primary token system. In an existing app, map the FrameUI tokens
+        to your Tailwind tokens so custom layouts and library components stay visually aligned
+        instead of drifting apart.
+      </p>
 
-      <docs-code-block
-        [code]="tailwindCode"
-        language="css"
-        title="Tailwind token bridge"
-        rounded
-      />
+      <docs-code-block [code]="tailwindCode" language="css" title="Tailwind token bridge" rounded />
 
-      <p class="text-sm leading-7 text-foreground">
-        Tailwind owns the palette and the components read the same values. The theme service sets the
+      <p>
+        Tailwind owns the palette and the components read the same values. The theme service sets
+        the
         <code>.dark</code> class, so Tailwind's <code>dark:</code> utilities switch with it.
       </p>
     </section>
 
-    <section frCornerHandles id="bootstrap-and-other-css-frameworks" class="scroll-mt-24 space-y-6">
-      <div class="space-y-3">
-        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Bootstrap and other CSS frameworks</h2>
-        <p class="text-base leading-8 text-foreground">
-          The same principle applies outside Tailwind: let the framework or app-level token system stay
-          in charge, and map the FrameUI tokens to that existing palette instead of maintaining a
-          second one.
-        </p>
-      </div>
+    <section id="bootstrap-and-other-css-frameworks">
+      <h2>Bootstrap and other CSS frameworks</h2>
+      <p>
+        The same principle applies outside Tailwind: let the framework or app-level token system
+        stay in charge, and map the FrameUI tokens to that existing palette instead of maintaining a
+        second one.
+      </p>
 
       <docs-code-block
         [code]="bootstrapCode"
@@ -187,20 +135,18 @@
         rounded
       />
 
-      <p class="text-sm leading-7 text-foreground">
+      <p>
         Bootstrap switches with <code>data-bs-theme</code>. The components follow through the mapped
         variables, so FrameUI does not need to know about that attribute.
       </p>
     </section>
 
-    <section frCornerHandles id="local-overrides" class="scroll-mt-24 space-y-6">
-      <div class="space-y-3">
-        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Local overrides</h2>
-        <p class="text-base leading-8 text-foreground">
-          Use scoped token overrides for brand, campaign, or product-specific moments. They stay
-          inside the current light or dark mode instead of becoming additional registered themes.
-        </p>
-      </div>
+    <section id="local-overrides">
+      <h2>Local overrides</h2>
+      <p>
+        Use scoped token overrides for brand, campaign, or product-specific moments. They stay
+        inside the current light or dark mode instead of becoming additional registered themes.
+      </p>
 
       <docs-code-block
         [code]="scopedOverrideCode"

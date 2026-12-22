@@ -5,6 +5,7 @@ import { provideHttpClient } from '@angular/common/http';
 
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import { routes } from './app.routes';
+import { onViewTransitionCreated } from './shared/view-transition';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -14,7 +15,7 @@ export const appConfig: ApplicationConfig = {
         anchorScrolling: 'enabled',
         scrollPositionRestoration: 'enabled',
       }),
-      withViewTransitions(),
+      withViewTransitions({ skipInitialTransition: true, onViewTransitionCreated }),
     ),
     provideClientHydration(withEventReplay()),
     provideHttpClient(),

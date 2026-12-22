@@ -1,10 +1,12 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/geist-mono';
 @import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Geist', 'Aptos', 'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+  --font-sans: 'Archivo Variable', 'Aptos', 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
   --color-background: oklch(1 0 0);
   --color-foreground: oklch(0.145 0 0);
   --color-muted: oklch(0.972 0.002 247);
@@ -16,8 +18,8 @@
   --color-primary-foreground: oklch(0.985 0 0);
   --color-accent: oklch(0.97 0 0);
   --color-accent-foreground: oklch(0.205 0 0);
-  --color-destructive: oklch(55.205% 0.18114 25.384);
-  --color-destructive-foreground: oklch(100% 0.00011 271.152);
+  --color-destructive: #d71920;
+  --color-destructive-foreground: oklch(0.985 0 0);
   --color-ring: var(--color-primary);
 }
 
@@ -25,7 +27,6 @@ html {
   color-scheme: light;
   min-height: 100%;
   overflow-x: clip;
-  scroll-behavior: smooth;
 
   --frame-background: var(--color-background);
   --frame-foreground: var(--color-foreground);
@@ -45,20 +46,15 @@ html {
   --frame-frame-line: color-mix(in srgb, var(--frame-border-strong) 48%, transparent);
   --frame-frame-line-muted: color-mix(in srgb, var(--frame-border) 54%, transparent);
   --frame-frame-accent: var(--frame-ring);
-  --frame-frame-tick-size: 0.375rem;
 
-  --docs-blueprint-grid: color-mix(in srgb, var(--frame-border) 6%, transparent);
-  --docs-blueprint-grid-strong: color-mix(in srgb, var(--frame-border-strong) 10%, transparent);
-  --docs-blueprint-red: var(--frame-primary);
-  --docs-blueprint-ink: #111827;
-  --docs-blueprint-sheet: color-mix(in srgb, var(--frame-surface) 98%, transparent);
   --docs-layout-radius: var(--frame-radius-lg, 0px);
-  --docs-header-height: 5.25rem;
-  --docs-page-padding-y: 2rem;
+  --docs-header-height: 4.5rem;
+  --docs-gutter: 1.5rem;
 
-  --orange-red: oklch(63.32% 0.24 31.68);
-  --vivid-pink: oklch(69.02% 0.277 332.77);
-  --electric-violet: oklch(53.18% 0.28 296.97);
+  --docs-out: 120ms;
+  --docs-in: 200ms;
+  --docs-move: 360ms;
+  --docs-ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
 html.dark {
@@ -73,21 +69,13 @@ html.dark {
   --color-primary-foreground: oklch(0.964 0 0);
   --color-accent: oklch(0.269 0 0);
   --color-accent-foreground: oklch(0.985 0 0);
-  --color-destructive: oklch(0.704 0.191 22.216);
-  --color-destructive-foreground: oklch(0.985 0 0);
+  --color-destructive: #ff4a4f;
+  --color-destructive-foreground: oklch(0.145 0 0);
   --frame-border-strong: oklch(1 0 0 / 0.24);
   --frame-frame-line: color-mix(in srgb, var(--frame-border-strong) 54%, transparent);
   --frame-frame-line-muted: color-mix(in srgb, var(--frame-border) 62%, transparent);
   --frame-ring: var(--color-ring);
   --frame-frame-accent: var(--frame-ring);
-  --docs-blueprint-grid: color-mix(in srgb, var(--frame-border) 8%, transparent);
-  --docs-blueprint-grid-strong: color-mix(in srgb, var(--frame-border-strong) 12%, transparent);
-  --docs-blueprint-red: var(--frame-primary);
-  --docs-blueprint-ink: var(--frame-foreground);
-  --docs-blueprint-sheet: color-mix(in srgb, var(--frame-surface) 96%, transparent);
-  --orange-red: color-mix(in srgb, oklch(63.32% 0.24 31.68), white 60%);
-  --vivid-pink: color-mix(in srgb, oklch(69.02% 0.277 332.77), white 70%);
-  --electric-violet: color-mix(in srgb, oklch(53.18% 0.28 296.97), white 70%);
 }
 
 html[data-docs-palette='circuit'] {
@@ -210,27 +198,18 @@ html.dark[data-docs-palette='plasma'] {
   --frame-destructive: oklch(0.7 0.2 25);
 }
 
+/* Smooth for links within a page. A page change starts at the top at once. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(:active-view-transition) {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   min-height: 100%;
   margin: 0;
   overflow-x: clip;
-  background:
-    linear-gradient(var(--docs-blueprint-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--docs-blueprint-grid) 1px, transparent 1px),
-    linear-gradient(var(--docs-blueprint-grid-strong) 1px, transparent 1px),
-    linear-gradient(90deg, var(--docs-blueprint-grid-strong) 1px, transparent 1px),
-    var(--frame-background);
-  background-attachment: fixed;
-  background-position:
-    -1px -1px,
-    -1px -1px,
-    -1px -1px,
-    -1px -1px;
-  background-size:
-    16px 16px,
-    16px 16px,
-    96px 96px,
-    96px 96px;
+  background: var(--frame-background);
   color: var(--frame-foreground);
   font-family: var(--font-sans), sans-serif;
 }
@@ -246,404 +225,1188 @@ video {
   max-inline-size: 100%;
 }
 
-.angular-color-gradient {
-  color: var(--docs-blueprint-red);
-}
-
-.docs-mono {
+:where(code, kbd, pre) {
   font-family: var(--font-mono), monospace;
-  letter-spacing: 0.04em;
-}
-
-.docs-blueprint-sheet {
-  position: relative;
-  border: 1px solid var(--frame-frame-line);
-  border-radius: var(--docs-layout-radius);
-  background: var(--docs-blueprint-sheet);
-  box-shadow: none;
-  isolation: isolate;
-}
-
-.docs-blueprint-sheet[data-grid='true'] {
-  background:
-    linear-gradient(
-      color-mix(in srgb, var(--docs-blueprint-grid) 22%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--docs-blueprint-grid) 22%, transparent) 1px,
-      transparent 1px
-    ),
-    var(--docs-blueprint-sheet);
-  background-size:
-    32px 32px,
-    32px 32px,
-    auto;
-}
-
-.docs-blueprint-sheet::after {
-  inset-block-end: 0;
-  inset-inline-end: 0;
-  border-block-end: 1px solid;
-  border-inline-end: 1px solid;
-}
-
-.docs-blueprint-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--docs-blueprint-ink);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.docs-shell {
-  --docs-sidebar-sticky-top: 5rem;
-  --docs-sidebar-visible-height: calc(
-    100vh - var(--docs-header-height) - (var(--docs-page-padding-y) * 2)
-  );
-}
-
-.docs-sidebar-rail {
-  position: sticky;
-  top: var(--docs-sidebar-sticky-top);
-  max-block-size: var(--docs-sidebar-visible-height);
-  overflow: hidden;
-}
-
-.docs-sidebar-sheet {
-  max-block-size: var(--docs-sidebar-visible-height);
-}
-
-.docs-mobile-nav {
-  padding: 0.75rem;
-}
-
-.docs-mobile-nav details + details {
-  border-block-start: 1px solid var(--frame-frame-line-muted);
-}
-
-.docs-mobile-nav__summary {
-  display: flex;
-  min-block-size: 2.75rem;
-  cursor: pointer;
-  list-style: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  color: var(--docs-blueprint-red);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.docs-mobile-nav__summary::-webkit-details-marker {
-  display: none;
-}
-
-.docs-mobile-nav__summary::after {
-  content: '+';
-  color: var(--frame-muted-foreground);
-}
-
-.docs-mobile-nav details[open] > .docs-mobile-nav__summary::after {
-  content: '-';
-}
-
-.docs-mobile-nav__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
-  gap: 0.5rem;
-  padding-block: 0.25rem 0.75rem;
-}
-
-.docs-mobile-nav__row {
-  display: flex;
-  gap: 0.5rem;
-  overflow-x: auto;
-  padding-block: 0.125rem 0.25rem;
-  scrollbar-width: none;
-}
-
-.docs-mobile-nav__row::-webkit-scrollbar {
-  display: none;
-}
-
-.docs-mobile-nav__link,
-.docs-mobile-nav__pill {
-  display: inline-flex;
-  min-block-size: 2.5rem;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--frame-frame-line-muted);
-  border-radius: var(--docs-layout-radius);
-  background: color-mix(in srgb, var(--frame-surface) 76%, transparent);
-  color: var(--frame-muted-foreground);
-  font-weight: 600;
-  line-height: 1.2;
-  text-align: center;
-  text-decoration: none;
-  transition:
-    border-color 140ms ease,
-    background-color 140ms ease,
-    color 140ms ease,
-    transform 140ms ease;
-}
-
-.docs-mobile-nav__link {
-  padding: 0.6rem 0.75rem;
-}
-
-.docs-mobile-nav__pill {
-  flex: 0 0 auto;
-  padding: 0.55rem 0.85rem;
-  white-space: nowrap;
-}
-
-.docs-mobile-nav__link:hover,
-.docs-mobile-nav__link:focus-visible,
-.docs-mobile-nav__pill:hover,
-.docs-mobile-nav__pill:focus-visible {
-  border-color: var(--docs-blueprint-red);
-  background: var(--frame-muted);
-  color: var(--frame-foreground);
-  outline: none;
-  transform: translateY(-1px);
-}
-
-.docs-mobile-nav__link.is-active,
-.docs-mobile-nav__pill.is-active {
-  border-color: color-mix(in srgb, var(--docs-blueprint-red) 55%, var(--frame-frame-line-muted));
-  background: color-mix(in srgb, var(--docs-blueprint-red) 10%, var(--frame-surface));
-  color: var(--frame-foreground);
-}
-
-@media (min-width: 64rem) {
-  .blocks-layout-grid {
-    grid-template-columns: 16rem minmax(0, 1fr);
-  }
-
-  .blocks-category-rail {
-    position: sticky;
-    top: var(--docs-sidebar-sticky-top);
-    max-block-size: var(--docs-sidebar-visible-height);
-    overflow: hidden;
-  }
-
-  .blocks-category-sheet {
-    max-block-size: var(--docs-sidebar-visible-height);
-  }
-}
-
-.docs-article > header,
-.docs-article > section {
-  position: relative;
-  border: 1px solid var(--frame-frame-line);
-  border-radius: var(--docs-layout-radius);
-  background: var(--docs-blueprint-sheet);
-  padding: clamp(1.25rem, 2vw, 2rem);
-  isolation: isolate;
-}
-
-.docs-article > header::after,
-.docs-article > section::after {
-  inset-block-end: 0;
-  inset-inline-end: 0;
-  border-block-end: 1px solid;
-  border-inline-end: 1px solid;
-}
-
-.docs-article > header > p:first-child {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--docs-blueprint-red);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.docs-article > header h1 {
-  font-family: var(--font-mono), monospace;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.docs-article > section > div:first-child h2,
-.docs-article > section > h2:first-child {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.95rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.docs-article > section a.group {
-  position: relative;
-  display: block;
-  min-block-size: 100%;
-  border: 1px solid var(--frame-frame-line-muted);
-  border-radius: var(--frame-radius-md);
-  background: var(--frame-surface);
-  padding: 1rem;
-  text-decoration: none;
-  transition:
-    border-color 140ms ease,
-    box-shadow 140ms ease,
-    transform 140ms ease;
-}
-
-.docs-article > section a.group:hover,
-.docs-article > section a.group:focus-visible {
-  border-color: var(--docs-blueprint-red);
-  outline: none;
-  transform: translate(-2px, -2px);
-  box-shadow: 3px 3px 0 color-mix(in srgb, var(--frame-frame-line-muted) 90%, transparent);
-}
-
-.docs-article > section a.group::after {
-  inset-block-end: 0;
-  inset-inline-end: 0;
-  border-block-end: 1px solid;
-  border-inline-end: 1px solid;
-}
-
-.docs-blueprint-meta {
-  color: var(--docs-blueprint-red);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.docs-blueprint-meta:hover {
-  text-decoration: underline;
-}
-
-.docs-blueprint-ruler {
-  position: relative;
-  min-block-size: 1.75rem;
-  border: 1px solid var(--frame-frame-line-muted);
-  background: repeating-linear-gradient(
-    90deg,
-    transparent 0,
-    transparent 7px,
-    color-mix(in srgb, var(--frame-border-strong) 24%, transparent) 7px,
-    color-mix(in srgb, var(--frame-border-strong) 24%, transparent) 8px
-  );
-}
-
-.docs-blueprint-measure {
-  position: relative;
-  display: block;
-  block-size: 1px;
-  min-inline-size: 4rem;
-  background: var(--docs-blueprint-red);
-}
-
-.docs-blueprint-measure::after {
-  inset-inline-end: 0;
 }
 
 :where(.rounded, .rounded-sm, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl) {
   border-radius: var(--docs-layout-radius) !important;
 }
 
-:where(.rounded-full) {
+:where(.rounded-full, [frAvatar], frame-avatar, [frSpinner], frame-spinner) {
   border-radius: var(--frame-radius-full) !important;
-}
-
-:where([frAvatar], frame-avatar, [frSpinner], frame-spinner, .frame-slider__thumb) {
-  border-radius: var(--frame-radius-full) !important;
-}
-
-:where(main h1, main h2, main h3) {
-  letter-spacing: 0;
-}
-
-:where(code, kbd, pre) {
-  font-family: var(--font-mono), monospace;
 }
 
 :where(pre, docs-code-block, .shiki) {
   border-radius: var(--docs-layout-radius) !important;
 }
 
-@media (max-width: 767px) {
-  html {
-    --docs-header-height: 6.25rem;
-    --docs-page-padding-y: 1rem;
+/* ---------- Surfaces ---------- */
+
+/* Brand-colored surface. Buttons and focus rings inside swap to the foreground color. */
+.docs-signal,
+.docs-mast,
+.docs-header--front,
+.template-shell > section > :first-child {
+  --frame-primary: var(--color-primary-foreground);
+  --frame-primary-foreground: var(--color-primary);
+  --frame-foreground: var(--color-primary-foreground);
+  --frame-surface-foreground: var(--color-primary-foreground);
+  --frame-muted-foreground: var(--color-primary-foreground);
+  --frame-background: transparent;
+  --frame-surface: transparent;
+  --frame-accent: color-mix(in srgb, var(--color-primary-foreground) 16%, transparent);
+  --frame-accent-foreground: var(--color-primary-foreground);
+  --frame-muted: var(--frame-accent);
+  --frame-border: color-mix(in srgb, var(--color-primary-foreground) 55%, transparent);
+  --frame-ring: var(--color-primary-foreground);
+  --frame-frame-accent: var(--color-primary-foreground);
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+/* Dark code surface, combined with the .dark class so components inside use their dark tokens. */
+.docs-ink {
+  --color-foreground: oklch(0.985 0 0);
+  --color-muted-foreground: oklch(0.8 0 0);
+  --color-surface: transparent;
+  --color-border: oklch(1 0 0 / 0.24);
+  background: oklch(0.145 0 0);
+  color: var(--color-foreground);
+}
+
+html.dark .docs-ink {
+  background: oklch(0.205 0 0);
+}
+
+.docs-ink .docs-code-block__highlight .shiki,
+.docs-ink .docs-code-block__highlight .shiki span {
+  background-color: transparent !important;
+}
+
+.docs-mono {
+  font-family: var(--font-mono), monospace;
+}
+
+/* ---------- Type ---------- */
+
+.docs-wrap {
+  inline-size: min(100% - 2 * var(--docs-gutter), 87.5rem);
+  margin-inline: auto;
+}
+
+.docs-title,
+.docs-heading,
+.docs-article > section > h2 {
+  font-stretch: 112%;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+/* The bottom padding keeps descenders inside the clipped page transition. */
+.docs-title {
+  padding-block-end: 0.12em;
+  font-size: clamp(2.875rem, 5vw, 4.25rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.docs-heading,
+.docs-article > section > h2 {
+  font-size: 1.875rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.docs-lead {
+  max-inline-size: 34em;
+  color: var(--color-muted-foreground);
+  font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.docs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+/* ---------- Travelling marker ---------- */
+
+/* One bar that moves to whichever child carries .is-active. */
+.docs-marker {
+  position: relative;
+  anchor-scope: --docs-active;
+}
+
+.docs-marker .is-active {
+  anchor-name: --docs-active;
+}
+
+.docs-marker::after {
+  position: absolute;
+  inset: anchor(top) auto anchor(bottom) 0;
+  inline-size: 5px;
+  background: var(--docs-marker, var(--color-primary));
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  position-anchor: --docs-active;
+  transition:
+    inset var(--docs-move) var(--docs-ease),
+    background-color var(--docs-recolor, 0s),
+    opacity var(--docs-out) linear;
+}
+
+.docs-marker:has(.is-active)::after {
+  opacity: 1;
+}
+
+.docs-marker--top::after {
+  inset: 0 anchor(right) auto anchor(left);
+  inline-size: auto;
+  block-size: 5px;
+}
+
+.docs-marker--bottom::after {
+  inset: auto anchor(right) 0 anchor(left);
+  inline-size: auto;
+  block-size: 5px;
+}
+
+.docs-marker--fill {
+  --docs-marker: var(--color-foreground);
+  isolation: isolate;
+}
+
+.docs-marker--fill::after {
+  z-index: -1;
+  inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+  inline-size: auto;
+}
+
+@supports not (anchor-name: --a) {
+  .docs-marker::after {
+    content: none;
+  }
+
+  .docs-marker .is-active {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.35em;
   }
 }
 
-@media (max-width: 640px) {
-  .docs-article > header,
-  .docs-article > section {
-    padding: 1rem;
-  }
+/* ---------- Header ---------- */
 
-  .docs-article > header h1 {
-    font-size: 2rem;
-    line-height: 1.1;
-    overflow-wrap: anywhere;
-  }
+.docs-header {
+  position: sticky;
+  z-index: 40;
+  inset-block-start: 0;
+  border-block-end: 1px solid var(--color-border);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  /* Leaving a colored page: the header waits until the surface below has pulled back. */
+  --docs-recolor: var(--docs-out) linear 180ms;
+  transition:
+    background-color var(--docs-recolor),
+    border-color var(--docs-recolor),
+    color var(--docs-recolor);
+}
 
-  .docs-article > header p,
-  .docs-article > section p,
-  .docs-blueprint-title,
-  .docs-blueprint-meta {
-    overflow-wrap: anywhere;
+.docs-header--front {
+  --color-foreground: var(--color-primary-foreground);
+  --color-muted-foreground: var(--color-primary-foreground);
+  --color-muted: transparent;
+  --color-border: color-mix(in srgb, var(--color-primary-foreground) 55%, transparent);
+  --docs-marker: var(--color-primary-foreground);
+  border-color: transparent;
+  --docs-recolor: var(--docs-out) linear;
+  background-color: var(--color-primary);
+}
+
+/* Everything in the header follows its text color, so it all changes together. */
+.docs-header :is(.frame-navigation-menu > :is(a, button), .frame-button, .frame-icon-button) {
+  color: inherit !important;
+  transition: none;
+}
+
+.docs-header .frame-button:not([data-appearance='ghost']) {
+  border-color: color-mix(in srgb, currentColor 50%, transparent);
+  background: transparent;
+}
+
+.docs-header__row {
+  display: flex;
+  align-items: center;
+  gap: 2.75rem;
+  block-size: var(--docs-header-height);
+}
+
+.docs-brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.6875rem;
+}
+
+.docs-brand__accent {
+  fill: var(--color-primary);
+  transition: fill var(--docs-recolor);
+}
+
+.docs-header--front .docs-brand__accent,
+.docs-menu .docs-brand__accent {
+  fill: oklch(0.145 0 0);
+}
+
+.docs-brand__name {
+  font-size: 1.5rem;
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.docs-header .frame-navigation-menu {
+  gap: 2rem;
+  color: inherit;
+  align-self: stretch;
+}
+
+.docs-header--front .frame-navigation-menu {
+  --frame-navigation-menu-panel-bg: var(--color-primary);
+}
+
+.docs-header .frame-navigation-menu > :is(a, button) {
+  --frame-navigation-menu-active-bg: transparent;
+  align-self: stretch;
+  box-shadow: none;
+  padding-inline: 0 !important;
+  font-size: 1rem !important;
+  text-underline-offset: 0.4em;
+}
+
+.docs-header .frame-navigation-menu > :is(a, button):hover {
+  text-decoration: underline;
+}
+
+/* The menu on phones: the three bars of the logo slide in and become the surface. */
+.docs-menu {
+  --docs-bars-time: 280ms;
+  --docs-bars-gap: 50ms;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100%;
+  max-block-size: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  overflow-y: auto;
+  opacity: 0;
+  transition:
+    opacity var(--docs-out) linear,
+    overlay var(--docs-out) allow-discrete,
+    display var(--docs-out) allow-discrete;
+}
+
+.docs-menu[open] {
+  opacity: 1;
+}
+
+.docs-menu::backdrop {
+  background: none;
+}
+
+.docs-menu nav {
+  display: grid;
+  justify-items: start;
+  padding-block: 1.75rem;
+}
+
+.docs-menu nav a {
+  padding-block: 0.625rem;
+  font-size: 2.875rem;
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.docs-menu a:focus-visible,
+.docs-signal a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+html:has(.docs-menu[open]) {
+  overflow: hidden;
+}
+
+/* ---------- Front pages ---------- */
+
+.docs-mast {
+  padding-block: clamp(1.75rem, 3.5vw, 2.75rem) clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.docs-mast .docs-title,
+.template-shell > section > :first-child h1 {
+  font-size: clamp(2.875rem, 7vw, 5.5rem);
+}
+
+.docs-mast__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 4rem;
+  margin-block-start: 0.75rem;
+}
+
+.docs-mast .docs-lead {
+  flex: 1 1 20rem;
+  color: inherit;
+}
+
+/* ---------- Docs shell ---------- */
+
+.docs-shell,
+.docs-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.docs-page {
+  gap: 4rem;
+  padding-block: clamp(1.75rem, 4vw, 3rem) 6rem;
+}
+
+.docs-side {
+  display: none;
+}
+
+.docs-nav {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.docs-nav > div {
+  display: grid;
+}
+
+.docs-nav h2 {
+  padding: 0 0 0.5rem 1.125rem;
+  font-weight: 700;
+}
+
+.docs-nav a {
+  padding: 0.375rem 0 0.375rem 1.125rem;
+  color: var(--color-muted-foreground);
+  transition: color var(--docs-in) linear;
+}
+
+.docs-nav a:hover,
+.docs-nav a.is-active {
+  color: var(--color-foreground);
+}
+
+.docs-nav a.is-active {
+  font-weight: 600;
+}
+
+/* The same list on phones, folded away. */
+.docs-pages {
+  margin-block-start: 1rem;
+  border: 1px solid var(--color-border);
+}
+
+.docs-pages summary {
+  display: flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.docs-pages summary::after {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  content: '';
+  rotate: 45deg;
+  transition: rotate var(--docs-in) var(--docs-ease);
+}
+
+.docs-pages[open] summary::after {
+  rotate: 225deg;
+}
+
+.docs-pages .docs-nav {
+  max-block-size: 60dvh;
+  overflow-y: auto;
+  padding-block: 0.5rem 1rem;
+}
+
+.docs-pages .docs-nav a {
+  padding-block: 0.625rem;
+}
+
+/* ---------- Articles ---------- */
+
+.docs-article {
+  min-inline-size: 0;
+}
+
+.docs-article > header {
+  display: grid;
+  gap: 0.5rem;
+  padding-block-end: 3.25rem;
+}
+
+.docs-article > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.125rem;
+}
+
+.docs-article > section + section {
+  margin-block-start: 3.75rem;
+}
+
+.docs-article > section > p {
+  max-inline-size: 44em;
+  color: var(--color-muted-foreground);
+  line-height: 1.6;
+}
+
+.docs-article > section > p code {
+  color: var(--color-foreground);
+  font-size: 0.9em;
+}
+
+.docs-defs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1.75rem 2.5rem;
+  padding-block-start: 0.375rem;
+}
+
+.docs-defs dt {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.docs-defs dd {
+  color: var(--color-muted-foreground);
+  line-height: 1.55;
+}
+
+.docs-rows > li {
+  border-block-start: 1px solid var(--color-border);
+  padding-block: 1rem;
+  line-height: 1.55;
+}
+
+/* A numbered chain without numbers: each bar is shorter than the one it depends on. */
+.docs-bars {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.docs-bars li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.125rem 1.5rem;
+  min-block-size: 4.25rem;
+  background: var(--color-foreground);
+  padding: 0.75rem 1.375rem;
+  color: var(--color-background);
+}
+
+.docs-bars li:first-child {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+.docs-bars li:nth-child(2) {
+  margin-inline-end: 14%;
+}
+
+.docs-bars li:nth-child(3) {
+  margin-inline-end: 28%;
+}
+
+.docs-bars b {
+  min-inline-size: 11.25rem;
+  font-size: 1.25rem;
+}
+
+/* A release or a roadmap group: heading on the left, entries on the right. */
+.docs-article > .docs-entry {
+  gap: 1.75rem;
+  border-block-start: 5px solid var(--color-foreground);
+  padding-block-start: 1.75rem;
+}
+
+.docs-article > .docs-entry:first-of-type {
+  border-color: var(--color-primary);
+}
+
+.docs-entry__items {
+  display: grid;
+  align-content: start;
+  gap: 2.125rem;
+  min-inline-size: 0;
+}
+
+.docs-entry__items > * {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.375rem;
+}
+
+.docs-entry__items h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.docs-entry p,
+.docs-entry li {
+  color: var(--color-muted-foreground);
+  line-height: 1.55;
+}
+
+/* ---------- Stage: a preview with corner marks ---------- */
+
+.docs-stage {
+  position: relative;
+  /*background: var(--color-muted);*/
+}
+
+.docs-stage::before,
+.docs-stage::after {
+  position: absolute;
+  z-index: 1;
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+  border: 0 solid var(--color-primary);
+  content: '';
+  pointer-events: none;
+}
+
+.docs-stage::before {
+  inset: 0 auto auto 0;
+  border-width: 5px 0 0 5px;
+}
+
+.docs-stage::after {
+  inset: auto 0 0 auto;
+  border-width: 0 5px 5px 0;
+}
+
+/* ---------- Tab row ---------- */
+
+.docs-tabs {
+  display: flex;
+  gap: 2.125rem;
+  overflow: auto hidden;
+  border-block-end: 1px solid var(--color-border);
+  scrollbar-width: none;
+}
+
+.docs-tabs a {
+  display: flex;
+  flex: none;
+  min-block-size: 3.5rem;
+  align-items: center;
+  color: var(--color-muted-foreground);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  transition: color var(--docs-in) linear;
+}
+
+.docs-tabs a:hover,
+.docs-tabs a.is-active {
+  color: var(--color-foreground);
+}
+
+/* ---------- Search dialog ---------- */
+
+.docs-search .frame-command {
+  border: 0;
+  border-block-start: 6px solid var(--color-primary);
+  padding: 0;
+  background: var(--color-background);
+  animation: docs-drop var(--docs-move) var(--docs-ease);
+}
+
+html.dark .docs-search .frame-command {
+  background: oklch(0.21 0 0);
+}
+
+.docs-search .frame-command__input {
+  min-block-size: 4.25rem;
+  border: 0;
+  border-block-end: 1px solid var(--color-border);
+  padding-inline: 1.5rem;
+  box-shadow: none;
+  font-size: 1.3125rem;
+}
+
+.docs-search .frame-command__list {
+  gap: 0;
+  max-block-size: min(28rem, 60dvh);
+  padding: 0 0 0.625rem;
+}
+
+.docs-search .frame-command__group {
+  gap: 0;
+}
+
+.docs-search .frame-command__group-heading {
+  padding: 1rem 1.5rem 0.375rem;
+  font-size: 0.9375rem;
+}
+
+.docs-search .frame-command__group-heading::after {
+  content: none;
+}
+
+.docs-search .frame-command__item {
+  min-block-size: 2.75rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0 1.5rem;
+  color: var(--color-foreground);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.docs-search .frame-command__item[data-highlighted] {
+  anchor-name: --docs-active;
+  color: var(--color-background);
+}
+
+.docs-search .docs-marker::after {
+  transition-duration: var(--docs-out);
+}
+
+.docs-search .docs-marker:has([data-highlighted]:not([data-hidden]))::after {
+  opacity: 1;
+}
+
+.docs-search .frame-command__shortcut {
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.docs-search .frame-command__footer {
+  justify-content: flex-start;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+}
+
+.cdk-overlay-backdrop.docs-search-backdrop {
+  background: rgb(10 10 10 / 0.62);
+  backdrop-filter: none;
+  transition: opacity var(--docs-out) linear;
+}
+
+@supports not (anchor-name: --a) {
+  .docs-search .frame-command__item[data-highlighted] {
+    background: var(--color-foreground);
   }
 }
 
-.slide-in-enter {
-  animation: docs-slide-in 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--docs-enter-delay, 0ms);
+/* ---------- Templates ---------- */
+
+/* The template pages also run as apps of their own, so the docs frame is added from here. */
+.template-shell {
+  padding: 0 0 5rem !important;
 }
 
-.slide-out-leave {
-  animation: docs-slide-out 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--docs-leave-delay, 0ms);
+.template-shell > section {
+  max-inline-size: none;
+  gap: 0;
 }
 
-@keyframes docs-slide-in {
+.template-shell > section > :first-child {
+  align-items: flex-end;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) max(var(--docs-gutter), (100% - 87.5rem) / 2) 8.5rem;
+}
+
+.template-shell > section > :first-child h1 {
+  padding-block-end: 0.12em;
+  color: inherit;
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.template-shell > section > :first-child p {
+  max-inline-size: 34em;
+  color: inherit;
+  font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.template-shell > section > .overflow-hidden {
+  inline-size: min(100% - 2 * var(--docs-gutter), 87.5rem);
+  margin: -5.625rem auto 0;
+  border-color: var(--frame-border-strong);
+  box-shadow: none;
+}
+
+/* ---------- Motion ---------- */
+
+/* Things that open or close on a click: the content fades, the height follows. */
+.docs-unfold,
+.docs-fold {
+  display: grid;
+  overflow: hidden;
+}
+
+.docs-unfold {
+  animation:
+    docs-unfold var(--docs-move) var(--docs-ease),
+    docs-fade var(--docs-in) linear 80ms backwards;
+}
+
+.docs-fold {
+  animation:
+    docs-unfold 240ms var(--docs-ease) 40ms reverse both,
+    docs-fade var(--docs-out) linear reverse both;
+}
+
+.docs-unfold > *,
+.docs-fold > * {
+  min-block-size: 0;
+}
+
+.docs-fade {
+  animation: docs-fade var(--docs-in) linear;
+}
+
+@keyframes docs-unfold {
   from {
-    opacity: 0;
-    transform: translateY(10px);
+    grid-template-rows: 0fr;
   }
 
   to {
-    opacity: 1;
-    transform: translateY(0);
+    grid-template-rows: 1fr;
   }
 }
 
-@keyframes docs-slide-out {
+@keyframes docs-fade {
   from {
-    opacity: 1;
-    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes docs-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes docs-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes docs-drop {
+  from {
+    clip-path: inset(0 0 100%);
   }
 
   to {
-    opacity: 0;
-    transform: translateY(10px);
+    clip-path: inset(0);
+  }
+}
+
+@keyframes docs-retract {
+  from {
+    clip-path: inset(0);
+  }
+
+  to {
+    clip-path: inset(0 0 100%);
+  }
+}
+
+/* The three bars of the logo, used as a wipe by the phone menu and the theme switch. */
+@property --docs-bar-1 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
+@property --docs-bar-2 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
+@property --docs-bar-3 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
+@keyframes docs-bar-1 {
+  from {
+    --docs-bar-1: 0%;
+  }
+}
+
+@keyframes docs-bar-2 {
+  from {
+    --docs-bar-2: 0%;
+  }
+}
+
+@keyframes docs-bar-3 {
+  from {
+    --docs-bar-3: 0%;
+  }
+}
+
+.docs-menu[open],
+html:active-view-transition-type(theme)::view-transition-new(root) {
+  clip-path: polygon(
+    0 0,
+    var(--docs-bar-1) 0,
+    var(--docs-bar-1) 33.34%,
+    var(--docs-bar-2) 33.34%,
+    var(--docs-bar-2) 66.67%,
+    var(--docs-bar-3) 66.67%,
+    var(--docs-bar-3) 100%,
+    0 100%
+  );
+  animation:
+    docs-bar-1 var(--docs-bars-time) var(--docs-ease) backwards,
+    docs-bar-2 var(--docs-bars-time) var(--docs-ease) var(--docs-bars-gap) backwards,
+    docs-bar-3 var(--docs-bars-time) var(--docs-ease) calc(2 * var(--docs-bars-gap)) backwards;
+}
+
+/* ---------- Page transitions ---------- */
+
+.docs-header,
+.docs-side,
+.docs-tabs {
+  view-transition-class: docs-live;
+}
+
+.docs-header {
+  view-transition-name: docs-header;
+}
+
+.docs-side {
+  view-transition-name: docs-side;
+}
+
+.docs-tabs {
+  view-transition-name: docs-tabs;
+}
+
+.docs-mast,
+.template-shell > section > :first-child {
+  view-transition-name: docs-mast;
+}
+
+.docs-mast > .docs-wrap,
+.template-shell > section > :first-child > * {
+  view-transition-class: docs-over;
+}
+
+.docs-mast > .docs-wrap,
+.template-shell > section > :first-child > :first-child {
+  view-transition-name: docs-mast-copy;
+}
+
+.template-shell > section > :first-child > a {
+  view-transition-name: docs-mast-link;
+}
+
+.docs-title {
+  view-transition-name: docs-title;
+}
+
+.docs-lift,
+.template-shell > section > .overflow-hidden {
+  view-transition-name: docs-lift;
+}
+
+.cdk-overlay-container {
+  view-transition-name: docs-overlay;
+}
+
+.docs-menu {
+  view-transition-name: docs-menu;
+}
+
+html:active-view-transition-type(stage) .docs-stage--shared {
+  view-transition-name: docs-stage;
+}
+
+html:active-view-transition-type(filter) .docs-names a {
+  view-transition-name: match-element;
+}
+
+/* The new theme is drawn over one flat picture of the page. */
+html:active-view-transition-type(theme) * {
+  transition: none !important;
+  view-transition-name: none !important;
+}
+
+::view-transition {
+  background: var(--color-background);
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--docs-move);
+  animation-timing-function: var(--docs-ease);
+}
+
+::view-transition-old(*) {
+  animation: docs-fade-out var(--docs-out) linear both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(*) {
+  animation: docs-fade var(--docs-in) linear 60ms backwards;
+  mix-blend-mode: normal;
+}
+
+/* Parts both pages share stay live, so their own transitions keep running. */
+::view-transition-group(*.docs-live) {
+  animation: none;
+}
+
+::view-transition-old(*.docs-live) {
+  display: none;
+}
+
+::view-transition-new(*.docs-live) {
+  animation: none;
+}
+
+::view-transition-old(docs-side):only-child,
+::view-transition-old(docs-tabs):only-child {
+  display: block;
+  animation: docs-fade-out var(--docs-out) linear both;
+}
+
+::view-transition-new(docs-side):only-child,
+::view-transition-new(docs-tabs):only-child {
+  animation: docs-fade var(--docs-in) linear 60ms backwards;
+}
+
+/* The colored area grows and shrinks behind its text. */
+::view-transition-group(docs-mast) {
+  z-index: 1;
+  overflow: clip;
+}
+
+::view-transition-old(docs-mast),
+::view-transition-new(docs-mast) {
+  animation: none;
+}
+
+::view-transition-old(docs-mast):only-child {
+  animation: docs-retract var(--docs-move) var(--docs-ease) both;
+}
+
+::view-transition-new(docs-mast):only-child {
+  animation: docs-drop var(--docs-move) var(--docs-ease) both;
+}
+
+::view-transition-group(*.docs-over),
+::view-transition-group(docs-lift) {
+  z-index: 2;
+  animation: none;
+}
+
+::view-transition-group(docs-title) {
+  z-index: 2;
+  overflow: clip;
+  animation: none;
+}
+
+::view-transition-old(docs-title) {
+  display: none;
+}
+
+::view-transition-old(docs-title):only-child {
+  display: block;
+}
+
+::view-transition-new(docs-title) {
+  animation: docs-rise 420ms var(--docs-ease) both;
+}
+
+::view-transition-group(docs-stage) {
+  z-index: 2;
+  overflow: clip;
+  background: var(--color-muted);
+  animation-duration: 460ms;
+}
+
+::view-transition-old(docs-stage),
+::view-transition-new(docs-stage) {
+  block-size: 100%;
+  object-fit: none;
+}
+
+::view-transition-group(docs-header) {
+  z-index: 3;
+}
+
+::view-transition-group(docs-menu),
+::view-transition-group(docs-overlay) {
+  z-index: 4;
+}
+
+/* From a colored page to a white one: dark text waits until the color is gone. */
+html:active-view-transition-type(leave-front) {
+  &::view-transition-new(docs-title),
+  &::view-transition-new(docs-side) {
+    animation-delay: 200ms;
+  }
+}
+
+/* Same heading on both pages: only the content below changes. */
+html:active-view-transition-type(same-front) {
+  &::view-transition-old(docs-mast-copy) {
+    display: none;
+  }
+
+  &::view-transition-new(docs-title),
+  &::view-transition-new(docs-mast-copy) {
+    animation: none;
+  }
+}
+
+html:active-view-transition-type(theme) {
+  --docs-bars-time: 380ms;
+  --docs-bars-gap: 90ms;
+
+  &::view-transition-old(root) {
+    animation: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .slide-in-enter {
+  html {
+    --docs-move: 1ms;
+  }
+
+  .docs-menu {
+    --docs-bars-time: 1ms;
+    --docs-bars-gap: 0ms;
+  }
+
+  .docs-marker::after {
+    transition: none;
+  }
+
+  .docs-unfold,
+  .docs-fold {
     animation: none;
   }
 
-  .slide-out-leave {
+  html:active-view-transition-type(stage) .docs-stage--shared {
+    view-transition-name: none;
+  }
+
+  ::view-transition-new(docs-title) {
+    animation: docs-fade var(--docs-in) linear backwards;
+  }
+
+  html:active-view-transition-type(theme)::view-transition-new(root) {
+    clip-path: none;
+    animation: docs-fade var(--docs-in) linear;
+  }
+
+  ::view-transition-group(*) {
     animation: none;
+  }
+}
+
+/* ---------- Breakpoints ---------- */
+
+@media (min-width: 64rem) {
+  .docs-shell {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    gap: 4.5rem;
+  }
+
+  .docs-side {
+    position: sticky;
+    display: block;
+    max-block-size: calc(100dvh - var(--docs-header-height));
+    inset-block-start: var(--docs-header-height);
+    overflow-y: auto;
+    padding-block: 2.75rem;
+    scrollbar-width: none;
+  }
+
+  .docs-pages {
+    display: none;
+  }
+
+  .docs-article > .docs-entry {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .docs-entry__head {
+    position: sticky;
+    align-self: start;
+    inset-block-start: calc(var(--docs-header-height) + 1.75rem);
+  }
+}
+
+@media (min-width: 80rem) {
+  .docs-page:has(> docs-toc) {
+    grid-template-columns: minmax(0, 1fr) 12rem;
+  }
+}
+
+@media (max-width: 63.99rem) {
+  html {
+    --docs-header-height: 4rem;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  html {
+    --docs-gutter: 1rem;
   }
 }

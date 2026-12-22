@@ -12,7 +12,6 @@ import { DocsCodeBlock, DocsTokenInspectorTarget } from '../docs/shared/models/c
 export type ChartCategory = {
   readonly id: ChartCategoryId | 'radar' | 'tooltip';
   readonly label: string;
-  readonly disabled?: boolean;
   readonly intro: string;
 };
 

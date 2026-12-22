@@ -1,164 +1,126 @@
-<main class="docs-shell mx-auto max-w-350 px-4 py-8 sm:px-6 min-[90.5rem]:px-0">
-  <article class="min-w-0 space-y-8">
-    <header
-      frCornerHandles
-      animate.enter="slide-in-enter"
-      style="--docs-enter-delay: 90ms"
-      class="docs-blueprint-sheet space-y-4 p-6"
-    >
-      <p class="docs-blueprint-title">FrameUI Blocks</p>
-      <div class="space-y-3">
-        <h1 class="font-mono text-4xl font-semibold uppercase text-foreground">Application blocks</h1>
-        <p class="max-w-3xl text-base leading-8 text-foreground">
-          Whole Angular pages as one component file each. You pass in data, it reports what the user
-          did. Validation, loading, and error states are included, the requests are yours.
+<main>
+  <div class="docs-mast">
+    <div class="docs-wrap">
+      <h1 class="docs-title">Blocks</h1>
+      <div class="docs-mast__row">
+        <p class="docs-lead">
+          Whole pages as one component file each. You pass in data, it reports what the user did.
+          Copy one and make it yours.
         </p>
       </div>
-    </header>
+    </div>
+  </div>
 
-    <section class="blocks-layout-grid grid items-start gap-6" aria-label="Block categories">
-      <aside class="blocks-category-rail self-start">
-        <div
-          frCornerHandles
-          animate.enter="slide-in-enter"
-          style="--docs-enter-delay: 90ms"
-          class="blocks-category-sheet docs-blueprint-sheet grid gap-2 overflow-y-auto overflow-x-hidden p-3 scrollbar-none"
-        >
-          <p class="docs-blueprint-meta px-2 py-1">Categories</p>
+  <div class="docs-wrap docs-shell">
+    <nav class="docs-side text-lg" aria-label="Blocks">
+      <div class="docs-nav docs-marker">
+        @for (category of categories; track category.id) {
+          <div>
+            <h2 class="text-base font-normal! text-muted-foreground">{{ category.title }}</h2>
+            @for (block of category.blocks; track block.id) {
+              <a
+                class="font-semibold text-foreground!"
+                [routerLink]="['/blocks', category.id]"
+                [fragment]="block.id"
+                scroll="manual"
+                [class.is-active]="block === selectedBlock()"
+                [attr.aria-current]="block === selectedBlock() ? 'true' : null"
+                >{{ block.title }}</a
+              >
+            }
+          </div>
+        }
+      </div>
+    </nav>
 
-          @for (category of categories; track category.id) {
-            <a
-              class="grid gap-3 rounded-md border border-transparent p-3 text-left text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground"
-              [routerLink]="['/blocks', category.id]"
-              [class.border-primary]="selectedCategory().id === category.id"
-              [class.bg-muted]="selectedCategory().id === category.id"
-              [class.text-foreground]="selectedCategory().id === category.id"
-            >
-              <div class="flex items-start gap-2">
-                <span class="grid size-8 shrink-0 place-items-center border border-border bg-surface">
-                  <ng-icon [name]="category.icon" size="17" />
-                </span>
-                <div class="min-w-0">
-                  <span class="block truncate text-sm font-semibold dark:text-primary-foreground">{{ category.title }}</span>
-                  <span class="text-xs text-muted-foreground">{{ category.description }}</span>
-                </div>
-              </div>
-            </a>
-          }
+    <nav class="docs-tabs docs-marker docs-marker--bottom lg:hidden!" aria-label="Blocks">
+      @for (category of categories; track category.id) {
+        @for (block of category.blocks; track block.id) {
+          <a
+            [routerLink]="['/blocks', category.id]"
+            [fragment]="block.id"
+            scroll="manual"
+            [class.is-active]="block === selectedBlock()"
+            [attr.aria-current]="block === selectedBlock() ? 'true' : null"
+            >{{ block.title }}</a
+          >
+        }
+      }
+    </nav>
+
+    <section
+      frTabs
+      [value]="viewMode()"
+      (valueChange)="viewMode.set($event === 'code' ? 'code' : 'preview')"
+      class="min-w-0 gap-6! pt-6 pb-24 lg:pt-10"
+    >
+      @let block = selectedBlock();
+      <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+        <div class="max-w-2xl flex-[1_1_20rem]">
+          <h2 class="docs-heading">{{ block.title }}</h2>
+          <p class="mt-2 leading-relaxed text-muted-foreground">{{ block.description }}</p>
         </div>
-      </aside>
 
-      <div class="min-w-0 space-y-6">
-        <section
-          frCornerHandles
-          animate.enter="slide-in-enter"
-          style="--docs-enter-delay: 150ms"
-          class="docs-blueprint-sheet grid gap-4 p-4 sm:p-5"
-          aria-label="Selected block category"
-        >
-          <div class="min-w-0">
-            <p class="docs-blueprint-meta">Selection</p>
-            <h2 class="mt-2 text-2xl font-semibold tracking-tight">{{ selectedCategory().title }}</h2>
-            <p class="mt-2 text-sm leading-6 text-muted-foreground">{{ selectedCategory().description }}</p>
+        <div class="flex gap-3">
+          <div frTabsList aria-label="View">
+            <button frTabsTrigger value="preview">Preview</button>
+            <button frTabsTrigger value="code">Code</button>
           </div>
 
-          <nav class="flex gap-2 overflow-x-auto pt-1 scrollbar-none" aria-label="Block examples">
-            @for (block of selectedCategory().blocks; track block.id) {
-              <a
-                class="shrink-0 rounded-md border border-transparent px-3 py-2 text-sm font-medium text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground"
-                [routerLink]="['/blocks', selectedCategory().id]"
-                [fragment]="block.id"
-                (click)="selectBlock(block)"
-              >
-                {{ block.title }}
-              </a>
-            }
-          </nav>
-        </section>
-
-        <section class="grid gap-8" aria-label="Block previews">
-          @for (block of selectedCategory().blocks; track block.id) {
-            <article
-              frCornerHandles
-              animate.enter="slide-in-enter"
-              style="--docs-enter-delay: 220ms"
-              class="docs-blueprint-sheet overflow-hidden"
-              [attr.id]="block.id"
+          @if (viewMode() === 'preview') {
+            <button
+              frToggle
+              variant="outline"
+              class="max-md:hidden!"
+              aria-label="Phone width"
+              title="Phone width"
+              [pressed]="phoneWidth()"
+              (pressedChange)="phoneWidth.set($event)"
             >
-              <header class="grid gap-4 border-b border-border px-4 py-4 lg:grid-cols-3 lg:items-center">
-                <div class="min-w-0 lg:col-span-2">
-                  <p class="docs-blueprint-meta">{{ block.category }}</p>
-                  <h3 class="mt-2 text-2xl font-semibold tracking-tight">{{ block.title }}</h3>
-                  <p class="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{{ block.description }}</p>
-                </div>
-
-                <div class="flex flex-col gap-2 sm:flex-row sm:items-stretch lg:justify-self-end">
-                  <div
-                    frTabs
-                    [value]="selectedId() === block.id ? viewMode() : 'preview'"
-                    (valueChange)="setViewMode(block, $event)"
-                    aria-label="View mode"
-                  >
-                    <div frTabsList>
-                      <button frTabsTrigger value="preview" type="button">Preview</button>
-                      <button frTabsTrigger value="code" type="button">Code</button>
-                    </div>
-                  </div>
-
-                  <div
-                    frTabs
-                    [value]="selectedId() === block.id ? deviceMode() : 'desktop'"
-                    (valueChange)="setDeviceMode(block, $event)"
-                    aria-label="Preview width"
-                  >
-                    <div frTabsList>
-                      <button frTabsTrigger value="desktop" type="button" aria-label="Desktop preview" title="Desktop preview">
-                        <ng-icon name="tablerDeviceDesktop" size="17" />
-                      </button>
-                      <button frTabsTrigger value="mobile" type="button" aria-label="Mobile preview" title="Mobile preview">
-                        <ng-icon name="tablerDeviceMobile" size="17" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </header>
-
-              @if (selectedId() === block.id && viewMode() === 'code') {
-                <div class="grid gap-0 bg-muted/30">
-                  <docs-code-block
-                    title="Terminal"
-                    language="bash"
-                    [code]="'npx @frame-ui-ng/cli add ' + block.id"
-                  />
-                  <docs-code-block
-                    [title]="block.id + '.ts'"
-                    language="ts"
-                    [code]="code.hasValue() ? code.value() : code.error() ? 'The code could not be loaded.' : 'Loading…'"
-                  />
-                </div>
-              } @else {
-                <iframe
-                  class="mx-auto block h-184 w-full border-border bg-background"
-                  loading="lazy"
-                  [class.border-x]="selectedId() === block.id && deviceMode() === 'mobile'"
-                  [class.max-w-97.5]="selectedId() === block.id && deviceMode() === 'mobile'"
-                  [src]="previewUrls[block.id]"
-                  [title]="block.title + ' preview'"
-                ></iframe>
-              }
-
-              <div
-                aria-hidden="true"
-                class="grid grid-cols-3 items-center gap-3 border-t border-border px-4 py-3"
-              >
-                <span class="docs-blueprint-measure"></span>
-                <span class="docs-blueprint-meta justify-self-center">Live preview</span>
-                <span class="docs-blueprint-measure"></span>
-              </div>
-            </article>
+              <ng-icon name="tablerDeviceMobile" size="18" />
+            </button>
           }
-        </section>
+        </div>
+      </div>
+
+      <div frTabsContent value="code" class="pt-0!">
+        <div class="docs-fade grid grid-cols-[minmax(0,1fr)] gap-4">
+          <docs-code-block
+            title="Terminal"
+            language="bash"
+            [code]="'npx @frame-ui-ng/cli add ' + block.id"
+          />
+          <docs-code-block
+            [title]="block.id + '.ts'"
+            language="ts"
+            [code]="
+              code.hasValue()
+                ? code.value()
+                : code.error()
+                  ? 'The code could not be loaded.'
+                  : 'Loading…'
+            "
+          />
+        </div>
+      </div>
+
+      <div frTabsContent value="preview" class="pt-0!">
+        <div class="bg-muted p-3 sm:p-6">
+          @for (id of [block.id]; track id) {
+            <iframe
+              class="docs-fade mx-auto block h-184 border border-(--frame-border-strong) bg-background transition-[inline-size]"
+              [style.inline-size]="phoneWidth() ? 'min(100%, 24.375rem)' : '100%'"
+              style="
+                transition-duration: var(--docs-move);
+                transition-timing-function: var(--docs-ease);
+              "
+              loading="lazy"
+              [src]="previewUrls[id]"
+              [title]="block.title + ' preview'"
+            ></iframe>
+          }
+        </div>
       </div>
     </section>
-  </article>
+  </div>
 </main>

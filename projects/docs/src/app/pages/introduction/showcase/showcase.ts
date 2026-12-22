@@ -1,114 +1,185 @@
-import { NgOptimizedImage } from '@angular/common';
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { FrAvatarModule } from '@frame-ui-ng/components/avatar';
-import { FrBadgeModule } from '@frame-ui-ng/components/badge';
+import { CurrencyPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { FrChartModule } from '@frame-ui-ng/charts';
+import { FrBadgeModule, FrBadgeVariant } from '@frame-ui-ng/components/badge';
 import { FrButtonModule } from '@frame-ui-ng/components/button';
-import { FrCardModule } from '@frame-ui-ng/components/card';
-import { FrCheckboxModule } from '@frame-ui-ng/components/checkbox';
-import { FrComboboxModule } from '@frame-ui-ng/components/combobox';
-import { FrDropdownMenuModule } from '@frame-ui-ng/components/dropdown-menu';
-import { FrFieldModule } from '@frame-ui-ng/components/field';
-import { FrHoverCardModule } from '@frame-ui-ng/components/hover-card';
-import { FrPopoverModule } from '@frame-ui-ng/components/popover';
 import { FrProgressModule } from '@frame-ui-ng/components/progress';
-import { FrRadioGroupModule } from '@frame-ui-ng/components/radio-group';
-import { FrSelectModule } from '@frame-ui-ng/components/select';
 import { FrSidebarModule } from '@frame-ui-ng/components/sidebar';
-import { FrSliderModule } from '@frame-ui-ng/components/slider';
 import { FrSwitchModule } from '@frame-ui-ng/components/switch';
-import { FrTooltipModule } from '@frame-ui-ng/components/tooltip';
-import { FrSeparator } from '@frame-ui-ng/components/separator';
-import { ThemeService } from '@frame-ui-ng/components/theme';
+import { FrTableModule } from '@frame-ui-ng/components/table';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
-  tablerArrowRight,
   tablerBell,
-  tablerCheck,
-  tablerChevronDown,
-  tablerCircleCheck,
-  tablerDots,
   tablerFolder,
   tablerHome,
-  tablerPalette,
-  tablerPin,
   tablerPlus,
-  tablerSearch,
-  tablerSettings,
-  tablerSparkles,
-  tablerUser,
   tablerUsers,
-  tablerX,
 } from '@ng-icons/tabler-icons';
+
+import { DocsCodeBlockComponent } from '../../docs/shared/components/docs-code-block/docs-code-block';
+
+const PARTS = [
+  {
+    id: 'button',
+    name: 'Button',
+    path: '/docs/components/button',
+    code: `<button frButton type="button">
+  <ng-icon frButtonIcon name="tablerPlus" />
+  <span frButtonLabel>New release</span>
+</button>`,
+  },
+  {
+    id: 'table',
+    name: 'Table',
+    path: '/docs/components/table',
+    code: `<table frTable [dataSource]="deployments">
+  <ng-container frColumnDef="app">
+    <th frHeaderCell *frHeaderCellDef>
+      Application
+    </th>
+    <td frCell *frCellDef="let row">
+      {{ row.app }}
+    </td>
+  </ng-container>
+  …
+</table>`,
+  },
+  {
+    id: 'badge',
+    name: 'Badge',
+    path: '/docs/components/badge',
+    code: `<span frBadge variant="success">
+  Ready
+</span>`,
+  },
+  {
+    id: 'chart',
+    name: 'Chart',
+    path: '/charts/bar',
+    code: `<frame-chart
+  type="bar"
+  xKey="month"
+  aria-label="Releases per month"
+  [data]="releases"
+  [series]="releaseSeries"
+/>`,
+  },
+  {
+    id: 'progress',
+    name: 'Progress',
+    path: '/docs/components/progress',
+    code: `<div
+  frProgress
+  aria-label="Release checks"
+  [value]="70"
+>
+  <div frProgressIndicator></div>
+</div>`,
+  },
+  {
+    id: 'switch',
+    name: 'Switch',
+    path: '/docs/components/switch',
+    code: `<label frSwitchField>
+  <input frSwitch type="checkbox" checked />
+  <span frSwitchContent>
+    <span frSwitchLabel>
+      Release notifications
+    </span>
+    <span frSwitchDescription>
+      Tell the team when a rollout completes.
+    </span>
+  </span>
+</label>`,
+  },
+  {
+    id: 'sidebar',
+    name: 'Sidebar',
+    path: '/docs/components/sidebar',
+    code: `<ul frSidebarMenu>
+  @for (item of navigation; track item.label) {
+    <li frSidebarMenuItem>
+      <button
+        frSidebarMenuButton
+        [active]="item.active"
+      >
+        <ng-icon [name]="item.icon" />
+        <span>{{ item.label }}</span>
+      </button>
+    </li>
+  }
+</ul>`,
+  },
+] as const;
+
+type PartId = (typeof PARTS)[number]['id'];
 
 @Component({
   selector: 'app-showcase',
   imports: [
-    ReactiveFormsModule,
-    FrSidebarModule,
-    FrButtonModule,
-    FrCardModule,
+    CurrencyPipe,
+    DocsCodeBlockComponent,
     FrBadgeModule,
-    FrAvatarModule,
-    FrCheckboxModule,
+    FrButtonModule,
+    FrChartModule,
     FrProgressModule,
+    FrSidebarModule,
     FrSwitchModule,
-    FrDropdownMenuModule,
-    FrSelectModule,
-    FrComboboxModule,
-    FrHoverCardModule,
-    FrPopoverModule,
-    FrRadioGroupModule,
-    FrFieldModule,
-    FrSliderModule,
-    FrTooltipModule,
+    FrTableModule,
     NgIcon,
-    FrSeparator,
-    NgOptimizedImage,
+    RouterLink,
   ],
   templateUrl: './showcase.html',
   styleUrl: './showcase.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  viewProviders: [
-    provideIcons({
-      tablerArrowRight,
-      tablerBell,
-      tablerCheck,
-      tablerCircleCheck,
-      tablerDots,
-      tablerFolder,
-      tablerHome,
-      tablerPalette,
-      tablerPlus,
-      tablerSearch,
-      tablerSettings,
-      tablerSparkles,
-      tablerUsers,
-      tablerUser,
-      tablerPin,
-      tablerChevronDown,
-      tablerX,
-    }),
-  ],
+  viewProviders: [provideIcons({ tablerBell, tablerFolder, tablerHome, tablerPlus, tablerUsers })],
 })
-export class Showcase {
-  readonly themeService = inject(ThemeService);
+export class ShowcaseComponent {
+  protected readonly parts = PARTS;
+  protected readonly selected = signal<(typeof PARTS)[number]>(PARTS[1]);
 
-  protected readonly navItems = [
-    { label: 'Dashboard', href: '#', icon: 'tablerHome', active: true, badge: null, action: false },
-    { label: 'Search', href: '#', icon: 'tablerSearch', active: false, badge: null, action: false },
-    {
-      label: 'Projects',
-      href: '#',
-      icon: 'tablerFolder',
-      active: false,
-      badge: '12',
-      action: true,
-    },
-    { label: 'Members', href: '#', icon: 'tablerUsers', active: false, badge: null, action: false },
-    { label: 'Alerts', href: '#', icon: 'tablerBell', active: false, badge: '3', action: true },
+  protected readonly navigation = [
+    { label: 'Dashboard', icon: 'tablerHome', active: true, badge: null },
+    { label: 'Projects', icon: 'tablerFolder', active: false, badge: '12' },
+    { label: 'Members', icon: 'tablerUsers', active: false, badge: null },
+    { label: 'Alerts', icon: 'tablerBell', active: false, badge: '3' },
   ];
 
-  readonly notificationsControl = new FormControl(true, { nonNullable: true });
-  readonly frameworkControl = new FormControl<string | null>('angular');
+  protected readonly deployments: {
+    app: string;
+    status: string;
+    variant: FrBadgeVariant;
+    region: string;
+    cost: number;
+  }[] = [
+    { app: 'Atlas Studio', status: 'Ready', variant: 'success', region: 'EU Central', cost: 1280 },
+    {
+      app: 'Northwind Portal',
+      status: 'Queued',
+      variant: 'secondary',
+      region: 'US East',
+      cost: 860,
+    },
+    { app: 'Signal Desk', status: 'Ready', variant: 'success', region: 'AP South', cost: 1440 },
+    { app: 'Beacon API', status: 'Failed', variant: 'destructive', region: 'EU West', cost: 520 },
+  ];
+
+  protected readonly columns = ['app', 'status', 'region', 'cost'];
+
+  protected readonly releases = [
+    { month: 'Jan', count: 42 },
+    { month: 'Feb', count: 58 },
+    { month: 'Mar', count: 49 },
+    { month: 'Apr', count: 71 },
+    { month: 'May', count: 64 },
+    { month: 'Jun', count: 88 },
+  ];
+  protected readonly releaseSeries = [{ key: 'count', label: 'Releases' }];
+
+  /** Stops at the innermost part, so a badge inside the table wins over the table. */
+  protected point(id: PartId, event: Event): void {
+    event.stopPropagation();
+    this.selected.set(PARTS.find((part) => part.id === id)!);
+  }
 }

@@ -1,13 +1,5 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import {
-  FrBadge,
-  FrBadgeVariant,
-  FrCard,
-  FrCardContent,
-  FrCardHeader,
-  FrCardTitle,
-  FrCornerHandles,
-} from '@frame-ui-ng/components';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FrBadge, FrBadgeVariant } from '@frame-ui-ng/components';
 
 import { DocsCodeBlockComponent } from '../shared/components/docs-code-block/docs-code-block';
 import { DocsCodeLanguage } from '../shared/components/docs-code-block/docs-code-block.types';
@@ -63,15 +55,7 @@ type ChangelogEntry = {
 
 @Component({
   selector: 'app-changelog',
-  imports: [
-    DocsCodeBlockComponent,
-    FrBadge,
-    FrCard,
-    FrCardContent,
-    FrCardHeader,
-    FrCardTitle,
-    FrCornerHandles,
-  ],
+  imports: [DocsCodeBlockComponent, FrBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './changelog.html',
 })
@@ -90,6 +74,28 @@ export class Changelog {
     changelog020 as ChangelogEntry,
     changelog010 as ChangelogEntry,
   ];
+
+  protected readonly open = signal<ReadonlySet<string>>(new Set());
+
+  protected toggle(id: string): void {
+    this.open.update((open) => {
+      const next = new Set(open);
+
+      if (!next.delete(id)) next.add(id);
+
+      return next;
+    });
+  }
+
+  protected codeOf({ code = [], comparison }: ChangelogHighlight): readonly ChangelogCodeExample[] {
+    return comparison
+      ? [
+          ...code,
+          { ...comparison.before, title: `${comparison.beforeTitle}: ${comparison.before.title}` },
+          { ...comparison.after, title: `${comparison.afterTitle}: ${comparison.after.title}` },
+        ]
+      : code;
+  }
 
   protected badgeVariant(kind: string): FrBadgeVariant {
     switch (kind) {

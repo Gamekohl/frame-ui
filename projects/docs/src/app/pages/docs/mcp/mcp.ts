@@ -1,5 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { FrBadge, FrCornerHandles } from '@frame-ui-ng/components';
+import { FrBadge } from '@frame-ui-ng/components';
 
 type McpBenefit = {
   readonly title: string;
@@ -8,7 +8,7 @@ type McpBenefit = {
 
 @Component({
   selector: 'app-mcp-page',
-  imports: [FrBadge, FrCornerHandles],
+  imports: [FrBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './mcp.html',
 })

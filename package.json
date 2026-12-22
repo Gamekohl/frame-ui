@@ -27,6 +27,8 @@
     "@angular/platform-server": "^22.3.4",
     "@angular/router": "^22.3.4",
     "@angular/ssr": "^22.3.2",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "@ng-icons/core": "^36.2.1",
     "@ng-icons/tabler-icons": "^36.2.1",
     "@vercel/analytics": "^2.0.1",

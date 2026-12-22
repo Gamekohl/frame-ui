@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FrButton, FrCornerHandles } from '@frame-ui-ng/components';
+import { FrButton } from '@frame-ui-ng/components';
 
 import { DocsCodeBlockComponent } from '../shared/components/docs-code-block/docs-code-block';
 import { DocsTocComponent } from '../shared/components/docs-toc/docs-toc';
@@ -8,7 +8,7 @@ import { DocsTocItem } from '../shared/components/docs-toc/docs-toc.types';
 
 @Component({
   selector: 'app-theme-tokens',
-  imports: [DocsCodeBlockComponent, DocsTocComponent, RouterLink, FrButton, FrCornerHandles],
+  imports: [DocsCodeBlockComponent, DocsTocComponent, RouterLink, FrButton],
   templateUrl: './theme-tokens.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './theme-tokens.scss',

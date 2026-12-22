@@ -1,189 +1,45 @@
-<div
-  class="docs-shell mx-auto grid max-w-350 grid-cols-1 items-start gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)] min-[90.5rem]:px-0"
->
-  <nav class="docs-mobile-nav docs-blueprint-sheet lg:hidden" aria-label="Docs mobile navigation">
-    <details open>
-      <summary class="docs-mobile-nav__summary">
-        <span>01 Getting Started</span>
-      </summary>
-
-      <div class="docs-mobile-nav__grid">
-        <a class="docs-mobile-nav__link" routerLink="/docs/overview" routerLinkActive="is-active"
-          >Overview</a
-        >
+<ng-template #nav>
+  <div class="docs-nav docs-marker" (click)="pages.open = false">
+    <div>
+      <h2>Start</h2>
+      @for (page of start; track page.path) {
         <a
-          class="docs-mobile-nav__link"
-          routerLink="/docs/installation"
+          #entry
+          (isActiveChange)="$event && revealActive(entry)"
+          [routerLink]="page.path"
           routerLinkActive="is-active"
-          >Installation</a
+          ariaCurrentWhenActive="page"
+          >{{ page.label }}</a
         >
+      }
+    </div>
+    <div>
+      <h2><a class="p-0! text-foreground!" routerLink="/docs/components">Components</a></h2>
+      @for (item of components(); track item.slug) {
         <a
-          class="docs-mobile-nav__link"
-          routerLink="/docs/components"
+          #entry
+          (isActiveChange)="$event && revealActive(entry)"
+          [routerLink]="['/docs/components', item.slug]"
           routerLinkActive="is-active"
-          [routerLinkActiveOptions]="{ exact: true }"
+          ariaCurrentWhenActive="page"
+          >{{ item.name }}</a
         >
-          Components
-        </a>
-        <a class="docs-mobile-nav__link" routerLink="/docs/theming" routerLinkActive="is-active"
-          >Theming</a
-        >
-        <a
-          class="docs-mobile-nav__link"
-          routerLink="/docs/theme-tokens"
-          routerLinkActive="is-active"
-          >Theme tokens</a
-        >
-        <a class="docs-mobile-nav__link" routerLink="/docs/roadmap" routerLinkActive="is-active"
-          >Roadmap</a
-        >
-        <a class="docs-mobile-nav__link" routerLink="/docs/changelog" routerLinkActive="is-active"
-          >Changelog</a
-        >
-      </div>
-    </details>
+      }
+    </div>
+  </div>
+</ng-template>
 
-    <details>
-      <summary class="docs-mobile-nav__summary">
-        <span>02 Tools</span>
-      </summary>
-
-      <div class="docs-mobile-nav__grid">
-        <a class="docs-mobile-nav__link" routerLink="/docs/mcp" routerLinkActive="is-active">MCP</a>
-      </div>
-    </details>
-
-    <details>
-      <summary class="docs-mobile-nav__summary">
-        <span>03 Utilities</span>
-      </summary>
-
-      <div class="docs-mobile-nav__grid">
-        <a
-          class="docs-mobile-nav__link"
-          routerLink="/docs/utilities/corner-handles"
-          routerLinkActive="is-active"
-        >
-          Corner Handles
-        </a>
-      </div>
-    </details>
-
-    <details>
-      <summary class="docs-mobile-nav__summary">
-        <span>04 Components</span>
-      </summary>
-
-      <div class="docs-mobile-nav__grid">
-        @for (item of components(); track item.name) {
-          <a
-            class="docs-mobile-nav__link"
-            routerLink="/docs/components/{{ item.slug }}"
-            routerLinkActive="is-active"
-          >
-            {{ item.name }}
-          </a>
-        }
-      </div>
-    </details>
+<div class="docs-wrap docs-shell">
+  <nav class="docs-side" aria-label="Docs">
+    <ng-container [ngTemplateOutlet]="nav" />
   </nav>
 
-  <aside class="docs-sidebar-rail hidden self-start lg:block">
-    <div
-      class="docs-blueprint-sheet docs-sidebar-sheet space-y-7 overflow-y-auto overflow-x-hidden p-4 scrollbar-none"
-    >
-      <section>
-        <p class="docs-blueprint-meta mb-3">01 Getting Started</p>
-        <nav class="grid gap-1 text-sm">
-          <a
-            class="rounded-md border border-transparent p-2 text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground"
-            routerLink="/docs/overview"
-            routerLinkActive="font-semibold !text-foreground"
-            >Overview</a
-          >
-          <a
-            class="rounded-md border border-transparent p-2 text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground"
-            routerLink="/docs/installation"
-            routerLinkActive="font-semibold !text-foreground"
-            >Installation</a
-          >
-          <a
-            class="rounded-md border border-transparent p-2 text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground"
-            routerLink="/docs/components"
-            routerLinkActive="font-semibold !text-foreground"
-            [routerLinkActiveOptions]="{ exact: true }"
-            >Components</a
-          >
-          <a
-            class="rounded-md border border-transparent p-2 text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground"
-            routerLink="/docs/theming"
-            routerLinkActive="font-semibold !text-foreground"
-            >Theming</a
-          >
-          <a
-            class="rounded-md border border-transparent p-2 text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground"
-            routerLink="/docs/theme-tokens"
-            routerLinkActive="font-semibold !text-foreground"
-            >Theme tokens</a
-          >
-          <a
-            class="rounded-md border border-transparent p-2 text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground"
-            routerLink="/docs/roadmap"
-            routerLinkActive="font-semibold !text-foreground"
-            >Roadmap</a
-          >
-          <a
-            class="rounded-md border border-transparent p-2 text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground"
-            routerLink="/docs/changelog"
-            routerLinkActive="font-semibold !text-foreground"
-            >Changelog</a
-          >
-        </nav>
-      </section>
+  <details #pages class="docs-pages">
+    <summary>All pages</summary>
+    <nav aria-label="Docs pages"><ng-container [ngTemplateOutlet]="nav" /></nav>
+  </details>
 
-      <section>
-        <p class="docs-blueprint-meta mb-3">02 Tools</p>
-        <nav class="grid gap-1 text-sm">
-          <a
-            class="rounded-md border border-transparent p-2 text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground"
-            routerLink="/docs/mcp"
-            routerLinkActive="font-semibold !text-foreground"
-            >MCP</a
-          >
-        </nav>
-      </section>
-
-      <section>
-        <p class="docs-blueprint-meta mb-3">03 Utilities</p>
-        <nav class="grid gap-1 text-sm">
-          <a
-            class="group flex items-center justify-between rounded-md border border-transparent px-3 py-2 text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground"
-            routerLink="/docs/utilities/corner-handles"
-            routerLinkActive="border-primary/50 bg-muted font-medium !text-foreground"
-          >
-            <span>Corner Handles</span>
-          </a>
-        </nav>
-      </section>
-
-      <section>
-        <p class="docs-blueprint-meta mb-3">04 Components</p>
-        <nav class="grid gap-1 text-sm">
-          @for (item of components(); track item.name) {
-            <a
-              class="group flex items-center justify-between rounded-md border border-transparent px-3 py-2 text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground"
-              routerLink="/docs/components/{{ item.slug }}"
-              routerLinkActive="border-primary/50 bg-muted font-medium !text-foreground"
-            >
-              <span>{{ item.name }}</span>
-            </a>
-          }
-        </nav>
-      </section>
-    </div>
-  </aside>
-
-  <div>
+  <div class="min-w-0">
     <router-outlet />
   </div>
 </div>

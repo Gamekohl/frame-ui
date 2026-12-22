@@ -2,26 +2,90 @@
   display: block;
 }
 
-:host [frSidebarProvider] {
-  border: 1px solid var(--frame-frame-line);
-  background: var(--docs-blueprint-sheet);
+.showcase {
+  display: grid;
+  border: 1px solid var(--frame-border-strong);
+  background: var(--color-background);
+  color: var(--color-foreground);
 }
 
-:host [frCard] {
-  border-color: var(--frame-frame-line-muted);
-  background: color-mix(in srgb, var(--frame-surface) 88%, transparent);
-  transform: none;
-  transition: border-color 160ms ease, filter 160ms ease;
+.showcase__screen {
+  display: grid;
+  min-inline-size: 0;
 }
 
-:host [frCard]:hover {
-  border-color: color-mix(in srgb, var(--docs-blueprint-red) 45%, var(--frame-frame-line-muted));
-  filter: brightness(1.01);
+.showcase__sidebar {
+  display: none;
+  padding: 1.25rem 1rem;
+  background: var(--color-muted);
+}
+
+.showcase__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1.75rem;
+  min-inline-size: 0;
+  padding: 1.5rem;
+}
+
+.showcase__inspector {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+/* Keeps the panel from jumping when the snippet length changes. */
+.showcase__code {
+  flex: 1;
+  min-block-size: 27.25rem;
+}
+
+.part {
+  position: relative;
+}
+
+.part::before,
+.part::after {
+  position: absolute;
   z-index: 2;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  border: 0 solid var(--color-primary);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :host [frCard] {
-    transition: none;
+.part::before {
+  inset: -0.5rem auto auto -0.5rem;
+  border-width: 0.25rem 0 0 0.25rem;
+}
+
+.part::after {
+  inset: auto -0.5rem -0.5rem auto;
+  border-width: 0 0.25rem 0.25rem 0;
+}
+
+.part.is-selected::before,
+.part.is-selected::after {
+  opacity: 1;
+}
+
+@media (min-width: 48rem) {
+  .showcase__screen {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+  }
+
+  .showcase__sidebar {
+    display: block;
+  }
+}
+
+@media (min-width: 75rem) {
+  .showcase {
+    grid-template-columns: minmax(0, 1fr) 25.5rem;
   }
 }

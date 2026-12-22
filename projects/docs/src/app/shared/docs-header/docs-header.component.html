@@ -1,19 +1,24 @@
-<header class="sticky top-0 z-40 border-b border-border bg-background/40 backdrop-blur-xs">
-  <div class="relative mx-auto flex h-14 max-w-350 items-center gap-4 px-4 sm:px-6 xl:px-0">
-    <a routerLink="/" class="cursor-pointer">
-      <img
-        alt="Logo"
-        [ngSrc]="themeService.isDark() ? '/logo/1024x1024_dark.webp' : '/logo/1024x1024.webp'"
-        width="24"
-        height="24"
-      />
-    </a>
-    <nav frNavigationMenu aria-label="Main navigation">
-      <a frNavigationMenuLink routerLink="/docs/overview">Docs</a>
-      <a frNavigationMenuLink routerLink="/docs/components">Components</a>
-      <a frNavigationMenuLink routerLink="/charts/introduction">Charts</a>
-      <a frNavigationMenuLink routerLink="/blocks/authentication">Blocks</a>
-      <button [frNavigationMenuTrigger]="templatesMenu">Templates</button>
+<header class="docs-header" [class.docs-header--front]="front()">
+  <div class="docs-wrap docs-header__row">
+    <ng-container [ngTemplateOutlet]="brand" />
+    <nav
+      frNavigationMenu
+      class="docs-marker docs-marker--top max-lg:hidden!"
+      aria-label="Main navigation"
+    >
+      @for (link of links; track link.area) {
+        <a
+          frNavigationMenuLink
+          [routerLink]="link.path"
+          [class.is-active]="area() === link.area"
+          [attr.aria-current]="area() === link.area ? 'true' : null"
+        >
+          {{ link.label }}
+        </a>
+      }
+      <button [frNavigationMenuTrigger]="templatesMenu" [class.is-active]="area() === 'templates'">
+        Templates
+      </button>
 
       <ng-template #templatesMenu>
         <section>
@@ -39,12 +44,11 @@
       </ng-template>
     </nav>
 
-    <div class="ml-auto flex items-center gap-2">
+    <div class="ml-auto flex items-center gap-1">
       <button
         (click)="openSearch()"
         frIconButton
-        appearance="outline"
-        size="sm"
+        appearance="ghost"
         type="button"
         class="sm:hidden!"
         aria-label="Search documentation"
@@ -54,33 +58,23 @@
 
       <button
         (click)="openSearch()"
-        class="hidden! min-w-54 justify-between! gap-8 text-muted-foreground sm:inline-flex!"
+        class="hidden! sm:inline-flex!"
         frButton
         appearance="outline"
-        size="sm"
         type="button"
         data-testid="docs-search-trigger"
         aria-label="Search documentation"
       >
-        <div>
-          <span class="flex items-center gap-2">
-            <ng-icon name="tablerSearch" size="16" frButtonIcon />
-            Search docs...
-          </span>
-        </div>
-        <kbd
-          class="border border-border bg-muted px-1.5 py-0.5 text-[0.68rem] font-semibold text-muted-foreground"
-        >
-          Alt P
-        </kbd>
+        <ng-icon name="tablerSearch" size="16" frButtonIcon />
+        Search
+        <kbd class="ml-6 text-xs opacity-80">Alt P</kbd>
       </button>
 
       <div frDropdownMenu>
         <button
           [frDropdownMenuTrigger]="appearanceMenu"
           frIconButton
-          appearance="outline"
-          size="sm"
+          appearance="ghost"
           aria-label="Customize preview"
           type="button"
           title="Customize Preview"
@@ -292,8 +286,7 @@
       <button
         (click)="toggleTheme()"
         frIconButton
-        appearance="outline"
-        size="sm"
+        appearance="ghost"
         aria-label="Toggle theme"
         type="button"
         title="Toggle Theme"
@@ -301,49 +294,85 @@
         <ng-icon name="tablerSunMoon" size="18" frButtonIcon />
       </button>
 
-      <div class="hidden sm:block" frSeparator orientation="vertical"></div>
-
       <a
         href="https://github.com/gamekohl/frame-ui"
         target="_blank"
         frIconButton
-        appearance="outline"
-        size="sm"
-        class="hidden sm:inline-flex"
+        appearance="ghost"
+        class="max-sm:hidden!"
         aria-label="GitHub"
-        type="button"
         title="GitHub"
       >
-        <ng-icon name="tablerBrandGithub" size="18" frButtonIcon />
+        <ng-icon name="tablerBrandGithub" size="20" frButtonIcon />
       </a>
 
       <a
         href="https://buymeacoffee.com/gamekohl"
         target="_blank"
         frIconButton
-        appearance="outline"
-        size="sm"
-        class="hidden sm:inline-flex"
+        appearance="ghost"
+        class="max-sm:hidden!"
         aria-label="BuyMeACoffee"
-        type="button"
         title="BuyMeACoffee"
       >
-        <ng-icon name="tablerCoffee" size="18" frButtonIcon />
+        <ng-icon name="tablerCoffee" size="20" frButtonIcon />
       </a>
+
+      <button
+        (click)="menu.showModal()"
+        frIconButton
+        appearance="ghost"
+        class="lg:hidden!"
+        aria-label="Open menu"
+        type="button"
+      >
+        <ng-icon name="tablerMenu2" size="24" frButtonIcon />
+      </button>
     </div>
   </div>
-
-  <nav
-    class="mx-auto flex max-w-350 gap-6 justify-center overflow-x-auto border-t border-border p-4 text-xs font-semibold sm:px-6 md:hidden xl:px-0"
-    aria-label="Primary mobile navigation"
-  >
-    <a class="docs-blueprint-meta" routerLink="/docs/overview">Docs</a>
-    <a class="docs-blueprint-meta" routerLink="/docs/components">Components</a>
-    <a class="docs-blueprint-meta" routerLink="/charts/introduction">Charts</a>
-  </nav>
 </header>
 
-<ng-template #searchDialog="frCommandDialog" frCommandDialog aria-label="Search documentation">
+<ng-template #brand>
+  <a routerLink="/" class="docs-brand" aria-label="FrameUI home">
+    <svg viewBox="0 0 16 16" width="26" height="26" aria-hidden="true">
+      <path class="docs-brand__accent" d="M0 0h16v4H0z" />
+      <path fill="currentColor" d="M0 6h11v4H0zM0 12h5v4H0z" />
+    </svg>
+    <span class="docs-brand__name">FrameUI</span>
+  </a>
+</ng-template>
+
+<!-- Any click on a link or on the cross closes the menu. -->
+<dialog #menu class="docs-menu docs-signal" aria-label="Main menu" (click)="menu.close()">
+  <div class="docs-wrap">
+    <div class="docs-header__row justify-between">
+      <ng-container [ngTemplateOutlet]="brand" />
+      <button frIconButton appearance="ghost" type="button" aria-label="Close menu">
+        <ng-icon name="tablerX" size="24" frButtonIcon />
+      </button>
+    </div>
+    <nav aria-label="Main menu">
+      @for (link of links; track link.area) {
+        <a [routerLink]="link.path">{{ link.label }}</a>
+      }
+      <a routerLink="/templates/store/overview">Templates</a>
+    </nav>
+    <div class="flex gap-6 pb-8 font-semibold">
+      <a class="docs-link" href="https://github.com/gamekohl/frame-ui" target="_blank">GitHub</a>
+      <a class="docs-link" href="https://buymeacoffee.com/gamekohl" target="_blank"
+        >Buy me a coffee</a
+      >
+    </div>
+  </div>
+</dialog>
+
+<ng-template
+  #searchDialog="frCommandDialog"
+  frCommandDialog
+  aria-label="Search documentation"
+  panelClass="docs-search"
+  backdropClass="docs-search-backdrop"
+>
   <section
     frCommand
     closeOnSelect
@@ -352,7 +381,7 @@
   >
     <input frCommandInput placeholder="Search pages and components..." />
 
-    <div frCommandList>
+    <div frCommandList class="docs-marker docs-marker--fill">
       <p frCommandEmpty>No matching page or component found.</p>
 
       <div frCommandGroup heading="Pages">

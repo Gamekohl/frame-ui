@@ -1,96 +1,65 @@
-<div class="grid grid-cols-1 gap-12 xl:grid-cols-[minmax(0,1fr)_14rem]">
+<div class="docs-page">
   @if (component() === undefined) {
-    <main class="min-w-0">
-      <section class="docs-blueprint-sheet border border-border bg-muted/10 px-6 py-12 sm:px-8">
-        <p class="text-sm font-medium text-muted-foreground">Loading component metadata</p>
-      </section>
+    <main class="docs-article">
+      <p class="text-muted-foreground">Loading component metadata</p>
     </main>
   } @else if (component(); as component) {
-    <main class="min-w-0 space-y-12">
-      <section frAlert variant="info">
-        <ng-icon frAlertIcon name="tablerAlertTriangle" class="text-blue-600!" />
-        <h5 frAlertTitle>Icons</h5>
-        <p frAlertDescription>Icons by <a href="https://ng-icons.github.io/ng-icons/#/browse-icons?iconset=Tabler%20Icons" target="_blank"><code>&#64;ng-icons/tabler-icons</code></a></p>
-        <p class="text-sm mt-2 text-muted-foreground">The component library does not provide icons.</p>
-      </section>
-
-      <header frCornerHandles class="docs-blueprint-sheet p-6 sm:p-8">
-        <div class="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
-          <p class="docs-blueprint-title">Component Blueprint</p>
-          <p class="docs-blueprint-meta">X: 1280 · Y: 720 · Grid: 8px</p>
-        </div>
-
-        <nav frBreadcrumb aria-label="Breadcrumb">
-          <ol frBreadcrumbList>
-            <li frBreadcrumbItem>
-              <a frBreadcrumbLink [routerLink]="doc().sectionPath ?? '/docs/components'">
-                {{ doc().sectionLabel ?? 'Components' }}
-              </a>
-            </li>
-            <li frBreadcrumbSeparator></li>
-            <li frBreadcrumbItem>
-              <span frBreadcrumbPage>{{ component.name }}</span>
-            </li>
-          </ol>
-        </nav>
-
-        <div class="mt-3 flex items-center gap-2">
-          <h1 class="docs-mono text-3xl font-semibold uppercase text-foreground sm:text-3xl">
-            {{ component.name }}
-          </h1>
-          @if (component.status !== 'Stable') {
-            <span class="mt-1" frBadge>{{ component.status }}</span>
-          }
-        </div>
-
-        <p class="mt-3 max-w-3xl text-md leading-8 text-muted-foreground">
+    <main class="docs-article">
+      <header>
+        <h1 class="docs-title">{{ component.name }}</h1>
+        <p class="docs-lead">
           {{ component.summary }}
+          @if (component.status !== 'Stable') {
+            <span class="ml-2 align-middle" frBadge variant="secondary">{{
+              component.status
+            }}</span>
+          }
         </p>
-
-        @if (doc().hero; as hero) {
-          <div class="mt-8">
-            <docs-preview-card [example]="hero" [initialCodeOpen]="false" label="01 Hero Preview" />
-          </div>
-        }
       </header>
 
-      <!--@if (doc().installation; as installation) {
-        <section id="installation" class="scroll-mt-24 space-y-5">
-          <h2 class="text-2xl font-semibold tracking-tight">Installation</h2>
-
-          <docs-installation [installation]="installation" />
+      @if (doc().hero; as hero) {
+        <section>
+          <docs-preview-card [example]="hero" shared />
         </section>
-      }-->
+      }
 
       @if (doc().usage?.length) {
-        <section id="usage" class="scroll-mt-24 space-y-5">
-          <h2 class="docs-blueprint-title">02 Usage</h2>
+        <section id="usage">
+          <h2>Usage</h2>
 
-          <div class="docs-blueprint-sheet overflow-hidden">
+          <div class="grid gap-px">
             @for (block of doc().usage; track block.code) {
               <docs-code-block [code]="block.code" [language]="block.language" />
             }
           </div>
+          <p>
+            The library ships no icons. The examples use
+            <a
+              class="underline"
+              href="https://ng-icons.github.io/ng-icons/#/browse-icons?iconset=Tabler%20Icons"
+              target="_blank"
+              ><code>&#64;ng-icons/tabler-icons</code></a
+            >.
+          </p>
         </section>
       }
 
       @if (doc().examples?.length) {
-        <section id="examples" class="scroll-mt-24 space-y-8">
-          <h2 class="docs-blueprint-title">03 Examples</h2>
+        <section id="examples">
+          <h2>Examples</h2>
 
           @for (example of doc().examples; track example.id) {
-            <article [id]="'example-' + example.id" class="scroll-mt-24 space-y-4">
-              <div>
-                <h3 class="docs-mono text-lg font-semibold uppercase">
-                  {{ example.title }}
-                </h3>
+            <article
+              [id]="'example-' + example.id"
+              class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-4"
+            >
+              <h3 class="text-xl font-bold tracking-tight">{{ example.title }}</h3>
 
-                @if (example.description) {
-                  <p class="my-4 text-muted-foreground">
-                    {{ example.description }}
-                  </p>
-                }
-              </div>
+              @if (example.description) {
+                <p class="max-w-3xl leading-relaxed text-muted-foreground">
+                  {{ example.description }}
+                </p>
+              }
 
               <docs-preview-card [example]="example" />
             </article>
@@ -99,11 +68,11 @@
       }
 
       @if (doc().styling; as styling) {
-        <section id="styling" class="scroll-mt-24 space-y-5">
-          <h2 class="docs-blueprint-title">04 Custom Styling</h2>
+        <section id="styling">
+          <h2>Custom Styling</h2>
 
           @if (styling.description) {
-            <p class="max-w-3xl text-md leading-8 text-muted-foreground">
+            <p>
               {{ styling.description }}
             </p>
           }
@@ -115,15 +84,13 @@
       }
 
       @if (doc().tokenInspector; as tokenInspector) {
-        <section id="token-inspector" class="scroll-mt-24 space-y-5">
-          <div>
-            <h2 class="docs-blueprint-title">05 Token Inspector</h2>
+        <section id="token-inspector">
+          <h2>Token Inspector</h2>
 
-            <p class="mt-3 max-w-3xl text-md leading-8 text-muted-foreground">
-              Pick a part, here or in the preview, and change its variables. The preview follows
-              while you type, and your changes are ready to copy as CSS.
-            </p>
-          </div>
+          <p>
+            Pick a part, here or in the preview, and change its variables. The preview follows while
+            you type, and your changes are ready to copy as CSS.
+          </p>
 
           @if (tokenInspector.preview; as preview) {
             <docs-token-inspector
@@ -138,19 +105,19 @@
       }
 
       @if (doc().tokensTitle || doc().tokensDescription || doc().tokens) {
-        <section id="tokens" class="scroll-mt-24 space-y-5">
-          <h2 class="docs-blueprint-title">
-            06 {{ doc().tokensTitle ?? 'Tokens' }}
+        <section id="tokens">
+          <h2>
+            {{ doc().tokensTitle ?? 'Tokens' }}
           </h2>
 
           @if (doc().tokensDescription) {
-            <p class="max-w-3xl text-md leading-8 text-muted-foreground">
+            <p>
               {{ doc().tokensDescription }}
             </p>
           }
 
           @if (doc().tokens) {
-            <p class="max-w-3xl text-md leading-8 text-muted-foreground">
+            <p>
               Set these variables on the component, on a wrapper, or on <code>:root</code>. Style
               everything else with plain CSS on the <code>.frame-*</code> classes.
             </p>
@@ -162,35 +129,15 @@
 
     <docs-toc [items]="toc()" />
   } @else {
-    <main class="min-w-0">
-      <section
-        class="docs-blueprint-sheet border border-dashed border-border bg-muted/20 px-6 py-12 sm:px-8"
-      >
-        <nav frBreadcrumb aria-label="Breadcrumb">
-          <ol frBreadcrumbList>
-            <li frBreadcrumbItem>
-              <a frBreadcrumbLink [routerLink]="doc().sectionPath ?? '/docs/components'">
-                {{ doc().sectionLabel ?? 'Components' }}
-              </a>
-            </li>
-            <li frBreadcrumbSeparator></li>
-            <li frBreadcrumbItem>
-              <span frBreadcrumbPage>Missing</span>
-            </li>
-          </ol>
-        </nav>
-
-        <h1 class="mt-3 text-3xl font-semibold tracking-tight text-foreground">
-          Component data not found
-        </h1>
-
-        <p class="mt-3 max-w-2xl text-md leading-8 text-muted-foreground">
-          We found the docs page for
-          <span class="font-medium text-foreground">{{ doc().slug }}</span
+    <main class="docs-article">
+      <header>
+        <h1 class="docs-title">Component data not found</h1>
+        <p class="docs-lead">
+          We found the docs page for <code>{{ doc().slug }}</code
           >, but there is no matching entry in <code>components.json</code>. Add the component
           metadata there to restore the title and summary for this page.
         </p>
-      </section>
+      </header>
     </main>
   }
 </div>

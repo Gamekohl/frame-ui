@@ -23,7 +23,7 @@ import { CopyState, DocsCodeLanguage, DocsCodeTheme } from './docs-code-block.ty
   encapsulation: ViewEncapsulation.None,
   template: `
     <figure
-      class="docs-code-block overflow-hidden bg-muted dark:bg-surface text-sm"
+      class="docs-code-block docs-ink dark overflow-hidden text-sm"
       [ngClass]="{
         'docs-code-block--line-numbers': showLineNumbers(),
         'rounded-xl': rounded(),
@@ -31,24 +31,19 @@ import { CopyState, DocsCodeLanguage, DocsCodeTheme } from './docs-code-block.ty
     >
       @if (showHeader()) {
         <figcaption
-          class="flex items-center justify-between gap-4 border-b border-border/70 px-4 py-3"
+          class="flex items-center justify-between gap-4 border-b border-border px-5 py-0.5"
         >
           <div class="min-w-0">
-            @if (title()) {
-              <p class="truncate text-sm font-medium text-foreground">
-                {{ title() }}
-              </p>
-            } @else {
-              <p class="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                {{ languageLabel() }}
-              </p>
-            }
+            <p class="truncate text-[0.9375rem] text-muted-foreground">
+              {{ title() || languageLabel() }}
+            </p>
           </div>
 
           @if (allowCopy()) {
             <button
               type="button"
-              class="rounded-md px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:bg-black/5 hover:text-foreground"
+              class="min-h-11 px-1 text-[0.9375rem] font-semibold hover:underline"
+              aria-live="polite"
               (click)="copyCode()"
             >
               {{ copyLabel() }}
@@ -99,9 +94,7 @@ import { CopyState, DocsCodeLanguage, DocsCodeTheme } from './docs-code-block.ty
       .docs-code-block__highlight code {
         display: block;
         min-width: max-content;
-        font-family:
-          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
-          monospace;
+        font-family: var(--font-mono);
       }
 
       .docs-code-block__highlight .line {

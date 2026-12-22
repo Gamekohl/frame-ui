@@ -1,132 +1,112 @@
-<div class="grid grid-cols-1 gap-12 xl:grid-cols-[minmax(0,1fr)_14rem]">
-  <article class="docs-article min-w-0 space-y-12">
-    <header frCornerHandles animate.enter="slide-in-enter" style="--docs-enter-delay: 90ms" class="space-y-4">
-      <p class="text-sm font-medium text-foreground">Getting Started</p>
-      <div class="space-y-3">
-        <h1 class="text-4xl font-semibold tracking-tight text-foreground">Installation</h1>
-        <p class="max-w-3xl text-base leading-8 text-foreground">
-          Install the packages, add the shared styles once, and import only the primitives you use.
-          Most components work without extra setup. Forms and icons are the two common additions.
-        </p>
-      </div>
+<div class="docs-page">
+  <article class="docs-article">
+    <header>
+      <h1 class="docs-title">Installation</h1>
+      <p class="docs-lead">
+        Install the packages, add the shared styles once, and import only the primitives you use.
+        Most components work without extra setup. Forms and icons are the two common additions.
+      </p>
     </header>
 
-    <section frCornerHandles id="cli" class="scroll-mt-24 space-y-5">
-      <div class="space-y-3">
-        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Set up with the CLI</h2>
-        <p class="text-base leading-8 text-foreground">
-          The CLI installs the packages, registers the provider, loads the styles, and connects your
-          Tailwind colors. It shows every change before it writes. To do it by hand, follow the next
-          sections instead.
-        </p>
-      </div>
+    <section id="cli">
+      <h2>Set up with the CLI</h2>
+      <p>
+        The CLI installs the packages, registers the provider, loads the styles, and connects your
+        Tailwind colors. It shows every change before it writes. To do it by hand, follow the next
+        sections instead.
+      </p>
 
       <docs-code-block [code]="cliCode" language="bash" title="Terminal" rounded />
     </section>
 
-    <section frCornerHandles animate.enter="slide-in-enter" style="--docs-enter-delay: 150ms" id="packages" class="scroll-mt-24 space-y-5">
-      <div class="space-y-3">
-        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Install packages</h2>
-        <p class="text-base leading-8 text-foreground">
-          One package holds all components, the design tokens, and the theme service. Your build only
-          contains the components you import.
-        </p>
-      </div>
+    <section id="packages">
+      <h2>Install packages</h2>
+      <p>
+        One package holds all components, the design tokens, and the theme service. Your build only
+        contains the components you import.
+      </p>
 
       <docs-code-block [code]="installCode" language="bash" title="npm" rounded />
     </section>
 
-    <section frCornerHandles animate.enter="slide-in-enter" style="--docs-enter-delay: 220ms" id="styles" class="scroll-mt-24 space-y-5">
-      <div class="space-y-3">
-        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Add styles</h2>
-        <p class="text-base leading-8 text-foreground">
-          Import the component styles. Do this once in your global
-          stylesheet.
-        </p>
-      </div>
+    <section id="styles">
+      <h2>Add styles</h2>
+      <p>Import the component styles. Do this once in your global stylesheet.</p>
 
       <docs-code-block [code]="stylesCode" language="css" title="styles.css" rounded />
 
-      <p class="text-base leading-8 text-foreground">
-        With Tailwind CSS 4, load them into the components layer after Tailwind. Utility classes such
-        as <code>w-full</code> then override component styles.
+      <p>
+        With Tailwind CSS 4, load them into the components layer after Tailwind. Utility classes
+        such as <code>w-full</code> then override component styles.
       </p>
 
-      <docs-code-block [code]="tailwindCode" language="css" title="styles.css with Tailwind" rounded />
+      <docs-code-block
+        [code]="tailwindCode"
+        language="css"
+        title="styles.css with Tailwind"
+        rounded
+      />
     </section>
 
-    <section frCornerHandles id="local-styles" class="scroll-mt-24 space-y-5">
-      <div class="space-y-3">
-        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Load only the styles you use</h2>
-        <p class="text-base leading-8 text-foreground">
-          The full stylesheet covers every component. This command writes a
-          <code>frame-ui.css</code> with just the components your app imports, including the ones they
-          depend on, and loads it instead. An app with a single button drops from about 270 kB of CSS
-          to 26 kB.
-        </p>
-      </div>
+    <section id="local-styles">
+      <h2>Load only the styles you use</h2>
+      <p>
+        The full stylesheet covers every component. This command writes a
+        <code>frame-ui.css</code> with just the components your app imports, including the ones they
+        depend on, and loads it instead. An app with a single button drops from about 176 kB of CSS
+        to 20 kB.
+      </p>
 
       <docs-code-block [code]="localStylesCode" language="bash" title="Terminal" rounded />
 
-      <p class="text-base leading-8 text-foreground">
-        Run it again when you import a new component. The <code>add</code>, <code>generate</code>, and
-        <code>doctor --fix</code> commands do that for you, and an npm script covers every build. It
-        reads the app and the libraries in <code>angular.json</code>; styles that only other code
-        needs can be imported in <code>styles.css</code>.
+      <p>
+        Run it again when you import a new component. The <code>add</code>, <code>generate</code>,
+        and <code>doctor --fix</code> commands do that for you, and an npm script covers every
+        build. It reads the app and the libraries in <code>angular.json</code>; styles that only
+        other code needs can be imported in <code>styles.css</code>.
       </p>
 
       <docs-code-block [code]="prebuildCode" language="json" title="package.json" rounded />
       <docs-code-block [code]="singleStylesCode" language="css" title="By hand" rounded />
     </section>
 
-    <section frCornerHandles animate.enter="slide-in-enter" style="--docs-enter-delay: 290ms" id="imports" class="scroll-mt-24 space-y-5">
-      <div class="space-y-3">
-        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Import primitives</h2>
-        <p class="text-base leading-8 text-foreground">
-          Each component package supports both a module import and separate primitive imports when you want more explicit control in a
-          standalone component. The component pages show the exact imports for each primitive.
-        </p>
-      </div>
+    <section id="imports">
+      <h2>Import primitives</h2>
+      <p>
+        Each component package supports both a module import and separate primitive imports when you
+        want more explicit control in a standalone component. The component pages show the exact
+        imports for each primitive.
+      </p>
 
       <docs-code-block [code]="codeImportSnippet" language="ts" title="Module Import" rounded />
-      <docs-code-block [code]="codePrimitiveImportSnippet" language="ts" title="Primitive Import" rounded />
+      <docs-code-block
+        [code]="codePrimitiveImportSnippet"
+        language="ts"
+        title="Primitive Import"
+        rounded
+      />
     </section>
 
-    <section frCornerHandles id="generate" class="scroll-mt-24 space-y-5">
-      <div class="space-y-3">
-        <h2 class="text-2xl font-semibold tracking-tight text-foreground">Blocks and generators</h2>
-        <p class="text-base leading-8 text-foreground">
-          Copy finished screens into your app, or generate validated forms, searchable tables, and
-          form modals. The code belongs to your project and is yours to change.
-        </p>
-      </div>
+    <section id="generate">
+      <h2>Blocks and generators</h2>
+      <p>
+        Copy finished screens into your app, or generate validated forms, searchable tables, and
+        form modals. The code belongs to your project and is yours to change.
+      </p>
 
       <docs-code-block [code]="generateCode" language="bash" title="Terminal" rounded />
     </section>
 
-    <section frCornerHandles id="what-next" class="scroll-mt-24 space-y-4">
-      <div class="space-y-3">
-        <h2 class="text-2xl font-semibold tracking-tight text-foreground">What next</h2>
-        <p class="text-base leading-8 text-foreground">
-          After installation, choose how the tokens should integrate with your app and then move to
-          the component pages for usage details.
-        </p>
-      </div>
+    <section id="what-next">
+      <h2>What next</h2>
+      <p>
+        After installation, choose how the tokens should integrate with your app and then move to
+        the component pages for usage details.
+      </p>
 
       <div class="flex flex-wrap gap-3 text-sm">
-        <a
-          frButton
-          appearance="outline"
-          routerLink="/docs/theming"
-        >
-          Go to Theming
-        </a>
-        <a
-          frButton
-          routerLink="/docs/components"
-        >
-          Browse Components
-        </a>
+        <a frButton appearance="outline" routerLink="/docs/theming"> Go to Theming </a>
+        <a frButton routerLink="/docs/components"> Browse Components </a>
       </div>
     </section>
   </article>
