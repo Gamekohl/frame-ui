@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  LOCALE_ID,
   TemplateRef,
   booleanAttribute,
   computed,
@@ -13,6 +14,8 @@ import {
   signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
 
 export type FrCalendarMode = 'single' | 'range';
 export type FrCalendarCaptionLayout = 'label' | 'dropdown';
@@ -102,7 +105,7 @@ const VALUE_ACCESSOR = {
           <select
             #monthSelect
             class="frame-calendar__select"
-            aria-label="Month"
+            [attr.aria-label]="labels.month"
             [disabled]="isDisabled()"
             (change)="setMonth(monthSelect.value)"
           >
@@ -113,7 +116,7 @@ const VALUE_ACCESSOR = {
           <select
             #yearSelect
             class="frame-calendar__select"
-            aria-label="Year"
+            [attr.aria-label]="labels.year"
             [disabled]="isDisabled()"
             (change)="setYear(yearSelect.value)"
           >
@@ -173,7 +176,7 @@ const VALUE_ACCESSOR = {
             <thead>
               <tr>
                 @if (showWeekNumber()) {
-                  <th class="frame-calendar__week-number-header" scope="col">Wk</th>
+                  <th class="frame-calendar__week-number-header" scope="col">{{ labels.weekNumber }}</th>
                 }
                 @for (weekday of weekdayLabels(); track weekday) {
                   <th class="frame-calendar__weekday" scope="col">{{ weekday }}</th>
@@ -238,8 +241,11 @@ export class FrCalendar implements ControlValueAccessor {
   readonly mode = input<FrCalendarMode>('single');
   readonly captionLayout = input<FrCalendarCaptionLayout>('label');
   readonly numberOfMonths = input(1);
-  readonly firstDayOfWeek = input(0);
-  readonly locale = input('en-US');
+  protected readonly labels = inject(FRAME_UI_CONFIG).labels;
+
+  /** 0 is Sunday. Follows the locale by default. */
+  readonly firstDayOfWeek = input<number | null>(null);
+  readonly locale = input(inject(LOCALE_ID));
   readonly timeZone = input<string | undefined>(undefined);
   readonly dir = input<'ltr' | 'rtl'>('ltr');
   readonly fromYear = input(new Date().getFullYear() - 100);
@@ -253,8 +259,8 @@ export class FrCalendar implements ControlValueAccessor {
   readonly cellTemplate = input<TemplateRef<FrCalendarCellContext> | null>(null);
   readonly previousMonthTemplate = input<TemplateRef<unknown> | null>(null);
   readonly nextMonthTemplate = input<TemplateRef<unknown> | null>(null);
-  readonly previousMonthLabel = input('Previous month');
-  readonly nextMonthLabel = input('Next month');
+  readonly previousMonthLabel = input(inject(FRAME_UI_CONFIG).labels.previousMonth);
+  readonly nextMonthLabel = input(inject(FRAME_UI_CONFIG).labels.nextMonth);
   readonly month = input<Date | null | undefined>(undefined);
   readonly selected = input<Date | FrCalendarDateRange | null | undefined>(undefined);
 
@@ -277,8 +283,9 @@ export class FrCalendar implements ControlValueAccessor {
     const selected = this.selected();
     return normalizeValue(selected !== undefined ? selected : this.internalValue(), this.mode());
   });
+  readonly weekStart = computed(() => this.firstDayOfWeek() ?? localeWeekStart(this.locale()));
   readonly weekdayLabels = computed(() =>
-    buildWeekdayLabels(this.locale(), this.firstDayOfWeek(), this.timeZone()),
+    buildWeekdayLabels(this.locale(), this.weekStart(), this.timeZone()),
   );
   readonly monthOptions = computed(() =>
     Array.from({ length: 12 }, (_, value) => ({
@@ -516,7 +523,7 @@ export class FrCalendar implements ControlValueAccessor {
 
   private buildMonth(monthDate: Date): CalendarMonth {
     const start = startOfMonth(monthDate);
-    const gridStart = startOfWeek(start, this.firstDayOfWeek());
+    const gridStart = startOfWeek(start, this.weekStart());
     const weeks: CalendarDay[][] = [];
 
     // Always build a six-week grid so layout height stays stable across months.
@@ -557,6 +564,21 @@ export class FrCalendar implements ControlValueAccessor {
       weeks,
     };
   }
+}
+
+// shortcut: used only where the browser has no week data; lists the largest regions, add more on request.
+const SUNDAY_REGIONS = ['US', 'CA', 'MX', 'BR', 'CO', 'PE', 'JP', 'KR', 'TW', 'HK', 'IN', 'ID', 'PH', 'TH', 'IL', 'SA', 'ZA'];
+
+function localeWeekStart(locale: string): number {
+  type Week = { firstDay: number };
+  const info = new Intl.Locale(locale) as Intl.Locale & { getWeekInfo?(): Week; weekInfo?: Week };
+  const week = info.getWeekInfo?.() ?? info.weekInfo;
+
+  if (week) {
+    return week.firstDay % 7;
+  }
+
+  return SUNDAY_REGIONS.includes(info.maximize().region ?? '') ? 0 : 1;
 }
 
 function buildWeekdayLabels(locale: string, firstDayOfWeek: number, timeZone?: string): string[] {

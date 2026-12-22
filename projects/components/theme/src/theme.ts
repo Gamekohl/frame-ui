@@ -12,6 +12,8 @@ import {
   signal,
 } from '@angular/core';
 
+import { FR_DEFAULT_LABELS, FrameUILabels } from './labels';
+
 export type FrameUITheme = 'light' | 'dark';
 export type FrameUIDensity = 'compact' | 'default' | 'comfortable';
 export type FrameUIShadow = 'flat' | 'default' | 'raised';
@@ -20,6 +22,7 @@ export interface FrameUIConfig {
   defaultTheme: FrameUITheme;
   density: FrameUIDensity | null;
   disableCornerHandles: boolean;
+  labels: FrameUILabels;
   shadow: FrameUIShadow | null;
 }
 
@@ -27,6 +30,7 @@ const DEFAULT_CONFIG: FrameUIConfig = {
   defaultTheme: 'light',
   density: null,
   disableCornerHandles: false,
+  labels: FR_DEFAULT_LABELS,
   shadow: null,
 };
 
@@ -41,6 +45,8 @@ export interface FrameUIOptions {
   defaultTheme?: FrameUITheme;
   density?: FrameUIDensity;
   disableCornerHandles?: boolean;
+  /** Translations of the built-in texts. Missing ones stay English. */
+  labels?: Partial<FrameUILabels>;
   shadow?: FrameUIShadow;
 }
 
@@ -62,7 +68,11 @@ export function provideFrameUI(
 export function createFrameUIConfig(
   options: FrameUIOptions = {},
 ): FrameUIConfig {
-  return { ...DEFAULT_CONFIG, ...options };
+  return {
+    ...DEFAULT_CONFIG,
+    ...options,
+    labels: { ...FR_DEFAULT_LABELS, ...options.labels },
+  };
 }
 
 /**

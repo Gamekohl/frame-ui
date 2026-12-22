@@ -9,6 +9,7 @@ import {
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { clampNumber } from '@frame-ui-ng/components/utils';
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
 
 export type FrPaginationPage = number | 'ellipsis';
 
@@ -198,10 +199,10 @@ export class FrPaginationIcon {}
 export class FrPaginationPrevious {
   private readonly pagination = inject(FrPagination, { optional: true });
 
-  readonly ariaLabel = input('Go to previous page', { alias: 'aria-label' });
+  readonly ariaLabel = input(inject(FRAME_UI_CONFIG).labels.goToPreviousPage, { alias: 'aria-label' });
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly iconOnly = input(false, { transform: booleanAttribute });
-  readonly text = input('Previous');
+  readonly text = input(inject(FRAME_UI_CONFIG).labels.previous);
   protected readonly isDisabled = computed(
     () => this.disabled() || this.pagination?.canPrevious() === false,
   );
@@ -258,10 +259,10 @@ export class FrPaginationPrevious {
 export class FrPaginationNext {
   private readonly pagination = inject(FrPagination, { optional: true });
 
-  readonly ariaLabel = input('Go to next page', { alias: 'aria-label' });
+  readonly ariaLabel = input(inject(FRAME_UI_CONFIG).labels.goToNextPage, { alias: 'aria-label' });
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly iconOnly = input(false, { transform: booleanAttribute });
-  readonly text = input('Next');
+  readonly text = input(inject(FRAME_UI_CONFIG).labels.next);
   protected readonly isDisabled = computed(
     () => this.disabled() || this.pagination?.canNext() === false,
   );
@@ -295,5 +296,5 @@ export class FrPaginationNext {
   `,
 })
 export class FrPaginationEllipsis {
-  readonly label = input('More pages');
+  readonly label = input(inject(FRAME_UI_CONFIG).labels.morePages);
 }

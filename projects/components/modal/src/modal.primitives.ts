@@ -8,6 +8,8 @@ import {
   ChangeDetectionStrategy,
 } from '@angular/core';
 
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
+
 import { FR_MODAL_PANEL_LAYOUT } from './modal.tokens';
 
 let nextTitleId = 0;
@@ -47,7 +49,7 @@ export class FrModalClose {
   template: `
     <ng-content />
     @if (showCloseButton()) {
-      <button class="frame-modal__close" frModalClose type="button" aria-label="Close dialog">
+      <button class="frame-modal__close" frModalClose type="button" [attr.aria-label]="closeLabel">
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
@@ -68,6 +70,8 @@ export class FrModalClose {
 })
 export class FrModalPanel {
   protected readonly panelLayout = inject(FR_MODAL_PANEL_LAYOUT, { optional: true });
+
+  protected readonly closeLabel = inject(FRAME_UI_CONFIG).labels.closeDialog;
 
   readonly scrollable = input(false, { transform: booleanAttribute });
   readonly showCloseButton = input(true, { transform: booleanAttribute });

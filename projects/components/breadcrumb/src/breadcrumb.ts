@@ -1,4 +1,6 @@
-import { Component, Directive, input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Directive, inject, input, ChangeDetectionStrategy } from '@angular/core';
+
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
 
 /** Breadcrumb navigation landmark. */
 @Directive({
@@ -78,5 +80,5 @@ export class FrBreadcrumbSeparator {}
   `,
 })
 export class FrBreadcrumbEllipsis {
-  readonly label = input('More pages');
+  readonly label = input(inject(FRAME_UI_CONFIG).labels.morePages);
 }

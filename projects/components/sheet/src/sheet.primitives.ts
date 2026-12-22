@@ -8,6 +8,8 @@ import {
   ChangeDetectionStrategy,
 } from '@angular/core';
 
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
+
 export const FR_SHEET_SIDES = ['top', 'right', 'bottom', 'left'] as const;
 export type FrSheetSide = (typeof FR_SHEET_SIDES)[number];
 
@@ -46,7 +48,7 @@ export class FrSheetClose {
   template: `
     <ng-content />
     @if (showCloseButton()) {
-      <button class="frame-sheet__close" type="button" aria-label="Close sheet" (click)="close()">
+      <button class="frame-sheet__close" type="button" [attr.aria-label]="closeLabel" (click)="close()">
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
@@ -65,6 +67,8 @@ export class FrSheetClose {
 })
 export class FrSheetPanel {
   private readonly dialogRef = inject<DialogRef<unknown, unknown>>(DialogRef, { optional: true });
+
+  protected readonly closeLabel = inject(FRAME_UI_CONFIG).labels.closeSheet;
 
   readonly scrollable = input(false, { transform: booleanAttribute });
   readonly showCloseButton = input(true, { transform: booleanAttribute });

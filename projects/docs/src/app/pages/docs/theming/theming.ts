@@ -17,6 +17,7 @@ export class Theming {
     { id: 'what-you-can-change', title: 'What you can change' },
     { id: 'light-and-dark', title: 'Light and dark' },
     { id: 'global-appearance-options', title: 'Global appearance options' },
+    { id: 'language', title: 'Language' },
     { id: 'tailwind-css', title: 'Tailwind CSS' },
     { id: 'bootstrap-and-other-css-frameworks', title: 'Bootstrap and other CSS frameworks' },
     { id: 'local-overrides', title: 'Local overrides' },
@@ -78,6 +79,25 @@ export const appConfig: ApplicationConfig = {
       density: 'compact', // compact, default, comfortable
       shadow: 'flat', // flat, default, raised
       disableCornerHandles: true,
+    }),
+  ],
+};`;
+
+  protected readonly languageCode = `import { ApplicationConfig, LOCALE_ID } from '@angular/core';
+import { provideFrameUI } from '@frame-ui-ng/components/theme';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    { provide: LOCALE_ID, useValue: 'de' },
+    provideFrameUI({
+      labels: {
+        cancel: 'Abbrechen',
+        confirm: 'Bestätigen',
+        datePlaceholder: 'Datum wählen',
+        dismissNotification: 'Meldung schließen',
+        nextMonth: 'Nächster Monat',
+        previousMonth: 'Vorheriger Monat',
+      },
     }),
   ],
 };`;

@@ -97,6 +97,18 @@
       ]
     },
     {
+      "title": "Your language",
+      "kind": "Added",
+      "description": "Calendars and date pickers follow the LOCALE_ID of the app, including the first day of the week. All texts that components bring along can be translated in one place.",
+      "code": [
+        {
+          "title": "app.config.ts",
+          "language": "ts",
+          "code": "provideFrameUI({\n  labels: { cancel: 'Abbrechen', confirm: 'Bestätigen' },\n});"
+        }
+      ]
+    },
+    {
       "title": "Combobox searches on your server",
       "kind": "Added",
       "description": "Set [filter]=\"false\" and load the items for (queryChange) yourself, or pass your own filter function."
@@ -183,7 +195,8 @@
         "The components package is about half as large to install, and charts too.",
         "The month and year choice in calendars is a native select, so calendars no longer need Angular CDK.",
         "Dropdown menus work without the frDropdownMenu wrapper, which is only needed for its options.",
-        "Toasts wait while the pointer or the keyboard focus is on them, and toasts with an action have a close button."
+        "Toasts wait while the pointer or the keyboard focus is on them, and toasts with an action have a close button.",
+        "The editable date picker and calendars use the LOCALE_ID instead of en-US. Set locale or firstDayOfWeek to keep the old format."
       ]
     },
     {

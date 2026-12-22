@@ -19,6 +19,7 @@ import {
 import { FrControlValueAccessor, provideDsValueAccessor } from '@frame-ui-ng/components/forms';
 import { FrInput } from '@frame-ui-ng/components/input';
 import { clampNumber } from '@frame-ui-ng/components/utils';
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
 
 export const FR_INPUT_OTP_PATTERN_DIGITS = /^[0-9]$/;
 export const FR_INPUT_OTP_PATTERN_DIGITS_AND_CHARS = /^[a-zA-Z0-9]$/;
@@ -93,7 +94,7 @@ export class FrInputOtp extends FrControlValueAccessor<string> {
   readonly disabledInput = input(false, { alias: 'disabled', transform: booleanAttribute });
   readonly invalidInput = input(false, { alias: 'invalid', transform: booleanAttribute });
   readonly inputId = input<string | null>(null);
-  readonly ariaLabel = input('One-time password', { alias: 'aria-label' });
+  readonly ariaLabel = input(inject(FRAME_UI_CONFIG).labels.oneTimePassword, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string | null>(null, { alias: 'aria-labelledby' });
   readonly ariaDescribedby = input<string | null>(null, { alias: 'aria-describedby' });
   readonly value = model<string | null>('');

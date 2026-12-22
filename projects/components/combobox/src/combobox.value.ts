@@ -8,6 +8,8 @@ import {
   input,
 } from '@angular/core';
 
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
+
 import { FrCombobox, FrComboboxValue } from './combobox.root';
 
 /** Chip list for multi-value combobox selections. */
@@ -51,6 +53,7 @@ export class FrComboboxChip {
   private readonly root = inject(FrCombobox);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly renderer = inject(Renderer2);
+  private readonly removeLabel = inject(FRAME_UI_CONFIG).labels.removeSelectedItem;
 
   readonly value = input.required<FrComboboxValue>();
   readonly removable = input(true, { transform: booleanAttribute });
@@ -77,7 +80,7 @@ export class FrComboboxChip {
     const button = this.renderer.createElement('button') as HTMLButtonElement;
     const icon = this.createRemoveIcon();
     this.renderer.setAttribute(button, 'type', 'button');
-    this.renderer.setAttribute(button, 'aria-label', 'Remove selected item');
+    this.renderer.setAttribute(button, 'aria-label', this.removeLabel);
     this.renderer.setAttribute(button, 'data-default-remove', '');
     this.renderer.addClass(button, 'frame-combobox__chip-remove');
     this.renderer.appendChild(button, icon);

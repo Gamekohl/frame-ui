@@ -16,6 +16,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { fromEvent } from 'rxjs';
 import { FrButton } from '@frame-ui-ng/components/button';
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
 
 export const FR_CAROUSEL_ORIENTATIONS = ['horizontal', 'vertical'] as const;
 export const FR_CAROUSEL_ALIGNS = ['start', 'center', 'end'] as const;
@@ -741,7 +742,7 @@ export class FrCarouselControl {
   protected readonly carousel = inject(FR_CAROUSEL);
 
   readonly direction = input<'previous' | 'next'>('next', { alias: 'frCarouselControl' });
-  readonly label = input('Navigate carousel');
+  readonly label = input(inject(FRAME_UI_CONFIG).labels.carousel);
 
   protected isDisabled(): boolean {
     return this.direction() === 'previous'
@@ -778,7 +779,7 @@ export class FrCarouselControl {
 })
 export class FrCarouselPrevious {
   private readonly carousel = inject(FR_CAROUSEL);
-  readonly label = input('Previous slide');
+  readonly label = input(inject(FRAME_UI_CONFIG).labels.previousSlide);
 
   protected isDisabled(): boolean {
     return !this.carousel.canScrollPrev();
@@ -808,7 +809,7 @@ export class FrCarouselPrevious {
 })
 export class FrCarouselNext {
   private readonly carousel = inject(FR_CAROUSEL);
-  readonly label = input('Next slide');
+  readonly label = input(inject(FRAME_UI_CONFIG).labels.nextSlide);
 
   protected isDisabled(): boolean {
     return !this.carousel.canScrollNext();
@@ -829,7 +830,7 @@ export class FrCarouselNext {
   },
 })
 export class FrCarouselDots {
-  readonly label = input('Carousel pagination');
+  readonly label = input(inject(FRAME_UI_CONFIG).labels.carouselPagination);
 }
 
 /** Dot control for selecting a specific slide. */
@@ -847,7 +848,7 @@ export class FrCarouselDots {
 export class FrCarouselDot {
   protected readonly carousel = inject(FR_CAROUSEL);
   readonly index = input(0, { transform: numberAttribute });
-  readonly label = input('Select slide');
+  readonly label = input(inject(FRAME_UI_CONFIG).labels.selectSlide);
 }
 
 /** Thumbnail control for selecting a specific slide. */
@@ -865,7 +866,7 @@ export class FrCarouselDot {
 export class FrCarouselThumb {
   protected readonly carousel = inject(FR_CAROUSEL);
   readonly index = input(0, { transform: numberAttribute });
-  readonly label = input('Select slide');
+  readonly label = input(inject(FRAME_UI_CONFIG).labels.selectSlide);
 }
 
 /** Thumbnail-list slot for carousel thumbnail controls. */
@@ -878,5 +879,5 @@ export class FrCarouselThumb {
   },
 })
 export class FrCarouselThumbs {
-  readonly label = input('Carousel thumbnails');
+  readonly label = input(inject(FRAME_UI_CONFIG).labels.carouselThumbnails);
 }

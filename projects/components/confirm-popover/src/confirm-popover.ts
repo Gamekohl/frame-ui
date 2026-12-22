@@ -22,6 +22,7 @@ import {
 import { FrButton, FrButtonAppearance, FrButtonLabel, FrButtonSize } from '@frame-ui-ng/components/button';
 import { FrPopoverAlignment, FrPopoverSide } from '@frame-ui-ng/components/popover';
 import { mirrorCustomProperties } from '@frame-ui-ng/components/utils';
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
 
 export type FrConfirmPopoverResult = 'cancel' | 'confirm';
 
@@ -76,6 +77,7 @@ let nextConfirmPopoverId = 0;
   },
 })
 export class FrConfirmPopover {
+  private readonly labels = inject(FRAME_UI_CONFIG).labels;
   private readonly destroyRef = inject(DestroyRef);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly overlay = inject(Overlay);
@@ -314,14 +316,14 @@ export class FrConfirmPopover {
       alignOffset: this.alignOffset() ?? baseConfig.alignOffset ?? 0,
       buttonSize: this.buttonSize() ?? baseConfig.buttonSize ?? 'sm',
       cancelAppearance: this.cancelAppearance() ?? baseConfig.cancelAppearance ?? 'outline',
-      cancelLabel: this.cancelLabel() ?? baseConfig.cancelLabel ?? 'Cancel',
+      cancelLabel: this.cancelLabel() ?? baseConfig.cancelLabel ?? this.labels.cancel,
       confirmAppearance: this.confirmAppearance() ?? baseConfig.confirmAppearance ?? 'primary',
-      confirmLabel: this.confirmLabel() ?? baseConfig.confirmLabel ?? 'Confirm',
+      confirmLabel: this.confirmLabel() ?? baseConfig.confirmLabel ?? this.labels.confirm,
       description: this.description() ?? baseConfig.description,
       disabled: this.disabled() ?? baseConfig.disabled ?? false,
       side: this.side() ?? baseConfig.side ?? 'bottom',
       sideOffset: this.sideOffset() ?? baseConfig.sideOffset ?? 8,
-      title: this.title() ?? baseConfig.title ?? 'Are you sure?',
+      title: this.title() ?? baseConfig.title ?? this.labels.confirmTitle,
     };
   }
 
@@ -411,13 +413,13 @@ export class FrConfirmPopover {
 export class FrConfirmPopoverPanel {
   readonly buttonSize = input<FrButtonSize>('sm');
   readonly cancelAppearance = input<FrButtonAppearance>('outline');
-  readonly cancelLabel = input('Cancel');
+  readonly cancelLabel = input(inject(FRAME_UI_CONFIG).labels.cancel);
   readonly confirmAppearance = input<FrButtonAppearance>('primary');
-  readonly confirmLabel = input('Confirm');
+  readonly confirmLabel = input(inject(FRAME_UI_CONFIG).labels.confirm);
   readonly description = input<string | undefined>(undefined);
   readonly descriptionId = input<string | null>(null);
   readonly side = input<FrPopoverSide>('bottom');
-  readonly title = input('Are you sure?');
+  readonly title = input(inject(FRAME_UI_CONFIG).labels.confirmTitle);
   readonly titleId = input.required<string>();
 
   readonly cancelled = output<void>();

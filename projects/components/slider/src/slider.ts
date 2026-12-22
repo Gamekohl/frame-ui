@@ -16,6 +16,7 @@ import { DOCUMENT } from '@angular/common';
 
 import { FrControlValueAccessor, provideDsValueAccessor } from '@frame-ui-ng/components/forms';
 import { clampNumber, coerceNumber } from '@frame-ui-ng/components/utils';
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
 
 export const FR_SLIDER_ORIENTATIONS = ['horizontal', 'vertical'] as const;
 
@@ -83,6 +84,7 @@ function coerceValue(value: FrSliderValue | null | undefined): number[] {
   `,
 })
 export class FrSlider extends FrControlValueAccessor<FrSliderValue | null> implements DoCheck {
+  private readonly labels = inject(FRAME_UI_CONFIG).labels;
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
@@ -101,7 +103,7 @@ export class FrSlider extends FrControlValueAccessor<FrSliderValue | null> imple
   readonly inverted = input(false, { transform: booleanAttribute });
   readonly defaultValue = input<FrSliderValue>(0);
   readonly valueInput = input<FrSliderValue | null>(null, { alias: 'value' });
-  readonly ariaLabel = input('Slider thumb', { alias: 'aria-label' });
+  readonly ariaLabel = input(inject(FRAME_UI_CONFIG).labels.sliderThumb, { alias: 'aria-label' });
   readonly ariaDescribedby = input<string | null>(null, { alias: 'aria-describedby' });
   readonly formatValue = input<((value: number) => string) | null>(null);
 
@@ -209,11 +211,11 @@ export class FrSlider extends FrControlValueAccessor<FrSliderValue | null> imple
     }
 
     if (index === 0) {
-      return `${this.ariaLabel()} minimum`;
+      return `${this.ariaLabel()} ${this.labels.sliderMinimum}`;
     }
 
     if (index === count - 1) {
-      return `${this.ariaLabel()} maximum`;
+      return `${this.ariaLabel()} ${this.labels.sliderMaximum}`;
     }
 
     return `${this.ariaLabel()} ${index + 1}`;

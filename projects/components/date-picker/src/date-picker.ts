@@ -9,6 +9,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  LOCALE_ID,
   TemplateRef,
   booleanAttribute,
   computed,
@@ -29,6 +30,7 @@ import {
   FrCalendarMode,
 } from '@frame-ui-ng/components/calendar';
 import { FrControlValueAccessor, provideDsValueAccessor } from '@frame-ui-ng/components/forms';
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
 
 export type FrDatePickerValue = Date | FrCalendarDateRange | null;
 
@@ -202,7 +204,7 @@ const POSITIONS: ConnectedPosition[] = [
         }
 
         @if (presets().length) {
-          <div class="frame-date-picker__presets" aria-label="Date presets">
+          <div class="frame-date-picker__presets" role="group" [attr.aria-label]="presetsLabel">
             @for (preset of presets(); track preset.label) {
               <button class="frame-date-picker__preset" type="button" [disabled]="disabled()" (click)="selectPreset(preset)">
                 {{ preset.label }}
@@ -220,8 +222,9 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
   readonly mode = input<FrCalendarMode>('single');
   readonly captionLayout = input<FrCalendarCaptionLayout>('dropdown');
   readonly numberOfMonths = input(1);
-  readonly firstDayOfWeek = input(0);
-  readonly locale = input('en-US');
+  /** 0 is Sunday. Follows the locale by default. */
+  readonly firstDayOfWeek = input<number | null>(null);
+  readonly locale = input(inject(LOCALE_ID));
   readonly timeZone = input<string | undefined>(undefined);
   readonly dir = input<'ltr' | 'rtl'>('ltr');
   readonly fromYear = input(new Date().getFullYear() - 100);
@@ -235,8 +238,8 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
   readonly closeOnSelect = input(true, { transform: booleanAttribute });
   readonly debugVisible = input(false, { transform: booleanAttribute });
   readonly showTime = input(false, { transform: booleanAttribute });
-  readonly placeholder = input('Pick a date');
-  readonly dialogLabel = input('Choose date');
+  readonly placeholder = input(inject(FRAME_UI_CONFIG).labels.datePlaceholder);
+  readonly dialogLabel = input(inject(FRAME_UI_CONFIG).labels.chooseDate);
   readonly icon = input<string | null>(null);
   readonly disabledDates = input<Date[]>([]);
   readonly dateLabels = input<Record<string, string>>({});
@@ -244,15 +247,15 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
   readonly cellTemplate = input<TemplateRef<FrCalendarCellContext> | null>(null);
   readonly previousMonthTemplate = input<TemplateRef<unknown> | null>(null);
   readonly nextMonthTemplate = input<TemplateRef<unknown> | null>(null);
-  readonly previousMonthLabel = input('Previous month');
-  readonly nextMonthLabel = input('Next month');
+  readonly previousMonthLabel = input(inject(FRAME_UI_CONFIG).labels.previousMonth);
+  readonly nextMonthLabel = input(inject(FRAME_UI_CONFIG).labels.nextMonth);
   readonly headerTemplate = input<TemplateRef<unknown> | null>(null);
   readonly footerTemplate = input<TemplateRef<unknown> | null>(null);
   readonly month = input<Date | null | undefined>(undefined);
   readonly presets = input<FrDatePickerPreset[]>([]);
   readonly formatter = input<FrDatePickerFormatter>(defaultFormatter);
   readonly parser = input<FrDatePickerParser>(defaultParser);
-  readonly timeLabel = input('Time');
+  readonly timeLabel = input(inject(FRAME_UI_CONFIG).labels.time);
   /** Id for the inner button or input, so a `<label for>` can point at it. */
   readonly inputId = input<string | null>(null);
   readonly ariaLabel = input<string | null>(null, { alias: 'aria-label' });
@@ -267,6 +270,7 @@ export class FrDatePicker extends FrControlValueAccessor<FrDatePickerValue> {
   private readonly overlay = viewChild(CdkConnectedOverlay);
   private readonly trigger = viewChild<ElementRef<HTMLElement>>('trigger');
   private focusCalendarOnAttach = false;
+  protected readonly presetsLabel = inject(FRAME_UI_CONFIG).labels.datePresets;
   readonly positions = POSITIONS;
   readonly isOpen = signal(false);
   readonly overlaySide = signal<'bottom' | 'top'>('bottom');

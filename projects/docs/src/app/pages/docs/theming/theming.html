@@ -119,6 +119,18 @@
       <docs-code-block [code]="globalAppearanceCode" language="ts" title="App config" rounded />
     </section>
 
+    <section id="language">
+      <h2>Language</h2>
+      <p>
+        Calendars, date pickers, and charts format dates and numbers for the
+        <code>LOCALE_ID</code> of your app, and weeks start on the day that is usual there.
+        Components also bring a few texts of their own, mostly for screen readers. Translate the
+        ones you need in <code>provideFrameUI</code>; the rest stays English.
+      </p>
+
+      <docs-code-block [code]="languageCode" language="ts" title="App config" rounded />
+    </section>
+
     <section id="tailwind-css">
       <h2>Tailwind CSS</h2>
       <p>

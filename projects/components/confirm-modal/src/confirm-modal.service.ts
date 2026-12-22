@@ -10,6 +10,7 @@ import {
   FrModalPanel,
   FrModalTitle,
 } from '@frame-ui-ng/components/modal';
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
 
 import { FrConfirmModalData, FrConfirmModalResult } from './confirm-modal';
 
@@ -66,13 +67,14 @@ export type FrConfirmModalConfig = Omit<
 @Injectable({ providedIn: 'root' })
 export class FrConfirmModalService {
   private readonly modal = inject(FrModalService);
+  private readonly labels = inject(FRAME_UI_CONFIG).labels;
 
   open(config: FrConfirmModalConfig = {}): FrModalRef<unknown, FrConfirmModalResult> {
     const {
-      cancelLabel = 'Cancel',
-      confirmLabel = 'Confirm',
+      cancelLabel = this.labels.cancel,
+      confirmLabel = this.labels.confirm,
       description,
-      title = 'Are you sure?',
+      title = this.labels.confirmTitle,
       ...modalConfig
     } = config;
 

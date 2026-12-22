@@ -10,6 +10,7 @@ import {
   input,
 } from '@angular/core';
 import { FrSpinner } from '@frame-ui-ng/components/spinner';
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
 
 import { FrToastService } from './toast.service';
 import { FR_TOAST_POSITIONS, FrToastPosition, FrToastRecord } from './toast.types';
@@ -91,7 +92,7 @@ import { FR_TOAST_POSITIONS, FrToastPosition, FrToastRecord } from './toast.type
                 <button
                   class="frame-toast__close"
                   type="button"
-                  aria-label="Dismiss notification"
+                  [attr.aria-label]="dismissLabel"
                   (click)="dismiss(toast.id)"
                   data-token-target="toast-close"
                 >
@@ -114,10 +115,11 @@ export class FrToastViewport {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   readonly strategy = input<'fixed' | 'inline'>('fixed');
-  readonly label = input('Notifications');
+  readonly label = input(inject(FRAME_UI_CONFIG).labels.notifications);
   readonly politeness = input<'polite' | 'assertive' | 'off'>('polite');
   readonly closeIcon = input<TemplateRef<unknown> | null>(null);
 
+  protected readonly dismissLabel = inject(FRAME_UI_CONFIG).labels.dismissNotification;
   protected readonly positions = FR_TOAST_POSITIONS;
   protected readonly groupedToasts = computed(() => {
     const groups = new Map<FrToastPosition, FrToastRecord[]>();

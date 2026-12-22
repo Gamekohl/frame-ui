@@ -14,6 +14,7 @@ import {
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { blockUnavailableLink, clampNumber } from '@frame-ui-ng/components/utils';
+import { FRAME_UI_CONFIG } from '@frame-ui-ng/components/theme';
 
 export const FR_SIDEBAR_SIDES = ['left', 'right'] as const;
 export const FR_SIDEBAR_VARIANTS = ['sidebar', 'floating', 'inset'] as const;
@@ -218,7 +219,7 @@ export class FrSidebar {
 })
 export class FrSidebarTrigger {
   readonly provider = inject(FR_SIDEBAR_PROVIDER, { optional: true });
-  readonly ariaLabel = input('Toggle sidebar', { alias: 'aria-label' });
+  readonly ariaLabel = input(inject(FRAME_UI_CONFIG).labels.toggleSidebar, { alias: 'aria-label' });
   protected readonly expanded = computed(() =>
     this.provider ? (this.provider.isMobile() ? this.provider.openMobile() : this.provider.open()) : true,
   );

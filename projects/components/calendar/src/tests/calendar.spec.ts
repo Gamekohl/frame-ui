@@ -1,6 +1,8 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+
+import { provideFrameUI } from '@frame-ui-ng/components/theme';
 
 import { FrCalendar, FrCalendarDateRange } from '../calendar';
 
@@ -310,5 +312,33 @@ describe('FrCalendar', () => {
     expect(fixture.nativeElement.querySelector('[data-testid="next-icon"]')?.textContent).toBe(
       'Forward',
     );
+  });
+
+  it('follows the locale of the app and its translated labels', () => {
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: LOCALE_ID, useValue: 'de-DE' },
+        provideFrameUI({ labels: { previousMonth: 'Voriger Monat', month: 'Monat' } }),
+      ],
+    });
+    const fixture = TestBed.createComponent(FrCalendar);
+    fixture.componentRef.setInput('captionLayout', 'dropdown');
+    fixture.componentRef.setInput('month', new Date(2026, 4, 1));
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('.frame-calendar__weekday')?.textContent).toBe('Mo');
+    expect(element.querySelector('.frame-calendar__month-caption')?.textContent).toBe('Mai 2026');
+    expect(
+      [...element.querySelectorAll('.frame-calendar__header [aria-label]')].map((item) => item.getAttribute('aria-label')),
+    ).toEqual(['Voriger Monat', 'Monat', 'Year', 'Next month']);
+
+    fixture.componentRef.setInput('locale', 'en-US');
+    fixture.detectChanges();
+    expect(element.querySelector('.frame-calendar__weekday')?.textContent).toBe('Sun');
+
+    fixture.componentRef.setInput('firstDayOfWeek', 6);
+    fixture.detectChanges();
+    expect(element.querySelector('.frame-calendar__weekday')?.textContent).toBe('Sat');
   });
 });
