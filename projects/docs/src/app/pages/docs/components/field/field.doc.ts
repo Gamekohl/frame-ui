@@ -128,17 +128,24 @@ export const FIELD_DOC: ComponentDoc = {
   usage: [
     {
       language: 'ts',
-      code: importsCode,
+      code: `import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+${importsCode}
+
+workspaceName = new FormControl('', Validators.required);`,
     },
     {
       language: 'html',
       code: `<div frField>
-  <label frFieldLabel for="workspace-name">Workspace name</label>
+  <label frFieldLabel>Workspace name</label>
 
   <div frFieldContent>
-    <input frInput id="workspace-name" />
+    <input frInput [formControl]="workspaceName" />
     <p frFieldDescription>Visible in share links and the global workspace switcher.</p>
   </div>
+
+  @if (workspaceName.touched && workspaceName.invalid) {
+    <p frFieldError>Enter a name.</p>
+  }
 </div>`,
     },
   ],

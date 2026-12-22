@@ -44,6 +44,18 @@ export function describeComponent(cwd: string, name: string): string {
     lines.push(...primitive.outputs.map((output) => `  (${output.name})${typeOf(output)}`));
   }
 
+  if (entry.types.length > 0) {
+    lines.push('', ...entry.types);
+  }
+
+  if (entry.example) {
+    lines.push(`\nExample\n\n${entry.example}`);
+
+    if (entry.example.includes('<ng-icon')) {
+      lines.push('\n<ng-icon> comes from @ng-icons/core. Any other icon works in its place.');
+    }
+  }
+
   const isChart = entry.importPath.endsWith('/charts');
   lines.push(`\nhttps://frame-ui.com/${isChart ? 'charts' : `docs/components/${entry.slug}`}`);
 

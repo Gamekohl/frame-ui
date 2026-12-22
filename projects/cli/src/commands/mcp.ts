@@ -28,7 +28,7 @@ const TOOLS: Record<string, Tool> = {
   },
   get_component: {
     description:
-      'Shows how to use a FrameUI component: import, selectors, inputs, and outputs from the installed version. Call it before you write a template with the component.',
+      'Shows how to use a FrameUI component: import, selectors, inputs, and outputs from the installed version, and an example. Call it before you write a template with the component.',
     argument: {
       name: 'name',
       description: 'Component or directive, e.g. date-picker or FrButton.',
@@ -51,7 +51,7 @@ const TOOLS: Record<string, Tool> = {
         );
       }
 
-      return block.code;
+      return `The layout uses Tailwind CSS 4. If the project does not have it, write that part as CSS.\n\n${block.code}`;
     },
   },
 };

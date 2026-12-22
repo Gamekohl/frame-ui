@@ -20,10 +20,13 @@ export const appConfig: ApplicationConfig = {
 };
 `;
 const TYPES = `import * as i0 from "@angular/core";
+import { FrTone } from "@frame-ui-ng/components/theme";
+type Unused = string;
 /** Button control. */
 export declare class FrButton {
   readonly size: import("@angular/core").InputSignal<"sm" | "md">;
-  static ɵdir: i0.ɵɵDirectiveDeclaration<FrButton, "button[frButton], a[frButton]", ["frButton"], { "size": { "alias": "size"; "required": false; "isSignal": true; }; }, { "pressed": "pressed"; }, never, never, true, never>;
+  readonly tone: import("@angular/core").InputSignal<FrTone>;
+  static ɵdir: i0.ɵɵDirectiveDeclaration<FrButton, "button[frButton], a[frButton]", ["frButton"], { "size": { "alias": "size"; "required": false; "isSignal": true; }; "tone": { "alias": "tone"; "required": false; "isSignal": true; }; }, { "pressed": "pressed"; }, never, never, true, never>;
 }
 export declare class FrButtonModule {
   static ɵmod: i0.ɵɵNgModuleDeclaration<FrButtonModule, never, [typeof FrButton], [typeof FrButton]>;
@@ -48,6 +51,8 @@ function workspace({ files = {}, angular = '^22.0.0', installed = true, styles =
       ? {
           [`${library}/package.json`]: '{ "name": "@frame-ui-ng/components", "version": "2.0.0" }',
           [`${library}/types/frame-ui-ng-components-button.d.ts`]: TYPES,
+          [`${library}/types/frame-ui-ng-components-theme.d.ts`]: 'export type FrTone = "calm" | "loud";',
+          [`${library}/examples.json`]: '{ "button": "<button frButton>Save</button>" }',
           [`${library}/types/frame-ui-ng-components-modal.d.ts`]: 'declare class A {}\nexport { A as FrModalService };',
           [`${library}/styles.css`]: ['theme', 'button', 'spinner', 'modal', 'table', 'corner-handles']
             .map((name) => `@import './styles/${name}.css';`)
@@ -191,6 +196,9 @@ test('info reads the installed types', () => {
   assert.match(output, /import \{ FrButtonModule \} from '@frame-ui-ng\/components\/button';/);
   assert.match(output, /\[size\] {2}"sm" \| "md"/);
   assert.match(output, /\(pressed\)/);
+  assert.match(output, /\ntype FrTone = "calm" \| "loud";\n/);
+  assert.doesNotMatch(output, /Unused/);
+  assert.match(output, /Example\n\n<button frButton>/);
   assert.match(workspace().run('info', 'buttons').output, /Did you mean button\?/);
 });
 
@@ -217,7 +225,7 @@ test('mcp answers one JSON message per line', () => {
   assert.ok(answers[1].result.tools.every(({ inputSchema }) => inputSchema.type === 'object'));
   assert.match(answers[2].result.content[0].text, /import \{ FrButtonModule \}/);
   assert.equal(answers[3].result.isError, true);
-  assert.match(answers[4].result.content[0].text, /export class Login/);
+  assert.match(answers[4].result.content[0].text, /Tailwind CSS 4[^]*export class Login/);
   assert.equal(answers[5].error.code, -32602);
   assert.equal(answers[6].error.code, -32601);
   assert.equal(answers[7].error.code, -32700);

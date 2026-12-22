@@ -133,7 +133,7 @@
     {
       "title": "AI tools know FrameUI",
       "kind": "Added",
-      "description": "The CLI has an MCP server that gives tools such as Claude Code, Cursor, and VS Code the real component APIs and blocks.",
+      "description": "The CLI has an MCP server that gives tools such as Claude Code, Cursor, and VS Code the real component APIs, examples, and blocks.",
       "code": [
         {
           "title": "Claude Code",

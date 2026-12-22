@@ -26,6 +26,10 @@ export interface Entry {
   importPath: string;
   module?: string;
   primitives: Primitive[];
+  /** Declarations of the types that inputs and outputs mention, e.g. `type FrChartCurve = …`. */
+  types: string[];
+  /** From the docs. Missing in packages that were published without examples. */
+  example?: string;
 }
 
 /** Reads the API from the installed type definitions, so it always matches the version in use. */
@@ -44,28 +48,43 @@ export function readCatalog(cwd: string): Entry[] {
     const { name } = readJson<{ name: string }>(path.join(folder, 'package.json'));
     const prefix = name.slice(1).replace('/', '-');
     const types = path.join(folder, 'types');
+    const examplesFile = path.join(folder, 'examples.json');
+    const examples = fs.existsSync(examplesFile) ? readJson<Record<string, string>>(examplesFile) : {};
+    // Shared by all files, since a component may use the types of another one.
+    const declared = new Map<string, string>();
 
     return fs
       .readdirSync(types)
       .filter((file) => file.startsWith(prefix) && file.endsWith('.d.ts'))
       .map((file) => {
         const entry = file.slice(prefix.length, -'.d.ts'.length).replace(/^-/, '');
+        const slug = entry || name.split('/')[1];
         return {
-          slug: entry || name.split('/')[1],
+          slug,
           importPath: entry ? `${name}/${entry}` : name,
-          ...readTypes(fs.readFileSync(path.join(types, file), 'utf8')),
+          example: examples[slug],
+          ...readTypes(fs.readFileSync(path.join(types, file), 'utf8'), declared),
         };
       })
-      .filter((entry) => entry.primitives.length > 0);
+      .filter((entry) => entry.primitives.length > 0)
+      .map((entry) => ({ ...entry, types: usedTypes(entry.primitives, declared) }));
   });
 }
 
-export function readTypes(text: string): Pick<Entry, 'module' | 'primitives'> {
+/** Adds the type declarations of the file to `declared`. */
+export function readTypes(
+  text: string,
+  declared: Map<string, string>,
+): Pick<Entry, 'module' | 'primitives'> {
   const source = ts.createSourceFile('types.d.ts', text, ts.ScriptTarget.Latest, true);
   const primitives: Primitive[] = [];
   let module: string | undefined;
 
   for (const node of source.statements) {
+    if (ts.isTypeAliasDeclaration(node) || ts.isInterfaceDeclaration(node)) {
+      declared.set(node.name.text, node.getText().replace(/^(export |declare )+/, ''));
+    }
+
     if (!ts.isClassDeclaration(node) || !node.name) {
       continue;
     }
@@ -103,6 +122,24 @@ export function readTypes(text: string): Pick<Entry, 'module' | 'primitives'> {
   }
 
   return { module, primitives };
+}
+
+function usedTypes(primitives: Primitive[], declared: Map<string, string>): string[] {
+  const used = new Set<string>();
+  const visit = (text: string) => {
+    for (const name of text.match(/\w+/g) ?? []) {
+      const declaration = declared.get(name);
+
+      if (declaration && !used.has(declaration)) {
+        used.add(declaration);
+        visit(declaration);
+      }
+    }
+  };
+
+  primitives.flatMap((item) => [...item.inputs, ...item.outputs]).forEach((member) => visit(member.type));
+
+  return [...used];
 }
 
 function readMembers(type: ts.TypeNode | undefined, owner: ts.ClassDeclaration): Member[] {

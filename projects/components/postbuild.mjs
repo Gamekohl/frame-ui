@@ -1,10 +1,10 @@
 // Runs after `ng build components` and `ng build charts`: writes one minified stylesheet per
-// component with a map of who needs which, and removes source maps.
+// component with a map of who needs which, adds the usage examples, and removes source maps.
 import { readdirSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { buildSync } from 'esbuild';
+import { build, buildSync } from 'esbuild';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const components = join(here, '../../dist/components');
@@ -85,4 +85,45 @@ for (const file of readdirSync(join(components, 'fesm2022'))) {
 }
 writeFileSync(join(components, 'styles/entries.json'), JSON.stringify(entries));
 
-console.log(`Wrote ${styles.size} stylesheets.`);
+// examples.json gives the CLI and its MCP server the examples from the docs. They ship with the
+// packages, so they always match the installed version. The docs of a component also import its
+// Angular preview, which cannot run here.
+const { outputFiles } = await build({
+  stdin: {
+    contents: `export { COMPONENT_DOCS } from './docs/component-docs';
+      export { chartExamples } from './charts/chart-examples.data';`,
+    resolveDir: join(here, '../docs/src/app/pages'),
+  },
+  bundle: true,
+  write: false,
+  format: 'esm',
+  plugins: [
+    {
+      name: 'skip-previews',
+      setup({ onResolve, onLoad }) {
+        onResolve({ filter: /\/previews\// }, ({ path }) => ({ path, namespace: 'preview' }));
+        onLoad({ filter: /.*/, namespace: 'preview' }, () => ({ contents: 'module.exports = {};' }));
+      },
+    },
+  ],
+});
+const { COMPONENT_DOCS, chartExamples } = await import(
+  `data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString('base64')}`
+);
+const text = (blocks) => blocks.map((block) => block.code.trim()).join('\n\n');
+const examples = {};
+for (const [slug, load] of Object.entries(COMPONENT_DOCS)) {
+  examples[slug] = text((await load()).usage);
+}
+writeFileSync(join(components, 'examples.json'), JSON.stringify(examples));
+writeFileSync(
+  join(charts, 'examples.json'),
+  JSON.stringify({
+    charts: chartExamples
+      .filter((example) => example.featured)
+      .map((example) => `${example.title}\n\n${text(example.code)}`)
+      .join('\n\n'),
+  }),
+);
+
+console.log(`Wrote ${styles.size} stylesheets and ${Object.keys(examples).length + 1} examples.`);

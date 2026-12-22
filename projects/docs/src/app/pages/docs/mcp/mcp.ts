@@ -37,7 +37,7 @@ export class McpPage {
     },
     {
       name: 'get_component',
-      description: 'Import, selectors, inputs, and outputs of one component.',
+      description: 'Import, selectors, inputs, outputs, and an example of one component.',
     },
     { name: 'list_blocks', description: 'The ready-made screens with a short description.' },
     { name: 'get_block', description: 'The full code of one screen.' },

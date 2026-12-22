@@ -138,6 +138,12 @@ FrSpinner  [frSpinner], frame-spinner
   [size]  "xs" | "sm" | "md" | "lg" | "xl"
   [stroke]  string | null
 
+Example
+
+import { FrSpinnerModule } from '@frame-ui-ng/components/spinner';
+
+<span frSpinner label="Loading project data"></span>
+
 https://frame-ui.com/docs/components/spinner`;
 
   protected readonly doctorCode = `npx frame doctor
