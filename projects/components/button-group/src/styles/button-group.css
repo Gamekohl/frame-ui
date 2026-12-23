@@ -53,3 +53,8 @@
   position: relative;
 }
 
+/* Keeps the focus ring above the next button. */
+.frame-button-group > :focus-visible {
+  z-index: 1;
+}
+

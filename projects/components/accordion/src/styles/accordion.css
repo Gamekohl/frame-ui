@@ -60,8 +60,8 @@ button[frameAccordionTrigger]:where(:not([data-disabled])):hover {
 }
 
 button[frameAccordionTrigger]:focus-visible {
-  outline: 1px solid var(--frame-frame-accent, var(--frame-ring));
-  outline-offset: -1px;
+  outline: 2px solid var(--frame-ring);
+  outline-offset: -2px;
 }
 
 button[frameAccordionTrigger]:where(:disabled, [data-disabled]) {

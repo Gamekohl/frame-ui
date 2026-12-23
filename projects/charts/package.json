@@ -1,6 +1,6 @@
 {
   "name": "@frame-ui-ng/charts",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Angular charts for FrameUI.",
   "license": "MIT",
   "repository": {
@@ -24,7 +24,7 @@
   "peerDependencies": {
     "@angular/common": ">=22.0.0 <23.0.0",
     "@angular/core": ">=22.0.0 <23.0.0",
-    "@frame-ui-ng/components": "2.0.0",
+    "@frame-ui-ng/components": "2.0.1",
     "rxjs": "^7.8.0"
   },
   "dependencies": {

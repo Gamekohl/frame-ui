@@ -15,6 +15,7 @@ import changelog100 from './entries/1.0.0.json';
 import changelog101 from './entries/1.0.1.json';
 import changelog110 from './entries/1.1.0.json';
 import changelog200 from './entries/2.0.0.json';
+import changelog201 from './entries/2.0.1.json';
 
 type ChangelogSection = {
   readonly title: string;
@@ -61,6 +62,7 @@ type ChangelogEntry = {
 })
 export class Changelog {
   protected readonly entries: readonly ChangelogEntry[] = [
+    changelog201 as ChangelogEntry,
     changelog200 as ChangelogEntry,
     changelog110 as ChangelogEntry,
     changelog101 as ChangelogEntry,

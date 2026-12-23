@@ -26,7 +26,7 @@ export class Theming {
   protected readonly brandCode = `:root {
   --frame-primary: oklch(0.5 0.2 255);
   --frame-primary-foreground: oklch(0.985 0 0);
-  --frame-ring: var(--frame-primary);
+  --frame-frame-accent: var(--frame-primary);
 }
 
 .dark {
@@ -79,6 +79,7 @@ export const appConfig: ApplicationConfig = {
       density: 'compact', // compact, default, comfortable
       shadow: 'flat', // flat, default, raised
       disableCornerHandles: true,
+      errorMarker: true,
     }),
   ],
 };`;
@@ -129,7 +130,7 @@ export const appConfig: ApplicationConfig = {
   --frame-foreground: var(--color-foreground);
   --frame-primary: var(--color-primary);
   --frame-primary-foreground: var(--color-primary-foreground);
-  --frame-ring: var(--color-primary);
+  --frame-frame-accent: var(--color-primary);
 }`;
 
   protected readonly bootstrapCode = `:root {
@@ -144,7 +145,7 @@ export const appConfig: ApplicationConfig = {
   --frame-border: var(--bs-border-color);
   --frame-primary: var(--bs-primary);
   --frame-primary-foreground: var(--bs-white);
-  --frame-ring: var(--bs-primary);
+  --frame-frame-accent: var(--bs-primary);
 }`;
 
   protected readonly bootstrapThemeCode = `protected toggle(): void {
@@ -154,7 +155,6 @@ export const appConfig: ApplicationConfig = {
   protected readonly scopedOverrideCode = `.marketing-hero {
   --frame-primary: oklch(0.45 0.15 150);
   --frame-primary-foreground: oklch(0.985 0 0);
-  --frame-ring: var(--frame-primary);
   --frame-frame-accent: var(--frame-primary);
   --frame-radius-lg: 1rem;
 }`;

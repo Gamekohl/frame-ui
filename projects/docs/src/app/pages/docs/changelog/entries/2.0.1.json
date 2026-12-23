@@ -1,0 +1,52 @@
+{
+  "version": "2.0.1",
+  "label": "Errors and focus",
+  "highlights": [
+    {
+      "title": "New error states",
+      "kind": "Changed",
+      "description": "Errors, focus, and selected controls no longer share one look. Invalid inputs get a red border with a thick start edge. Invalid checkboxes, radios, switches, and sliders are hollow with a red outline. Labels keep their color, and all error messages have the same size."
+    },
+    {
+      "title": "Neutral focus ring",
+      "kind": "Changed",
+      "description": "The focus ring is 2px wide and uses the text color instead of red. --frame-frame-accent no longer follows --frame-ring. If you set the ring to your brand color, set the accent as well.",
+      "code": [
+        {
+          "title": "styles.css",
+          "language": "css",
+          "code": ":root {\n  --frame-primary: oklch(0.5 0.2 255);\n  --frame-frame-accent: var(--frame-primary);\n}"
+        }
+      ]
+    },
+    {
+      "title": "Optional error marker",
+      "kind": "Added",
+      "description": "errorMarker puts a \"!\" in front of error messages and into invalid steps. It is off by default.",
+      "code": [
+        {
+          "title": "app.config.ts",
+          "language": "ts",
+          "code": "provideFrameUI({ errorMarker: true });"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "Changed",
+      "items": [
+        "An invalid step shows its number and says \"Needs attention\" below its title. The \"!\" needs errorMarker.",
+        "An open combobox or date picker has a neutral border instead of a red one."
+      ]
+    },
+    {
+      "title": "Fixed",
+      "items": [
+        "Field errors are no longer smaller than the hint text.",
+        "Buttons in a group no longer cover the focus ring of the button before them.",
+        "Resizable handles and date picker presets show a visible keyboard focus."
+      ]
+    }
+  ]
+}

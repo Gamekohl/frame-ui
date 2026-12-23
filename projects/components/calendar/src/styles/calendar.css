@@ -63,14 +63,20 @@
 }
 
 .frame-calendar__select:focus-visible {
-  outline: 1px solid var(--frame-ring);
+  outline: 2px solid var(--frame-ring);
   outline-offset: 2px;
 }
 
 .frame-calendar__nav-button:focus-visible,
 .frame-calendar__day:focus-visible {
-  outline: none;
-  border-color: var(--frame-frame-accent, var(--frame-ring));
+  outline: 2px solid var(--frame-ring);
+  outline-offset: 2px;
+}
+
+/* Days sit close together, so the gap is painted. */
+.frame-calendar__cell .frame-calendar__day:focus-visible {
+  z-index: 2;
+  box-shadow: 0 0 0 2px var(--frame-calendar-bg, var(--frame-surface));
 }
 
 .frame-calendar__nav-button {

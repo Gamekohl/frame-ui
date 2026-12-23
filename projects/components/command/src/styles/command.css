@@ -30,8 +30,8 @@
 }
 
 .frame-command__input:focus-visible {
-  border-color: var(--frame-frame-accent, var(--frame-ring));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--frame-frame-accent, var(--frame-ring)) 22%, transparent);
+  outline: 2px solid var(--frame-ring);
+  outline-offset: 2px;
 }
 
 .frame-command__input::placeholder {

@@ -43,8 +43,8 @@ nav.frame-breadcrumb {
 }
 
 .frame-breadcrumb__link:focus-visible {
-  outline: none;
-  border-color: var(--frame-frame-accent, var(--frame-ring));
+  outline: 2px solid var(--frame-ring);
+  outline-offset: 2px;
 }
 
 .frame-breadcrumb__page {

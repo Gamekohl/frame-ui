@@ -68,8 +68,11 @@
 }
 
 .frame-tabs__trigger:focus-visible {
-  outline: 1px solid var(--frame-ring);
+  z-index: 1;
+  outline: 2px solid var(--frame-ring);
   outline-offset: 2px;
+  /* Tabs touch, so the gap is painted. */
+  box-shadow: 0 0 0 2px var(--frame-background);
 }
 
 .frame-tabs__trigger[data-disabled] {

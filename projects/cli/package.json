@@ -1,6 +1,6 @@
 {
   "name": "@frame-ui-ng/cli",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Set up FrameUI in Angular apps, add ready-made blocks, and generate forms, tables, and modals.",
   "license": "MIT",
   "type": "module",

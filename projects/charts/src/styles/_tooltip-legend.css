@@ -67,7 +67,7 @@
 }
 
 .frame-chart__legend-button:focus-visible {
-  outline: 1px solid var(--frame-ring);
+  outline: 2px solid var(--frame-ring);
   outline-offset: 2px;
 }
 

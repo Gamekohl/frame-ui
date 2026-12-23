@@ -1,5 +1,11 @@
 import { DOCUMENT, isPlatformBrowser, ViewportScroller } from '@angular/common';
-import { Component, inject, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  PLATFORM_ID,
+} from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { DocsHeaderComponent } from './shared/docs-header/docs-header.component';
 import { SeoService } from './shared/seo/seo.service';
@@ -20,7 +26,13 @@ export class App {
   constructor() {
     this.seo.init();
     // Links to a section stop below the sticky header.
-    inject(ViewportScroller).setOffset([0, 96]);
+    const scroller = inject(ViewportScroller);
+    scroller.setOffset([0, 96]);
+    // The router does not scroll to the section while it hydrates, and a reload would stay at the top.
+    afterNextRender(() => {
+      const section = location.hash.slice(1);
+      if (section) scroller.scrollToAnchor(section, { behavior: 'instant' });
+    });
 
     if (!isPlatformBrowser(this.platform)) return;
 

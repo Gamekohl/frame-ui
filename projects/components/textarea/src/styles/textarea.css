@@ -35,15 +35,15 @@
 }
 
 .frame-textarea:focus-visible {
-  border-color: color-mix(in srgb, var(--frame-ring) 70%, var(--frame-border));
-  outline: 1px solid var(--frame-ring);
-  outline-offset: 2px
+  outline: 2px solid var(--frame-ring);
+  outline-offset: 2px;
 }
 
 .frame-textarea[aria-invalid='true'],
 .frame-textarea.ng-invalid.ng-touched,
 .frame-textarea.ng-invalid.ng-dirty {
-  border-color: color-mix(in srgb, var(--frame-destructive) 65%, var(--frame-border));
+  border-color: var(--frame-destructive);
+  box-shadow: inset var(--frame-invalid-edge) 0 0 var(--frame-destructive);
 }
 
 .frame-textarea:disabled {

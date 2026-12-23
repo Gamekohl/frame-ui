@@ -14,16 +14,29 @@
 }
 
 .frame-input-group:where(:focus-within) {
-  border-color: color-mix(in srgb, var(--frame-ring) 70%, var(--frame-border));
-  box-shadow: none;
-  outline: 1px solid var(--frame-ring);
+  outline: 2px solid var(--frame-ring);
   outline-offset: 2px;
 }
 
 .frame-input-group:has(
     .frame-input-group__input:is([aria-invalid='true'], .ng-invalid.ng-touched, .ng-invalid.ng-dirty)
   ) {
-  border-color: color-mix(in srgb, var(--frame-destructive) 65%, var(--frame-border));
+  position: relative;
+  border-color: var(--frame-destructive);
+}
+
+/* Drawn on top, because addons would cover an inset shadow. */
+.frame-input-group:has(
+    .frame-input-group__input:is([aria-invalid='true'], .ng-invalid.ng-touched, .ng-invalid.ng-dirty)
+  )::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 1;
+  inline-size: 3px;
+  background: var(--frame-destructive);
+  pointer-events: none;
 }
 
 .frame-input-group:has(.frame-input-group__input:disabled) {
@@ -45,6 +58,10 @@
   box-shadow: none;
   padding-inline: var(--frame-input-padding-x, var(--frame-density-control-padding-x-md));
   outline: none;
+}
+
+.frame-input-group .frame-input-group__input:is([aria-invalid='true'], .ng-invalid) {
+  box-shadow: none;
 }
 
 .frame-input-group__input:is(:disabled, :read-only) {

@@ -151,7 +151,7 @@ th.frame-table__head,
 
 .frame-table__sort:focus-visible,
 .frame-table__resize:focus-visible {
-  outline: 1px solid var(--frame-ring);
+  outline: 2px solid var(--frame-ring);
   outline-offset: 2px;
 }
 

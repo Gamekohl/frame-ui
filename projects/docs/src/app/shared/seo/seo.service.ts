@@ -28,8 +28,8 @@ export class SeoService {
     }
 
     this.initialized = true;
-    this.updateFromUrl(this.router.url);
 
+    // Before the first navigation ends, router.url is "/" and every page would claim to be the home page.
     this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe((event) => this.updateFromUrl(event.urlAfterRedirects));

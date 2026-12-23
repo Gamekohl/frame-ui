@@ -69,6 +69,9 @@ export class DocsTocComponent {
 
   private observer: IntersectionObserver | null = null;
 
+  /** A clicked link, or the section in the URL, stays active while the page scrolls to it, until the user moves on. */
+  private pinned = false;
+
   constructor() {
     effect((onCleanup) => {
       if (!isPlatformBrowser(this.platformId)) {
@@ -95,10 +98,26 @@ export class DocsTocComponent {
     this.destroyRef.onDestroy(() => {
       this.observer?.disconnect();
     });
+
+    if (isPlatformBrowser(this.platformId)) {
+      const listeners = new AbortController();
+
+      // Not `scrollend`: a section near the page end never reaches the top, so it would lose the marker.
+      for (const type of ['wheel', 'pointerdown', 'keydown', 'popstate']) {
+        window.addEventListener(type, () => (this.pinned = false), {
+          capture: true,
+          passive: true,
+          signal: listeners.signal,
+        });
+      }
+
+      this.destroyRef.onDestroy(() => listeners.abort());
+    }
   }
 
   setActive(id: string): void {
     this.activeId.set(id);
+    this.pinned = true;
   }
 
   private observeHeadings(ids: string[]): void {
@@ -112,10 +131,20 @@ export class DocsTocComponent {
       return;
     }
 
-    this.activeId.set(elements[0].id);
+    const linked = elements.find(({ id }) => this.document.location.hash === `#${id}`);
+
+    if (linked) {
+      this.setActive(linked.id);
+    } else {
+      this.activeId.set(elements[0].id);
+    }
 
     this.observer = new IntersectionObserver(
       (entries) => {
+        if (this.pinned) {
+          return;
+        }
+
         const visibleEntries = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);

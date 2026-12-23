@@ -29,10 +29,10 @@
   /* Structure and focus */
   --frame-border: oklch(0.87 0.006 247);
   --frame-border-strong: oklch(0.68 0.012 247);
-  --frame-ring: #d71920;
+  --frame-ring: var(--frame-foreground);
   --frame-frame-line: color-mix(in srgb, var(--frame-border-strong) 48%, transparent);
   --frame-frame-line-muted: color-mix(in srgb, var(--frame-border) 54%, transparent);
-  --frame-frame-accent: var(--frame-ring);
+  --frame-frame-accent: var(--frame-primary);
   --frame-frame-tick-size: 1rem;
   --frame-frame-tick-width: 4px;
 
@@ -96,10 +96,10 @@
   /* Structure and focus */
   --frame-border: oklch(1 0 0 / 0.08);
   --frame-border-strong: oklch(1 0 0 / 0.24);
-  --frame-ring: #ff4a4f;
+  --frame-ring: var(--frame-foreground);
   --frame-frame-line: color-mix(in srgb, var(--frame-border-strong) 54%, transparent);
   --frame-frame-line-muted: color-mix(in srgb, var(--frame-border) 62%, transparent);
-  --frame-frame-accent: var(--frame-ring);
+  --frame-frame-accent: #ff4a4f;
 
   /* Elevation */
   --frame-shadow-sm: none;
@@ -170,4 +170,52 @@
   --frame-density-panel-padding-sm: 0.375rem;
   --frame-density-panel-padding-md: 1.25rem;
   --frame-density-panel-padding-lg: 1.75rem;
+}
+
+/* The thick start edge of invalid controls. Inset shadows do not follow the text direction. */
+:where(:root, [dir='ltr']) {
+  --frame-invalid-edge: 3px;
+}
+
+:where([dir='rtl']) {
+  --frame-invalid-edge: -3px;
+}
+
+/* provideFrameUI({ errorMarker: true }) */
+:root[data-frame-error-marker]
+  :is(
+    .frame-field-error,
+    .frame-input-error,
+    .frame-select__error,
+    .frame-combobox__error,
+    .frame-switch-error
+  ):not(:empty) {
+  position: relative;
+  padding-inline-start: 1.5rem;
+}
+
+:root[data-frame-error-marker]
+  :is(
+    .frame-field-error,
+    .frame-input-error,
+    .frame-select__error,
+    .frame-combobox__error,
+    .frame-switch-error
+  ):not(:empty)::before {
+  content: '!';
+  /* The empty text keeps screen readers from reading the mark. */
+  content: '!' / '';
+  position: absolute;
+  inset-block-start: 0.09375rem;
+  inset-inline-start: 0;
+  display: grid;
+  place-content: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: var(--frame-radius-sm);
+  background: var(--frame-field-error-color, var(--frame-destructive));
+  color: var(--frame-destructive-foreground);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
 }

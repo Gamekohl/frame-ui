@@ -32,6 +32,7 @@ describe('FrameUI', () => {
     expect(config.defaultTheme).toBe('dark');
     expect(config.density).toBeNull();
     expect(config.disableCornerHandles).toBe(false);
+    expect(config.errorMarker).toBe(false);
   });
 
   it('creates a density config', () => {
@@ -154,6 +155,15 @@ describe('FrameUI', () => {
     expect(document.documentElement.hasAttribute('data-frame-corner-handles')).toBe(
       false,
     );
+  });
+
+  it.each([
+    [undefined, false],
+    [true, true],
+  ])('marks errors only on request (%s)', (errorMarker, marked) => {
+    themeService({ errorMarker });
+
+    expect(root.hasAttribute('data-frame-error-marker')).toBe(marked);
   });
 
   it('can apply density globally', () => {

@@ -24,8 +24,11 @@ export class DocsComponent {
     { label: 'Theming', path: '/docs/theming' },
     { label: 'Theme tokens', path: '/docs/theme-tokens' },
     { label: 'Corner handles', path: '/docs/utilities/corner-handles' },
+    { label: 'MCP', path: '/docs/mcp' },
+  ];
+
+  protected readonly end = [
     { label: 'Roadmap', path: '/docs/roadmap' },
     { label: 'Changelog', path: '/docs/changelog' },
-    { label: 'MCP', path: '/docs/mcp' },
   ];
 }

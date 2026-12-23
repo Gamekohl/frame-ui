@@ -165,7 +165,7 @@ export const STEPPER_DOC: ComponentDoc = {
     {
       id: 'invalid',
       title: 'Step that needs attention',
-      description: 'Mark a step whose form has errors. Screen readers hear it too.',
+      description: 'Mark a step whose form has errors. It turns red and says so below its title.',
       preview: {
         component: DocsStepperPreviewComponent,
         inputs: { config: { mode: 'invalid' } },

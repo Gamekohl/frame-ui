@@ -34,8 +34,8 @@
 }
 
 .frame-tree__node:focus-visible {
-  outline: 1px solid var(--frame-ring);
-  outline-offset: -1px;
+  outline: 2px solid var(--frame-ring);
+  outline-offset: -2px;
 }
 
 .frame-tree__node[aria-disabled='true'] {

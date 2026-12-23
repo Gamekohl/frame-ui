@@ -136,12 +136,17 @@
 }
 
 .frame-slider__native:focus-visible + .frame-slider__thumb {
-  outline: 1px solid var(--frame-ring);
+  outline: 2px solid var(--frame-ring);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--frame-background);
 }
 
 .frame-slider:where([data-invalid]) {
-  --frame-slider-range-bg: var(--frame-destructive);
-  --frame-slider-thumb-bg: var(--frame-destructive);
+  --frame-slider-range-bg: var(--frame-surface);
+  --frame-slider-thumb-bg: var(--frame-surface);
   --frame-slider-thumb-border: var(--frame-destructive);
+}
+
+.frame-slider[data-invalid] .frame-slider__range {
+  box-shadow: inset 0 0 0 2px var(--frame-destructive);
 }

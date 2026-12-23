@@ -14,6 +14,18 @@
       }
     </div>
     <div>
+      <h2>Other</h2>
+      @for (page of end; track page.path) {
+        <a
+          #entry
+          (isActiveChange)="$event && revealActive(entry)"
+          [routerLink]="page.path"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+        >{{ page.label }}</a>
+      }
+    </div>
+    <div>
       <h2><a class="p-0! text-foreground!" routerLink="/docs/components">Components</a></h2>
       @for (item of components(); track item.slug) {
         <a

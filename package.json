@@ -1,6 +1,6 @@
 {
   "name": "frame-ui",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "scripts": {
     "ng": "ng",
     "start": "ng serve docs",
@@ -17,7 +17,7 @@
     "publish:packages": "npm run build:packages && npm run build:cli && npm publish ./dist/components --access public && npm publish ./dist/charts --access public && npm publish ./projects/cli --access public"
   },
   "private": true,
-  "packageManager": "npm@12.0.2",
+  "packageManager": "npm@12.2.3",
   "dependencies": {
     "@angular/cdk": "^22.3.4",
     "@angular/common": "^22.3.4",
@@ -33,28 +33,28 @@
     "@ng-icons/core": "^36.2.1",
     "@ng-icons/tabler-icons": "^36.2.1",
     "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.0.0",
-    "express": "^5.2.1",
+    "@vercel/speed-insights": "^2.1.1",
+    "express": "^5.3.0",
     "rxjs": "~7.8.2",
-    "shiki": "^4.4.3",
-    "tslib": "^2.8.1"
+    "shiki": "^4.8.2",
+    "tslib": "^2.9.1"
   },
   "devDependencies": {
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.4",
-    "@tailwindcss/postcss": "^4.3.3",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/express": "^5.0.6",
-    "@types/node": "^26.2.0",
+    "@types/node": "^26.6.12",
     "angular-eslint": "^22.9.0",
     "axe-core": "^4.14.1",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
-    "jsdom": "^30.0.1",
+    "jsdom": "^31.3.0",
     "ng-packagr": "^22.3.0",
-    "postcss": "^8.5.26",
-    "prettier": "^3.9.6",
-    "tailwindcss": "^4.3.3",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.77.0",
     "vitest": "^4.1.10"

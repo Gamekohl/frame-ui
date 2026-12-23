@@ -7,9 +7,9 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.frame-ui.com" }],
-      "destination": "https://frame-ui.com/:path*",
+      "destination": "https://frame-ui.com/$1",
       "permanent": true
     },
     { "source": "/docs", "destination": "/docs/overview", "permanent": true },

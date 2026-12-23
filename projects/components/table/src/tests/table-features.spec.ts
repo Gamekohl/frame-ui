@@ -131,6 +131,8 @@ describe('Table sorting, selection, and column widths', () => {
       });
     const { fixture, host, query } = create();
     const handle = query('[frColumnResize]');
+    // Only a real pointer can be captured, not the one of a simulated event.
+    handle.setPointerCapture = () => undefined;
     const table = query<HTMLTableElement>('table');
     const drag = (type: string, clientX: number, target: EventTarget = window) =>
       target.dispatchEvent(new MouseEvent(type, { clientX, bubbles: true, cancelable: true }));

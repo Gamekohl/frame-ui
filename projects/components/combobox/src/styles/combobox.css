@@ -50,21 +50,21 @@
 .frame-combobox__input:focus-visible,
 .frame-combobox__trigger:focus-visible,
 .frame-combobox__chips:focus-within {
-  border-color: color-mix(in srgb, var(--frame-ring) 70%, var(--frame-border));
-  box-shadow: none;
+  outline: 2px solid var(--frame-ring);
+  outline-offset: 2px;
 }
 
 .frame-combobox__input[aria-expanded='true'],
 .frame-combobox__trigger[aria-expanded='true'] {
-  border-color: var(--frame-frame-accent, color-mix(in srgb, var(--frame-ring) 70%, var(--frame-border)));
+  border-color: var(--frame-foreground);
   background: color-mix(in srgb, var(--frame-combobox-bg, var(--frame-surface)) 68%, var(--frame-muted));
 }
 
 .frame-combobox__input[aria-invalid='true'],
 .frame-combobox__chips[data-invalid],
 .frame-combobox[data-invalid] .frame-combobox__trigger {
-  border-color: color-mix(in srgb, var(--frame-destructive) 65%, var(--frame-border));
-  box-shadow: none;
+  border-color: var(--frame-destructive);
+  box-shadow: inset var(--frame-invalid-edge) 0 0 var(--frame-destructive);
 }
 
 .frame-combobox__trigger {
@@ -312,6 +312,7 @@
 .frame-combobox__error {
   color: var(--frame-destructive);
   font-size: 0.8125rem;
+  font-weight: 500;
   line-height: 1.45;
   margin: 0;
 }

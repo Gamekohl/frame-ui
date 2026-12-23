@@ -58,7 +58,7 @@
 }
 
 .frame-radio-group__item:focus-visible {
-  outline: 1px solid var(--frame-ring);
+  outline: 2px solid var(--frame-ring);
   outline-offset: 2px;
 }
 
@@ -86,7 +86,8 @@
 .frame-radio-group__item[aria-invalid='true'],
 .frame-radio-group__item.ng-invalid.ng-touched,
 .frame-radio-group__item.ng-invalid.ng-dirty {
-  border-color: var(--frame-destructive);
+  border: 2px solid var(--frame-destructive);
+  color: var(--frame-destructive);
 }
 
 .frame-radio-group__card {
@@ -116,6 +117,13 @@
 
 .frame-radio-group__card:has(.frame-radio-group__item:checked) {
   border-color: var(--frame-radio-group-checked-color, var(--frame-primary));
+}
+
+.frame-radio-group__card:has(
+  .frame-radio-group__item:is([aria-invalid='true'], .ng-invalid.ng-touched, .ng-invalid.ng-dirty)
+) {
+  border-color: var(--frame-destructive);
+  box-shadow: inset var(--frame-invalid-edge) 0 0 var(--frame-destructive);
 }
 
 .frame-radio-group__card:has(.frame-radio-group__item:disabled) {
