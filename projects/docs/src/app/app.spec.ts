@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -30,5 +31,17 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('app-docs-header')).not.toBeNull();
     expect(document.documentElement.classList.contains('dark')).toBe(true);
+  });
+
+  it('should scroll to the section in the URL on load', async () => {
+    const scrollToAnchor = vi
+      .spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor')
+      .mockImplementation(() => undefined);
+    history.replaceState(null, '', '#usage');
+
+    await TestBed.createComponent(App).whenStable();
+    history.replaceState(null, '', location.pathname);
+
+    expect(scrollToAnchor).toHaveBeenCalledWith('usage', { behavior: 'instant' });
   });
 });

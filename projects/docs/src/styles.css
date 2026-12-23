@@ -194,6 +194,11 @@ html.dark[data-docs-palette='plasma'] {
   --frame-destructive: oklch(0.7 0.2 25);
 }
 
+/* The browser's own jump to a section stops where the router's does, see app.ts. */
+html {
+  scroll-padding-block-start: 96px;
+}
+
 /* Smooth for links within a page. A page change starts at the top at once. */
 @media (prefers-reduced-motion: no-preference) {
   html:not(:active-view-transition) {
