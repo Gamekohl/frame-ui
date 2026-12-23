@@ -62,8 +62,9 @@ nav.frame-pagination {
 }
 
 .frame-pagination__link:focus-visible {
-  outline: none;
-  border-color: var(--frame-frame-accent, var(--frame-ring));
+  z-index: 1;
+  outline: 2px solid var(--frame-ring);
+  outline-offset: 2px;
 }
 
 .frame-pagination__link[data-active] {

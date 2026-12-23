@@ -32,6 +32,7 @@
 .frame-switch-error {
   color: var(--frame-destructive);
   font-size: 0.8125rem;
+  font-weight: 500;
   line-height: 1.45;
   margin: 0;
 }
@@ -104,7 +105,7 @@
 }
 
 .frame-switch:focus-visible {
-  outline: 1px solid var(--frame-ring);
+  outline: 2px solid var(--frame-ring);
   outline-offset: 2px;
 }
 
@@ -116,7 +117,16 @@
 .frame-switch[aria-invalid='true'],
 .frame-switch.ng-invalid.ng-touched,
 .frame-switch.ng-invalid.ng-dirty {
-  border-color: var(--frame-destructive);
+  --frame-switch-bg: var(--frame-surface);
+  --frame-switch-checked-bg: var(--frame-surface);
+  --frame-switch-thumb-bg: var(--frame-destructive);
+  border: 2px solid var(--frame-destructive);
+}
+
+/* One pixel less, so the thumb stays where it was. */
+.frame-switch:is([aria-invalid='true'], .ng-invalid.ng-touched, .ng-invalid.ng-dirty)::before {
+  inset-block: 1px;
+  inset-inline-start: 1px;
 }
 
 @media (forced-colors: active) {

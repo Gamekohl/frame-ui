@@ -22,6 +22,7 @@ export interface FrameUIConfig {
   defaultTheme: FrameUITheme;
   density: FrameUIDensity | null;
   disableCornerHandles: boolean;
+  errorMarker: boolean;
   labels: FrameUILabels;
   shadow: FrameUIShadow | null;
 }
@@ -30,6 +31,7 @@ const DEFAULT_CONFIG: FrameUIConfig = {
   defaultTheme: 'light',
   density: null,
   disableCornerHandles: false,
+  errorMarker: false,
   labels: FR_DEFAULT_LABELS,
   shadow: null,
 };
@@ -45,6 +47,8 @@ export interface FrameUIOptions {
   defaultTheme?: FrameUITheme;
   density?: FrameUIDensity;
   disableCornerHandles?: boolean;
+  /** Puts a "!" in front of error messages and into invalid steps. */
+  errorMarker?: boolean;
   /** Translations of the built-in texts. Missing ones stay English. */
   labels?: Partial<FrameUILabels>;
   shadow?: FrameUIShadow;
@@ -92,11 +96,12 @@ export class ThemeService implements OnDestroy {
   readonly isDark = computed(() => this.activeTheme() === 'dark');
 
   constructor() {
-    const { density, disableCornerHandles, shadow } = this.config;
+    const { density, disableCornerHandles, errorMarker, shadow } = this.config;
 
     if (density) this.root.setAttribute('data-density', density);
     if (shadow) this.root.setAttribute('data-shadow', shadow);
     if (disableCornerHandles) this.root.setAttribute('data-frame-corner-handles', 'false');
+    if (errorMarker) this.root.setAttribute('data-frame-error-marker', '');
 
     const initial = this.pageTheme() ?? this.config.defaultTheme;
 

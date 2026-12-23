@@ -65,19 +65,10 @@ label.frame-field-label {
 
 .frame-field-error {
   color: var(--frame-field-error-color, var(--frame-destructive));
-  font-size: 0.6125rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
   line-height: 1.45;
   margin: 0;
-}
-
-.frame-field[data-invalid] {
-  color: var(--frame-field-error-color, var(--frame-destructive));
-}
-
-.frame-field[data-invalid] .frame-field-label,
-.frame-field[data-invalid] label.frame-field-label,
-frame-field[data-invalid] .frame-field-label {
-  color: var(--frame-field-error-color, var(--frame-destructive));
 }
 
 .frame-field[data-disabled] {

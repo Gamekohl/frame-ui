@@ -84,20 +84,20 @@
 
 .frame-date-picker__trigger:focus-visible,
 .frame-date-picker__input-wrap:focus-within {
-  outline: none;
-  border-color: var(--frame-frame-accent, var(--frame-ring));
-  box-shadow: none;
+  outline: 2px solid var(--frame-ring);
+  outline-offset: 2px;
 }
 
 .frame-date-picker[data-open] .frame-date-picker__trigger,
 .frame-date-picker[data-open] .frame-date-picker__input-wrap {
-  border-color: var(--frame-frame-accent, color-mix(in srgb, var(--frame-ring) 42%, var(--frame-border)));
+  border-color: var(--frame-foreground);
   background: color-mix(in srgb, var(--frame-date-picker-bg, var(--frame-background)) 68%, var(--frame-muted));
 }
 
 .frame-date-picker[data-invalid] .frame-date-picker__trigger,
 .frame-date-picker[data-invalid] .frame-date-picker__input-wrap {
   border-color: var(--frame-destructive);
+  box-shadow: inset var(--frame-invalid-edge) 0 0 var(--frame-destructive);
 }
 
 .frame-date-picker[data-disabled] {
@@ -176,7 +176,11 @@
 .frame-date-picker__preset:focus-visible {
   background: var(--frame-muted);
   border-color: var(--frame-frame-line-muted, var(--frame-border));
-  outline: none;
+}
+
+.frame-date-picker__preset:focus-visible {
+  outline: 2px solid var(--frame-ring);
+  outline-offset: -2px;
 }
 
 .frame-date-picker__preset:disabled {
@@ -210,9 +214,8 @@
 }
 
 .frame-date-picker__time-input:focus-visible {
-  border-color: var(--frame-frame-accent, var(--frame-ring));
-  outline: none;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--frame-frame-accent, var(--frame-ring)) 24%, transparent);
+  outline: 2px solid var(--frame-ring);
+  outline-offset: 2px;
 }
 
 @keyframes frame-date-picker-enter {

@@ -47,9 +47,8 @@
 }
 
 .frame-select__trigger:focus-visible {
-  outline: 1px solid var(--frame-ring);
+  outline: 2px solid var(--frame-ring);
   outline-offset: 2px;
-  box-shadow: none;
 }
 
 .frame-select__trigger[data-state='open'] {
@@ -58,8 +57,8 @@
 }
 
 .frame-select__trigger[data-invalid] {
-  border-color: color-mix(in srgb, var(--frame-destructive) 65%, var(--frame-border));
-  box-shadow: none;
+  border-color: var(--frame-destructive);
+  box-shadow: inset var(--frame-invalid-edge) 0 0 var(--frame-destructive);
 }
 
 .frame-select__trigger[data-disabled] {

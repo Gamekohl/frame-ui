@@ -57,7 +57,7 @@
 }
 
 .frame-checkbox:focus-visible {
-  outline: 1px solid var(--frame-ring);
+  outline: 2px solid var(--frame-ring);
   outline-offset: 2px;
 }
 
@@ -92,5 +92,7 @@
 .frame-checkbox[aria-invalid='true'],
 .frame-checkbox.ng-invalid.ng-touched,
 .frame-checkbox.ng-invalid.ng-dirty {
-  border-color: color-mix(in srgb, var(--frame-destructive) 65%, var(--frame-border));
+  border: 2px solid var(--frame-destructive);
+  background: var(--frame-checkbox-bg, var(--frame-surface));
+  color: var(--frame-destructive);
 }

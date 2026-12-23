@@ -71,12 +71,19 @@
 
 .frame-input-otp__slot[data-active] {
   z-index: 1;
-  border-color: color-mix(in srgb, var(--frame-ring) 70%, var(--frame-border));
+  outline: 2px solid var(--frame-ring);
+  outline-offset: -2px;
 }
 
 .frame-input-otp__slot[data-invalid],
 .frame-input-otp[data-invalid] .frame-input-otp__slot {
-  border-color: color-mix(in srgb, var(--frame-destructive) 65%, var(--frame-border));
+  border-color: var(--frame-destructive);
+}
+
+.frame-input-otp[data-invalid]
+  .frame-input-otp__group:not(.frame-input-otp__group ~ *)
+  .frame-input-otp__slot:first-child {
+  box-shadow: inset var(--frame-invalid-edge) 0 0 var(--frame-destructive);
 }
 
 .frame-input-otp__slot[data-disabled],

@@ -40,6 +40,16 @@
   --frame-stepper-line: var(--frame-frame-accent);
 }
 
+/* A hollow line. */
+.frame-stepper__step[data-invalid] {
+  --frame-stepper-line: var(--frame-destructive);
+  border-block-start-style: double;
+}
+
+.frame-stepper[data-orientation='vertical'] .frame-stepper__step[data-invalid] {
+  border-inline-start-style: double;
+}
+
 .frame-stepper__trigger {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -68,7 +78,7 @@
 }
 
 .frame-stepper__trigger:focus-visible {
-  outline: 1px solid var(--frame-ring);
+  outline: 2px solid var(--frame-ring);
   outline-offset: -2px;
 }
 
@@ -120,13 +130,21 @@
   line-height: 1.45;
 }
 
-.frame-stepper__status {
+.frame-stepper__step:not([data-invalid]) .frame-stepper__status {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+.frame-stepper__step[data-invalid] .frame-stepper__status {
+  grid-column: 2;
+  color: var(--frame-destructive);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.45;
 }
 
 .frame-stepper__panel[hidden] {
@@ -141,7 +159,7 @@
 
   .frame-stepper[data-orientation='horizontal']
     .frame-stepper__step:not([data-state='current'])
-    .frame-stepper__label {
+    :is(.frame-stepper__label, .frame-stepper__status) {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;

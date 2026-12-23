@@ -2,5 +2,6 @@
   margin: 0;
   color: var(--frame-destructive);
   font-size: 0.8125rem;
-  line-height: 1.4;
+  font-weight: 500;
+  line-height: 1.45;
 }

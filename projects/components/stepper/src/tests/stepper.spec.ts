@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
+import { provideFrameUI } from '@frame-ui-ng/components/theme';
 import { FrStepperModule } from '../../stepper.module';
 
 @Component({
@@ -84,5 +85,20 @@ describe('Stepper', () => {
     fixture.detectChanges();
 
     expect(steps()[1].textContent).toContain('Needs attention');
+  });
+
+  it.each([
+    [false, '2'],
+    [true, '!'],
+  ])('shows the number of an invalid step unless errors are marked (%s)', (errorMarker, text) => {
+    TestBed.configureTestingModule({ providers: [provideFrameUI({ errorMarker })] });
+    const { fixture, host, steps } = create();
+    host.invalid.set(true);
+    host.step.set(2);
+    fixture.detectChanges();
+
+    const indicator = steps()[1].querySelector('.frame-stepper__indicator')!;
+    expect(indicator.textContent.trim()).toBe(text);
+    expect(indicator.querySelector('svg')).toBeNull();
   });
 });

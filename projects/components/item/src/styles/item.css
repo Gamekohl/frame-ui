@@ -46,7 +46,7 @@
 }
 
 .frame-item[data-interactive]:where(:not([data-disabled])):focus-visible {
-  outline: 1px solid var(--frame-ring);
+  outline: 2px solid var(--frame-ring);
   outline-offset: -2px;
 }
 

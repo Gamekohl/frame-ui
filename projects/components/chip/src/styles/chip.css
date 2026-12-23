@@ -51,7 +51,7 @@
 }
 
 .frame-chip__remove:focus-visible {
-  outline: 1px solid var(--frame-ring);
+  outline: 2px solid var(--frame-ring);
   outline-offset: -2px;
 }
 

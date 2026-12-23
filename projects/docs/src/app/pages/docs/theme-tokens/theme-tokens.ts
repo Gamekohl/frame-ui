@@ -52,10 +52,10 @@ export class ThemeTokens {
   /* Structure and focus */
   --frame-border: oklch(0.87 0.006 247);
   --frame-border-strong: oklch(0.68 0.012 247);
-  --frame-ring: #d71920;
+  --frame-ring: var(--frame-foreground);
   --frame-frame-line: color-mix(in srgb, var(--frame-border-strong) 48%, transparent);
   --frame-frame-line-muted: color-mix(in srgb, var(--frame-border) 54%, transparent);
-  --frame-frame-accent: var(--frame-ring);
+  --frame-frame-accent: var(--frame-primary);
   --frame-frame-tick-size: 1rem;
   --frame-frame-tick-width: 4px;
 }
@@ -88,10 +88,10 @@ export class ThemeTokens {
   /* Structure and focus */
   --frame-border: oklch(1 0 0 / 0.08);
   --frame-border-strong: oklch(1 0 0 / 0.24);
-  --frame-ring: #ff4a4f;
+  --frame-ring: var(--frame-foreground);
   --frame-frame-line: color-mix(in srgb, var(--frame-border-strong) 54%, transparent);
   --frame-frame-line-muted: color-mix(in srgb, var(--frame-border) 62%, transparent);
-  --frame-frame-accent: var(--frame-ring);
+  --frame-frame-accent: #ff4a4f;
 }`;
 
   protected readonly radiusTokensCode = `:root {

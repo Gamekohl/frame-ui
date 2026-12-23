@@ -74,9 +74,11 @@
       </dl>
 
       <p>
-        For a brand color, set the primary color, the text on it, and the focus color together. The
-        focus color is red by default and does not follow the primary color. Your values win over
-        the defaults, no matter which stylesheet loads first.
+        For a brand color, set the primary color, the text on it, and
+        <code>--frame-frame-accent</code> together. The accent colors corner handles and markers.
+        The focus ring uses the text color, so it stands out from errors and selected controls. Set
+        <code>--frame-ring</code> to change it. Your values win over the defaults, no matter which
+        stylesheet loads first.
       </p>
 
       <docs-code-block [code]="brandCode" language="css" title="styles.css" rounded />
@@ -113,7 +115,8 @@
         Use <code>provideFrameUI</code> for choices that apply to the whole app. Every option is
         optional. Density changes the size and spacing of controls, menus, panels, and tables.
         Cards, dialogs, sheets, and popovers carry corner handles by default; turn them off here for
-        quieter surfaces.
+        quieter surfaces. <code>errorMarker</code> puts a "!" in front of error messages and into
+        invalid steps.
       </p>
 
       <docs-code-block [code]="globalAppearanceCode" language="ts" title="App config" rounded />
@@ -181,9 +184,8 @@
     <section id="local-overrides">
       <h2>Local overrides</h2>
       <p>
-        Variables also work on a single section and reach every component inside it. Inside a
-        section, set <code>--frame-frame-accent</code> next to the focus color to recolor corner
-        handles and accents, too.
+        Variables also work on a single section and reach every component inside it. Set
+        <code>--frame-frame-accent</code> as well to recolor corner handles and markers.
       </p>
 
       <docs-code-block

@@ -50,6 +50,11 @@
     box-shadow 150ms ease;
 }
 
+.frame-resizable__handle:focus-visible {
+  outline: 2px solid var(--frame-ring);
+  outline-offset: -2px;
+}
+
 .frame-resizable__handle::before {
   content: '';
   position: absolute;

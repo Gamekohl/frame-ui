@@ -20,7 +20,7 @@
   --color-accent-foreground: oklch(0.205 0 0);
   --color-destructive: #d71920;
   --color-destructive-foreground: oklch(0.985 0 0);
-  --color-ring: var(--color-primary);
+  --color-ring: var(--color-foreground);
 }
 
 html {
@@ -45,7 +45,7 @@ html {
   --frame-border-strong: oklch(0.68 0.012 247);
   --frame-frame-line: color-mix(in srgb, var(--frame-border-strong) 48%, transparent);
   --frame-frame-line-muted: color-mix(in srgb, var(--frame-border) 54%, transparent);
-  --frame-frame-accent: var(--frame-ring);
+  --frame-frame-accent: var(--color-primary);
 
   --docs-layout-radius: var(--frame-radius-lg, 0px);
   --docs-header-height: 4.5rem;
@@ -75,7 +75,7 @@ html.dark {
   --frame-frame-line: color-mix(in srgb, var(--frame-border-strong) 54%, transparent);
   --frame-frame-line-muted: color-mix(in srgb, var(--frame-border) 62%, transparent);
   --frame-ring: var(--color-ring);
-  --frame-frame-accent: var(--frame-ring);
+  --frame-frame-accent: var(--color-primary);
 }
 
 html[data-docs-palette='circuit'] {
@@ -90,7 +90,6 @@ html[data-docs-palette='circuit'] {
   --color-primary-foreground: oklch(0.99 0.01 150);
   --color-accent: oklch(0.95 0.04 153);
   --color-accent-foreground: oklch(0.2 0.06 153);
-  --color-ring: var(--color-primary);
   --frame-border-strong: oklch(0.58 0.055 158);
   --frame-success: oklch(0.58 0.18 153);
   --frame-warning: oklch(0.7 0.15 78);
@@ -110,7 +109,6 @@ html.dark[data-docs-palette='circuit'] {
   --color-primary-foreground: oklch(0.12 0.03 153);
   --color-accent: oklch(0.25 0.04 153);
   --color-accent-foreground: oklch(0.94 0.02 153);
-  --color-ring: var(--color-primary);
   --frame-border-strong: oklch(0.95 0.035 158 / 0.3);
   --frame-success: oklch(0.76 0.18 153);
   --frame-warning: oklch(0.8 0.15 82);
@@ -130,7 +128,6 @@ html[data-docs-palette='signal'] {
   --color-primary-foreground: oklch(0.99 0.01 250);
   --color-accent: oklch(0.95 0.04 255);
   --color-accent-foreground: oklch(0.2 0.06 255);
-  --color-ring: var(--color-primary);
   --frame-border-strong: oklch(0.58 0.055 255);
   --frame-success: oklch(0.6 0.16 150);
   --frame-warning: oklch(0.7 0.15 72);
@@ -150,7 +147,6 @@ html.dark[data-docs-palette='signal'] {
   --color-primary-foreground: oklch(0.12 0.03 255);
   --color-accent: oklch(0.25 0.04 255);
   --color-accent-foreground: oklch(0.94 0.02 255);
-  --color-ring: var(--color-primary);
   --frame-border-strong: oklch(0.95 0.035 255 / 0.3);
   --frame-success: oklch(0.76 0.17 150);
   --frame-warning: oklch(0.8 0.15 78);
@@ -170,7 +166,7 @@ html[data-docs-palette='plasma'] {
   --color-primary-foreground: oklch(0.99 0.01 318);
   --color-accent: oklch(0.93 0.08 205);
   --color-accent-foreground: oklch(0.2 0.08 205);
-  --color-ring: oklch(0.62 0.22 205);
+  --frame-frame-accent: oklch(0.62 0.22 205);
   --frame-border-strong: oklch(0.5 0.12 318);
   --frame-success: oklch(0.63 0.18 150);
   --frame-warning: oklch(0.75 0.16 82);
@@ -190,7 +186,7 @@ html.dark[data-docs-palette='plasma'] {
   --color-primary-foreground: oklch(0.12 0.04 302);
   --color-accent: oklch(0.25 0.08 205);
   --color-accent-foreground: oklch(0.95 0.035 205);
-  --color-ring: oklch(0.78 0.18 205);
+  --frame-frame-accent: oklch(0.78 0.18 205);
   --frame-border-strong: oklch(0.95 0.06 318 / 0.34);
   --frame-success: oklch(0.76 0.17 150);
   --frame-warning: oklch(0.82 0.16 82);
@@ -486,7 +482,7 @@ html.dark .docs-ink {
   --frame-accent-foreground: var(--color-accent-foreground);
   --frame-border: var(--color-border);
   --frame-ring: var(--color-ring);
-  --frame-frame-accent: var(--color-ring);
+  --frame-frame-accent: var(--color-primary);
 }
 
 .docs-header .frame-navigation-menu > :is(a, button) {

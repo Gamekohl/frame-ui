@@ -82,9 +82,9 @@ export class FrStepperList {}
       (click)="stepper.step.set(index())"
     >
       <span class="frame-stepper__indicator">
-        @if (invalid()) {
+        @if (invalid() && config.errorMarker) {
           <span aria-hidden="true">!</span>
-        } @else if (state() === 'completed') {
+        } @else if (state() === 'completed' && !invalid()) {
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
@@ -109,7 +109,7 @@ export class FrStepperList {}
 })
 export class FrStep {
   protected readonly stepper = inject(FrStepper);
-  private readonly labels = inject(FRAME_UI_CONFIG).labels;
+  protected readonly config = inject(FRAME_UI_CONFIG);
 
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly invalid = input(false, { transform: booleanAttribute });
@@ -120,12 +120,12 @@ export class FrStep {
 
     return this.index() < current ? 'completed' : this.index() === current ? 'current' : 'upcoming';
   });
-  /** Says what sighted users see from the icon. */
+  /** Visible for an invalid step. Otherwise it says what sighted users see from the icon. */
   protected readonly status = computed(() =>
     this.invalid()
-      ? this.labels.invalidStep
+      ? this.config.labels.invalidStep
       : this.state() === 'completed'
-        ? this.labels.completed
+        ? this.config.labels.completed
         : null,
   );
 }
