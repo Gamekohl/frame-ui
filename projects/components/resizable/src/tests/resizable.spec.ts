@@ -159,6 +159,8 @@ describe('FrResizable', () => {
     const panel = fixture.nativeElement.querySelector('[frResizablePanel]') as HTMLElement;
     const handle = fixture.nativeElement.querySelector('[frResizableHandle]') as HTMLElement;
     vi.spyOn(group, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 400, 300));
+    // Only a real pointer can be captured, not the one of a simulated event.
+    handle.setPointerCapture = () => undefined;
 
     handle.dispatchEvent(new PointerEvent('pointerdown', { button: 0, clientX: 120 }));
     fixture.destroy();

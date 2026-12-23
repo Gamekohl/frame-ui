@@ -343,7 +343,8 @@ describe('FrModal', () => {
 
     expect(overlayPane.style.width).toBe('60vw');
     expect(panel.style.width).toBe('60vw');
-    expect(panel.style.maxWidth).toBe('calc(100vw - 2rem)');
+    // Browsers put the terms of calc() in their own order.
+    expect(panel.style.maxWidth).toBe('calc(-2rem + 100vw)');
   });
 
   it('opens template content programmatically', async () => {
