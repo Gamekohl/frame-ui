@@ -25,6 +25,26 @@ type RoadmapGroup = {
 export class Roadmap {
   protected readonly groups: readonly RoadmapGroup[] = [
     {
+      title: 'In progress',
+      description: 'Being worked on now. The first two items come with version 2.1.0.',
+      items: [
+        {
+          title: 'Virtual scroll for rows of any height',
+          description:
+            'Rows can be measured while you scroll, and a list can scroll along with the page.',
+        },
+        {
+          title: 'ARIA patterns in all components',
+          description:
+            'Roles, names, and keys follow the ARIA Authoring Practices. A new docs page shows what is left for your app.',
+        },
+        {
+          title: 'More templates',
+          description: 'Complete example apps that you can run on their own and build on.',
+        },
+      ],
+    },
+    {
       title: 'Planned',
       description: 'Items that are part of the current direction but not finished yet.',
       items: [
